@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* ========================================
+   ARTA ENGINEERING - DESIGN TOKENS
+======================================== */
+
+@theme {
+  /* Brand Colors */
+  --color-brand-navy: #10283f;
+  --color-brand-blue: #285a78;
+  --color-brand-copper: #b77843;
+  --color-brand-off-white: #f5f4f0;
+  --color-brand-graphite: #303a43;
+  --color-brand-light-gray: #e8eaec;
+
+  /* Typography */
+  --font-english: "Inter", "Manrope", sans-serif;
+  --font-persian: "Vazirmatn", sans-serif;
+}
+
+/* ========================================
+   GLOBAL STYLES
+======================================== */
+
+@layer base {
+  html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-brand-off-white);
+    color: var(--color-brand-graphite);
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  /* English Typography */
+  html:lang(en) {
+    font-family: var(--font-english);
+  }
+
+  /* Persian Typography */
+  html:lang(fa) {
+    font-family: var(--font-persian);
+  }
+
+  /* Respect reduced-motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
