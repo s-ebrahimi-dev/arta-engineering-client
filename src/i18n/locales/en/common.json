@@ -7,7 +7,13 @@
     "eyebrow": "INDUSTRIAL ENGINEERING & EQUIPMENT SUPPLY",
     "title": "Engineering Supply & Solutions for Critical Industries",
     "description": "Providing industrial equipment, engineering support, and reliable procurement solutions for complex industrial operations.",
-    "exploreCapabilities": "Explore Our Capabilities"
+    "exploreCapabilities": "Explore Our Capabilities",
+    "capabilitiesLabel": "Engineering Capabilities",
+    "highlights": {
+      "engineeringSupport": "Engineering Support",
+      "technicalEvaluation": "Technical Evaluation",
+      "equipmentSourcing": "Equipment Sourcing"
+    }
   },
   "about": {
     "title": "About Us"

@@ -1,30 +1,20 @@
 import { Link, useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 
+const capabilityKeys = [
+  'home.highlights.engineeringSupport',
+  'home.highlights.technicalEvaluation',
+  'home.highlights.equipmentSourcing',
+] as const
+
 export default function HeroSection() {
   const { locale } = useParams()
 
   const currentLocale = locale === 'en' ? 'en' : 'fa'
 
-const { t, i18n } = useTranslation('common', {
-  lng: currentLocale,
-})
-
-console.log({
-  currentLocale,
-  resolvedLanguage: i18n.resolvedLanguage,
-
-  exists: i18n.exists('home.exploreCapabilities', {
+  const { t } = useTranslation('common', {
     lng: currentLocale,
-    ns: 'common',
-  }),
-
-  translation: i18n.getResource(
-    currentLocale,
-    'common',
-    'home.exploreCapabilities'
-  ),
-})
+  })
 
   return (
     <section
@@ -58,7 +48,7 @@ console.log({
         className="
           pointer-events-none
           absolute inset-0 z-10
-          bg-brand-navy/20
+          bg-brand-navy/40
         "
       />
 
@@ -77,7 +67,10 @@ console.log({
           {/* Eyebrow */}
           <div className="flex items-center gap-3">
 
-            <span className="h-px w-10 shrink-0 bg-brand-copper" />
+            <span
+              className="h-px w-10 shrink-0 bg-brand-copper"
+              aria-hidden="true"
+            />
 
             <p className="
               text-xs font-semibold
@@ -164,6 +157,42 @@ console.log({
             >
               {t('navigation.requestQuote')}
             </Link>
+
+          </div>
+
+          {/* Engineering Capabilities */}
+          <div
+            aria-label={t('home.capabilitiesLabel')}
+            className="
+              mt-12 flex flex-wrap
+              items-center gap-x-7 gap-y-4
+              border-t border-white/20
+              pt-6
+            "
+          >
+
+            {capabilityKeys.map((key) => (
+              <div
+                key={key}
+                className="flex items-center gap-2"
+              >
+                <span
+                  aria-hidden="true"
+                  className="
+                    size-1.5 shrink-0
+                    rounded-full
+                    bg-brand-copper
+                  "
+                />
+
+                <span className="
+                  text-sm font-medium
+                  text-slate-200
+                ">
+                  {t(key)}
+                </span>
+              </div>
+            ))}
 
           </div>
 

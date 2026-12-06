@@ -7,7 +7,13 @@
     "eyebrow": "مهندسی صنعتی و تأمین تجهیزات تخصصی",
     "title": "تأمین تجهیزات و راهکارهای مهندسی برای صنایع زیرساختی",
     "description": "ارائه تجهیزات صنعتی، پشتیبانی مهندسی و راهکارهای تأمین تخصصی برای نیازهای پیچیده صنایع.",
-    "exploreCapabilities": "آشنایی با توانمندی‌های ما"
+    "exploreCapabilities": "آشنایی با توانمندی‌های ما",
+    "capabilitiesLabel": "توانمندی‌های مهندسی",
+    "highlights": {
+      "engineeringSupport": "پشتیبانی مهندسی",
+      "technicalEvaluation": "ارزیابی فنی",
+      "equipmentSourcing": "تأمین تجهیزات"
+    }
   },
   "about": {
     "title": "درباره ما"
