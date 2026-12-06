@@ -1,19 +1,28 @@
 import { Navigate, Outlet, useParams } from 'react-router'
 
+import Header from '../components/layout/Header'
+import Footer from '../components/layout/Footer'
+
 export default function LocaleLayout() {
   const { locale } = useParams()
 
   if (locale !== 'fa' && locale !== 'en') {
-    return <Navigate to="/en" replace />
+    return <Navigate to="/fa" replace />
   }
 
   return (
     <div
       lang={locale}
       dir={locale === 'fa' ? 'rtl' : 'ltr'}
-      className="min-h-screen"
+      className="flex min-h-screen flex-col"
     >
-      <Outlet />
+      <Header />
+
+      <div className="flex-1">
+        <Outlet />
+      </div>
+
+      <Footer />
     </div>
   )
 }

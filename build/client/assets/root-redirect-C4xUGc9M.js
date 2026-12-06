@@ -1,1 +1,0 @@
-import{n as e,s as t,t as n}from"./jsx-runtime-DaBivKxL.js";var r=n(),i=t(function(){return(0,r.jsx)(e,{to:`/en`,replace:!0})});export{i as default};

@@ -11,6 +11,8 @@ export default [
     index('./pages/home.tsx'),
 
     route('about', './pages/about.tsx'),
+
+    route(':section', './components/shared/SectionPlaceholder.tsx'),
   ]),
 
   route('*', './pages/not-found.tsx'),

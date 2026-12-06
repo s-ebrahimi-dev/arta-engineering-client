@@ -1,1 +1,0 @@
-import{L as e,s as t,t as n}from"./jsx-runtime-DaBivKxL.js";var r=n(),i=t(function(){let{locale:t}=e();return(0,r.jsx)(`main`,{className:`flex min-h-screen items-center justify-center bg-brand-off-white`,children:(0,r.jsx)(`h1`,{className:`text-4xl font-bold text-brand-navy`,children:t===`fa`?`درباره ما`:`About Us`})})});export{i as default};

@@ -1,7 +1,11 @@
-import { Link, Links, Meta, Navigate, Outlet, Scripts, ScrollRestoration, ServerRouter, UNSAFE_withComponentProps, useParams } from "react-router";
+import { Link, Links, Meta, NavLink, Navigate, Outlet, Scripts, ScrollRestoration, ServerRouter, UNSAFE_withComponentProps, UNSAFE_withHydrateFallbackProps, useLocation, useNavigate, useParams } from "react-router";
 import { isbot } from "isbot";
 import { renderToReadableStream } from "react-dom/server";
 import { jsx, jsxs } from "react/jsx-runtime";
+import i18n from "i18next";
+import { initReactI18next, useTranslation } from "react-i18next";
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
 // \0rolldown/runtime.js
 var __defProp = Object.defineProperty;
 var __exportAll = (all, flags) => {
@@ -44,14 +48,144 @@ async function handleRequest(request, responseStatusCode, responseHeaders, route
 		status: responseStatusCode
 	});
 }
+// src/i18n/config.ts
+i18n.use(initReactI18next).init({
+	resources: {
+		en: { common: {
+			brand: {
+				"name": "ARTA ENGINEERING",
+				"tagline": "Engineering Reliable Operations"
+			},
+			home: {
+				"title": "Engineering Supply & Solutions for Critical Industries",
+				"description": "Providing industrial equipment, engineering support, and reliable procurement solutions for complex industrial operations."
+			},
+			about: { "title": "About Us" },
+			language: {
+				"label": "Change language",
+				"english": "English",
+				"persian": "فارسی",
+				"switchToEnglish": "Switch language to English",
+				"switchToPersian": "Switch language to Persian"
+			},
+			navigation: {
+				"primary": "Main navigation",
+				"about": "About",
+				"services": "Services",
+				"industries": "Industries",
+				"products": "Products",
+				"projects": "Projects",
+				"contact": "Contact",
+				"requestQuote": "Request a Quote",
+				"openMenu": "Open navigation menu",
+				"closeMenu": "Close navigation menu"
+			},
+			servicesList: {
+				"equipmentSupply": "Industrial Equipment Supply",
+				"instrumentation": "Instrumentation & Control",
+				"engineering": "Engineering Solutions",
+				"procurement": "Procurement Services",
+				"projectSupport": "Industrial Project Support"
+			},
+			footer: {
+				"description": "Industrial equipment supply, engineering support, and procurement solutions for critical industries.",
+				"quickLinks": "Quick Links",
+				"services": "Our Services",
+				"contact": "Contact Information",
+				"email": "Email",
+				"phone": "Phone",
+				"social": "Social Media",
+				"demoNotice": "Illustrative contact details for this concept project.",
+				"copyright": "© {{year}} Arta Engineering. All rights reserved."
+			},
+			placeholder: { "description": "This section is currently under development. Please check back later." },
+			notFound: {
+				"title": "Page Not Found",
+				"description": "The page you are looking for does not exist.",
+				"home": {
+					"eyebrow": "INDUSTRIAL ENGINEERING & EQUIPMENT SUPPLY",
+					"title": "Engineering Supply & Solutions for Critical Industries",
+					"description": "Providing industrial equipment, engineering support, and reliable procurement solutions for complex industrial operations.",
+					"exploreCapabilities": "Explore Our Capabilities"
+				}
+			}
+		} },
+		fa: { common: {
+			brand: {
+				"name": "ARTA ENGINEERING",
+				"tagline": "مهندسی برای تداوم و اطمینان در عملیات صنعتی"
+			},
+			home: {
+				"title": "تأمین تجهیزات و راهکارهای مهندسی برای صنایع زیرساختی",
+				"description": "ارائه تجهیزات صنعتی، پشتیبانی مهندسی و راهکارهای تأمین تخصصی برای نیازهای پیچیده صنایع."
+			},
+			about: { "title": "درباره ما" },
+			language: {
+				"label": "تغییر زبان",
+				"english": "English",
+				"persian": "فارسی",
+				"switchToEnglish": "تغییر زبان به انگلیسی",
+				"switchToPersian": "تغییر زبان به فارسی"
+			},
+			navigation: {
+				"primary": "منوی اصلی",
+				"about": "درباره ما",
+				"services": "خدمات",
+				"industries": "صنایع",
+				"products": "محصولات",
+				"projects": "پروژه‌ها",
+				"contact": "تماس با ما",
+				"requestQuote": "درخواست استعلام",
+				"openMenu": "باز کردن منوی اصلی",
+				"closeMenu": "بستن منوی اصلی"
+			},
+			servicesList: {
+				"equipmentSupply": "تأمین تجهیزات صنعتی",
+				"instrumentation": "ابزار دقیق و کنترل",
+				"engineering": "راهکارهای مهندسی",
+				"procurement": "خدمات تأمین و تدارکات",
+				"projectSupport": "پشتیبانی پروژه‌های صنعتی"
+			},
+			footer: {
+				"description": "تأمین تجهیزات صنعتی، پشتیبانی مهندسی و راهکارهای تدارکاتی برای صنایع زیرساختی.",
+				"quickLinks": "دسترسی سریع",
+				"services": "خدمات ما",
+				"contact": "اطلاعات تماس",
+				"email": "ایمیل",
+				"phone": "تلفن",
+				"social": "شبکه‌های اجتماعی",
+				"demoNotice": "اطلاعات تماس نمایشی برای این پروژه مفهومی است.",
+				"copyright": "© {{year}} Arta Engineering. تمامی حقوق محفوظ است."
+			},
+			placeholder: { "description": "این بخش در حال توسعه است. لطفاً در آینده دوباره مراجعه کنید." },
+			notFound: {
+				"title": "صفحه موردنظر پیدا نشد",
+				"description": "صفحه‌ای که به دنبال آن هستید وجود ندارد.",
+				"home": {
+					"eyebrow": "مهندسی صنعتی و تأمین تجهیزات تخصصی",
+					"title": "تأمین تجهیزات و راهکارهای مهندسی برای صنایع زیرساختی",
+					"description": "ارائه تجهیزات صنعتی، پشتیبانی مهندسی و راهکارهای تأمین تخصصی برای نیازهای پیچیده صنایع.",
+					"exploreCapabilities": "آشنایی با توانمندی‌های ما"
+				}
+			}
+		} }
+	},
+	lng: "fa",
+	fallbackLng: "en",
+	supportedLngs: ["en", "fa"],
+	defaultNS: "common",
+	ns: ["common"],
+	interpolation: { escapeValue: false }
+});
 // src/root.tsx
 var root_exports = /* @__PURE__ */ __exportAll({
+	HydrateFallback: () => HydrateFallback,
 	Layout: () => Layout,
 	default: () => root_default
 });
 function Layout({ children }) {
 	return /* @__PURE__ */ jsxs("html", {
-		lang: "en",
+		lang: "fa",
 		children: [/* @__PURE__ */ jsxs("head", { children: [
 			/* @__PURE__ */ jsx("meta", { charSet: "UTF-8" }),
 			/* @__PURE__ */ jsx("meta", {
@@ -67,65 +201,431 @@ function Layout({ children }) {
 		] })]
 	});
 }
+var HydrateFallback = UNSAFE_withHydrateFallbackProps(function HydrateFallback() {
+	return /* @__PURE__ */ jsx("main", {
+		lang: "fa",
+		dir: "rtl",
+		className: "flex min-h-screen items-center justify-center bg-brand-off-white",
+		children: /* @__PURE__ */ jsx("p", {
+			className: "text-brand-graphite",
+			children: "در حال بارگذاری Arta Engineering..."
+		})
+	});
+});
 var root_default = UNSAFE_withComponentProps(function Root() {
 	return /* @__PURE__ */ jsx(Outlet, {});
 });
 // src/routes/root-redirect.tsx
 var root_redirect_exports = /* @__PURE__ */ __exportAll({ default: () => root_redirect_default });
 var root_redirect_default = UNSAFE_withComponentProps(function RootRedirect() {
-	return /* @__PURE__ */ jsx(Navigate, {
-		to: "/en",
-		replace: true
+	const navigate = useNavigate();
+	useEffect(() => {
+		navigate("/fa", { replace: true });
+	}, [navigate]);
+	return /* @__PURE__ */ jsx("main", {
+		lang: "fa",
+		dir: "rtl",
+		className: "flex min-h-screen items-center justify-center bg-brand-off-white",
+		children: /* @__PURE__ */ jsx("p", {
+			className: "text-brand-graphite",
+			children: "در حال انتقال به نسخه فارسی..."
+		})
 	});
 });
+// src/components/layout/LanguageSwitcher.tsx
+function LanguageSwitcher() {
+	const { locale } = useParams();
+	const { pathname, search, hash } = useLocation();
+	const currentLocale = locale === "fa" ? "fa" : "en";
+	const targetLocale = currentLocale === "fa" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	const localePattern = /^\/(fa|en)(?=\/|$)/;
+	const targetPath = localePattern.test(pathname) ? pathname.replace(localePattern, `/${targetLocale}`) : `/${targetLocale}`;
+	const label = targetLocale === "en" ? t("language.english") : t("language.persian");
+	const ariaLabel = targetLocale === "en" ? t("language.switchToEnglish") : t("language.switchToPersian");
+	return /* @__PURE__ */ jsx(Link, {
+		to: {
+			pathname: targetPath,
+			search,
+			hash
+		},
+		lang: targetLocale,
+		dir: targetLocale === "fa" ? "rtl" : "ltr",
+		"aria-label": ariaLabel,
+		title: ariaLabel,
+		className: "\r\n        inline-flex\r\n        min-h-10\r\n        items-center\r\n        justify-center\r\n        rounded-lg\r\n        border\r\n        border-brand-light-gray\r\n        px-4\r\n        py-2\r\n        text-sm\r\n        font-semibold\r\n        text-brand-navy\r\n        transition-colors\r\n        hover:border-brand-copper\r\n        hover:text-brand-copper\r\n        focus-visible:outline-2\r\n        focus-visible:outline-offset-2\r\n        focus-visible:outline-brand-copper\r\n      ",
+		children: label
+	});
+}
+// src/components/layout/navigation.ts
+var mainNavigation = [
+	{
+		path: "about",
+		labelKey: "navigation.about"
+	},
+	{
+		path: "services",
+		labelKey: "navigation.services"
+	},
+	{
+		path: "industries",
+		labelKey: "navigation.industries"
+	},
+	{
+		path: "products",
+		labelKey: "navigation.products"
+	},
+	{
+		path: "projects",
+		labelKey: "navigation.projects"
+	},
+	{
+		path: "contact",
+		labelKey: "navigation.contact"
+	}
+];
+// src/components/layout/Header.tsx
+function Header() {
+	const { locale } = useParams();
+	const { pathname } = useLocation();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+	useEffect(() => {
+		setIsMobileMenuOpen(false);
+	}, [pathname]);
+	const navigationLinks = (isMobile = false) => mainNavigation.map((item) => /* @__PURE__ */ jsx(NavLink, {
+		to: `/${currentLocale}/${item.path}`,
+		onClick: () => setIsMobileMenuOpen(false),
+		className: ({ isActive }) => [
+			"block whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-colors",
+			isActive ? "text-brand-copper" : "text-brand-graphite hover:text-brand-copper",
+			isMobile ? "w-full" : ""
+		].join(" "),
+		children: t(item.labelKey)
+	}, item.path));
+	return /* @__PURE__ */ jsxs("header", {
+		className: "sticky top-0 z-50 w-full border-b border-brand-light-gray bg-brand-off-white/95 backdrop-blur",
+		children: [/* @__PURE__ */ jsxs("div", {
+			className: "mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8",
+			children: [
+				/* @__PURE__ */ jsxs(Link, {
+					to: `/${currentLocale}`,
+					"aria-label": t("brand.name"),
+					className: "shrink-0",
+					children: [/* @__PURE__ */ jsx("span", {
+						className: "block text-lg font-bold tracking-wider text-brand-navy",
+						children: t("brand.name")
+					}), /* @__PURE__ */ jsx("span", {
+						className: "mt-1 hidden text-xs text-brand-graphite sm:block",
+						children: t("brand.tagline")
+					})]
+				}),
+				/* @__PURE__ */ jsxs("div", {
+					className: "hidden items-center gap-3 xl:flex",
+					children: [
+						/* @__PURE__ */ jsx("nav", {
+							"aria-label": t("navigation.primary"),
+							className: "flex items-center gap-1",
+							children: navigationLinks()
+						}),
+						/* @__PURE__ */ jsx(LanguageSwitcher, {}),
+						/* @__PURE__ */ jsx(Link, {
+							to: `/${currentLocale}/request-quote`,
+							className: "inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-lg bg-brand-copper px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-copper",
+							children: t("navigation.requestQuote")
+						})
+					]
+				}),
+				/* @__PURE__ */ jsxs("div", {
+					className: "flex items-center gap-2 xl:hidden",
+					children: [/* @__PURE__ */ jsx(LanguageSwitcher, {}), /* @__PURE__ */ jsx("button", {
+						type: "button",
+						"aria-label": isMobileMenuOpen ? t("navigation.closeMenu") : t("navigation.openMenu"),
+						"aria-expanded": isMobileMenuOpen,
+						"aria-controls": "mobile-navigation",
+						onClick: () => setIsMobileMenuOpen((previous) => !previous),
+						className: "inline-flex size-10 items-center justify-center rounded-lg border border-brand-light-gray text-brand-navy transition-colors hover:border-brand-copper hover:text-brand-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-copper",
+						children: isMobileMenuOpen ? /* @__PURE__ */ jsx(X, {
+							size: 22,
+							"aria-hidden": "true"
+						}) : /* @__PURE__ */ jsx(Menu, {
+							size: 22,
+							"aria-hidden": "true"
+						})
+					})]
+				})
+			]
+		}), /* @__PURE__ */ jsx("div", {
+			id: "mobile-navigation",
+			className: isMobileMenuOpen ? "border-t border-brand-light-gray bg-brand-off-white xl:hidden" : "hidden",
+			children: /* @__PURE__ */ jsxs("nav", {
+				"aria-label": t("navigation.primary"),
+				className: "mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6",
+				children: [navigationLinks(true), /* @__PURE__ */ jsx(Link, {
+					to: `/${currentLocale}/request-quote`,
+					onClick: () => setIsMobileMenuOpen(false),
+					className: "mt-3 inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-copper px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-navy",
+					children: t("navigation.requestQuote")
+				})]
+			})
+		})]
+	});
+}
+// src/components/layout/Footer.tsx
+var serviceKeys = [
+	"equipmentSupply",
+	"instrumentation",
+	"engineering",
+	"procurement",
+	"projectSupport"
+];
+function Footer() {
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	const currentYear = (/* @__PURE__ */ new Date()).getFullYear();
+	return /* @__PURE__ */ jsxs("footer", {
+		className: "bg-brand-navy text-brand-off-white",
+		children: [/* @__PURE__ */ jsxs("div", {
+			className: "mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-14 sm:grid-cols-2 xl:grid-cols-4",
+			children: [
+				/* @__PURE__ */ jsxs("div", { children: [
+					/* @__PURE__ */ jsx(Link, {
+						to: `/${currentLocale}`,
+						className: "inline-block text-xl font-bold tracking-wider text-white",
+						children: t("brand.name")
+					}),
+					/* @__PURE__ */ jsx("p", {
+						className: "mt-5 text-sm leading-7 text-slate-300",
+						children: t("footer.description")
+					}),
+					/* @__PURE__ */ jsx("p", {
+						className: "mt-4 text-sm font-medium text-brand-copper",
+						children: t("brand.tagline")
+					})
+				] }),
+				/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("h2", {
+					className: "mb-5 text-base font-semibold text-white",
+					children: t("footer.quickLinks")
+				}), /* @__PURE__ */ jsx("ul", {
+					className: "space-y-3",
+					children: mainNavigation.map((item) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, {
+						to: `/${currentLocale}/${item.path}`,
+						className: "text-sm text-slate-300 transition-colors hover:text-brand-copper",
+						children: t(item.labelKey)
+					}) }, item.path))
+				})] }),
+				/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("h2", {
+					className: "mb-5 text-base font-semibold text-white",
+					children: t("footer.services")
+				}), /* @__PURE__ */ jsx("ul", {
+					className: "space-y-3",
+					children: serviceKeys.map((key) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, {
+						to: `/${currentLocale}/services`,
+						className: "text-sm text-slate-300 transition-colors hover:text-brand-copper",
+						children: t(`servicesList.${key}`)
+					}) }, key))
+				})] }),
+				/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("h2", {
+					className: "mb-5 text-base font-semibold text-white",
+					children: t("footer.contact")
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "space-y-4 text-sm",
+					children: [
+						/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("p", {
+							className: "mb-1 font-medium text-brand-copper",
+							children: t("footer.email")
+						}), /* @__PURE__ */ jsx("a", {
+							href: "mailto:info@arta-engineering.example",
+							dir: "ltr",
+							className: "text-slate-300 transition-colors hover:text-white",
+							children: "info@arta-engineering.example"
+						})] }),
+						/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("p", {
+							className: "mb-1 font-medium text-brand-copper",
+							children: t("footer.phone")
+						}), /* @__PURE__ */ jsx("a", {
+							href: "tel:+982100000000",
+							dir: "ltr",
+							className: "text-slate-300 transition-colors hover:text-white",
+							children: "+98 21 0000 0000"
+						})] }),
+						/* @__PURE__ */ jsx("p", {
+							className: "text-xs leading-6 text-slate-400",
+							children: t("footer.demoNotice")
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "flex flex-wrap gap-3 border-t border-slate-600 pt-4",
+							children: [/* @__PURE__ */ jsx("span", {
+								className: "text-xs text-slate-400",
+								children: "LinkedIn"
+							}), /* @__PURE__ */ jsx("span", {
+								className: "text-xs text-slate-400",
+								children: "Instagram"
+							})]
+						})
+					]
+				})] })
+			]
+		}), /* @__PURE__ */ jsx("div", {
+			className: "border-t border-slate-600",
+			children: /* @__PURE__ */ jsx("div", {
+				className: "mx-auto max-w-7xl px-6 py-5",
+				children: /* @__PURE__ */ jsx("p", {
+					dir: "auto",
+					className: "text-center text-xs text-slate-400",
+					children: t("footer.copyright", { year: currentYear })
+				})
+			})
+		})]
+	});
+}
 // src/routes/locale-layout.tsx
 var locale_layout_exports = /* @__PURE__ */ __exportAll({ default: () => locale_layout_default });
 var locale_layout_default = UNSAFE_withComponentProps(function LocaleLayout() {
 	const { locale } = useParams();
 	if (locale !== "fa" && locale !== "en") return /* @__PURE__ */ jsx(Navigate, {
-		to: "/en",
+		to: "/fa",
 		replace: true
 	});
-	return /* @__PURE__ */ jsx("div", {
+	return /* @__PURE__ */ jsxs("div", {
 		lang: locale,
 		dir: locale === "fa" ? "rtl" : "ltr",
-		className: "min-h-screen",
-		children: /* @__PURE__ */ jsx(Outlet, {})
+		className: "flex min-h-screen flex-col",
+		children: [
+			/* @__PURE__ */ jsx(Header, {}),
+			/* @__PURE__ */ jsx("div", {
+				className: "flex-1",
+				children: /* @__PURE__ */ jsx(Outlet, {})
+			}),
+			/* @__PURE__ */ jsx(Footer, {})
+		]
 	});
 });
+// src/components/home/HeroSection.tsx
+function HeroSection() {
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	return /* @__PURE__ */ jsxs("section", {
+		"aria-labelledby": "home-hero-title",
+		className: "\r\n        relative isolate flex\r\n        min-h-[560px] items-center\r\n        overflow-hidden\r\n        bg-brand-navy text-white\r\n        sm:min-h-[640px]\r\n        lg:min-h-[680px]\r\n      ",
+		children: [/* @__PURE__ */ jsx("div", {
+			"aria-hidden": "true",
+			className: "\r\n          absolute inset-0\r\n          bg-[url('/images/hero-industrial.png')]\r\n          bg-cover bg-center\r\n        "
+		}), /* @__PURE__ */ jsx("div", {
+			className: "relative mx-auto w-full max-w-7xl px-6 py-20 sm:px-8 lg:py-28",
+			children: /* @__PURE__ */ jsxs("div", {
+				className: "max-w-4xl text-start",
+				children: [
+					/* @__PURE__ */ jsxs("div", {
+						className: "flex items-center gap-3",
+						children: [/* @__PURE__ */ jsx("span", { className: "h-px w-10 shrink-0 bg-brand-copper" }), /* @__PURE__ */ jsx("p", {
+							className: "text-xs font-semibold tracking-widest text-brand-copper sm:text-sm",
+							children: t("home.eyebrow")
+						})]
+					}),
+					/* @__PURE__ */ jsx("h1", {
+						id: "home-hero-title",
+						className: `
+              mt-7 max-w-4xl
+              text-4xl font-bold leading-[1.4]
+              text-white
+              sm:text-5xl sm:leading-[1.3]
+              lg:text-6xl lg:leading-[1.25]
+              ${currentLocale === "en" ? "tracking-tight" : "tracking-normal"}
+            `,
+						children: t("home.title")
+					}),
+					/* @__PURE__ */ jsx("p", {
+						className: "\r\n            mt-7 max-w-2xl\r\n            text-base leading-8\r\n            text-slate-200\r\n            sm:text-lg sm:leading-9\r\n          ",
+						children: t("home.description")
+					}),
+					/* @__PURE__ */ jsxs("div", {
+						className: "\r\n            mt-10 flex flex-col\r\n            items-start gap-4\r\n            sm:flex-row\r\n          ",
+						children: [/* @__PURE__ */ jsx(Link, {
+							to: `/${currentLocale}/services`,
+							className: "\r\n                inline-flex min-h-12\r\n                items-center justify-center\r\n                rounded-lg\r\n                bg-brand-copper\r\n                px-7 py-3\r\n                text-sm font-semibold text-white\r\n                transition-colors duration-300\r\n                hover:bg-white hover:text-brand-navy\r\n                focus-visible:outline-2\r\n                focus-visible:outline-offset-4\r\n                focus-visible:outline-brand-copper\r\n              ",
+							children: t("home.exploreCapabilities")
+						}), /* @__PURE__ */ jsx(Link, {
+							to: `/${currentLocale}/request-quote`,
+							className: "\r\n                inline-flex min-h-12\r\n                items-center justify-center\r\n                rounded-lg\r\n                border border-white/50\r\n                px-7 py-3\r\n                text-sm font-semibold text-white\r\n                transition-colors duration-300\r\n                hover:border-brand-copper\r\n                hover:bg-brand-copper\r\n                focus-visible:outline-2\r\n                focus-visible:outline-offset-4\r\n                focus-visible:outline-brand-copper\r\n              ",
+							children: t("navigation.requestQuote")
+						})]
+					})
+				]
+			})
+		})]
+	});
+}
 // src/pages/home.tsx
 var home_exports = /* @__PURE__ */ __exportAll({ default: () => home_default });
 var home_default = UNSAFE_withComponentProps(function HomePage() {
-	const { locale } = useParams();
-	const isPersian = locale === "fa";
-	return /* @__PURE__ */ jsx("main", {
-		className: "flex min-h-screen items-center justify-center bg-brand-off-white px-6 text-center",
-		children: /* @__PURE__ */ jsxs("div", { children: [
-			/* @__PURE__ */ jsx("p", {
-				className: "text-sm font-semibold tracking-widest text-brand-copper",
-				children: "ARTA ENGINEERING"
-			}),
-			/* @__PURE__ */ jsx("h1", {
-				className: "mt-5 text-4xl font-bold text-brand-navy",
-				children: isPersian ? "راهکارهای مهندسی برای صنایع" : "Engineering Solutions for Industry"
-			}),
-			/* @__PURE__ */ jsx("p", {
-				className: "mt-4 text-brand-graphite",
-				children: isPersian ? "مهندسی برای تداوم و اطمینان در عملیات صنعتی." : "Engineering Reliable Operations"
-			})
-		] })
-	});
+	return /* @__PURE__ */ jsx("main", { children: /* @__PURE__ */ jsx(HeroSection, {}) });
 });
 // src/pages/about.tsx
 var about_exports = /* @__PURE__ */ __exportAll({ default: () => about_default });
 var about_default = UNSAFE_withComponentProps(function AboutPage() {
 	const { locale } = useParams();
+	const { t } = useTranslation("common", { lng: locale === "fa" ? "fa" : "en" });
 	return /* @__PURE__ */ jsx("main", {
 		className: "flex min-h-screen items-center justify-center bg-brand-off-white",
 		children: /* @__PURE__ */ jsx("h1", {
 			className: "text-4xl font-bold text-brand-navy",
-			children: locale === "fa" ? "درباره ما" : "About Us"
+			children: t("about.title")
 		})
+	});
+});
+// src/components/shared/SectionPlaceholder.tsx
+var SectionPlaceholder_exports = /* @__PURE__ */ __exportAll({ default: () => SectionPlaceholder_default });
+var sectionTitleKeys = {
+	services: "navigation.services",
+	industries: "navigation.industries",
+	products: "navigation.products",
+	projects: "navigation.projects",
+	contact: "navigation.contact",
+	"request-quote": "navigation.requestQuote"
+};
+var SectionPlaceholder_default = UNSAFE_withComponentProps(function SectionPlaceholder() {
+	const { locale, section } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	const titleKey = section ? sectionTitleKeys[section] : void 0;
+	if (!titleKey) return /* @__PURE__ */ jsxs("main", {
+		className: "flex min-h-[60vh] flex-col items-center justify-center gap-4 px-6 text-center",
+		children: [
+			/* @__PURE__ */ jsx("h1", {
+				className: "text-4xl font-bold text-brand-navy",
+				children: "404"
+			}),
+			/* @__PURE__ */ jsx("p", {
+				className: "text-brand-graphite",
+				children: t("notFound.description")
+			}),
+			/* @__PURE__ */ jsx(Link, {
+				to: `/${currentLocale}`,
+				className: "text-brand-blue underline",
+				children: t("notFound.home")
+			})
+		]
+	});
+	return /* @__PURE__ */ jsxs("main", {
+		className: "flex min-h-[60vh] flex-col items-center justify-center gap-5 px-6 text-center",
+		children: [
+			/* @__PURE__ */ jsx("p", {
+				className: "text-sm font-semibold tracking-widest text-brand-copper",
+				children: t("brand.name")
+			}),
+			/* @__PURE__ */ jsx("h1", {
+				className: "text-4xl font-bold text-brand-navy",
+				children: t(titleKey)
+			}),
+			/* @__PURE__ */ jsx("p", {
+				className: "max-w-lg leading-8 text-brand-graphite",
+				children: t("placeholder.description")
+			})
+		]
 	});
 });
 // src/pages/not-found.tsx
@@ -153,8 +653,8 @@ var not_found_default = UNSAFE_withComponentProps(function NotFoundPage() {
 // \0virtual:react-router/server-manifest
 var server_manifest_default = {
 	"entry": {
-		"module": "/assets/entry.client-DlbVVRSL.js",
-		"imports": ["/assets/jsx-runtime-DaBivKxL.js"],
+		"module": "/assets/entry.client-xoLE0GWg.js",
+		"imports": ["/assets/jsx-runtime-Bh5mhta-.js"],
 		"css": []
 	},
 	"routes": {
@@ -171,9 +671,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-DwwSvVjv.js",
-			"imports": ["/assets/jsx-runtime-DaBivKxL.js", "/assets/lib-DuzK9SLP.js"],
-			"css": ["/assets/root-DE4zF683.css"],
+			"module": "/assets/root-D9jyu9P4.js",
+			"imports": [
+				"/assets/jsx-runtime-Bh5mhta-.js",
+				"/assets/lib-H5P4QrQc.js",
+				"/assets/i18nInstance-xwDAy2u7.js"
+			],
+			"css": ["/assets/root-BTyIr-im.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -192,8 +696,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-redirect-C4xUGc9M.js",
-			"imports": ["/assets/jsx-runtime-DaBivKxL.js"],
+			"module": "/assets/root-redirect-OVVRFo_l.js",
+			"imports": ["/assets/jsx-runtime-Bh5mhta-.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -213,8 +717,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/locale-layout-Cn5wfRzB.js",
-			"imports": ["/assets/jsx-runtime-DaBivKxL.js"],
+			"module": "/assets/locale-layout-DUs-LQfi.js",
+			"imports": [
+				"/assets/jsx-runtime-Bh5mhta-.js",
+				"/assets/lib-H5P4QrQc.js",
+				"/assets/useTranslation-CPZWpSOI.js",
+				"/assets/i18nInstance-xwDAy2u7.js"
+			],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -234,8 +743,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-BtGqW43F.js",
-			"imports": ["/assets/jsx-runtime-DaBivKxL.js"],
+			"module": "/assets/home-5Aer_gye.js",
+			"imports": [
+				"/assets/jsx-runtime-Bh5mhta-.js",
+				"/assets/lib-H5P4QrQc.js",
+				"/assets/useTranslation-CPZWpSOI.js",
+				"/assets/i18nInstance-xwDAy2u7.js"
+			],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -255,8 +769,38 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/about-DBbXdQQu.js",
-			"imports": ["/assets/jsx-runtime-DaBivKxL.js"],
+			"module": "/assets/about-CrpsvaSQ.js",
+			"imports": [
+				"/assets/jsx-runtime-Bh5mhta-.js",
+				"/assets/useTranslation-CPZWpSOI.js",
+				"/assets/i18nInstance-xwDAy2u7.js"
+			],
+			"css": [],
+			"clientActionModule": void 0,
+			"clientLoaderModule": void 0,
+			"clientMiddlewareModule": void 0,
+			"hydrateFallbackModule": void 0
+		},
+		"components/shared/SectionPlaceholder": {
+			"id": "components/shared/SectionPlaceholder",
+			"parentId": "routes/locale-layout",
+			"path": ":section",
+			"index": void 0,
+			"caseSensitive": void 0,
+			"hasAction": false,
+			"hasLoader": false,
+			"hasClientAction": false,
+			"hasClientLoader": false,
+			"hasClientMiddleware": false,
+			"hasDefaultExport": true,
+			"hasErrorBoundary": false,
+			"module": "/assets/SectionPlaceholder-yhoyDWWu.js",
+			"imports": [
+				"/assets/jsx-runtime-Bh5mhta-.js",
+				"/assets/lib-H5P4QrQc.js",
+				"/assets/useTranslation-CPZWpSOI.js",
+				"/assets/i18nInstance-xwDAy2u7.js"
+			],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -276,8 +820,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/not-found-IDD75GB3.js",
-			"imports": ["/assets/jsx-runtime-DaBivKxL.js", "/assets/lib-DuzK9SLP.js"],
+			"module": "/assets/not-found-D2gDH5pG.js",
+			"imports": ["/assets/jsx-runtime-Bh5mhta-.js", "/assets/lib-H5P4QrQc.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -285,8 +829,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-7059c391.js",
-	"version": "7059c391",
+	"url": "/assets/manifest-1619f768.js",
+	"version": "1619f768",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build
@@ -302,6 +846,7 @@ var unstable_apiOnly = false;
 var unstable_apiServerOrigin = void 0;
 var isSpaMode = false;
 var prerender = [
+	"/",
 	"/fa",
 	"/en",
 	"/fa/about",
@@ -350,6 +895,14 @@ var routes = {
 		index: void 0,
 		caseSensitive: void 0,
 		module: about_exports
+	},
+	"components/shared/SectionPlaceholder": {
+		id: "components/shared/SectionPlaceholder",
+		parentId: "routes/locale-layout",
+		path: ":section",
+		index: void 0,
+		caseSensitive: void 0,
+		module: SectionPlaceholder_exports
 	},
 	"pages/not-found": {
 		id: "pages/not-found",

@@ -8,11 +8,12 @@ import {
   ScrollRestoration,
 } from 'react-router'
 
+import './i18n/config'
 import './index.css'
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="fa">
       <head>
         <meta charSet="UTF-8" />
         <meta
@@ -30,6 +31,20 @@ export function Layout({ children }: { children: ReactNode }) {
         <Scripts />
       </body>
     </html>
+  )
+}
+
+export function HydrateFallback() {
+  return (
+    <main
+      lang="fa"
+      dir="rtl"
+      className="flex min-h-screen items-center justify-center bg-brand-off-white"
+    >
+      <p className="text-brand-graphite">
+        در حال بارگذاری Arta Engineering...
+      </p>
+    </main>
   )
 }
 
