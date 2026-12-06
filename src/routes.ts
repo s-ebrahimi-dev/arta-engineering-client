@@ -1,0 +1,17 @@
+import {
+  type RouteConfig,
+  index,
+  route,
+} from '@react-router/dev/routes'
+
+export default [
+  index('./routes/root-redirect.tsx'),
+
+  route(':locale', './routes/locale-layout.tsx', [
+    index('./pages/home.tsx'),
+
+    route('about', './pages/about.tsx'),
+  ]),
+
+  route('*', './pages/not-found.tsx'),
+] satisfies RouteConfig

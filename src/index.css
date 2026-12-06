@@ -38,16 +38,13 @@
     min-height: 100vh;
   }
 
-  /* English Typography */
-  html:lang(en) {
+  [lang="en"] {
     font-family: var(--font-english);
   }
 
-  /* Persian Typography */
-  html:lang(fa) {
+  [lang="fa"] {
     font-family: var(--font-persian);
   }
-
   /* Respect reduced-motion preferences */
   @media (prefers-reduced-motion: reduce) {
     html {
