@@ -1,0 +1,1 @@
+import{L as e,n as t,r as n,s as r,t as i}from"./jsx-runtime-DaBivKxL.js";var a=i(),o=r(function(){let{locale:r}=e();return r!==`fa`&&r!==`en`?(0,a.jsx)(t,{to:`/en`,replace:!0}):(0,a.jsx)(`div`,{lang:r,dir:r===`fa`?`rtl`:`ltr`,className:`min-h-screen`,children:(0,a.jsx)(n,{})})});export{o as default};
