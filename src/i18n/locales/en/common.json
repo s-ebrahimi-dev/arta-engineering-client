@@ -15,6 +15,14 @@
       "equipmentSourcing": "Equipment Sourcing"
     }
   },
+  "companyIntroduction": {
+  "eyebrow": "ABOUT ARTA ENGINEERING",
+  "title": "Engineering Beyond Equipment Supply",
+  "description": "Industrial operations require more than access to equipment. They need informed selection, technical evaluation, and dependable coordination throughout the procurement process.",
+  "supportingText": "Arta Engineering brings equipment supply and engineering support together to help organizations identify solutions aligned with their operational requirements.",
+  "cta": "Learn More About Us",
+  "imageAlt": "Industrial engineer reviewing mechanical equipment at an industrial facility"
+},
   "about": {
     "title": "About Us"
   },

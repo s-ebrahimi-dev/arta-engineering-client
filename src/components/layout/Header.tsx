@@ -50,7 +50,7 @@ export default function Header() {
     ))
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-brand-light-gray bg-brand-off-white/95 backdrop-blur">
+    <header className="absolute top-0 z-50 w-full border-b border-brand-light-gray bg-brand-off-white/95 backdrop-blur">
 
       {/* Header Main Container */}
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">

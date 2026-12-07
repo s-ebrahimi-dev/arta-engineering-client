@@ -5,7 +5,7 @@ import { jsx, jsxs } from "react/jsx-runtime";
 import i18n from "i18next";
 import { initReactI18next, useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ClipboardCheck, Menu, PackageSearch, Settings2, X } from "lucide-react";
 // \0rolldown/runtime.js
 var __defProp = Object.defineProperty;
 var __exportAll = (all, flags) => {
@@ -57,8 +57,16 @@ i18n.use(initReactI18next).init({
 				"tagline": "Engineering Reliable Operations"
 			},
 			home: {
+				"eyebrow": "INDUSTRIAL ENGINEERING & EQUIPMENT SUPPLY",
 				"title": "Engineering Supply & Solutions for Critical Industries",
-				"description": "Providing industrial equipment, engineering support, and reliable procurement solutions for complex industrial operations."
+				"description": "Providing industrial equipment, engineering support, and reliable procurement solutions for complex industrial operations.",
+				"exploreCapabilities": "Explore Our Capabilities",
+				"capabilitiesLabel": "Engineering Capabilities",
+				"highlights": {
+					"engineeringSupport": "Engineering Support",
+					"technicalEvaluation": "Technical Evaluation",
+					"equipmentSourcing": "Equipment Sourcing"
+				}
 			},
 			about: { "title": "About Us" },
 			language: {
@@ -69,7 +77,7 @@ i18n.use(initReactI18next).init({
 				"switchToPersian": "Switch language to Persian"
 			},
 			navigation: {
-				"primary": "Main navigation",
+				"primary": "Main Navigation",
 				"about": "About",
 				"services": "Services",
 				"industries": "Industries",
@@ -102,12 +110,7 @@ i18n.use(initReactI18next).init({
 			notFound: {
 				"title": "Page Not Found",
 				"description": "The page you are looking for does not exist.",
-				"home": {
-					"eyebrow": "INDUSTRIAL ENGINEERING & EQUIPMENT SUPPLY",
-					"title": "Engineering Supply & Solutions for Critical Industries",
-					"description": "Providing industrial equipment, engineering support, and reliable procurement solutions for complex industrial operations.",
-					"exploreCapabilities": "Explore Our Capabilities"
-				}
+				"home": "Back to Home"
 			}
 		} },
 		fa: { common: {
@@ -116,8 +119,16 @@ i18n.use(initReactI18next).init({
 				"tagline": "مهندسی برای تداوم و اطمینان در عملیات صنعتی"
 			},
 			home: {
+				"eyebrow": "مهندسی صنعتی و تأمین تجهیزات تخصصی",
 				"title": "تأمین تجهیزات و راهکارهای مهندسی برای صنایع زیرساختی",
-				"description": "ارائه تجهیزات صنعتی، پشتیبانی مهندسی و راهکارهای تأمین تخصصی برای نیازهای پیچیده صنایع."
+				"description": "ارائه تجهیزات صنعتی، پشتیبانی مهندسی و راهکارهای تأمین تخصصی برای نیازهای پیچیده صنایع.",
+				"exploreCapabilities": "آشنایی با توانمندی‌های ما",
+				"capabilitiesLabel": "توانمندی‌های مهندسی",
+				"highlights": {
+					"engineeringSupport": "پشتیبانی مهندسی",
+					"technicalEvaluation": "ارزیابی فنی",
+					"equipmentSourcing": "تأمین تجهیزات"
+				}
 			},
 			about: { "title": "درباره ما" },
 			language: {
@@ -161,12 +172,7 @@ i18n.use(initReactI18next).init({
 			notFound: {
 				"title": "صفحه موردنظر پیدا نشد",
 				"description": "صفحه‌ای که به دنبال آن هستید وجود ندارد.",
-				"home": {
-					"eyebrow": "مهندسی صنعتی و تأمین تجهیزات تخصصی",
-					"title": "تأمین تجهیزات و راهکارهای مهندسی برای صنایع زیرساختی",
-					"description": "ارائه تجهیزات صنعتی، پشتیبانی مهندسی و راهکارهای تأمین تخصصی برای نیازهای پیچیده صنایع.",
-					"exploreCapabilities": "آشنایی با توانمندی‌های ما"
-				}
+				"home": "بازگشت به صفحه اصلی"
 			}
 		} }
 	},
@@ -504,59 +510,117 @@ var locale_layout_default = UNSAFE_withComponentProps(function LocaleLayout() {
 	});
 });
 // src/components/home/HeroSection.tsx
+var capabilityItems = [
+	{
+		key: "home.highlights.engineeringSupport",
+		Icon: Settings2
+	},
+	{
+		key: "home.highlights.technicalEvaluation",
+		Icon: ClipboardCheck
+	},
+	{
+		key: "home.highlights.equipmentSourcing",
+		Icon: PackageSearch
+	}
+];
 function HeroSection() {
 	const { locale } = useParams();
 	const currentLocale = locale === "en" ? "en" : "fa";
 	const { t } = useTranslation("common", { lng: currentLocale });
+	const DirectionArrow = currentLocale === "fa" ? ArrowLeft : ArrowRight;
 	return /* @__PURE__ */ jsxs("section", {
 		"aria-labelledby": "home-hero-title",
 		className: "\r\n        relative isolate flex\r\n        min-h-[560px] items-center\r\n        overflow-hidden\r\n        bg-brand-navy text-white\r\n        sm:min-h-[640px]\r\n        lg:min-h-[680px]\r\n      ",
-		children: [/* @__PURE__ */ jsx("div", {
-			"aria-hidden": "true",
-			className: "\r\n          absolute inset-0\r\n          bg-[url('/images/hero-industrial.png')]\r\n          bg-cover bg-center\r\n        "
-		}), /* @__PURE__ */ jsx("div", {
-			className: "relative mx-auto w-full max-w-7xl px-6 py-20 sm:px-8 lg:py-28",
-			children: /* @__PURE__ */ jsxs("div", {
-				className: "max-w-4xl text-start",
-				children: [
-					/* @__PURE__ */ jsxs("div", {
-						className: "flex items-center gap-3",
-						children: [/* @__PURE__ */ jsx("span", { className: "h-px w-10 shrink-0 bg-brand-copper" }), /* @__PURE__ */ jsx("p", {
-							className: "text-xs font-semibold tracking-widest text-brand-copper sm:text-sm",
-							children: t("home.eyebrow")
-						})]
-					}),
-					/* @__PURE__ */ jsx("h1", {
-						id: "home-hero-title",
-						className: `
+		children: [
+			/* @__PURE__ */ jsx("img", {
+				src: "/images/hero-industrial.png",
+				alt: "",
+				"aria-hidden": "true",
+				fetchPriority: "high",
+				decoding: "async",
+				className: "\r\n          absolute inset-0 z-0\r\n          h-full w-full\r\n          object-cover object-center\r\n        "
+			}),
+			/* @__PURE__ */ jsx("div", {
+				"aria-hidden": "true",
+				className: "\r\n          pointer-events-none\r\n          absolute inset-0 z-10\r\n          bg-brand-navy/10\r\n        "
+			}),
+			/* @__PURE__ */ jsx("div", {
+				className: "\r\n          relative z-20\r\n          mx-auto w-full max-w-7xl\r\n          px-6 py-20\r\n          sm:px-8\r\n          lg:py-28\r\n        ",
+				children: /* @__PURE__ */ jsxs("div", {
+					className: "max-w-4xl text-start",
+					children: [
+						/* @__PURE__ */ jsxs("div", {
+							className: "flex items-center gap-3",
+							children: [/* @__PURE__ */ jsx("span", {
+								"aria-hidden": "true",
+								className: "h-px w-10 shrink-0 bg-brand-copper"
+							}), /* @__PURE__ */ jsx("p", {
+								className: "\r\n                text-xs font-semibold\r\n                tracking-widest\r\n                text-brand-copper\r\n                sm:text-sm\r\n              ",
+								children: t("home.eyebrow")
+							})]
+						}),
+						/* @__PURE__ */ jsx("h1", {
+							id: "home-hero-title",
+							className: `
               mt-7 max-w-4xl
-              text-4xl font-bold leading-[1.4]
+              text-4xl font-bold leading-[1.5]
               text-white
-              sm:text-5xl sm:leading-[1.3]
+              sm:text-5xl sm:leading-[1.35]
               lg:text-6xl lg:leading-[1.25]
               ${currentLocale === "en" ? "tracking-tight" : "tracking-normal"}
             `,
-						children: t("home.title")
-					}),
-					/* @__PURE__ */ jsx("p", {
-						className: "\r\n            mt-7 max-w-2xl\r\n            text-base leading-8\r\n            text-slate-200\r\n            sm:text-lg sm:leading-9\r\n          ",
-						children: t("home.description")
-					}),
-					/* @__PURE__ */ jsxs("div", {
-						className: "\r\n            mt-10 flex flex-col\r\n            items-start gap-4\r\n            sm:flex-row\r\n          ",
-						children: [/* @__PURE__ */ jsx(Link, {
-							to: `/${currentLocale}/services`,
-							className: "\r\n                inline-flex min-h-12\r\n                items-center justify-center\r\n                rounded-lg\r\n                bg-brand-copper\r\n                px-7 py-3\r\n                text-sm font-semibold text-white\r\n                transition-colors duration-300\r\n                hover:bg-white hover:text-brand-navy\r\n                focus-visible:outline-2\r\n                focus-visible:outline-offset-4\r\n                focus-visible:outline-brand-copper\r\n              ",
-							children: t("home.exploreCapabilities")
-						}), /* @__PURE__ */ jsx(Link, {
-							to: `/${currentLocale}/request-quote`,
-							className: "\r\n                inline-flex min-h-12\r\n                items-center justify-center\r\n                rounded-lg\r\n                border border-white/50\r\n                px-7 py-3\r\n                text-sm font-semibold text-white\r\n                transition-colors duration-300\r\n                hover:border-brand-copper\r\n                hover:bg-brand-copper\r\n                focus-visible:outline-2\r\n                focus-visible:outline-offset-4\r\n                focus-visible:outline-brand-copper\r\n              ",
-							children: t("navigation.requestQuote")
-						})]
-					})
-				]
+							children: t("home.title")
+						}),
+						/* @__PURE__ */ jsx("p", {
+							className: "\r\n              mt-7 max-w-2xl\r\n              text-base leading-8\r\n              text-slate-200\r\n              sm:text-lg sm:leading-9\r\n            ",
+							children: t("home.description")
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "\r\n              mt-10 flex flex-col\r\n              items-stretch gap-4\r\n              sm:flex-row sm:items-center\r\n            ",
+							children: [/* @__PURE__ */ jsxs(Link, {
+								to: `/${currentLocale}/services`,
+								className: "\r\n                group inline-flex min-h-12\r\n                w-full sm:w-auto\r\n                items-center justify-center gap-3\r\n                rounded-lg\r\n                bg-brand-copper\r\n                px-7 py-3\r\n                text-sm font-semibold text-white\r\n                transition-colors duration-300\r\n                hover:bg-white hover:text-brand-navy\r\n                focus-visible:outline-2\r\n                focus-visible:outline-offset-4\r\n                focus-visible:outline-brand-copper\r\n                motion-reduce:transition-none\r\n              ",
+								children: [/* @__PURE__ */ jsx("span", { children: t("home.exploreCapabilities") }), /* @__PURE__ */ jsx(DirectionArrow, {
+									size: 17,
+									"aria-hidden": "true",
+									className: "transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
+								})]
+							}), /* @__PURE__ */ jsxs(Link, {
+								to: `/${currentLocale}/request-quote`,
+								className: "\r\n                group inline-flex min-h-12\r\n                w-full sm:w-auto\r\n                items-center justify-center gap-3\r\n                rounded-lg\r\n                border border-white/50\r\n                px-7 py-3\r\n                text-sm font-semibold text-white\r\n                transition-colors duration-300\r\n                hover:border-brand-copper\r\n                hover:bg-brand-copper\r\n                focus-visible:outline-2\r\n                focus-visible:outline-offset-4\r\n                focus-visible:outline-brand-copper\r\n                motion-reduce:transition-none\r\n              ",
+								children: [/* @__PURE__ */ jsx("span", { children: t("navigation.requestQuote") }), /* @__PURE__ */ jsx(DirectionArrow, {
+									size: 17,
+									"aria-hidden": "true",
+									className: "transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
+								})]
+							})]
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "mt-12 border-t border-white/20 pt-6",
+							children: [/* @__PURE__ */ jsx("p", {
+								className: "\r\n                mb-5 text-xs font-semibold\r\n                tracking-wider text-slate-300\r\n              ",
+								children: t("home.capabilitiesLabel")
+							}), /* @__PURE__ */ jsx("ul", {
+								className: "\r\n                flex flex-wrap items-center\r\n                gap-x-8 gap-y-5\r\n              ",
+								children: capabilityItems.map(({ key, Icon }) => /* @__PURE__ */ jsxs("li", {
+									className: "flex items-center gap-3",
+									children: [/* @__PURE__ */ jsx(Icon, {
+										size: 19,
+										strokeWidth: 1.7,
+										"aria-hidden": "true",
+										className: "shrink-0 text-brand-copper"
+									}), /* @__PURE__ */ jsx("span", {
+										className: "\r\n                      text-sm font-medium\r\n                      text-slate-200\r\n                    ",
+										children: t(key)
+									})]
+								}, key))
+							})]
+						})
+					]
+				})
 			})
-		})]
+		]
 	});
 }
 // src/pages/home.tsx
@@ -671,13 +735,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-D9jyu9P4.js",
+			"module": "/assets/root-D-I6iuSX.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
-			"css": ["/assets/root-BTyIr-im.css"],
+			"css": ["/assets/root-BFWQGpV3.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -717,10 +781,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/locale-layout-DUs-LQfi.js",
+			"module": "/assets/locale-layout-BnCwgvjh.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
+				"/assets/createLucideIcon-B2-RatoQ.js",
 				"/assets/useTranslation-CPZWpSOI.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
@@ -743,10 +808,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-5Aer_gye.js",
+			"module": "/assets/home-BkJOr7x5.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
+				"/assets/createLucideIcon-B2-RatoQ.js",
 				"/assets/useTranslation-CPZWpSOI.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
@@ -829,8 +895,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-1619f768.js",
-	"version": "1619f768",
+	"url": "/assets/manifest-b2cefcc4.js",
+	"version": "b2cefcc4",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build
