@@ -196,7 +196,7 @@ export default function HeroSection() {
           </div>
 
           {/* Engineering Capabilities */}
-          <div className="mt-12 border-t border-white/20 pt-6">
+          <div className="mt-10 border-t border-white/20 pt-6">
             {/* Capabilities Label */}
             <p
               className="

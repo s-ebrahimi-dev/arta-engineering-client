@@ -12,7 +12,7 @@ import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from".
         `}),(0,g.jsx)(`div`,{"aria-hidden":`true`,className:`\r
           pointer-events-none\r
           absolute inset-0 z-10\r
-          bg-brand-navy/10\r
+          bg-brand-navy/60\r
         `}),(0,g.jsx)(`div`,{className:`\r
           relative z-20\r
           mx-auto w-full max-w-7xl\r
@@ -78,4 +78,62 @@ import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from".
               `,children:_.map(({key:e,Icon:t})=>(0,g.jsxs)(`li`,{className:`flex items-center gap-3`,children:[(0,g.jsx)(t,{size:19,strokeWidth:1.7,"aria-hidden":`true`,className:`shrink-0 text-brand-copper`}),(0,g.jsx)(`span`,{className:`\r
                       text-sm font-medium\r
                       text-slate-200\r
-                    `,children:i(e)})]},e))})]})]})})]})}var y=t(function(){return(0,g.jsx)(`main`,{children:(0,g.jsx)(v,{})})});export{y as default};
+                    `,children:i(e)})]},e))})]})]})})]})}function y(){let{locale:t}=e(),n=t===`en`?`en`:`fa`,{t:i}=a(`common`,{lng:n}),o=n===`fa`?s:l;return(0,g.jsx)(`section`,{"aria-labelledby":`company-introduction-title`,className:`\r
+        bg-brand-off-white\r
+        py-20\r
+        sm:py-24\r
+        lg:py-28\r
+      `,children:(0,g.jsxs)(`div`,{className:`\r
+          mx-auto grid\r
+          max-w-7xl grid-cols-1\r
+          items-center gap-12\r
+          px-6 sm:px-8\r
+          lg:grid-cols-2 lg:gap-16\r
+        `,children:[(0,g.jsxs)(`div`,{className:`max-w-2xl`,children:[(0,g.jsxs)(`div`,{className:`flex items-center gap-3`,children:[(0,g.jsx)(`span`,{"aria-hidden":`true`,className:`h-px w-10 shrink-0 bg-brand-copper`}),(0,g.jsx)(`p`,{className:`\r
+                text-xs font-semibold\r
+                tracking-widest\r
+                text-brand-copper\r
+                sm:text-sm\r
+              `,children:i(`companyIntroduction.eyebrow`)})]}),(0,g.jsx)(`h2`,{id:`company-introduction-title`,className:`\r
+              mt-6\r
+              text-3xl font-bold leading-[1.5]\r
+              text-brand-navy\r
+              sm:text-4xl sm:leading-[1.4]\r
+              lg:text-5xl lg:leading-[1.3]\r
+            `,children:i(`companyIntroduction.title`)}),(0,g.jsx)(`p`,{className:`\r
+              mt-7\r
+              text-base leading-8\r
+              text-brand-graphite\r
+              sm:text-lg sm:leading-9\r
+            `,children:i(`companyIntroduction.description`)}),(0,g.jsx)(`p`,{className:`\r
+              mt-5\r
+              text-sm leading-8\r
+              text-brand-graphite/80\r
+              sm:text-base\r
+            `,children:i(`companyIntroduction.supportingText`)}),(0,g.jsxs)(r,{to:`/${n}/about`,className:`\r
+              group mt-8\r
+              inline-flex items-center gap-3\r
+              text-sm font-semibold\r
+              text-brand-navy\r
+              transition-colors duration-300\r
+              hover:text-brand-copper\r
+              focus-visible:outline-2\r
+              focus-visible:outline-offset-4\r
+              focus-visible:outline-brand-copper\r
+            `,children:[(0,g.jsx)(`span`,{children:i(`companyIntroduction.cta`)}),(0,g.jsx)(o,{size:18,"aria-hidden":`true`,className:`\r
+                transition-transform duration-300\r
+                group-hover:translate-x-1\r
+                motion-reduce:transition-none\r
+              `})]})]}),(0,g.jsxs)(`div`,{className:`relative`,children:[(0,g.jsx)(`div`,{"aria-hidden":`true`,className:`\r
+              absolute -bottom-3 -end-3\r
+              h-full w-full\r
+              rounded-2xl\r
+              border border-brand-copper/40\r
+            `}),(0,g.jsx)(`img`,{src:`/images/company-introduction.webp`,alt:i(`companyIntroduction.imageAlt`),loading:`lazy`,decoding:`async`,className:`\r
+              relative z-10\r
+              aspect-[4/3]\r
+              w-full\r
+              rounded-2xl\r
+              object-cover\r
+              shadow-xl\r
+            `})]})]})})}var b=t(function(){return(0,g.jsxs)(`main`,{children:[(0,g.jsx)(v,{}),(0,g.jsx)(y,{})]})});export{b as default};

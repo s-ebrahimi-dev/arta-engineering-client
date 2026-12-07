@@ -68,6 +68,14 @@ i18n.use(initReactI18next).init({
 					"equipmentSourcing": "Equipment Sourcing"
 				}
 			},
+			companyIntroduction: {
+				"eyebrow": "ABOUT ARTA ENGINEERING",
+				"title": "Engineering Beyond Equipment Supply",
+				"description": "Industrial operations require more than access to equipment. They need informed selection, technical evaluation, and dependable coordination throughout the procurement process.",
+				"supportingText": "Arta Engineering brings equipment supply and engineering support together to help organizations identify solutions aligned with their operational requirements.",
+				"cta": "Learn More About Us",
+				"imageAlt": "Industrial engineer reviewing mechanical equipment at an industrial facility"
+			},
 			about: { "title": "About Us" },
 			language: {
 				"label": "Change language",
@@ -129,6 +137,14 @@ i18n.use(initReactI18next).init({
 					"technicalEvaluation": "ارزیابی فنی",
 					"equipmentSourcing": "تأمین تجهیزات"
 				}
+			},
+			companyIntroduction: {
+				"eyebrow": "درباره آرتا انجینیرینگ",
+				"title": "فراتر از تأمین تجهیزات، با رویکرد مهندسی",
+				"description": "عملیات صنعتی تنها به دسترسی به تجهیزات نیاز ندارد؛ انتخاب آگاهانه، ارزیابی فنی و هماهنگی قابل اتکا در فرآیند تأمین نیز اهمیت دارد.",
+				"supportingText": "آرتا انجینیرینگ با پیوند دادن تأمین تجهیزات و پشتیبانی مهندسی، به سازمان‌ها کمک می‌کند راهکارهایی متناسب با نیازهای عملیاتی خود انتخاب کنند.",
+				"cta": "آشنایی بیشتر با ما",
+				"imageAlt": "مهندس صنعتی در حال بررسی تجهیزات مکانیکی در یک محیط صنعتی"
 			},
 			about: { "title": "درباره ما" },
 			language: {
@@ -311,7 +327,7 @@ function Header() {
 		children: t(item.labelKey)
 	}, item.path));
 	return /* @__PURE__ */ jsxs("header", {
-		className: "sticky top-0 z-50 w-full border-b border-brand-light-gray bg-brand-off-white/95 backdrop-blur",
+		className: "absolute top-0 z-50 w-full border-b border-brand-light-gray bg-brand-off-white/95 backdrop-blur",
 		children: [/* @__PURE__ */ jsxs("div", {
 			className: "mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8",
 			children: [
@@ -543,7 +559,7 @@ function HeroSection() {
 			}),
 			/* @__PURE__ */ jsx("div", {
 				"aria-hidden": "true",
-				className: "\r\n          pointer-events-none\r\n          absolute inset-0 z-10\r\n          bg-brand-navy/10\r\n        "
+				className: "\r\n          pointer-events-none\r\n          absolute inset-0 z-10\r\n          bg-brand-navy/60\r\n        "
 			}),
 			/* @__PURE__ */ jsx("div", {
 				className: "\r\n          relative z-20\r\n          mx-auto w-full max-w-7xl\r\n          px-6 py-20\r\n          sm:px-8\r\n          lg:py-28\r\n        ",
@@ -623,10 +639,73 @@ function HeroSection() {
 		]
 	});
 }
+// src/components/home/CompanyIntroduction.tsx
+function CompanyIntroduction() {
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	const DirectionArrow = currentLocale === "fa" ? ArrowLeft : ArrowRight;
+	return /* @__PURE__ */ jsx("section", {
+		"aria-labelledby": "company-introduction-title",
+		className: "\r\n        bg-brand-off-white\r\n        py-20\r\n        sm:py-24\r\n        lg:py-28\r\n      ",
+		children: /* @__PURE__ */ jsxs("div", {
+			className: "\r\n          mx-auto grid\r\n          max-w-7xl grid-cols-1\r\n          items-center gap-12\r\n          px-6 sm:px-8\r\n          lg:grid-cols-2 lg:gap-16\r\n        ",
+			children: [/* @__PURE__ */ jsxs("div", {
+				className: "max-w-2xl",
+				children: [
+					/* @__PURE__ */ jsxs("div", {
+						className: "flex items-center gap-3",
+						children: [/* @__PURE__ */ jsx("span", {
+							"aria-hidden": "true",
+							className: "h-px w-10 shrink-0 bg-brand-copper"
+						}), /* @__PURE__ */ jsx("p", {
+							className: "\r\n                text-xs font-semibold\r\n                tracking-widest\r\n                text-brand-copper\r\n                sm:text-sm\r\n              ",
+							children: t("companyIntroduction.eyebrow")
+						})]
+					}),
+					/* @__PURE__ */ jsx("h2", {
+						id: "company-introduction-title",
+						className: "\r\n              mt-6\r\n              text-3xl font-bold leading-[1.5]\r\n              text-brand-navy\r\n              sm:text-4xl sm:leading-[1.4]\r\n              lg:text-5xl lg:leading-[1.3]\r\n            ",
+						children: t("companyIntroduction.title")
+					}),
+					/* @__PURE__ */ jsx("p", {
+						className: "\r\n              mt-7\r\n              text-base leading-8\r\n              text-brand-graphite\r\n              sm:text-lg sm:leading-9\r\n            ",
+						children: t("companyIntroduction.description")
+					}),
+					/* @__PURE__ */ jsx("p", {
+						className: "\r\n              mt-5\r\n              text-sm leading-8\r\n              text-brand-graphite/80\r\n              sm:text-base\r\n            ",
+						children: t("companyIntroduction.supportingText")
+					}),
+					/* @__PURE__ */ jsxs(Link, {
+						to: `/${currentLocale}/about`,
+						className: "\r\n              group mt-8\r\n              inline-flex items-center gap-3\r\n              text-sm font-semibold\r\n              text-brand-navy\r\n              transition-colors duration-300\r\n              hover:text-brand-copper\r\n              focus-visible:outline-2\r\n              focus-visible:outline-offset-4\r\n              focus-visible:outline-brand-copper\r\n            ",
+						children: [/* @__PURE__ */ jsx("span", { children: t("companyIntroduction.cta") }), /* @__PURE__ */ jsx(DirectionArrow, {
+							size: 18,
+							"aria-hidden": "true",
+							className: "\r\n                transition-transform duration-300\r\n                group-hover:translate-x-1\r\n                motion-reduce:transition-none\r\n              "
+						})]
+					})
+				]
+			}), /* @__PURE__ */ jsxs("div", {
+				className: "relative",
+				children: [/* @__PURE__ */ jsx("div", {
+					"aria-hidden": "true",
+					className: "\r\n              absolute -bottom-3 -end-3\r\n              h-full w-full\r\n              rounded-2xl\r\n              border border-brand-copper/40\r\n            "
+				}), /* @__PURE__ */ jsx("img", {
+					src: "/images/company-introduction.webp",
+					alt: t("companyIntroduction.imageAlt"),
+					loading: "lazy",
+					decoding: "async",
+					className: "\r\n              relative z-10\r\n              aspect-[4/3]\r\n              w-full\r\n              rounded-2xl\r\n              object-cover\r\n              shadow-xl\r\n            "
+				})]
+			})]
+		})
+	});
+}
 // src/pages/home.tsx
 var home_exports = /* @__PURE__ */ __exportAll({ default: () => home_default });
 var home_default = UNSAFE_withComponentProps(function HomePage() {
-	return /* @__PURE__ */ jsx("main", { children: /* @__PURE__ */ jsx(HeroSection, {}) });
+	return /* @__PURE__ */ jsxs("main", { children: [/* @__PURE__ */ jsx(HeroSection, {}), /* @__PURE__ */ jsx(CompanyIntroduction, {})] });
 });
 // src/pages/about.tsx
 var about_exports = /* @__PURE__ */ __exportAll({ default: () => about_default });
@@ -735,13 +814,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-D-I6iuSX.js",
+			"module": "/assets/root-CHomA86P.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
-			"css": ["/assets/root-BFWQGpV3.css"],
+			"css": ["/assets/root-O2eLh-6f.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -781,7 +860,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/locale-layout-BnCwgvjh.js",
+			"module": "/assets/locale-layout-0iK938aw.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
@@ -808,7 +887,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-BkJOr7x5.js",
+			"module": "/assets/home-BWSna7F4.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
@@ -895,8 +974,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-b2cefcc4.js",
-	"version": "b2cefcc4",
+	"url": "/assets/manifest-12780bf1.js",
+	"version": "12780bf1",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build

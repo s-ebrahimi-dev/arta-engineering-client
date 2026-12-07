@@ -131,7 +131,7 @@ export default function CompanyIntroduction() {
         </div>
 
         {/* Company Image */}
-        <div className="relative">
+        <div className="relative mt-2 lg:mt-0">
 
           {/* Decorative Border */}
           <div
