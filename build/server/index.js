@@ -613,7 +613,7 @@ function HeroSection() {
 							})]
 						}),
 						/* @__PURE__ */ jsxs("div", {
-							className: "mt-12 border-t border-white/20 pt-6",
+							className: "mt-10 border-t border-white/20 pt-6",
 							children: [/* @__PURE__ */ jsx("p", {
 								className: "\r\n                mb-5 text-xs font-semibold\r\n                tracking-wider text-slate-300\r\n              ",
 								children: t("home.capabilitiesLabel")
@@ -687,7 +687,7 @@ function CompanyIntroduction() {
 					})
 				]
 			}), /* @__PURE__ */ jsxs("div", {
-				className: "relative",
+				className: "relative mt-2 lg:mt-0",
 				children: [/* @__PURE__ */ jsx("div", {
 					"aria-hidden": "true",
 					className: "\r\n              absolute -bottom-3 -end-3\r\n              h-full w-full\r\n              rounded-2xl\r\n              border border-brand-copper/40\r\n            "
@@ -814,13 +814,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-CHomA86P.js",
+			"module": "/assets/root-Cw2GmetA.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
-			"css": ["/assets/root-O2eLh-6f.css"],
+			"css": ["/assets/root-n_MLRlyj.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -887,7 +887,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-BWSna7F4.js",
+			"module": "/assets/home-DxV32Ri0.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
@@ -974,8 +974,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-12780bf1.js",
-	"version": "12780bf1",
+	"url": "/assets/manifest-6fcb5bb1.js",
+	"version": "6fcb5bb1",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build

@@ -23,6 +23,29 @@
   "cta": "Learn More About Us",
   "imageAlt": "Industrial engineer reviewing mechanical equipment at an industrial facility"
 },
+"coreServices": {
+  "eyebrow": "OUR CORE SERVICES",
+  "title": "Engineering Capabilities for Industrial Operations",
+  "description": "From specialized equipment supply to engineering support, we provide solutions tailored to the needs of industrial operations and infrastructure projects.",
+  "learnMore": "Explore Service",
+  "items": {
+    "equipmentSupply": {
+      "description": "Supply of industrial pumps, valves, flow control, mechanical, and electrical equipment tailored to operational requirements."
+    },
+    "instrumentation": {
+      "description": "Pressure, temperature, flow, and level measurement instruments, along with industrial sensors and control solutions."
+    },
+    "engineering": {
+      "description": "Technical consultation, equipment selection, engineering support, and technical documentation for project requirements."
+    },
+    "procurement": {
+      "description": "Equipment sourcing, technical evaluation, supplier coordination, and procurement support."
+    },
+    "projectSupport": {
+      "description": "Technical coordination, equipment documentation, project supply support, and after-sales assistance."
+    }
+  }
+},
   "about": {
     "title": "About Us"
   },

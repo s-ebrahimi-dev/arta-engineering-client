@@ -69,7 +69,7 @@ import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from".
                 focus-visible:outline-offset-4\r
                 focus-visible:outline-brand-copper\r
                 motion-reduce:transition-none\r
-              `,children:[(0,g.jsx)(`span`,{children:i(`navigation.requestQuote`)}),(0,g.jsx)(o,{size:17,"aria-hidden":`true`,className:`transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none`})]})]}),(0,g.jsxs)(`div`,{className:`mt-12 border-t border-white/20 pt-6`,children:[(0,g.jsx)(`p`,{className:`\r
+              `,children:[(0,g.jsx)(`span`,{children:i(`navigation.requestQuote`)}),(0,g.jsx)(o,{size:17,"aria-hidden":`true`,className:`transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none`})]})]}),(0,g.jsxs)(`div`,{className:`mt-10 border-t border-white/20 pt-6`,children:[(0,g.jsx)(`p`,{className:`\r
                 mb-5 text-xs font-semibold\r
                 tracking-wider text-slate-300\r
               `,children:i(`home.capabilitiesLabel`)}),(0,g.jsx)(`ul`,{className:`\r
@@ -124,7 +124,7 @@ import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from".
                 transition-transform duration-300\r
                 group-hover:translate-x-1\r
                 motion-reduce:transition-none\r
-              `})]})]}),(0,g.jsxs)(`div`,{className:`relative`,children:[(0,g.jsx)(`div`,{"aria-hidden":`true`,className:`\r
+              `})]})]}),(0,g.jsxs)(`div`,{className:`relative mt-2 lg:mt-0`,children:[(0,g.jsx)(`div`,{"aria-hidden":`true`,className:`\r
               absolute -bottom-3 -end-3\r
               h-full w-full\r
               rounded-2xl\r
