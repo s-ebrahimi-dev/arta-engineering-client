@@ -1,19 +1,17 @@
-import {
-  type RouteConfig,
-  index,
-  route,
-} from '@react-router/dev/routes'
+import { type RouteConfig, index, route } from "@react-router/dev/routes";
 
 export default [
-  index('./routes/root-redirect.tsx'),
+  index("./routes/root-redirect.tsx"),
 
-  route(':locale', './routes/locale-layout.tsx', [
-    index('./pages/home.tsx'),
+  route(":locale", "./routes/locale-layout.tsx", [
+    index("./pages/home.tsx"),
 
-    route('about', './pages/about.tsx'),
+    route("about", "./pages/about.tsx"),
 
-    route(':section', './components/shared/SectionPlaceholder.tsx'),
+    route("products/:slug", "./pages/product-detail.tsx"),
+
+    route(":section", "./components/shared/SectionPlaceholder.tsx"),
   ]),
 
-  route('*', './pages/not-found.tsx'),
-] satisfies RouteConfig
+  route("*", "./pages/not-found.tsx"),
+] satisfies RouteConfig;

@@ -218,19 +218,6 @@ export default function CoreServices() {
                     <Icon size={21} strokeWidth={1.7} />
                   </div>
 
-                  {/* Service Number */}
-                  <span
-                    dir="ltr"
-                    className="
-                      absolute top-5 end-5
-                      text-sm font-semibold
-                      tracking-widest
-                      text-white
-                    "
-                  >
-                    {item.number}
-                  </span>
-
                 </div>
 
                 {/* Card Content */}

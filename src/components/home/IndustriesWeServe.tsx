@@ -223,18 +223,6 @@ export default function IndustriesWeServe() {
                     <Icon size={21} strokeWidth={1.7} />
                   </div>
 
-                  {/* Industry Number */}
-                  <span
-                    dir="ltr"
-                    className="
-                      absolute top-5 end-5
-                      text-sm font-semibold
-                      tracking-widest
-                      text-white
-                    "
-                  >
-                    {item.number}
-                  </span>
 
                   {/* Industry Title */}
                   <h3

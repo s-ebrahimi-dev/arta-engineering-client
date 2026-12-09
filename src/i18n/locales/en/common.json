@@ -79,6 +79,52 @@
     }
   }
 },
+"featuredProducts": {
+  "eyebrow": "FEATURED PRODUCTS",
+  "title": "Selected Industrial Equipment for Critical Operations",
+  "description": "Explore a selection of industrial equipment and instrumentation for specialized industrial and infrastructure requirements.",
+  "viewAll": "View All Products",
+  "viewDetails": "View Product Details",
+  "categories": {
+    "pumps": "Pumps",
+    "valves": "Valves",
+    "instrumentation": "Instrumentation",
+    "electricalEquipment": "Electrical Equipment"
+  },
+  "items": {
+    "centrifugalPump": {
+      "title": "Industrial Centrifugal Pump",
+      "description": "Centrifugal pumps designed for fluid transfer across industrial processes and facilities."
+    },
+    "gateValve": {
+      "title": "Industrial Gate Valve",
+      "description": "Industrial valves designed to isolate flow in fluid transportation systems."
+    },
+    "pressureTransmitter": {
+      "title": "Pressure Transmitter",
+      "description": "Instrumentation for measuring and transmitting pressure data in process systems."
+    },
+    "flowMeter": {
+      "title": "Electromagnetic Flow Meter",
+      "description": "Flow measurement equipment for conductive fluids in industrial pipelines and facilities."
+    },
+    "electricMotor": {
+      "title": "Industrial Electric Motor",
+      "description": "Electric motors for driving industrial equipment and machinery."
+    },
+    "temperatureSensor": {
+      "title": "Industrial Temperature Sensor",
+      "description": "Temperature measurement instruments for monitoring thermal conditions in industrial processes."
+    }
+  },
+  "detail": {
+    "eyebrow": "PRODUCT DETAILS",
+    "overview": "Product Overview",
+    "requestQuote": "Request a Quote for This Product",
+    "backToProducts": "Back to Products",
+    "notFound": "The requested product could not be found."
+  }
+},
   "about": {
     "title": "About Us"
   },

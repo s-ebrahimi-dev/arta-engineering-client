@@ -122,6 +122,52 @@ i18n.use(initReactI18next).init({
 					}
 				}
 			},
+			featuredProducts: {
+				"eyebrow": "FEATURED PRODUCTS",
+				"title": "Selected Industrial Equipment for Critical Operations",
+				"description": "Explore a selection of industrial equipment and instrumentation for specialized industrial and infrastructure requirements.",
+				"viewAll": "View All Products",
+				"viewDetails": "View Product Details",
+				"categories": {
+					"pumps": "Pumps",
+					"valves": "Valves",
+					"instrumentation": "Instrumentation",
+					"electricalEquipment": "Electrical Equipment"
+				},
+				"items": {
+					"centrifugalPump": {
+						"title": "Industrial Centrifugal Pump",
+						"description": "Centrifugal pumps designed for fluid transfer across industrial processes and facilities."
+					},
+					"gateValve": {
+						"title": "Industrial Gate Valve",
+						"description": "Industrial valves designed to isolate flow in fluid transportation systems."
+					},
+					"pressureTransmitter": {
+						"title": "Pressure Transmitter",
+						"description": "Instrumentation for measuring and transmitting pressure data in process systems."
+					},
+					"flowMeter": {
+						"title": "Electromagnetic Flow Meter",
+						"description": "Flow measurement equipment for conductive fluids in industrial pipelines and facilities."
+					},
+					"electricMotor": {
+						"title": "Industrial Electric Motor",
+						"description": "Electric motors for driving industrial equipment and machinery."
+					},
+					"temperatureSensor": {
+						"title": "Industrial Temperature Sensor",
+						"description": "Temperature measurement instruments for monitoring thermal conditions in industrial processes."
+					}
+				},
+				"detail": {
+					"eyebrow": "PRODUCT DETAILS",
+					"overview": "Product Overview",
+					"requestQuote": "Request a Quote for This Product",
+					"backToProducts": "Back to Products",
+					"notFound": "The requested product could not be found."
+				}
+			},
 			about: { "title": "About Us" },
 			language: {
 				"label": "Change language",
@@ -236,6 +282,52 @@ i18n.use(initReactI18next).init({
 						"description": "تأمین تجهیزات و پشتیبانی فنی برای خطوط تولید و واحدهای صنعتی.",
 						"imageAlt": "خط تولید و ماشین‌آلات یک کارخانه صنعتی"
 					}
+				}
+			},
+			featuredProducts: {
+				"eyebrow": "محصولات منتخب",
+				"title": "تجهیزات صنعتی منتخب برای عملیات حیاتی",
+				"description": "مجموعه‌ای از تجهیزات صنعتی و ابزار دقیق برای پاسخ‌گویی به نیازهای تخصصی صنایع و زیرساخت‌ها.",
+				"viewAll": "مشاهده همه محصولات",
+				"viewDetails": "مشاهده مشخصات محصول",
+				"categories": {
+					"pumps": "پمپ‌ها",
+					"valves": "شیرآلات",
+					"instrumentation": "ابزار دقیق",
+					"electricalEquipment": "تجهیزات الکتریکی"
+				},
+				"items": {
+					"centrifugalPump": {
+						"title": "پمپ سانتریفیوژ صنعتی",
+						"description": "پمپ‌های سانتریفیوژ برای انتقال سیالات در فرایندها و تأسیسات صنعتی."
+					},
+					"gateValve": {
+						"title": "شیر کشویی صنعتی",
+						"description": "شیرآلات صنعتی برای قطع و وصل جریان در سامانه‌های انتقال سیال."
+					},
+					"pressureTransmitter": {
+						"title": "ترانسمیتر فشار",
+						"description": "تجهیز اندازه‌گیری و انتقال اطلاعات فشار در سامانه‌های فرایندی."
+					},
+					"flowMeter": {
+						"title": "فلومتر الکترومغناطیسی",
+						"description": "تجهیز اندازه‌گیری جریان سیالات رسانا در خطوط و تأسیسات صنعتی."
+					},
+					"electricMotor": {
+						"title": "الکتروموتور صنعتی",
+						"description": "موتورهای الکتریکی برای راه‌اندازی تجهیزات و ماشین‌آلات صنعتی."
+					},
+					"temperatureSensor": {
+						"title": "حسگر دمای صنعتی",
+						"description": "تجهیزات سنجش دما برای پایش شرایط حرارتی در فرایندهای صنعتی."
+					}
+				},
+				"detail": {
+					"eyebrow": "جزئیات محصول",
+					"overview": "معرفی محصول",
+					"requestQuote": "درخواست استعلام این محصول",
+					"backToProducts": "بازگشت به محصولات",
+					"notFound": "محصول موردنظر پیدا نشد."
 				}
 			},
 			about: { "title": "درباره ما" },
@@ -920,11 +1012,6 @@ function CoreServices() {
 										size: 21,
 										strokeWidth: 1.7
 									})
-								}),
-								/* @__PURE__ */ jsx("span", {
-									dir: "ltr",
-									className: "\r\n                      absolute top-5 end-5\r\n                      text-sm font-semibold\r\n                      tracking-widest\r\n                      text-white\r\n                    ",
-									children: item.number
 								})
 							]
 						}), /* @__PURE__ */ jsxs("div", {
@@ -1102,11 +1189,6 @@ function IndustriesWeServe() {
 										strokeWidth: 1.7
 									})
 								}),
-								/* @__PURE__ */ jsx("span", {
-									dir: "ltr",
-									className: "\r\n                      absolute top-5 end-5\r\n                      text-sm font-semibold\r\n                      tracking-widest\r\n                      text-white\r\n                    ",
-									children: item.number
-								}),
 								/* @__PURE__ */ jsx("h3", {
 									className: "\r\n                    absolute bottom-5 start-5 end-5\r\n                    text-xl font-bold\r\n                    leading-8\r\n                    text-white\r\n                    sm:text-2xl\r\n                  ",
 									children: t(item.titleKey)
@@ -1140,6 +1222,154 @@ function IndustriesWeServe() {
 		})
 	});
 }
+// src/features/products/data/featured-products.ts
+var featuredProducts = [
+	{
+		slug: "industrial-centrifugal-pump",
+		category: "pumps",
+		image: "/images/products/industrial-centrifugal-pump.webp",
+		titleKey: "featuredProducts.items.centrifugalPump.title",
+		descriptionKey: "featuredProducts.items.centrifugalPump.description"
+	},
+	{
+		slug: "industrial-gate-valve",
+		category: "valves",
+		image: "/images/products/industrial-gate-valve.webp",
+		titleKey: "featuredProducts.items.gateValve.title",
+		descriptionKey: "featuredProducts.items.gateValve.description"
+	},
+	{
+		slug: "pressure-transmitter",
+		category: "instrumentation",
+		image: "/images/products/pressure-transmitter.webp",
+		titleKey: "featuredProducts.items.pressureTransmitter.title",
+		descriptionKey: "featuredProducts.items.pressureTransmitter.description"
+	},
+	{
+		slug: "electromagnetic-flow-meter",
+		category: "instrumentation",
+		image: "/images/products/electromagnetic-flow-meter.webp",
+		titleKey: "featuredProducts.items.flowMeter.title",
+		descriptionKey: "featuredProducts.items.flowMeter.description"
+	},
+	{
+		slug: "industrial-electric-motor",
+		category: "electricalEquipment",
+		image: "/images/products/industrial-electric-motor.webp",
+		titleKey: "featuredProducts.items.electricMotor.title",
+		descriptionKey: "featuredProducts.items.electricMotor.description"
+	},
+	{
+		slug: "industrial-temperature-sensor",
+		category: "instrumentation",
+		image: "/images/products/industrial-temperature-sensor.webp",
+		titleKey: "featuredProducts.items.temperatureSensor.title",
+		descriptionKey: "featuredProducts.items.temperatureSensor.description"
+	}
+];
+// src/components/home/FeaturedProducts.tsx
+function FeaturedProducts() {
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	const DirectionArrow = currentLocale === "fa" ? ArrowLeft : ArrowRight;
+	return /* @__PURE__ */ jsx("section", {
+		"aria-labelledby": "featured-products-title",
+		className: "\r\n        bg-white\r\n        py-20\r\n        sm:py-24\r\n        lg:py-28\r\n      ",
+		children: /* @__PURE__ */ jsxs("div", {
+			className: "mx-auto max-w-7xl px-6 sm:px-8",
+			children: [/* @__PURE__ */ jsxs("div", {
+				className: "\r\n          mb-12\r\n          flex flex-col\r\n          gap-6\r\n          sm:mb-14\r\n          lg:flex-row\r\n          lg:items-end\r\n          lg:justify-between\r\n        ",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "max-w-3xl",
+					children: [
+						/* @__PURE__ */ jsxs("div", {
+							className: "flex items-center gap-3",
+							children: [/* @__PURE__ */ jsx("span", {
+								"aria-hidden": "true",
+								className: "h-px w-10 shrink-0 bg-brand-copper"
+							}), /* @__PURE__ */ jsx("p", {
+								className: "\r\n                text-xs font-semibold\r\n                tracking-widest\r\n                text-brand-copper\r\n                sm:text-sm\r\n              ",
+								children: t("featuredProducts.eyebrow")
+							})]
+						}),
+						/* @__PURE__ */ jsx("h2", {
+							id: "featured-products-title",
+							className: "\r\n                mt-6\r\n                text-3xl font-bold leading-[1.5]\r\n                text-brand-navy\r\n                sm:text-4xl sm:leading-[1.4]\r\n                lg:text-5xl lg:leading-[1.3]\r\n              ",
+							children: t("featuredProducts.title")
+						}),
+						/* @__PURE__ */ jsx("p", {
+							className: "\r\n              mt-5 max-w-2xl\r\n              text-base leading-8\r\n              text-brand-graphite\r\n              sm:text-lg sm:leading-9\r\n            ",
+							children: t("featuredProducts.description")
+						})
+					]
+				}), /* @__PURE__ */ jsxs(Link, {
+					to: `/${currentLocale}/products`,
+					className: "\r\n              inline-flex min-h-11\r\n              shrink-0 items-center gap-3\r\n              text-sm font-semibold\r\n              text-brand-navy\r\n              transition-colors\r\n              hover:text-brand-copper\r\n              focus-visible:outline-2\r\n              focus-visible:outline-offset-4\r\n              focus-visible:outline-brand-copper\r\n            ",
+					children: [/* @__PURE__ */ jsx("span", { children: t("featuredProducts.viewAll") }), /* @__PURE__ */ jsx(DirectionArrow, {
+						size: 18,
+						"aria-hidden": "true"
+					})]
+				})]
+			}), /* @__PURE__ */ jsx("div", {
+				className: "\r\n          grid grid-cols-1 gap-6\r\n          sm:grid-cols-2\r\n          lg:grid-cols-3\r\n        ",
+				children: featuredProducts.map((product) => /* @__PURE__ */ jsxs("article", {
+					className: "\r\n                group flex h-full flex-col\r\n                overflow-hidden\r\n                rounded-2xl\r\n                border border-brand-light-gray\r\n                bg-brand-off-white\r\n                shadow-sm\r\n                transition-all duration-300\r\n                hover:-translate-y-1\r\n                hover:shadow-xl\r\n                motion-reduce:transform-none\r\n              ",
+					children: [/* @__PURE__ */ jsxs(Link, {
+						to: `/${currentLocale}/products/${product.slug}`,
+						tabIndex: -1,
+						"aria-hidden": "true",
+						className: "\r\n                  relative block\r\n                  aspect-[4/3]\r\n                  overflow-hidden\r\n                  bg-brand-light-gray\r\n                ",
+						children: [/* @__PURE__ */ jsx("img", {
+							src: product.image,
+							alt: "",
+							loading: "lazy",
+							decoding: "async",
+							onError: (event) => {
+								event.currentTarget.style.display = "none";
+							},
+							className: "\r\n                    h-full w-full\r\n                    object-cover\r\n                    transition-transform duration-700\r\n                    group-hover:scale-105\r\n                    motion-reduce:transition-none\r\n                  "
+						}), /* @__PURE__ */ jsx("div", {
+							"aria-hidden": "true",
+							className: "\r\n                    pointer-events-none\r\n                    absolute inset-0\r\n                    bg-gradient-to-t\r\n                    from-brand-navy/15\r\n                    to-transparent\r\n                  "
+						})]
+					}), /* @__PURE__ */ jsxs("div", {
+						className: "\r\n                flex flex-1 flex-col\r\n                p-5 sm:p-6\r\n              ",
+						children: [
+							/* @__PURE__ */ jsx("span", {
+								className: "\r\n                    mb-3 inline-flex w-fit\r\n                    rounded-full\r\n                    bg-brand-copper/10\r\n                    px-3 py-1\r\n                    text-xs font-semibold\r\n                    text-brand-copper\r\n                  ",
+								children: t(`featuredProducts.categories.${product.category}`)
+							}),
+							/* @__PURE__ */ jsx("h3", {
+								className: "\r\n                  text-lg font-bold\r\n                  leading-8\r\n                  text-brand-navy\r\n                  sm:text-xl\r\n                ",
+								children: t(product.titleKey)
+							}),
+							/* @__PURE__ */ jsx("p", {
+								className: "\r\n                  mt-3\r\n                  text-sm leading-7\r\n                  text-brand-graphite\r\n                ",
+								children: t(product.descriptionKey)
+							}),
+							/* @__PURE__ */ jsx("div", {
+								className: "mt-auto pt-6",
+								children: /* @__PURE__ */ jsxs(Link, {
+									to: `/${currentLocale}/products/${product.slug}`,
+									className: "\r\n                      group/link\r\n                      inline-flex min-h-10\r\n                      items-center gap-2\r\n                      text-sm font-semibold\r\n                      text-brand-blue\r\n                      transition-colors\r\n                      hover:text-brand-copper\r\n                      focus-visible:outline-2\r\n                      focus-visible:outline-offset-4\r\n                      focus-visible:outline-brand-copper\r\n                    ",
+									children: [/* @__PURE__ */ jsx("span", { children: t("featuredProducts.viewDetails") }), /* @__PURE__ */ jsx(DirectionArrow, {
+										size: 17,
+										"aria-hidden": "true",
+										className: `
+                        transition-transform duration-300
+                        ${currentLocale === "fa" ? "group-hover/link:-translate-x-1" : "group-hover/link:translate-x-1"}
+                      `
+									})]
+								})
+							})
+						]
+					})]
+				}, product.slug))
+			})]
+		})
+	});
+}
 // src/pages/home.tsx
 var home_exports = /* @__PURE__ */ __exportAll({ default: () => home_default });
 var home_default = UNSAFE_withComponentProps(function HomePage() {
@@ -1147,7 +1377,8 @@ var home_default = UNSAFE_withComponentProps(function HomePage() {
 		/* @__PURE__ */ jsx(HeroSection, {}),
 		/* @__PURE__ */ jsx(CompanyIntroduction, {}),
 		/* @__PURE__ */ jsx(CoreServices, {}),
-		/* @__PURE__ */ jsx(IndustriesWeServe, {})
+		/* @__PURE__ */ jsx(IndustriesWeServe, {}),
+		/* @__PURE__ */ jsx(FeaturedProducts, {})
 	] });
 });
 // src/pages/about.tsx
@@ -1160,6 +1391,88 @@ var about_default = UNSAFE_withComponentProps(function AboutPage() {
 		children: /* @__PURE__ */ jsx("h1", {
 			className: "text-4xl font-bold text-brand-navy",
 			children: t("about.title")
+		})
+	});
+});
+// src/pages/product-detail.tsx
+var product_detail_exports = /* @__PURE__ */ __exportAll({ default: () => product_detail_default });
+var product_detail_default = UNSAFE_withComponentProps(function ProductDetailPage() {
+	const { locale, slug } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	const product = featuredProducts.find((item) => item.slug === slug);
+	const DirectionArrow = currentLocale === "fa" ? ArrowLeft : ArrowRight;
+	if (!product) return /* @__PURE__ */ jsxs("main", {
+		className: "\r\n        flex min-h-[60vh]\r\n        flex-col items-center\r\n        justify-center gap-5\r\n        px-6 text-center\r\n      ",
+		children: [
+			/* @__PURE__ */ jsx("h1", {
+				className: "text-3xl font-bold text-brand-navy",
+				children: "404"
+			}),
+			/* @__PURE__ */ jsx("p", {
+				className: "text-brand-graphite",
+				children: t("featuredProducts.detail.notFound")
+			}),
+			/* @__PURE__ */ jsx(Link, {
+				to: `/${currentLocale}/products`,
+				className: "\r\n            text-sm font-semibold\r\n            text-brand-blue underline\r\n          ",
+				children: t("featuredProducts.detail.backToProducts")
+			})
+		]
+	});
+	const categoryKey = `featuredProducts.categories.${product.category}`;
+	return /* @__PURE__ */ jsx("main", {
+		className: "\r\n      bg-brand-off-white\r\n      py-16 sm:py-20 lg:py-24\r\n    ",
+		children: /* @__PURE__ */ jsxs("div", {
+			className: "mx-auto max-w-7xl px-6 sm:px-8",
+			children: [/* @__PURE__ */ jsxs(Link, {
+				to: `/${currentLocale}/products`,
+				className: "\r\n            inline-flex items-center gap-2\r\n            text-sm font-medium\r\n            text-brand-blue\r\n            transition-colors\r\n            hover:text-brand-copper\r\n          ",
+				children: [/* @__PURE__ */ jsx(DirectionArrow, {
+					size: 17,
+					"aria-hidden": "true"
+				}), /* @__PURE__ */ jsx("span", { children: t("featuredProducts.detail.backToProducts") })]
+			}), /* @__PURE__ */ jsxs("section", {
+				className: "\r\n          mt-10 grid grid-cols-1\r\n          items-center gap-10\r\n          lg:grid-cols-2 lg:gap-16\r\n        ",
+				children: [/* @__PURE__ */ jsx("div", {
+					className: "\r\n            overflow-hidden\r\n            rounded-2xl\r\n            border border-brand-light-gray\r\n            bg-white\r\n            shadow-sm\r\n          ",
+					children: /* @__PURE__ */ jsx("img", {
+						src: product.image,
+						alt: t(product.titleKey),
+						className: "\r\n                aspect-[4/3]\r\n                h-full w-full\r\n                object-cover\r\n              "
+					})
+				}), /* @__PURE__ */ jsxs("div", { children: [
+					/* @__PURE__ */ jsx("p", {
+						className: "\r\n              text-xs font-semibold\r\n              tracking-widest\r\n              text-brand-copper\r\n              sm:text-sm\r\n            ",
+						children: t("featuredProducts.detail.eyebrow")
+					}),
+					/* @__PURE__ */ jsx("p", {
+						className: "\r\n              mt-5 text-sm font-medium\r\n              text-brand-blue\r\n            ",
+						children: t(categoryKey)
+					}),
+					/* @__PURE__ */ jsx("h1", {
+						className: "\r\n              mt-4\r\n              text-3xl font-bold leading-[1.5]\r\n              text-brand-navy\r\n              sm:text-4xl sm:leading-[1.4]\r\n            ",
+						children: t(product.titleKey)
+					}),
+					/* @__PURE__ */ jsx("div", { className: "\r\n              mt-8 h-px w-full\r\n              bg-brand-light-gray\r\n            " }),
+					/* @__PURE__ */ jsx("h2", {
+						className: "\r\n              mt-8 text-xl font-bold\r\n              text-brand-navy\r\n            ",
+						children: t("featuredProducts.detail.overview")
+					}),
+					/* @__PURE__ */ jsx("p", {
+						className: "\r\n              mt-4\r\n              text-base leading-8\r\n              text-brand-graphite\r\n            ",
+						children: t(product.descriptionKey)
+					}),
+					/* @__PURE__ */ jsxs(Link, {
+						to: `/${currentLocale}/request-quote?product=${product.slug}`,
+						className: "\r\n                mt-9\r\n                inline-flex min-h-12\r\n                items-center justify-center\r\n                gap-3 rounded-lg\r\n                bg-brand-copper\r\n                px-7 py-3\r\n                text-sm font-semibold text-white\r\n                transition-colors duration-300\r\n                hover:bg-brand-navy\r\n                focus-visible:outline-2\r\n                focus-visible:outline-offset-4\r\n                focus-visible:outline-brand-copper\r\n              ",
+						children: [/* @__PURE__ */ jsx("span", { children: t("featuredProducts.detail.requestQuote") }), /* @__PURE__ */ jsx(DirectionArrow, {
+							size: 17,
+							"aria-hidden": "true"
+						})]
+					})
+				] })]
+			})]
 		})
 	});
 });
@@ -1257,13 +1570,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-BxwuiWrT.js",
+			"module": "/assets/root-CPbETzmT.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
-			"css": ["/assets/root-LOWsYjTR.css"],
+			"css": ["/assets/root-BV4QGX7B.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -1330,10 +1643,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-Ck6TVyL_.js",
+			"module": "/assets/home-Cu3ri-hF.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
+				"/assets/featured-products-CqKRvUs-.js",
 				"/assets/createLucideIcon-B2-RatoQ.js",
 				"/assets/useTranslation-CPZWpSOI.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
@@ -1361,6 +1675,34 @@ var server_manifest_default = {
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/useTranslation-CPZWpSOI.js",
+				"/assets/i18nInstance-xwDAy2u7.js"
+			],
+			"css": [],
+			"clientActionModule": void 0,
+			"clientLoaderModule": void 0,
+			"clientMiddlewareModule": void 0,
+			"hydrateFallbackModule": void 0
+		},
+		"pages/product-detail": {
+			"id": "pages/product-detail",
+			"parentId": "routes/locale-layout",
+			"path": "products/:slug",
+			"index": void 0,
+			"caseSensitive": void 0,
+			"hasAction": false,
+			"hasLoader": false,
+			"hasClientAction": false,
+			"hasClientLoader": false,
+			"hasClientMiddleware": false,
+			"hasDefaultExport": true,
+			"hasErrorBoundary": false,
+			"module": "/assets/product-detail-7I6PLX1s.js",
+			"imports": [
+				"/assets/jsx-runtime-Bh5mhta-.js",
+				"/assets/lib-H5P4QrQc.js",
+				"/assets/featured-products-CqKRvUs-.js",
+				"/assets/useTranslation-CPZWpSOI.js",
+				"/assets/createLucideIcon-B2-RatoQ.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -1417,8 +1759,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-b61052fa.js",
-	"version": "b61052fa",
+	"url": "/assets/manifest-7c3dd368.js",
+	"version": "7c3dd368",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build
@@ -1440,7 +1782,21 @@ var prerender = [
 	"/fa/about",
 	"/en/about",
 	"/fa/industries",
-	"/en/industries"
+	"/en/industries",
+	"/fa/products",
+	"/en/products",
+	"/fa/products/industrial-centrifugal-pump",
+	"/fa/products/industrial-gate-valve",
+	"/fa/products/pressure-transmitter",
+	"/fa/products/electromagnetic-flow-meter",
+	"/fa/products/industrial-electric-motor",
+	"/fa/products/industrial-temperature-sensor",
+	"/en/products/industrial-centrifugal-pump",
+	"/en/products/industrial-gate-valve",
+	"/en/products/pressure-transmitter",
+	"/en/products/electromagnetic-flow-meter",
+	"/en/products/industrial-electric-motor",
+	"/en/products/industrial-temperature-sensor"
 ];
 var routeDiscovery = { "mode": "initial" };
 var publicPath = "/";
@@ -1485,6 +1841,14 @@ var routes = {
 		index: void 0,
 		caseSensitive: void 0,
 		module: about_exports
+	},
+	"pages/product-detail": {
+		id: "pages/product-detail",
+		parentId: "routes/locale-layout",
+		path: "products/:slug",
+		index: void 0,
+		caseSensitive: void 0,
+		module: product_detail_exports
 	},
 	"components/shared/SectionPlaceholder": {
 		id: "components/shared/SectionPlaceholder",
