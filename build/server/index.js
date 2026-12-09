@@ -5,7 +5,7 @@ import { jsx, jsxs } from "react/jsx-runtime";
 import i18n from "i18next";
 import { initReactI18next, useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, ClipboardCheck, DraftingCompass, Droplets, Factory, Flame, FlaskConical, Gauge, Menu, PackageSearch, Settings2, X, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ClipboardCheck, DraftingCompass, Droplets, Factory, Flame, FlaskConical, Gauge, GitBranch, Menu, PackageSearch, Settings2, X, Zap } from "lucide-react";
 // \0rolldown/runtime.js
 var __defProp = Object.defineProperty;
 var __exportAll = (all, flags) => {
@@ -168,6 +168,88 @@ i18n.use(initReactI18next).init({
 					"notFound": "The requested product could not be found."
 				}
 			},
+			featuredProjects: {
+				"eyebrow": "FEATURED PROJECTS",
+				"title": "Industrial Engineering Case Studies",
+				"description": "Illustrative studies demonstrating engineering approaches, equipment selection, and procurement solutions for industrial requirements.",
+				"caseStudyLabel": "Concept Case Study",
+				"exploreCaseStudy": "Explore Case Study",
+				"viewAll": "View All Projects",
+				"items": {
+					"waterPumping": {
+						"title": "Industrial Water Pumping System",
+						"cardDescription": "A conceptual study of equipment selection and supply for an industrial water pumping system.",
+						"overview": "This conceptual scenario explores an equipment supply package for an industrial water pumping system. The main focus is on mechanical equipment selection, component coordination, and matching the proposed package to operational requirements.",
+						"scope": "Reviewing system requirements, selecting suitable pumps, identifying drive equipment, specifying required valves, and coordinating related instrumentation.",
+						"challenges": "Coordinating pump performance with operating conditions, selecting compatible equipment, and providing suitable flow monitoring and control within the system.",
+						"solution": "Proposing an integrated package consisting of pumps, electric motors, valves, and measurement instruments. Equipment selection is based on defined operational requirements and technical compatibility reviews.",
+						"coverAlt": "Industrial water pumping facility and fluid transfer equipment",
+						"gallery": {
+							"main": "Industrial centrifugal pump assembly",
+							"detail": "Water transfer and flow control equipment details"
+						},
+						"equipment": {
+							"centrifugalPumps": "Industrial centrifugal pumps",
+							"electricMotors": "Industrial electric motors",
+							"isolationValves": "Isolation valves",
+							"flowMeters": "Industrial flow meters",
+							"pressureTransmitters": "Pressure transmitters"
+						}
+					},
+					"flowControl": {
+						"title": "Flow Control Equipment Supply",
+						"cardDescription": "An illustrative scenario for selecting and supplying valves and flow control equipment for process pipelines.",
+						"overview": "This case study presents a hypothetical equipment supply scenario for flow control across industrial pipelines. Its purpose is to demonstrate requirement review, equipment selection, and technical coordination within a supply package.",
+						"scope": "Reviewing process line specifications, identifying valve types, selecting control equipment, and preparing technical information required for procurement.",
+						"challenges": "Matching valve types to process conditions, reviewing control equipment compatibility, and ensuring technical consistency across the proposed equipment package.",
+						"solution": "Developing a proposed package of industrial valves, actuators, and pressure monitoring instruments, supported by technical specification and procurement documentation reviews.",
+						"coverAlt": "Industrial valves and process pipeline equipment",
+						"gallery": {
+							"main": "Flow control valves installed in industrial pipelines",
+							"detail": "Industrial valve and process piping details"
+						},
+						"equipment": {
+							"controlValves": "Industrial control valves",
+							"gateValves": "Gate valves",
+							"actuators": "Industrial actuators",
+							"pressureInstruments": "Pressure measurement instruments"
+						}
+					},
+					"instrumentation": {
+						"title": "Industrial Instrumentation Package",
+						"cardDescription": "A conceptual study of measurement equipment selection and coordination for a process system.",
+						"overview": "This illustrative scenario focuses on a conceptual instrumentation package for monitoring operating conditions in a process facility. Selecting suitable measurement instruments and coordinating their technical information are the main themes of this study.",
+						"scope": "Identifying measurement points, selecting pressure and temperature instruments, reviewing flow measurement options, and preparing technical documentation.",
+						"challenges": "Selecting instruments appropriate for each measurement parameter, reviewing compatibility with process conditions, and coordinating the information required for installation and operation.",
+						"solution": "Proposing a coordinated package of pressure transmitters, temperature sensors, and flow measurement instruments, supported by an equipment schedule and relevant technical documentation.",
+						"coverAlt": "Industrial instrumentation equipment and process transmitters",
+						"gallery": {
+							"main": "Pressure measurement instruments in a process facility",
+							"detail": "Industrial temperature and flow measurement equipment"
+						},
+						"equipment": {
+							"pressureTransmitters": "Pressure transmitters",
+							"temperatureSensors": "Industrial temperature sensors",
+							"flowMeters": "Industrial flow meters",
+							"signalAccessories": "Instrumentation accessories and connections"
+						}
+					}
+				}
+			},
+			projectDetail: {
+				"eyebrow": "CONCEPT CASE STUDY",
+				"conceptNotice": "This is an illustrative concept prepared for portfolio demonstration. It does not represent an executed project or an actual company's project history.",
+				"industry": "Related Industry",
+				"overview": "Project Overview",
+				"scope": "Project Scope",
+				"challenges": "Challenges",
+				"proposedSolution": "Proposed Solution",
+				"equipmentInvolved": "Equipment Involved",
+				"gallery": "Project Gallery",
+				"relatedServices": "Related Services",
+				"backToProjects": "Back to Projects",
+				"notFound": "The requested case study could not be found."
+			},
 			about: { "title": "About Us" },
 			language: {
 				"label": "Change language",
@@ -329,6 +411,88 @@ i18n.use(initReactI18next).init({
 					"backToProducts": "بازگشت به محصولات",
 					"notFound": "محصول موردنظر پیدا نشد."
 				}
+			},
+			featuredProjects: {
+				"eyebrow": "پروژه‌های منتخب",
+				"title": "مطالعات موردی در حوزه مهندسی صنعتی",
+				"description": "نمونه‌هایی مفهومی از رویکرد مهندسی، انتخاب تجهیزات و راهکارهای تأمین برای نیازهای مختلف صنایع.",
+				"caseStudyLabel": "مطالعه موردی مفهومی",
+				"exploreCaseStudy": "مشاهده مطالعه موردی",
+				"viewAll": "مشاهده همه پروژه‌ها",
+				"items": {
+					"waterPumping": {
+						"title": "سامانه پمپاژ آب صنعتی",
+						"cardDescription": "مطالعه‌ای مفهومی درباره انتخاب و تأمین تجهیزات یک سامانه پمپاژ آب برای تأسیسات صنعتی.",
+						"overview": "این سناریوی مفهومی، طراحی بسته تأمین تجهیزات برای یک سامانه پمپاژ آب صنعتی را بررسی می‌کند. تمرکز اصلی بر انتخاب تجهیزات مکانیکی، هماهنگی اجزا و تطبیق تجهیزات با نیازهای عملیاتی است.",
+						"scope": "بررسی نیازهای سامانه، انتخاب پمپ‌های مناسب، تعیین تجهیزات محرک، شناسایی شیرآلات موردنیاز و هماهنگی ابزار دقیق مرتبط.",
+						"challenges": "هماهنگی عملکرد پمپ‌ها با شرایط عملیاتی، انتخاب تجهیزات سازگار با یکدیگر و فراهم کردن امکان پایش و کنترل جریان در سامانه.",
+						"solution": "پیشنهاد یک بسته یکپارچه شامل پمپ، الکتروموتور، شیرآلات و تجهیزات اندازه‌گیری. انتخاب تجهیزات بر اساس نیازهای عملیاتی تعریف‌شده و بررسی سازگاری فنی اجزا انجام می‌شود.",
+						"coverAlt": "تأسیسات پمپاژ آب صنعتی و تجهیزات انتقال سیال",
+						"gallery": {
+							"main": "مجموعه پمپ‌های سانتریفیوژ در یک تأسیسات صنعتی",
+							"detail": "جزئیات تجهیزات انتقال و کنترل جریان آب"
+						},
+						"equipment": {
+							"centrifugalPumps": "پمپ‌های سانتریفیوژ صنعتی",
+							"electricMotors": "الکتروموتورهای صنعتی",
+							"isolationValves": "شیرآلات قطع و وصل",
+							"flowMeters": "فلومترهای صنعتی",
+							"pressureTransmitters": "ترانسمیترهای فشار"
+						}
+					},
+					"flowControl": {
+						"title": "تأمین تجهیزات کنترل جریان",
+						"cardDescription": "سناریویی مفهومی برای انتخاب و تأمین شیرآلات و تجهیزات کنترل جریان در خطوط فرایندی.",
+						"overview": "این مطالعه موردی به یک سناریوی فرضی تأمین تجهیزات کنترل جریان برای خطوط لوله صنعتی می‌پردازد. هدف، نمایش فرآیند بررسی نیازها، انتخاب تجهیزات و هماهنگی فنی اجزای بسته تأمین است.",
+						"scope": "بررسی مشخصات خطوط فرایندی، شناسایی نوع شیرآلات، انتخاب تجهیزات کنترلی و آماده‌سازی اطلاعات فنی موردنیاز برای تأمین.",
+						"challenges": "تطبیق نوع شیر با شرایط فرایند، بررسی سازگاری تجهیزات کنترلی و اطمینان از هماهنگی مشخصات فنی در مجموعه تجهیزات.",
+						"solution": "تهیه یک بسته پیشنهادی شامل شیرآلات صنعتی، تجهیزات محرک و ابزارهای پایش فشار، همراه با بررسی فنی مشخصات و مستندات تأمین.",
+						"coverAlt": "مجموعه شیرآلات صنعتی و خطوط لوله فرایندی",
+						"gallery": {
+							"main": "شیرآلات کنترل جریان در خطوط صنعتی",
+							"detail": "جزئیات شیرآلات و اتصالات خطوط فرایندی"
+						},
+						"equipment": {
+							"controlValves": "شیرهای کنترل صنعتی",
+							"gateValves": "شیرهای کشویی",
+							"actuators": "عملگرهای صنعتی",
+							"pressureInstruments": "تجهیزات اندازه‌گیری فشار"
+						}
+					},
+					"instrumentation": {
+						"title": "بسته تجهیزات ابزار دقیق صنعتی",
+						"cardDescription": "مطالعه‌ای مفهومی درباره انتخاب و هماهنگی تجهیزات اندازه‌گیری برای یک سامانه فرایندی.",
+						"overview": "این سناریو بر طراحی یک بسته مفهومی تجهیزات ابزار دقیق برای پایش شرایط عملیاتی در یک واحد فرایندی تمرکز دارد. انتخاب تجهیزات متناسب با نیازهای اندازه‌گیری و هماهنگی اطلاعات فنی اجزا، محور اصلی این مطالعه است.",
+						"scope": "شناسایی نقاط موردنیاز برای اندازه‌گیری، انتخاب تجهیزات فشار و دما، بررسی راهکارهای اندازه‌گیری جریان و تهیه مستندات فنی.",
+						"challenges": "انتخاب ابزار دقیق متناسب با هر پارامتر، سازگاری تجهیزات با شرایط فرایندی و یکپارچگی اطلاعات موردنیاز برای نصب و بهره‌برداری.",
+						"solution": "پیشنهاد یک بسته متناسب از ترانسمیترهای فشار، حسگرهای دما و تجهیزات اندازه‌گیری جریان، همراه با فهرست تجهیزات و مستندات فنی موردنیاز.",
+						"coverAlt": "مجموعه تجهیزات ابزار دقیق و ترانسمیترهای صنعتی",
+						"gallery": {
+							"main": "تجهیزات اندازه‌گیری فشار در واحد فرایندی",
+							"detail": "نمونه تجهیزات سنجش دما و جریان صنعتی"
+						},
+						"equipment": {
+							"pressureTransmitters": "ترانسمیترهای فشار",
+							"temperatureSensors": "حسگرهای دمای صنعتی",
+							"flowMeters": "فلومترهای صنعتی",
+							"signalAccessories": "تجهیزات جانبی و اتصالات ابزار دقیق"
+						}
+					}
+				}
+			},
+			projectDetail: {
+				"eyebrow": "مطالعه موردی مفهومی",
+				"conceptNotice": "این محتوا یک سناریوی مفهومی برای نمایش در پورتفولیو است و به معنای اجرای واقعی پروژه یا سابقه کاری یک شرکت نیست.",
+				"industry": "صنعت مرتبط",
+				"overview": "معرفی پروژه",
+				"scope": "محدوده پروژه",
+				"challenges": "چالش‌ها",
+				"proposedSolution": "راهکار پیشنهادی",
+				"equipmentInvolved": "تجهیزات مورد استفاده",
+				"gallery": "گالری پروژه",
+				"relatedServices": "خدمات مرتبط",
+				"backToProjects": "بازگشت به پروژه‌ها",
+				"notFound": "مطالعه موردی موردنظر پیدا نشد."
 			},
 			about: { "title": "درباره ما" },
 			language: {
@@ -1227,7 +1391,7 @@ var featuredProducts = [
 	{
 		slug: "industrial-centrifugal-pump",
 		category: "pumps",
-		image: "/images/products/industrial-centrifugal-pump.webp",
+		image: "/images/products/industrial-centrifugal-pump.jpg",
 		titleKey: "featuredProducts.items.centrifugalPump.title",
 		descriptionKey: "featuredProducts.items.centrifugalPump.description"
 	},
@@ -1241,28 +1405,28 @@ var featuredProducts = [
 	{
 		slug: "pressure-transmitter",
 		category: "instrumentation",
-		image: "/images/products/pressure-transmitter.webp",
+		image: "/images/products/pressure-transmitter.jpg",
 		titleKey: "featuredProducts.items.pressureTransmitter.title",
 		descriptionKey: "featuredProducts.items.pressureTransmitter.description"
 	},
 	{
 		slug: "electromagnetic-flow-meter",
 		category: "instrumentation",
-		image: "/images/products/electromagnetic-flow-meter.webp",
+		image: "/images/products/electromagnetic-flow-meter.jpg",
 		titleKey: "featuredProducts.items.flowMeter.title",
 		descriptionKey: "featuredProducts.items.flowMeter.description"
 	},
 	{
 		slug: "industrial-electric-motor",
 		category: "electricalEquipment",
-		image: "/images/products/industrial-electric-motor.webp",
+		image: "/images/products/industrial-electric-motor.jpg",
 		titleKey: "featuredProducts.items.electricMotor.title",
 		descriptionKey: "featuredProducts.items.electricMotor.description"
 	},
 	{
 		slug: "industrial-temperature-sensor",
 		category: "instrumentation",
-		image: "/images/products/industrial-temperature-sensor.webp",
+		image: "/images/products/industrial-temperature-sensor.jpg",
 		titleKey: "featuredProducts.items.temperatureSensor.title",
 		descriptionKey: "featuredProducts.items.temperatureSensor.description"
 	}
@@ -1370,6 +1534,229 @@ function FeaturedProducts() {
 		})
 	});
 }
+// src/features/projects/data/featured-projects.ts
+var featuredProjects = [
+	{
+		slug: "industrial-water-system",
+		titleKey: "featuredProjects.items.waterPumping.title",
+		industryKey: "industries.items.waterWastewater.title",
+		cardDescriptionKey: "featuredProjects.items.waterPumping.cardDescription",
+		overviewKey: "featuredProjects.items.waterPumping.overview",
+		scopeKey: "featuredProjects.items.waterPumping.scope",
+		challengesKey: "featuredProjects.items.waterPumping.challenges",
+		solutionKey: "featuredProjects.items.waterPumping.solution",
+		coverImage: "/images/projects/industrial-water-system.webp",
+		coverAltKey: "featuredProjects.items.waterPumping.coverAlt",
+		gallery: [{
+			src: "/images/projects/industrial-water-system.webp",
+			altKey: "featuredProjects.items.waterPumping.gallery.main"
+		}, {
+			src: "/images/projects/industrial-water-system-detail.jpg",
+			altKey: "featuredProjects.items.waterPumping.gallery.detail"
+		}],
+		equipmentKeys: [
+			"featuredProjects.items.waterPumping.equipment.centrifugalPumps",
+			"featuredProjects.items.waterPumping.equipment.electricMotors",
+			"featuredProjects.items.waterPumping.equipment.isolationValves",
+			"featuredProjects.items.waterPumping.equipment.flowMeters",
+			"featuredProjects.items.waterPumping.equipment.pressureTransmitters"
+		],
+		relatedServiceKeys: [
+			"servicesList.equipmentSupply",
+			"servicesList.instrumentation",
+			"servicesList.engineering"
+		]
+	},
+	{
+		slug: "flow-control-equipment-supply",
+		titleKey: "featuredProjects.items.flowControl.title",
+		industryKey: "industries.items.oilGas.title",
+		cardDescriptionKey: "featuredProjects.items.flowControl.cardDescription",
+		overviewKey: "featuredProjects.items.flowControl.overview",
+		scopeKey: "featuredProjects.items.flowControl.scope",
+		challengesKey: "featuredProjects.items.flowControl.challenges",
+		solutionKey: "featuredProjects.items.flowControl.solution",
+		coverImage: "/images/projects/flow-control-equipment.jpg",
+		coverAltKey: "featuredProjects.items.flowControl.coverAlt",
+		gallery: [{
+			src: "/images/projects/flow-control-equipment.jpg",
+			altKey: "featuredProjects.items.flowControl.gallery.main"
+		}, {
+			src: "/images/projects/flow-control-equipment-detail.jpg",
+			altKey: "featuredProjects.items.flowControl.gallery.detail"
+		}],
+		equipmentKeys: [
+			"featuredProjects.items.flowControl.equipment.controlValves",
+			"featuredProjects.items.flowControl.equipment.gateValves",
+			"featuredProjects.items.flowControl.equipment.actuators",
+			"featuredProjects.items.flowControl.equipment.pressureInstruments"
+		],
+		relatedServiceKeys: [
+			"servicesList.equipmentSupply",
+			"servicesList.procurement",
+			"servicesList.engineering"
+		]
+	},
+	{
+		slug: "industrial-instrumentation-package",
+		titleKey: "featuredProjects.items.instrumentation.title",
+		industryKey: "industries.items.petrochemical.title",
+		cardDescriptionKey: "featuredProjects.items.instrumentation.cardDescription",
+		overviewKey: "featuredProjects.items.instrumentation.overview",
+		scopeKey: "featuredProjects.items.instrumentation.scope",
+		challengesKey: "featuredProjects.items.instrumentation.challenges",
+		solutionKey: "featuredProjects.items.instrumentation.solution",
+		coverImage: "/images/projects/industrial-instrumentation.jpg",
+		coverAltKey: "featuredProjects.items.instrumentation.coverAlt",
+		gallery: [{
+			src: "/images/projects/industrial-instrumentation.jpg",
+			altKey: "featuredProjects.items.instrumentation.gallery.main"
+		}, {
+			src: "/images/projects/industrial-instrumentation-detail.jpg",
+			altKey: "featuredProjects.items.instrumentation.gallery.detail"
+		}],
+		equipmentKeys: [
+			"featuredProjects.items.instrumentation.equipment.pressureTransmitters",
+			"featuredProjects.items.instrumentation.equipment.temperatureSensors",
+			"featuredProjects.items.instrumentation.equipment.flowMeters",
+			"featuredProjects.items.instrumentation.equipment.signalAccessories"
+		],
+		relatedServiceKeys: [
+			"servicesList.instrumentation",
+			"servicesList.engineering",
+			"servicesList.projectSupport"
+		]
+	}
+];
+// src/components/home/FeaturedProjects.tsx
+var projectIcons = [
+	Droplets,
+	GitBranch,
+	Gauge
+];
+function FeaturedProjects({ showViewAll = true }) {
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	const DirectionArrow = currentLocale === "fa" ? ArrowLeft : ArrowRight;
+	return /* @__PURE__ */ jsx("section", {
+		"aria-labelledby": "featured-projects-title",
+		className: "\r\n        bg-brand-off-white\r\n        py-20\r\n        sm:py-24\r\n        lg:py-28\r\n      ",
+		children: /* @__PURE__ */ jsxs("div", {
+			className: "mx-auto max-w-7xl px-6 sm:px-8",
+			children: [/* @__PURE__ */ jsxs("div", {
+				className: "\r\n          mb-12\r\n          flex flex-col\r\n          gap-6\r\n          sm:mb-14\r\n          lg:flex-row\r\n          lg:items-end\r\n          lg:justify-between\r\n        ",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "max-w-3xl",
+					children: [
+						/* @__PURE__ */ jsxs("div", {
+							className: "flex items-center gap-3",
+							children: [/* @__PURE__ */ jsx("span", {
+								"aria-hidden": "true",
+								className: "h-px w-10 shrink-0 bg-brand-copper"
+							}), /* @__PURE__ */ jsx("p", {
+								className: "\r\n                text-xs font-semibold\r\n                tracking-widest\r\n                text-brand-copper\r\n                sm:text-sm\r\n              ",
+								children: t("featuredProjects.eyebrow")
+							})]
+						}),
+						/* @__PURE__ */ jsx("h2", {
+							id: "featured-projects-title",
+							className: "\r\n                mt-6\r\n                text-3xl font-bold leading-[1.5]\r\n                text-brand-navy\r\n                sm:text-4xl sm:leading-[1.4]\r\n                lg:text-5xl lg:leading-[1.3]\r\n              ",
+							children: t("featuredProjects.title")
+						}),
+						/* @__PURE__ */ jsx("p", {
+							className: "\r\n              mt-5 max-w-2xl\r\n              text-base leading-8\r\n              text-brand-graphite\r\n              sm:text-lg sm:leading-9\r\n            ",
+							children: t("featuredProjects.description")
+						})
+					]
+				}), showViewAll && /* @__PURE__ */ jsxs(Link, {
+					to: `/${currentLocale}/projects`,
+					className: "\r\n                inline-flex min-h-11\r\n                shrink-0 items-center gap-3\r\n                text-sm font-semibold\r\n                text-brand-navy\r\n                transition-colors\r\n                hover:text-brand-copper\r\n                focus-visible:outline-2\r\n                focus-visible:outline-offset-4\r\n                focus-visible:outline-brand-copper\r\n              ",
+					children: [/* @__PURE__ */ jsx("span", { children: t("featuredProjects.viewAll") }), /* @__PURE__ */ jsx(DirectionArrow, {
+						size: 18,
+						"aria-hidden": "true"
+					})]
+				})]
+			}), /* @__PURE__ */ jsx("div", {
+				className: "\r\n          grid grid-cols-1 gap-6\r\n          md:grid-cols-2\r\n          xl:grid-cols-3\r\n        ",
+				children: featuredProjects.map((project, index) => {
+					const Icon = projectIcons[index % projectIcons.length];
+					const projectPath = `/${currentLocale}/projects/${project.slug}`;
+					return /* @__PURE__ */ jsxs("article", {
+						className: "\r\n                  group flex h-full flex-col\r\n                  overflow-hidden\r\n                  rounded-2xl\r\n                  border border-brand-light-gray\r\n                  bg-white\r\n                  shadow-sm\r\n                  transition-all duration-300\r\n                  hover:-translate-y-1\r\n                  hover:shadow-xl\r\n                  motion-reduce:transform-none\r\n                ",
+						children: [/* @__PURE__ */ jsxs(Link, {
+							to: projectPath,
+							tabIndex: -1,
+							"aria-hidden": "true",
+							className: "\r\n                    relative block\r\n                    aspect-[16/10]\r\n                    overflow-hidden\r\n                    bg-brand-navy\r\n                  ",
+							children: [
+								/* @__PURE__ */ jsx("div", {
+									className: "\r\n                    absolute inset-0\r\n                    grid place-items-center\r\n                    text-brand-copper\r\n                  ",
+									children: /* @__PURE__ */ jsx(Icon, {
+										size: 64,
+										strokeWidth: 1.2
+									})
+								}),
+								/* @__PURE__ */ jsx("img", {
+									src: project.coverImage,
+									alt: "",
+									loading: "lazy",
+									decoding: "async",
+									onError: (event) => {
+										event.currentTarget.style.display = "none";
+									},
+									className: "\r\n                      absolute inset-0\r\n                      h-full w-full\r\n                      object-cover\r\n                      transition-transform duration-700\r\n                      group-hover:scale-105\r\n                      motion-reduce:transition-none\r\n                    "
+								}),
+								/* @__PURE__ */ jsx("div", {
+									"aria-hidden": "true",
+									className: "\r\n                      pointer-events-none\r\n                      absolute inset-0\r\n                      bg-gradient-to-t\r\n                      from-brand-navy/70\r\n                      via-transparent\r\n                      to-brand-navy/10\r\n                    "
+								}),
+								/* @__PURE__ */ jsx("span", {
+									className: "\r\n                    absolute top-4 start-4\r\n                    rounded-md\r\n                    border border-white/30\r\n                    bg-brand-navy/85\r\n                    px-3 py-2\r\n                    text-xs font-semibold\r\n                    text-white\r\n                    backdrop-blur-sm\r\n                  ",
+									children: t("featuredProjects.caseStudyLabel")
+								}),
+								/* @__PURE__ */ jsxs("span", {
+									dir: "ltr",
+									className: "\r\n                      absolute top-5 end-5\r\n                      text-sm font-semibold\r\n                      tracking-widest\r\n                      text-white\r\n                    ",
+									children: ["0", index + 1]
+								})
+							]
+						}), /* @__PURE__ */ jsxs("div", {
+							className: "\r\n                  flex flex-1 flex-col\r\n                  p-5 sm:p-6\r\n                ",
+							children: [
+								/* @__PURE__ */ jsx("p", {
+									className: "\r\n                    text-xs font-semibold\r\n                    tracking-wide\r\n                    text-brand-copper\r\n                  ",
+									children: t(project.industryKey)
+								}),
+								/* @__PURE__ */ jsx("h3", {
+									className: "\r\n                    mt-3\r\n                    text-xl font-bold\r\n                    leading-8\r\n                    text-brand-navy\r\n                  ",
+									children: t(project.titleKey)
+								}),
+								/* @__PURE__ */ jsx("p", {
+									className: "\r\n                    mt-4\r\n                    text-sm leading-7\r\n                    text-brand-graphite\r\n                  ",
+									children: t(project.cardDescriptionKey)
+								}),
+								/* @__PURE__ */ jsx("div", {
+									className: "mt-auto pt-7",
+									children: /* @__PURE__ */ jsxs(Link, {
+										to: projectPath,
+										"aria-label": `${t("featuredProjects.exploreCaseStudy")}: ${t(project.titleKey)}`,
+										className: "\r\n                        group/link\r\n                        inline-flex min-h-10\r\n                        items-center gap-2\r\n                        text-sm font-semibold\r\n                        text-brand-blue\r\n                        transition-colors\r\n                        hover:text-brand-copper\r\n                        focus-visible:outline-2\r\n                        focus-visible:outline-offset-4\r\n                        focus-visible:outline-brand-copper\r\n                      ",
+										children: [/* @__PURE__ */ jsx("span", { children: t("featuredProjects.exploreCaseStudy") }), /* @__PURE__ */ jsx(ArrowUpRight, {
+											size: 17,
+											"aria-hidden": "true",
+											className: "\r\n                          transition-transform duration-300\r\n                          group-hover/link:translate-x-0.5\r\n                          group-hover/link:-translate-y-0.5\r\n                          motion-reduce:transition-none\r\n                        "
+										})]
+									})
+								})
+							]
+						})]
+					}, project.slug);
+				})
+			})]
+		})
+	});
+}
 // src/pages/home.tsx
 var home_exports = /* @__PURE__ */ __exportAll({ default: () => home_default });
 var home_default = UNSAFE_withComponentProps(function HomePage() {
@@ -1378,7 +1765,8 @@ var home_default = UNSAFE_withComponentProps(function HomePage() {
 		/* @__PURE__ */ jsx(CompanyIntroduction, {}),
 		/* @__PURE__ */ jsx(CoreServices, {}),
 		/* @__PURE__ */ jsx(IndustriesWeServe, {}),
-		/* @__PURE__ */ jsx(FeaturedProducts, {})
+		/* @__PURE__ */ jsx(FeaturedProducts, {}),
+		/* @__PURE__ */ jsx(FeaturedProjects, {})
 	] });
 });
 // src/pages/about.tsx
@@ -1391,6 +1779,187 @@ var about_default = UNSAFE_withComponentProps(function AboutPage() {
 		children: /* @__PURE__ */ jsx("h1", {
 			className: "text-4xl font-bold text-brand-navy",
 			children: t("about.title")
+		})
+	});
+});
+// src/pages/projects.tsx
+var projects_exports = /* @__PURE__ */ __exportAll({ default: () => projects_default });
+var projects_default = UNSAFE_withComponentProps(function ProjectsPage() {
+	return /* @__PURE__ */ jsx("main", { children: /* @__PURE__ */ jsx(FeaturedProjects, { showViewAll: false }) });
+});
+// src/pages/project-detail.tsx
+var project_detail_exports = /* @__PURE__ */ __exportAll({ default: () => project_detail_default });
+var project_detail_default = UNSAFE_withComponentProps(function ProjectDetailPage() {
+	const { locale, slug } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	const project = featuredProjects.find((item) => item.slug === slug);
+	const DirectionArrow = currentLocale === "fa" ? ArrowLeft : ArrowRight;
+	if (!project) return /* @__PURE__ */ jsxs("main", {
+		className: "\r\n        flex min-h-[60vh]\r\n        flex-col items-center\r\n        justify-center gap-5\r\n        px-6 text-center\r\n        bg-brand-off-white\r\n      ",
+		children: [
+			/* @__PURE__ */ jsx("h1", {
+				className: "text-3xl font-bold text-brand-navy",
+				children: "404"
+			}),
+			/* @__PURE__ */ jsx("p", {
+				className: "text-brand-graphite",
+				children: t("projectDetail.notFound")
+			}),
+			/* @__PURE__ */ jsx(Link, {
+				to: `/${currentLocale}/projects`,
+				className: "\r\n            text-sm font-semibold\r\n            text-brand-blue underline\r\n          ",
+				children: t("projectDetail.backToProjects")
+			})
+		]
+	});
+	return /* @__PURE__ */ jsx("main", {
+		className: "\r\n      bg-brand-off-white\r\n      py-12 sm:py-16 lg:py-20\r\n    ",
+		children: /* @__PURE__ */ jsxs("div", {
+			className: "mx-auto max-w-7xl px-6 sm:px-8",
+			children: [
+				/* @__PURE__ */ jsxs(Link, {
+					to: `/${currentLocale}/projects`,
+					className: "\r\n            inline-flex items-center gap-2\r\n            text-sm font-semibold\r\n            text-brand-blue\r\n            transition-colors\r\n            hover:text-brand-copper\r\n          ",
+					children: [/* @__PURE__ */ jsx(DirectionArrow, {
+						size: 17,
+						"aria-hidden": "true"
+					}), /* @__PURE__ */ jsx("span", { children: t("projectDetail.backToProjects") })]
+				}),
+				/* @__PURE__ */ jsx("div", {
+					className: "\r\n          mt-7\r\n          rounded-lg\r\n          border border-brand-copper/30\r\n          bg-brand-copper/10\r\n          px-5 py-4\r\n        ",
+					children: /* @__PURE__ */ jsx("p", {
+						className: "\r\n            text-sm leading-7\r\n            font-medium\r\n            text-brand-navy\r\n          ",
+						children: t("projectDetail.conceptNotice")
+					})
+				}),
+				/* @__PURE__ */ jsxs("section", {
+					className: "\r\n          mt-10 grid grid-cols-1\r\n          items-center gap-10\r\n          lg:grid-cols-2 lg:gap-16\r\n        ",
+					children: [/* @__PURE__ */ jsxs("div", { children: [
+						/* @__PURE__ */ jsx("p", {
+							className: "\r\n              text-xs font-semibold\r\n              tracking-widest\r\n              text-brand-copper\r\n              sm:text-sm\r\n            ",
+							children: t("projectDetail.eyebrow")
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "mt-5",
+							children: [/* @__PURE__ */ jsx("p", {
+								className: "\r\n                text-xs font-medium\r\n                text-brand-graphite\r\n              ",
+								children: t("projectDetail.industry")
+							}), /* @__PURE__ */ jsx("p", {
+								className: "\r\n                mt-2 text-sm font-semibold\r\n                text-brand-blue\r\n              ",
+								children: t(project.industryKey)
+							})]
+						}),
+						/* @__PURE__ */ jsx("h1", {
+							className: "\r\n              mt-6\r\n              text-3xl font-bold leading-[1.5]\r\n              text-brand-navy\r\n              sm:text-4xl sm:leading-[1.4]\r\n              lg:text-5xl lg:leading-[1.3]\r\n            ",
+							children: t(project.titleKey)
+						}),
+						/* @__PURE__ */ jsx("h2", {
+							className: "\r\n              mt-9 text-xl font-bold\r\n              text-brand-navy\r\n            ",
+							children: t("projectDetail.overview")
+						}),
+						/* @__PURE__ */ jsx("p", {
+							className: "\r\n              mt-4 max-w-2xl\r\n              text-base leading-8\r\n              text-brand-graphite\r\n            ",
+							children: t(project.overviewKey)
+						})
+					] }), /* @__PURE__ */ jsx("div", {
+						className: "\r\n            relative overflow-hidden\r\n            rounded-2xl\r\n            border border-brand-light-gray\r\n            bg-white\r\n            shadow-sm\r\n          ",
+						children: /* @__PURE__ */ jsx("img", {
+							src: project.coverImage,
+							alt: t(project.coverAltKey),
+							fetchPriority: "high",
+							className: "\r\n                aspect-[16/11]\r\n                w-full\r\n                object-cover\r\n              "
+						})
+					})]
+				}),
+				/* @__PURE__ */ jsx("section", {
+					className: "mt-20",
+					children: /* @__PURE__ */ jsxs("div", {
+						className: "grid grid-cols-1 gap-6 md:grid-cols-3",
+						children: [
+							/* @__PURE__ */ jsxs("article", {
+								className: "\r\n              rounded-2xl\r\n              border border-brand-light-gray\r\n              bg-white\r\n              p-6 sm:p-7\r\n            ",
+								children: [/* @__PURE__ */ jsx("h2", {
+									className: "\r\n                text-xl font-bold\r\n                text-brand-navy\r\n              ",
+									children: t("projectDetail.scope")
+								}), /* @__PURE__ */ jsx("p", {
+									className: "\r\n                mt-5 text-sm leading-8\r\n                text-brand-graphite\r\n              ",
+									children: t(project.scopeKey)
+								})]
+							}),
+							/* @__PURE__ */ jsxs("article", {
+								className: "\r\n              rounded-2xl\r\n              border border-brand-light-gray\r\n              bg-white\r\n              p-6 sm:p-7\r\n            ",
+								children: [/* @__PURE__ */ jsx("h2", {
+									className: "\r\n                text-xl font-bold\r\n                text-brand-navy\r\n              ",
+									children: t("projectDetail.challenges")
+								}), /* @__PURE__ */ jsx("p", {
+									className: "\r\n                mt-5 text-sm leading-8\r\n                text-brand-graphite\r\n              ",
+									children: t(project.challengesKey)
+								})]
+							}),
+							/* @__PURE__ */ jsxs("article", {
+								className: "\r\n              rounded-2xl\r\n              border border-brand-light-gray\r\n              bg-white\r\n              p-6 sm:p-7\r\n            ",
+								children: [/* @__PURE__ */ jsx("h2", {
+									className: "\r\n                text-xl font-bold\r\n                text-brand-navy\r\n              ",
+									children: t("projectDetail.proposedSolution")
+								}), /* @__PURE__ */ jsx("p", {
+									className: "\r\n                mt-5 text-sm leading-8\r\n                text-brand-graphite\r\n              ",
+									children: t(project.solutionKey)
+								})]
+							})
+						]
+					})
+				}),
+				/* @__PURE__ */ jsxs("section", {
+					className: "mt-20",
+					children: [/* @__PURE__ */ jsx("h2", {
+						className: "\r\n            text-2xl font-bold\r\n            text-brand-navy\r\n          ",
+						children: t("projectDetail.equipmentInvolved")
+					}), /* @__PURE__ */ jsx("div", {
+						className: "\r\n            mt-7 flex flex-wrap\r\n            gap-3\r\n          ",
+						children: project.equipmentKeys.map((key) => /* @__PURE__ */ jsx("span", {
+							className: "\r\n                  rounded-lg\r\n                  border border-brand-light-gray\r\n                  bg-white\r\n                  px-4 py-3\r\n                  text-sm font-medium\r\n                  text-brand-graphite\r\n                ",
+							children: t(key)
+						}, key))
+					})]
+				}),
+				/* @__PURE__ */ jsxs("section", {
+					className: "mt-20",
+					children: [/* @__PURE__ */ jsx("h2", {
+						className: "\r\n            text-2xl font-bold\r\n            text-brand-navy\r\n          ",
+						children: t("projectDetail.gallery")
+					}), /* @__PURE__ */ jsx("div", {
+						className: "\r\n            mt-7 grid grid-cols-1\r\n            gap-6 sm:grid-cols-2\r\n          ",
+						children: project.gallery.map((image) => /* @__PURE__ */ jsx("div", {
+							className: "\r\n                  overflow-hidden\r\n                  rounded-2xl\r\n                  border border-brand-light-gray\r\n                  bg-white\r\n                ",
+							children: /* @__PURE__ */ jsx("img", {
+								src: image.src,
+								alt: t(image.altKey),
+								loading: "lazy",
+								decoding: "async",
+								className: "\r\n                    aspect-[16/10]\r\n                    w-full\r\n                    object-cover\r\n                    transition-transform\r\n                    duration-500\r\n                    hover:scale-105\r\n                    motion-reduce:transition-none\r\n                  "
+							})
+						}, image.src))
+					})]
+				}),
+				/* @__PURE__ */ jsxs("section", {
+					className: "\r\n          mt-20\r\n          border-t border-brand-light-gray\r\n          pt-10\r\n        ",
+					children: [/* @__PURE__ */ jsx("h2", {
+						className: "\r\n            text-2xl font-bold\r\n            text-brand-navy\r\n          ",
+						children: t("projectDetail.relatedServices")
+					}), /* @__PURE__ */ jsx("div", {
+						className: "\r\n            mt-6 flex flex-wrap gap-3\r\n          ",
+						children: project.relatedServiceKeys.map((key) => /* @__PURE__ */ jsxs(Link, {
+							to: `/${currentLocale}/services`,
+							className: "\r\n                  inline-flex items-center gap-2\r\n                  rounded-lg\r\n                  border border-brand-light-gray\r\n                  bg-white\r\n                  px-4 py-3\r\n                  text-sm font-medium\r\n                  text-brand-blue\r\n                  transition-colors\r\n                  hover:border-brand-copper\r\n                  hover:text-brand-copper\r\n                ",
+							children: [/* @__PURE__ */ jsx("span", { children: t(key) }), /* @__PURE__ */ jsx(DirectionArrow, {
+								size: 15,
+								"aria-hidden": "true"
+							})]
+						}, key))
+					})]
+				})
+			]
 		})
 	});
 });
@@ -1570,13 +2139,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-CPbETzmT.js",
+			"module": "/assets/root-DX2YPm7i.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
-			"css": ["/assets/root-BV4QGX7B.css"],
+			"css": ["/assets/root-BPEqcTGd.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -1643,14 +2212,17 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-Cu3ri-hF.js",
+			"module": "/assets/home-BCY6Lq3p.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
-				"/assets/featured-products-CqKRvUs-.js",
+				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/createLucideIcon-B2-RatoQ.js",
 				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/i18nInstance-xwDAy2u7.js"
+				"/assets/FeaturedProjects-D1IIrroM.js",
+				"/assets/featured-products-HQC3LufO.js",
+				"/assets/i18nInstance-xwDAy2u7.js",
+				"/assets/featured-projects-XuLFkZEA.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -1683,6 +2255,65 @@ var server_manifest_default = {
 			"clientMiddlewareModule": void 0,
 			"hydrateFallbackModule": void 0
 		},
+		"pages/projects": {
+			"id": "pages/projects",
+			"parentId": "routes/locale-layout",
+			"path": "projects",
+			"index": void 0,
+			"caseSensitive": void 0,
+			"hasAction": false,
+			"hasLoader": false,
+			"hasClientAction": false,
+			"hasClientLoader": false,
+			"hasClientMiddleware": false,
+			"hasDefaultExport": true,
+			"hasErrorBoundary": false,
+			"module": "/assets/projects-hHy0-c5w.js",
+			"imports": [
+				"/assets/jsx-runtime-Bh5mhta-.js",
+				"/assets/FeaturedProjects-D1IIrroM.js",
+				"/assets/lib-H5P4QrQc.js",
+				"/assets/arrow-right-CjYOrw19.js",
+				"/assets/createLucideIcon-B2-RatoQ.js",
+				"/assets/useTranslation-CPZWpSOI.js",
+				"/assets/featured-projects-XuLFkZEA.js",
+				"/assets/i18nInstance-xwDAy2u7.js"
+			],
+			"css": [],
+			"clientActionModule": void 0,
+			"clientLoaderModule": void 0,
+			"clientMiddlewareModule": void 0,
+			"hydrateFallbackModule": void 0
+		},
+		"pages/project-detail": {
+			"id": "pages/project-detail",
+			"parentId": "routes/locale-layout",
+			"path": "projects/:slug",
+			"index": void 0,
+			"caseSensitive": void 0,
+			"hasAction": false,
+			"hasLoader": false,
+			"hasClientAction": false,
+			"hasClientLoader": false,
+			"hasClientMiddleware": false,
+			"hasDefaultExport": true,
+			"hasErrorBoundary": false,
+			"module": "/assets/project-detail-Q5Ivq0_M.js",
+			"imports": [
+				"/assets/jsx-runtime-Bh5mhta-.js",
+				"/assets/lib-H5P4QrQc.js",
+				"/assets/arrow-right-CjYOrw19.js",
+				"/assets/useTranslation-CPZWpSOI.js",
+				"/assets/featured-projects-XuLFkZEA.js",
+				"/assets/createLucideIcon-B2-RatoQ.js",
+				"/assets/i18nInstance-xwDAy2u7.js"
+			],
+			"css": [],
+			"clientActionModule": void 0,
+			"clientLoaderModule": void 0,
+			"clientMiddlewareModule": void 0,
+			"hydrateFallbackModule": void 0
+		},
 		"pages/product-detail": {
 			"id": "pages/product-detail",
 			"parentId": "routes/locale-layout",
@@ -1696,12 +2327,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/product-detail-7I6PLX1s.js",
+			"module": "/assets/product-detail-K_f-YCQe.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
-				"/assets/featured-products-CqKRvUs-.js",
+				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/useTranslation-CPZWpSOI.js",
+				"/assets/featured-products-HQC3LufO.js",
 				"/assets/createLucideIcon-B2-RatoQ.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
@@ -1759,8 +2391,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-7c3dd368.js",
-	"version": "7c3dd368",
+	"url": "/assets/manifest-e8f8fe65.js",
+	"version": "e8f8fe65",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build
@@ -1796,7 +2428,15 @@ var prerender = [
 	"/en/products/pressure-transmitter",
 	"/en/products/electromagnetic-flow-meter",
 	"/en/products/industrial-electric-motor",
-	"/en/products/industrial-temperature-sensor"
+	"/en/products/industrial-temperature-sensor",
+	"/fa/projects",
+	"/en/projects",
+	"/fa/projects/industrial-water-system",
+	"/fa/projects/flow-control-equipment-supply",
+	"/fa/projects/industrial-instrumentation-package",
+	"/en/projects/industrial-water-system",
+	"/en/projects/flow-control-equipment-supply",
+	"/en/projects/industrial-instrumentation-package"
 ];
 var routeDiscovery = { "mode": "initial" };
 var publicPath = "/";
@@ -1841,6 +2481,22 @@ var routes = {
 		index: void 0,
 		caseSensitive: void 0,
 		module: about_exports
+	},
+	"pages/projects": {
+		id: "pages/projects",
+		parentId: "routes/locale-layout",
+		path: "projects",
+		index: void 0,
+		caseSensitive: void 0,
+		module: projects_exports
+	},
+	"pages/project-detail": {
+		id: "pages/project-detail",
+		parentId: "routes/locale-layout",
+		path: "projects/:slug",
+		index: void 0,
+		caseSensitive: void 0,
+		module: project_detail_exports
 	},
 	"pages/product-detail": {
 		id: "pages/product-detail",

@@ -18,6 +18,7 @@ export default {
     "/fa/products",
     "/en/products",
 
+    // Product Details
     "/fa/products/industrial-centrifugal-pump",
     "/fa/products/industrial-gate-valve",
     "/fa/products/pressure-transmitter",
@@ -31,5 +32,19 @@ export default {
     "/en/products/electromagnetic-flow-meter",
     "/en/products/industrial-electric-motor",
     "/en/products/industrial-temperature-sensor",
+
+    // Projects
+    "/fa/projects",
+    "/en/projects",
+
+    // Project Details - Persian
+    "/fa/projects/industrial-water-system",
+    "/fa/projects/flow-control-equipment-supply",
+    "/fa/projects/industrial-instrumentation-package",
+
+    // Project Details - English
+    "/en/projects/industrial-water-system",
+    "/en/projects/flow-control-equipment-supply",
+    "/en/projects/industrial-instrumentation-package",
   ],
 } satisfies Config;

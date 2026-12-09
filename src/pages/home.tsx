@@ -3,6 +3,7 @@ import CompanyIntroduction from "../components/home/CompanyIntroduction";
 import CoreServices from "../components/home/CoreServices";
 import IndustriesWeServe from "../components/home/IndustriesWeServe";
 import FeaturedProducts from "../components/home/FeaturedProducts";
+import FeaturedProjects from "../components/home/FeaturedProjects";
 
 export default function HomePage() {
   return (
@@ -16,6 +17,8 @@ export default function HomePage() {
       <IndustriesWeServe />
 
       <FeaturedProducts />
+
+      <FeaturedProjects />
     </main>
   );
 }

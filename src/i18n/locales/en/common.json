@@ -125,6 +125,88 @@
     "notFound": "The requested product could not be found."
   }
 },
+"featuredProjects": {
+  "eyebrow": "FEATURED PROJECTS",
+  "title": "Industrial Engineering Case Studies",
+  "description": "Illustrative studies demonstrating engineering approaches, equipment selection, and procurement solutions for industrial requirements.",
+  "caseStudyLabel": "Concept Case Study",
+  "exploreCaseStudy": "Explore Case Study",
+  "viewAll": "View All Projects",
+  "items": {
+    "waterPumping": {
+      "title": "Industrial Water Pumping System",
+      "cardDescription": "A conceptual study of equipment selection and supply for an industrial water pumping system.",
+      "overview": "This conceptual scenario explores an equipment supply package for an industrial water pumping system. The main focus is on mechanical equipment selection, component coordination, and matching the proposed package to operational requirements.",
+      "scope": "Reviewing system requirements, selecting suitable pumps, identifying drive equipment, specifying required valves, and coordinating related instrumentation.",
+      "challenges": "Coordinating pump performance with operating conditions, selecting compatible equipment, and providing suitable flow monitoring and control within the system.",
+      "solution": "Proposing an integrated package consisting of pumps, electric motors, valves, and measurement instruments. Equipment selection is based on defined operational requirements and technical compatibility reviews.",
+      "coverAlt": "Industrial water pumping facility and fluid transfer equipment",
+      "gallery": {
+        "main": "Industrial centrifugal pump assembly",
+        "detail": "Water transfer and flow control equipment details"
+      },
+      "equipment": {
+        "centrifugalPumps": "Industrial centrifugal pumps",
+        "electricMotors": "Industrial electric motors",
+        "isolationValves": "Isolation valves",
+        "flowMeters": "Industrial flow meters",
+        "pressureTransmitters": "Pressure transmitters"
+      }
+    },
+    "flowControl": {
+      "title": "Flow Control Equipment Supply",
+      "cardDescription": "An illustrative scenario for selecting and supplying valves and flow control equipment for process pipelines.",
+      "overview": "This case study presents a hypothetical equipment supply scenario for flow control across industrial pipelines. Its purpose is to demonstrate requirement review, equipment selection, and technical coordination within a supply package.",
+      "scope": "Reviewing process line specifications, identifying valve types, selecting control equipment, and preparing technical information required for procurement.",
+      "challenges": "Matching valve types to process conditions, reviewing control equipment compatibility, and ensuring technical consistency across the proposed equipment package.",
+      "solution": "Developing a proposed package of industrial valves, actuators, and pressure monitoring instruments, supported by technical specification and procurement documentation reviews.",
+      "coverAlt": "Industrial valves and process pipeline equipment",
+      "gallery": {
+        "main": "Flow control valves installed in industrial pipelines",
+        "detail": "Industrial valve and process piping details"
+      },
+      "equipment": {
+        "controlValves": "Industrial control valves",
+        "gateValves": "Gate valves",
+        "actuators": "Industrial actuators",
+        "pressureInstruments": "Pressure measurement instruments"
+      }
+    },
+    "instrumentation": {
+      "title": "Industrial Instrumentation Package",
+      "cardDescription": "A conceptual study of measurement equipment selection and coordination for a process system.",
+      "overview": "This illustrative scenario focuses on a conceptual instrumentation package for monitoring operating conditions in a process facility. Selecting suitable measurement instruments and coordinating their technical information are the main themes of this study.",
+      "scope": "Identifying measurement points, selecting pressure and temperature instruments, reviewing flow measurement options, and preparing technical documentation.",
+      "challenges": "Selecting instruments appropriate for each measurement parameter, reviewing compatibility with process conditions, and coordinating the information required for installation and operation.",
+      "solution": "Proposing a coordinated package of pressure transmitters, temperature sensors, and flow measurement instruments, supported by an equipment schedule and relevant technical documentation.",
+      "coverAlt": "Industrial instrumentation equipment and process transmitters",
+      "gallery": {
+        "main": "Pressure measurement instruments in a process facility",
+        "detail": "Industrial temperature and flow measurement equipment"
+      },
+      "equipment": {
+        "pressureTransmitters": "Pressure transmitters",
+        "temperatureSensors": "Industrial temperature sensors",
+        "flowMeters": "Industrial flow meters",
+        "signalAccessories": "Instrumentation accessories and connections"
+      }
+    }
+  }
+},
+"projectDetail": {
+  "eyebrow": "CONCEPT CASE STUDY",
+  "conceptNotice": "This is an illustrative concept prepared for portfolio demonstration. It does not represent an executed project or an actual company's project history.",
+  "industry": "Related Industry",
+  "overview": "Project Overview",
+  "scope": "Project Scope",
+  "challenges": "Challenges",
+  "proposedSolution": "Proposed Solution",
+  "equipmentInvolved": "Equipment Involved",
+  "gallery": "Project Gallery",
+  "relatedServices": "Related Services",
+  "backToProjects": "Back to Projects",
+  "notFound": "The requested case study could not be found."
+},
   "about": {
     "title": "About Us"
   },

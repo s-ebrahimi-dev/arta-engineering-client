@@ -1,4 +1,4 @@
-import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from"./lib-H5P4QrQc.js";import{n as i,r as a,t as o}from"./featured-products-CqKRvUs-.js";import{t as s}from"./useTranslation-CPZWpSOI.js";var c=n(),l=t(function(){let{locale:t,slug:n}=e(),l=t===`en`?`en`:`fa`,{t:u}=s(`common`,{lng:l}),d=o.find(e=>e.slug===n),f=l===`fa`?a:i;if(!d)return(0,c.jsxs)(`main`,{className:`\r
+import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from"./lib-H5P4QrQc.js";import{n as i,t as a}from"./arrow-right-CjYOrw19.js";import{t as o}from"./useTranslation-CPZWpSOI.js";import{t as s}from"./featured-products-HQC3LufO.js";var c=n(),l=t(function(){let{locale:t,slug:n}=e(),l=t===`en`?`en`:`fa`,{t:u}=o(`common`,{lng:l}),d=s.find(e=>e.slug===n),f=l===`fa`?i:a;if(!d)return(0,c.jsxs)(`main`,{className:`\r
         flex min-h-[60vh]\r
         flex-col items-center\r
         justify-center gap-5\r
