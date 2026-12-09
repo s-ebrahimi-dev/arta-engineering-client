@@ -1,14 +1,16 @@
-import type { Config } from '@react-router/dev/config'
+import type { Config } from "@react-router/dev/config";
 
 export default {
-  appDirectory: 'src',
+  appDirectory: "src",
   ssr: false,
 
   prerender: [
-    '/',
-    '/fa',
-    '/en',
-    '/fa/about',
-    '/en/about',
+    "/",
+    "/fa",
+    "/en",
+    "/fa/about",
+    "/en/about",
+    "/fa/industries",
+    "/en/industries",
   ],
-} satisfies Config
+} satisfies Config;

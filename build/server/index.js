@@ -5,7 +5,7 @@ import { jsx, jsxs } from "react/jsx-runtime";
 import i18n from "i18next";
 import { initReactI18next, useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, ClipboardCheck, Menu, PackageSearch, Settings2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ClipboardCheck, DraftingCompass, Droplets, Factory, Flame, FlaskConical, Gauge, Menu, PackageSearch, Settings2, X, Zap } from "lucide-react";
 // \0rolldown/runtime.js
 var __defProp = Object.defineProperty;
 var __exportAll = (all, flags) => {
@@ -76,6 +76,52 @@ i18n.use(initReactI18next).init({
 				"cta": "Learn More About Us",
 				"imageAlt": "Industrial engineer reviewing mechanical equipment at an industrial facility"
 			},
+			coreServices: {
+				"eyebrow": "OUR CORE SERVICES",
+				"title": "Engineering Capabilities for Industrial Operations",
+				"description": "From specialized equipment supply to engineering support, we provide solutions tailored to the needs of industrial operations and infrastructure projects.",
+				"learnMore": "Explore Service",
+				"items": {
+					"equipmentSupply": { "description": "Supply of industrial pumps, valves, flow control, mechanical, and electrical equipment tailored to operational requirements." },
+					"instrumentation": { "description": "Pressure, temperature, flow, and level measurement instruments, along with industrial sensors and control solutions." },
+					"engineering": { "description": "Technical consultation, equipment selection, engineering support, and technical documentation for project requirements." },
+					"procurement": { "description": "Equipment sourcing, technical evaluation, supplier coordination, and procurement support." },
+					"projectSupport": { "description": "Technical coordination, equipment documentation, project supply support, and after-sales assistance." }
+				}
+			},
+			industries: {
+				"eyebrow": "INDUSTRIES WE SERVE",
+				"title": "Engineering Solutions Across Critical Industries",
+				"description": "From oil and gas to power generation and manufacturing, we provide solutions tailored to industrial and infrastructure requirements.",
+				"explore": "Explore Industry",
+				"items": {
+					"oilGas": {
+						"title": "Oil & Gas",
+						"description": "Supporting upstream, midstream, and downstream operations through equipment supply and engineering solutions.",
+						"imageAlt": "Oil and gas industrial facility with processing equipment"
+					},
+					"petrochemical": {
+						"title": "Petrochemical",
+						"description": "Process equipment supply, instrumentation, and engineering support for petrochemical facilities.",
+						"imageAlt": "Process towers and equipment at a petrochemical facility"
+					},
+					"powerGeneration": {
+						"title": "Power Generation",
+						"description": "Mechanical, electrical, and instrumentation equipment for power plants and energy generation facilities.",
+						"imageAlt": "Industrial turbine and power generation equipment"
+					},
+					"waterWastewater": {
+						"title": "Water & Wastewater",
+						"description": "Flow control, pumping, and instrumentation equipment for water treatment and wastewater facilities.",
+						"imageAlt": "Industrial water and wastewater treatment facility"
+					},
+					"manufacturing": {
+						"title": "Industrial Manufacturing",
+						"description": "Equipment supply and technical support for manufacturing lines and industrial production facilities.",
+						"imageAlt": "Industrial manufacturing factory and production machinery"
+					}
+				}
+			},
 			about: { "title": "About Us" },
 			language: {
 				"label": "Change language",
@@ -145,6 +191,52 @@ i18n.use(initReactI18next).init({
 				"supportingText": "آرتا انجینیرینگ با پیوند دادن تأمین تجهیزات و پشتیبانی مهندسی، به سازمان‌ها کمک می‌کند راهکارهایی متناسب با نیازهای عملیاتی خود انتخاب کنند.",
 				"cta": "آشنایی بیشتر با ما",
 				"imageAlt": "مهندس صنعتی در حال بررسی تجهیزات مکانیکی در یک محیط صنعتی"
+			},
+			coreServices: {
+				"eyebrow": "خدمات اصلی ما",
+				"title": "توانمندی‌های مهندسی برای عملیات صنعتی",
+				"description": "از تأمین تجهیزات تخصصی تا ارائه پشتیبانی مهندسی، راهکارهایی متناسب با نیازهای صنایع و پروژه‌های زیرساختی ارائه می‌کنیم.",
+				"learnMore": "مشاهده خدمات",
+				"items": {
+					"equipmentSupply": { "description": "تأمین پمپ‌ها، شیرآلات، تجهیزات کنترل جریان و تجهیزات مکانیکی و الکتریکی متناسب با نیازهای صنعتی." },
+					"instrumentation": { "description": "تجهیزات اندازه‌گیری فشار، دما، جریان و سطح، همراه با حسگرها و راهکارهای کنترل صنعتی." },
+					"engineering": { "description": "مشاوره فنی، انتخاب تجهیزات، پشتیبانی مهندسی و آماده‌سازی مستندات فنی برای نیازهای پروژه." },
+					"procurement": { "description": "شناسایی منابع تأمین، ارزیابی فنی، هماهنگی با تأمین‌کنندگان و پشتیبانی فرآیند تدارکات." },
+					"projectSupport": { "description": "هماهنگی فنی، مستندسازی تجهیزات، پشتیبانی تأمین پروژه و کمک به خدمات پس از فروش." }
+				}
+			},
+			industries: {
+				"eyebrow": "صنایع تحت پوشش",
+				"title": "راهکارهای مهندسی برای صنایع مختلف",
+				"description": "از صنایع نفت و گاز تا تولید انرژی و صنایع تولیدی، راهکارهایی متناسب با نیازهای عملیاتی و زیرساختی ارائه می‌کنیم.",
+				"explore": "مشاهده حوزه فعالیت",
+				"items": {
+					"oilGas": {
+						"title": "نفت و گاز",
+						"description": "پشتیبانی از نیازهای عملیاتی بالادستی، میان‌دستی و پایین‌دستی با تأمین تجهیزات و راهکارهای مهندسی.",
+						"imageAlt": "تأسیسات صنعتی نفت و گاز و تجهیزات فرایندی"
+					},
+					"petrochemical": {
+						"title": "پتروشیمی",
+						"description": "تأمین تجهیزات فرایندی، ابزار دقیق و پشتیبانی مهندسی برای واحدهای پتروشیمی.",
+						"imageAlt": "برج‌ها و تجهیزات فرایندی یک مجتمع پتروشیمی"
+					},
+					"powerGeneration": {
+						"title": "تولید انرژی",
+						"description": "تجهیزات مکانیکی، الکتریکی و ابزار دقیق برای نیروگاه‌ها و تأسیسات تولید انرژی.",
+						"imageAlt": "توربین و تجهیزات یک نیروگاه صنعتی"
+					},
+					"waterWastewater": {
+						"title": "آب و فاضلاب",
+						"description": "تجهیزات کنترل جریان، پمپاژ و ابزار دقیق برای تأسیسات آب، تصفیه و فاضلاب.",
+						"imageAlt": "تأسیسات صنعتی تصفیه آب و فاضلاب"
+					},
+					"manufacturing": {
+						"title": "صنایع تولیدی",
+						"description": "تأمین تجهیزات و پشتیبانی فنی برای خطوط تولید و واحدهای صنعتی.",
+						"imageAlt": "خط تولید و ماشین‌آلات یک کارخانه صنعتی"
+					}
+				}
 			},
 			about: { "title": "درباره ما" },
 			language: {
@@ -702,10 +794,361 @@ function CompanyIntroduction() {
 		})
 	});
 }
+// src/components/home/CoreServices.tsx
+var serviceItems = [
+	{
+		number: "01",
+		titleKey: "servicesList.equipmentSupply",
+		descriptionKey: "coreServices.items.equipmentSupply.description",
+		image: "/images/services/industrial-equipment-supply.jpeg",
+		Icon: Settings2,
+		gridClass: "lg:col-span-2"
+	},
+	{
+		number: "02",
+		titleKey: "servicesList.instrumentation",
+		descriptionKey: "coreServices.items.instrumentation.description",
+		image: "/images/services/instrumentation-control.jpg",
+		Icon: Gauge,
+		gridClass: "lg:col-span-2"
+	},
+	{
+		number: "03",
+		titleKey: "servicesList.engineering",
+		descriptionKey: "coreServices.items.engineering.description",
+		image: "/images/services/engineering-solutions.jpg",
+		Icon: DraftingCompass,
+		gridClass: "lg:col-span-2"
+	},
+	{
+		number: "04",
+		titleKey: "servicesList.procurement",
+		descriptionKey: "coreServices.items.procurement.description",
+		image: "/images/services/procurement-services.jpg",
+		Icon: PackageSearch,
+		gridClass: "lg:col-span-3"
+	},
+	{
+		number: "05",
+		titleKey: "servicesList.projectSupport",
+		descriptionKey: "coreServices.items.projectSupport.description",
+		image: "/images/services/industrial-project-support.jpg",
+		Icon: Factory,
+		gridClass: "lg:col-span-3"
+	}
+];
+function CoreServices() {
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	const DirectionArrow = currentLocale === "fa" ? ArrowLeft : ArrowRight;
+	return /* @__PURE__ */ jsx("section", {
+		"aria-labelledby": "core-services-title",
+		className: "\r\n        bg-white\r\n        py-20\r\n        sm:py-24\r\n        lg:py-28\r\n      ",
+		children: /* @__PURE__ */ jsxs("div", {
+			className: "mx-auto max-w-7xl px-6 sm:px-8",
+			children: [/* @__PURE__ */ jsxs("div", {
+				className: "mb-12 max-w-3xl sm:mb-14",
+				children: [
+					/* @__PURE__ */ jsxs("div", {
+						className: "flex items-center gap-3",
+						children: [/* @__PURE__ */ jsx("span", {
+							"aria-hidden": "true",
+							className: "h-px w-10 shrink-0 bg-brand-copper"
+						}), /* @__PURE__ */ jsx("p", {
+							className: "\r\n              text-xs font-semibold\r\n              tracking-widest\r\n              text-brand-copper\r\n              sm:text-sm\r\n            ",
+							children: t("coreServices.eyebrow")
+						})]
+					}),
+					/* @__PURE__ */ jsx("h2", {
+						id: "core-services-title",
+						className: "\r\n              mt-6\r\n              text-3xl font-bold leading-[1.5]\r\n              text-brand-navy\r\n              sm:text-4xl sm:leading-[1.4]\r\n              lg:text-5xl lg:leading-[1.3]\r\n            ",
+						children: t("coreServices.title")
+					}),
+					/* @__PURE__ */ jsx("p", {
+						className: "\r\n            mt-5 max-w-2xl\r\n            text-base leading-8\r\n            text-brand-graphite\r\n            sm:text-lg sm:leading-9\r\n          ",
+						children: t("coreServices.description")
+					})
+				]
+			}), /* @__PURE__ */ jsx("div", {
+				className: "\r\n          grid grid-cols-1 gap-6\r\n          sm:grid-cols-2\r\n          lg:grid-cols-6\r\n        ",
+				children: serviceItems.map((item) => {
+					const Icon = item.Icon;
+					const imagePath = item.image;
+					return /* @__PURE__ */ jsxs("article", {
+						className: `
+                  group flex h-full flex-col
+                  overflow-hidden
+                  rounded-2xl
+                  border border-brand-light-gray
+                  bg-brand-off-white
+                  shadow-sm
+                  transition-all duration-300
+                  hover:-translate-y-1
+                  hover:shadow-xl
+                  motion-reduce:transform-none
+                  ${item.gridClass}
+                `,
+						children: [/* @__PURE__ */ jsxs("div", {
+							className: "\r\n                  relative aspect-[16/10]\r\n                  overflow-hidden\r\n                  bg-brand-light-gray\r\n                ",
+							children: [
+								/* @__PURE__ */ jsx("div", {
+									className: "\r\n                    absolute inset-0\r\n                    grid place-items-center\r\n                    text-brand-navy/20\r\n                  ",
+									children: /* @__PURE__ */ jsx(Icon, {
+										size: 56,
+										strokeWidth: 1.2
+									})
+								}),
+								/* @__PURE__ */ jsx("img", {
+									src: imagePath,
+									alt: "",
+									"aria-hidden": "true",
+									loading: "lazy",
+									decoding: "async",
+									onError: (event) => {
+										event.currentTarget.style.display = "none";
+									},
+									className: "\r\n                      absolute inset-0\r\n                      h-full w-full\r\n                      object-cover\r\n                      transition-transform duration-700\r\n                      group-hover:scale-105\r\n                      motion-reduce:transition-none\r\n                    "
+								}),
+								/* @__PURE__ */ jsx("div", {
+									"aria-hidden": "true",
+									className: "\r\n                      pointer-events-none\r\n                      absolute inset-0\r\n                      bg-gradient-to-t\r\n                      from-brand-navy/40\r\n                      via-transparent\r\n                      to-transparent\r\n                    "
+								}),
+								/* @__PURE__ */ jsx("div", {
+									className: "\r\n                    absolute top-4 start-4\r\n                    grid size-11 place-items-center\r\n                    rounded-lg\r\n                    bg-brand-navy/90\r\n                    text-brand-copper\r\n                    backdrop-blur-sm\r\n                  ",
+									children: /* @__PURE__ */ jsx(Icon, {
+										size: 21,
+										strokeWidth: 1.7
+									})
+								}),
+								/* @__PURE__ */ jsx("span", {
+									dir: "ltr",
+									className: "\r\n                      absolute top-5 end-5\r\n                      text-sm font-semibold\r\n                      tracking-widest\r\n                      text-white\r\n                    ",
+									children: item.number
+								})
+							]
+						}), /* @__PURE__ */ jsxs("div", {
+							className: "\r\n                  flex flex-1 flex-col\r\n                  p-5 sm:p-6\r\n                ",
+							children: [
+								/* @__PURE__ */ jsx("h3", {
+									className: "\r\n                    text-xl font-bold\r\n                    leading-8\r\n                    text-brand-navy\r\n                  ",
+									children: t(item.titleKey)
+								}),
+								/* @__PURE__ */ jsx("p", {
+									className: "\r\n                    mt-4\r\n                    text-sm leading-7\r\n                    text-brand-graphite\r\n                  ",
+									children: t(item.descriptionKey)
+								}),
+								/* @__PURE__ */ jsx("div", {
+									className: "mt-auto pt-7",
+									children: /* @__PURE__ */ jsxs(Link, {
+										to: `/${currentLocale}/services`,
+										"aria-label": `${t("coreServices.learnMore")}: ${t(item.titleKey)}`,
+										className: `
+                        group/link
+                        inline-flex items-center gap-2
+                        text-sm font-semibold
+                        text-brand-blue
+                        transition-colors
+                        hover:text-brand-copper
+                        focus-visible:outline-2
+                        focus-visible:outline-offset-4
+                        focus-visible:outline-brand-copper
+                      `,
+										children: [/* @__PURE__ */ jsx("span", { children: t("coreServices.learnMore") }), /* @__PURE__ */ jsx(DirectionArrow, {
+											size: 17,
+											"aria-hidden": "true",
+											className: `
+                          transition-transform duration-300
+                          ${currentLocale === "fa" ? "group-hover/link:-translate-x-1" : "group-hover/link:translate-x-1"}
+                        `
+										})]
+									})
+								})
+							]
+						})]
+					}, item.number);
+				})
+			})]
+		})
+	});
+}
+// src/components/home/IndustriesWeServe.tsx
+var industryItems = [
+	{
+		number: "01",
+		titleKey: "industries.items.oilGas.title",
+		descriptionKey: "industries.items.oilGas.description",
+		imageAltKey: "industries.items.oilGas.imageAlt",
+		image: "/images/industries/oil-gas.jpeg",
+		Icon: Flame,
+		gridClass: "lg:col-span-2"
+	},
+	{
+		number: "02",
+		titleKey: "industries.items.petrochemical.title",
+		descriptionKey: "industries.items.petrochemical.description",
+		imageAltKey: "industries.items.petrochemical.imageAlt",
+		image: "/images/industries/petrochemical.jpg",
+		Icon: FlaskConical,
+		gridClass: "lg:col-span-2"
+	},
+	{
+		number: "03",
+		titleKey: "industries.items.powerGeneration.title",
+		descriptionKey: "industries.items.powerGeneration.description",
+		imageAltKey: "industries.items.powerGeneration.imageAlt",
+		image: "/images/industries/power-generation.jpg",
+		Icon: Zap,
+		gridClass: "lg:col-span-2"
+	},
+	{
+		number: "04",
+		titleKey: "industries.items.waterWastewater.title",
+		descriptionKey: "industries.items.waterWastewater.description",
+		imageAltKey: "industries.items.waterWastewater.imageAlt",
+		image: "/images/industries/water-wastewater.jpeg",
+		Icon: Droplets,
+		gridClass: "lg:col-span-3"
+	},
+	{
+		number: "05",
+		titleKey: "industries.items.manufacturing.title",
+		descriptionKey: "industries.items.manufacturing.description",
+		imageAltKey: "industries.items.manufacturing.imageAlt",
+		image: "/images/industries/industrial-manufacturing.webp",
+		Icon: Factory,
+		gridClass: "lg:col-span-3"
+	}
+];
+function IndustriesWeServe() {
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	const DirectionArrow = currentLocale === "fa" ? ArrowLeft : ArrowRight;
+	return /* @__PURE__ */ jsx("section", {
+		"aria-labelledby": "industries-title",
+		className: "\r\n        bg-brand-off-white\r\n        py-20\r\n        sm:py-24\r\n        lg:py-28\r\n      ",
+		children: /* @__PURE__ */ jsxs("div", {
+			className: "mx-auto max-w-7xl px-6 sm:px-8",
+			children: [/* @__PURE__ */ jsxs("div", {
+				className: "mb-12 max-w-3xl sm:mb-14",
+				children: [
+					/* @__PURE__ */ jsxs("div", {
+						className: "flex items-center gap-3",
+						children: [/* @__PURE__ */ jsx("span", {
+							"aria-hidden": "true",
+							className: "h-px w-10 shrink-0 bg-brand-copper"
+						}), /* @__PURE__ */ jsx("p", {
+							className: "\r\n              text-xs font-semibold\r\n              tracking-widest\r\n              text-brand-copper\r\n              sm:text-sm\r\n            ",
+							children: t("industries.eyebrow")
+						})]
+					}),
+					/* @__PURE__ */ jsx("h2", {
+						id: "industries-title",
+						className: "\r\n              mt-6\r\n              text-3xl font-bold leading-[1.5]\r\n              text-brand-navy\r\n              sm:text-4xl sm:leading-[1.4]\r\n              lg:text-5xl lg:leading-[1.3]\r\n            ",
+						children: t("industries.title")
+					}),
+					/* @__PURE__ */ jsx("p", {
+						className: "\r\n            mt-5 max-w-2xl\r\n            text-base leading-8\r\n            text-brand-graphite\r\n            sm:text-lg sm:leading-9\r\n          ",
+						children: t("industries.description")
+					})
+				]
+			}), /* @__PURE__ */ jsx("div", {
+				className: "\r\n          grid grid-cols-1 gap-6\r\n          sm:grid-cols-2\r\n          lg:grid-cols-6\r\n        ",
+				children: industryItems.map((item) => {
+					const Icon = item.Icon;
+					return /* @__PURE__ */ jsxs("article", {
+						className: `
+                  group flex h-full flex-col
+                  overflow-hidden
+                  rounded-2xl
+                  border border-brand-light-gray
+                  bg-white
+                  shadow-sm
+                  transition-all duration-300
+                  hover:-translate-y-1
+                  hover:shadow-xl
+                  motion-reduce:transform-none
+                  ${item.gridClass}
+                `,
+						children: [/* @__PURE__ */ jsxs("div", {
+							className: "\r\n                  relative aspect-[16/10]\r\n                  overflow-hidden\r\n                  bg-brand-navy\r\n                ",
+							children: [
+								/* @__PURE__ */ jsx("div", {
+									className: "\r\n                    absolute inset-0\r\n                    grid place-items-center\r\n                    text-brand-copper/70\r\n                  ",
+									children: /* @__PURE__ */ jsx(Icon, {
+										size: 64,
+										strokeWidth: 1.2
+									})
+								}),
+								/* @__PURE__ */ jsx("img", {
+									src: item.image,
+									alt: t(item.imageAltKey),
+									loading: "lazy",
+									decoding: "async",
+									onError: (event) => {
+										event.currentTarget.style.display = "none";
+									},
+									className: "\r\n                      absolute inset-0\r\n                      h-full w-full\r\n                      object-cover\r\n                      transition-transform duration-700\r\n                      group-hover:scale-105\r\n                      motion-reduce:transition-none\r\n                    "
+								}),
+								/* @__PURE__ */ jsx("div", {
+									"aria-hidden": "true",
+									className: "\r\n                      pointer-events-none\r\n                      absolute inset-0\r\n                      bg-gradient-to-t\r\n                      from-brand-navy/90\r\n                      via-brand-navy/20\r\n                      to-transparent\r\n                    "
+								}),
+								/* @__PURE__ */ jsx("div", {
+									className: "\r\n                    absolute top-4 start-4\r\n                    grid size-11 place-items-center\r\n                    rounded-lg\r\n                    bg-brand-navy/90\r\n                    text-brand-copper\r\n                    backdrop-blur-sm\r\n                  ",
+									children: /* @__PURE__ */ jsx(Icon, {
+										size: 21,
+										strokeWidth: 1.7
+									})
+								}),
+								/* @__PURE__ */ jsx("span", {
+									dir: "ltr",
+									className: "\r\n                      absolute top-5 end-5\r\n                      text-sm font-semibold\r\n                      tracking-widest\r\n                      text-white\r\n                    ",
+									children: item.number
+								}),
+								/* @__PURE__ */ jsx("h3", {
+									className: "\r\n                    absolute bottom-5 start-5 end-5\r\n                    text-xl font-bold\r\n                    leading-8\r\n                    text-white\r\n                    sm:text-2xl\r\n                  ",
+									children: t(item.titleKey)
+								})
+							]
+						}), /* @__PURE__ */ jsxs("div", {
+							className: "\r\n                  flex flex-1 flex-col\r\n                  p-5 sm:p-6\r\n                ",
+							children: [/* @__PURE__ */ jsx("p", {
+								className: "\r\n                    text-sm leading-7\r\n                    text-brand-graphite\r\n                  ",
+								children: t(item.descriptionKey)
+							}), /* @__PURE__ */ jsx("div", {
+								className: "mt-auto pt-7",
+								children: /* @__PURE__ */ jsxs(Link, {
+									to: `/${currentLocale}/industries`,
+									"aria-label": `${t("industries.explore")}: ${t(item.titleKey)}`,
+									className: "\r\n                        group/link\r\n                        inline-flex items-center gap-2\r\n                        text-sm font-semibold\r\n                        text-brand-blue\r\n                        transition-colors\r\n                        hover:text-brand-copper\r\n                        focus-visible:outline-2\r\n                        focus-visible:outline-offset-4\r\n                        focus-visible:outline-brand-copper\r\n                      ",
+									children: [/* @__PURE__ */ jsx("span", { children: t("industries.explore") }), /* @__PURE__ */ jsx(DirectionArrow, {
+										size: 17,
+										"aria-hidden": "true",
+										className: `
+                          transition-transform duration-300
+                          ${currentLocale === "fa" ? "group-hover/link:-translate-x-1" : "group-hover/link:translate-x-1"}
+                        `
+									})]
+								})
+							})]
+						})]
+					}, item.number);
+				})
+			})]
+		})
+	});
+}
 // src/pages/home.tsx
 var home_exports = /* @__PURE__ */ __exportAll({ default: () => home_default });
 var home_default = UNSAFE_withComponentProps(function HomePage() {
-	return /* @__PURE__ */ jsxs("main", { children: [/* @__PURE__ */ jsx(HeroSection, {}), /* @__PURE__ */ jsx(CompanyIntroduction, {})] });
+	return /* @__PURE__ */ jsxs("main", { children: [
+		/* @__PURE__ */ jsx(HeroSection, {}),
+		/* @__PURE__ */ jsx(CompanyIntroduction, {}),
+		/* @__PURE__ */ jsx(CoreServices, {}),
+		/* @__PURE__ */ jsx(IndustriesWeServe, {})
+	] });
 });
 // src/pages/about.tsx
 var about_exports = /* @__PURE__ */ __exportAll({ default: () => about_default });
@@ -814,13 +1257,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-Cw2GmetA.js",
+			"module": "/assets/root-BxwuiWrT.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
-			"css": ["/assets/root-n_MLRlyj.css"],
+			"css": ["/assets/root-LOWsYjTR.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -887,7 +1330,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-DxV32Ri0.js",
+			"module": "/assets/home-Ck6TVyL_.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
@@ -974,8 +1417,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-6fcb5bb1.js",
-	"version": "6fcb5bb1",
+	"url": "/assets/manifest-b61052fa.js",
+	"version": "b61052fa",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build
@@ -995,7 +1438,9 @@ var prerender = [
 	"/fa",
 	"/en",
 	"/fa/about",
-	"/en/about"
+	"/en/about",
+	"/fa/industries",
+	"/en/industries"
 ];
 var routeDiscovery = { "mode": "initial" };
 var publicPath = "/";

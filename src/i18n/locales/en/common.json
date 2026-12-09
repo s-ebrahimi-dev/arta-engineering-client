@@ -46,6 +46,39 @@
     }
   }
 },
+"industries": {
+  "eyebrow": "INDUSTRIES WE SERVE",
+  "title": "Engineering Solutions Across Critical Industries",
+  "description": "From oil and gas to power generation and manufacturing, we provide solutions tailored to industrial and infrastructure requirements.",
+  "explore": "Explore Industry",
+  "items": {
+    "oilGas": {
+      "title": "Oil & Gas",
+      "description": "Supporting upstream, midstream, and downstream operations through equipment supply and engineering solutions.",
+      "imageAlt": "Oil and gas industrial facility with processing equipment"
+    },
+    "petrochemical": {
+      "title": "Petrochemical",
+      "description": "Process equipment supply, instrumentation, and engineering support for petrochemical facilities.",
+      "imageAlt": "Process towers and equipment at a petrochemical facility"
+    },
+    "powerGeneration": {
+      "title": "Power Generation",
+      "description": "Mechanical, electrical, and instrumentation equipment for power plants and energy generation facilities.",
+      "imageAlt": "Industrial turbine and power generation equipment"
+    },
+    "waterWastewater": {
+      "title": "Water & Wastewater",
+      "description": "Flow control, pumping, and instrumentation equipment for water treatment and wastewater facilities.",
+      "imageAlt": "Industrial water and wastewater treatment facility"
+    },
+    "manufacturing": {
+      "title": "Industrial Manufacturing",
+      "description": "Equipment supply and technical support for manufacturing lines and industrial production facilities.",
+      "imageAlt": "Industrial manufacturing factory and production machinery"
+    }
+  }
+},
   "about": {
     "title": "About Us"
   },
