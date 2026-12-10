@@ -52,3 +52,56 @@
     }
   }
 }
+/* Quote Toast Animations */
+
+@keyframes arta-toast-lifecycle {
+  0% {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.98);
+  }
+
+  5% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  90% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.99);
+  }
+}
+
+@keyframes arta-toast-progress {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.arta-quote-toast {
+  animation: arta-toast-lifecycle 5500ms ease both;
+}
+
+.arta-quote-toast-progress {
+  animation: arta-toast-progress 5500ms linear forwards;
+  transform-origin: right;
+}
+
+:dir(ltr) .arta-quote-toast-progress {
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arta-quote-toast,
+  .arta-quote-toast-progress {
+    animation: none;
+  }
+}

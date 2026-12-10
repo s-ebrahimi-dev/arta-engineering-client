@@ -468,7 +468,19 @@ i18n.use(initReactI18next).init({
 				"removeAttachment": "Remove File",
 				"attachmentSizeLimit": "Maximum file size: 10 MB. Accepted formats: PDF, DOC, DOCX, XLS, XLSX, JPG, and PNG.",
 				"invalidFileType": "This file format is not supported.",
-				"fileTooLarge": "File size must not exceed 10 MB."
+				"fileTooLarge": "File size must not exceed 10 MB.",
+				"submitButton": "Review Inquiry",
+				"validationErrorTitle": "Please correct the following issues:",
+				"validationSuccess": "Your information passed the required-field and format checks. This form is not connected to a submission service yet, so your inquiry has not been sent.",
+				"validation": {
+					"firstNameRequired": "First name is required.",
+					"lastNameRequired": "Last name is required.",
+					"emailRequired": "Email address is required.",
+					"emailInvalid": "Please enter a valid email address.",
+					"productRequired": "Please select a product.",
+					"requestTypeRequired": "Please select a request type.",
+					"quantityInvalid": "Quantity must be a positive whole number."
+				}
 			},
 			about: { "title": "About Us" },
 			language: {
@@ -932,7 +944,19 @@ i18n.use(initReactI18next).init({
 				"removeAttachment": "حذف فایل",
 				"attachmentSizeLimit": "حداکثر حجم فایل: ۱۰ مگابایت. فرمت‌های مجاز: PDF، DOC، DOCX، XLS، XLSX، JPG و PNG.",
 				"invalidFileType": "فرمت این فایل پشتیبانی نمی‌شود.",
-				"fileTooLarge": "حجم فایل نباید بیشتر از ۱۰ مگابایت باشد."
+				"fileTooLarge": "حجم فایل نباید بیشتر از ۱۰ مگابایت باشد.",
+				"submitButton": "بررسی درخواست",
+				"validationErrorTitle": "لطفاً موارد زیر را اصلاح کنید:",
+				"validationSuccess": "اطلاعات واردشده از نظر فیلدهای الزامی و قالب داده‌ها بررسی شد. این فرم هنوز به سرویس ارسال متصل نیست؛ بنابراین هیچ درخواستی ارسال نشده است.",
+				"validation": {
+					"firstNameRequired": "وارد کردن نام الزامی است.",
+					"lastNameRequired": "وارد کردن نام خانوادگی الزامی است.",
+					"emailRequired": "وارد کردن آدرس ایمیل الزامی است.",
+					"emailInvalid": "آدرس ایمیل واردشده معتبر نیست.",
+					"productRequired": "انتخاب محصول الزامی است.",
+					"requestTypeRequired": "انتخاب نوع درخواست الزامی است.",
+					"quantityInvalid": "تعداد باید یک عدد صحیح و بزرگ‌تر از صفر باشد."
+				}
 			},
 			about: { "title": "درباره ما" },
 			language: {
@@ -3898,6 +3922,21 @@ function TechnicalRequirements({ locale, values, attachment, onFieldChange, onAt
 		})
 	] });
 }
+// src/features/quote/validation.ts
+function validateQuoteForm(data) {
+	const errors = [];
+	if (!data.firstName.trim()) errors.push("firstNameRequired");
+	if (!data.lastName.trim()) errors.push("lastNameRequired");
+	if (!data.email.trim()) errors.push("emailRequired");
+	else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) errors.push("emailInvalid");
+	if (!data.productSlug) errors.push("productRequired");
+	if (!data.requestType) errors.push("requestTypeRequired");
+	if (data.quantity.trim()) {
+		const quantity = Number(data.quantity);
+		if (!Number.isSafeInteger(quantity) || quantity < 1) errors.push("quantityInvalid");
+	}
+	return errors;
+}
 // src/components/request-quote/QuoteForm.tsx
 var initialFormData = {
 	firstName: "",
@@ -3923,82 +3962,126 @@ function QuoteForm({ locale }) {
 		...initialFormData,
 		productSlug: validProductSlug
 	}));
+	const [validationErrors, setValidationErrors] = useState([]);
+	const [validationPassed, setValidationPassed] = useState(false);
 	const handleFieldChange = (field, value) => {
 		setFormData((previousData) => ({
 			...previousData,
 			[field]: value
 		}));
+		setValidationErrors([]);
+		setValidationPassed(false);
 	};
 	const handleAttachmentChange = (file) => {
 		setFormData((previousData) => ({
 			...previousData,
 			attachment: file
 		}));
+		setValidationErrors([]);
+		setValidationPassed(false);
+	};
+	const handleSubmit = (event) => {
+		event.preventDefault();
+		const errors = validateQuoteForm(formData);
+		setValidationErrors(errors);
+		setValidationPassed(errors.length === 0);
 	};
 	return /* @__PURE__ */ jsx("section", {
 		"aria-labelledby": "quote-form-title",
 		className: "\r\n        bg-brand-off-white\r\n        py-12 sm:py-16 lg:py-20\r\n      ",
 		children: /* @__PURE__ */ jsx("div", {
 			className: "mx-auto max-w-4xl px-6 sm:px-8",
-			children: /* @__PURE__ */ jsxs("div", {
-				className: "\r\n            rounded-2xl\r\n            border border-brand-light-gray\r\n            bg-white\r\n            p-6\r\n            shadow-sm\r\n            sm:p-8 lg:p-10\r\n          ",
-				children: [/* @__PURE__ */ jsxs("div", { children: [
-					/* @__PURE__ */ jsx("h2", {
-						id: "quote-form-title",
-						className: "\r\n                text-2xl font-bold\r\n                text-brand-navy\r\n                sm:text-3xl\r\n              ",
-						children: t("quotePage.formTitle")
-					}),
-					/* @__PURE__ */ jsx("p", {
-						className: "mt-3 text-sm leading-7 text-brand-graphite",
-						children: t("quotePage.formDescription")
-					}),
-					/* @__PURE__ */ jsx("p", {
-						className: "mt-3 text-xs text-brand-graphite/70",
-						children: t("quotePage.requiredNote")
-					})
-				] }), /* @__PURE__ */ jsxs("div", {
-					className: "mt-10 space-y-10",
-					children: [
-						/* @__PURE__ */ jsx(ContactInformation, {
-							locale: currentLocale,
-							values: {
-								firstName: formData.firstName,
-								lastName: formData.lastName,
-								email: formData.email,
-								phone: formData.phone
-							},
-							onFieldChange: handleFieldChange
+			children: /* @__PURE__ */ jsxs("form", {
+				noValidate: true,
+				onSubmit: handleSubmit,
+				className: "\r\n    rounded-2xl\r\n    border border-brand-light-gray\r\n    bg-white\r\n    p-6\r\n    shadow-sm\r\n    sm:p-8 lg:p-10\r\n  ",
+				children: [
+					/* @__PURE__ */ jsxs("div", { children: [
+						/* @__PURE__ */ jsx("h2", {
+							id: "quote-form-title",
+							className: "\r\n                text-2xl font-bold\r\n                text-brand-navy\r\n                sm:text-3xl\r\n              ",
+							children: t("quotePage.formTitle")
 						}),
-						/* @__PURE__ */ jsx("div", { className: "border-t border-brand-light-gray" }),
-						/* @__PURE__ */ jsx(CompanyInformation, {
-							locale: currentLocale,
-							values: {
-								companyName: formData.companyName,
-								country: formData.country,
-								jobTitle: formData.jobTitle
-							},
-							onFieldChange: handleFieldChange
+						/* @__PURE__ */ jsx("p", {
+							className: "mt-3 text-sm leading-7 text-brand-graphite",
+							children: t("quotePage.formDescription")
 						}),
-						/* @__PURE__ */ jsx("div", { className: "border-t border-brand-light-gray" }),
-						/* @__PURE__ */ jsx(ProductRequirements, {
-							locale: currentLocale,
-							values: {
-								productSlug: formData.productSlug,
-								quantity: formData.quantity,
-								requestType: formData.requestType
-							},
-							onFieldChange: handleFieldChange
-						}),
-						/* @__PURE__ */ jsx("div", { className: "border-t border-brand-light-gray" }),
-						/* @__PURE__ */ jsx(TechnicalRequirements, {
-							locale: currentLocale,
-							values: { technicalRequirements: formData.technicalRequirements },
-							attachment: formData.attachment,
-							onFieldChange: handleFieldChange,
-							onAttachmentChange: handleAttachmentChange
+						/* @__PURE__ */ jsx("p", {
+							className: "mt-3 text-xs text-brand-graphite/70",
+							children: t("quotePage.requiredNote")
 						})
-					]
-				})]
+					] }),
+					validationErrors.length > 0 && /* @__PURE__ */ jsxs("div", {
+						role: "alert",
+						className: "\r\n      mt-6 rounded-lg\r\n      border border-red-200\r\n      bg-red-50\r\n      p-4\r\n    ",
+						children: [/* @__PURE__ */ jsx("p", {
+							className: "text-sm font-semibold text-red-700",
+							children: t("quotePage.validationErrorTitle")
+						}), /* @__PURE__ */ jsx("ul", {
+							className: "\r\n        mt-3 list-inside\r\n        list-disc space-y-2\r\n        text-sm leading-6\r\n        text-red-600\r\n      ",
+							children: validationErrors.map((error) => /* @__PURE__ */ jsx("li", { children: t(`quotePage.validation.${error}`) }, error))
+						})]
+					}),
+					validationPassed && /* @__PURE__ */ jsx("div", {
+						role: "status",
+						className: "\r\n      mt-6 rounded-lg\r\n      border border-emerald-200\r\n      bg-emerald-50\r\n      p-4\r\n    ",
+						children: /* @__PURE__ */ jsx("p", {
+							className: "text-sm leading-7 text-emerald-800",
+							children: t("quotePage.validationSuccess")
+						})
+					}),
+					/* @__PURE__ */ jsxs("div", {
+						className: "mt-10 space-y-10",
+						children: [
+							/* @__PURE__ */ jsx(ContactInformation, {
+								locale: currentLocale,
+								values: {
+									firstName: formData.firstName,
+									lastName: formData.lastName,
+									email: formData.email,
+									phone: formData.phone
+								},
+								onFieldChange: handleFieldChange
+							}),
+							/* @__PURE__ */ jsx("div", { className: "border-t border-brand-light-gray" }),
+							/* @__PURE__ */ jsx(CompanyInformation, {
+								locale: currentLocale,
+								values: {
+									companyName: formData.companyName,
+									country: formData.country,
+									jobTitle: formData.jobTitle
+								},
+								onFieldChange: handleFieldChange
+							}),
+							/* @__PURE__ */ jsx("div", { className: "border-t border-brand-light-gray" }),
+							/* @__PURE__ */ jsx(ProductRequirements, {
+								locale: currentLocale,
+								values: {
+									productSlug: formData.productSlug,
+									quantity: formData.quantity,
+									requestType: formData.requestType
+								},
+								onFieldChange: handleFieldChange
+							}),
+							/* @__PURE__ */ jsx("div", { className: "border-t border-brand-light-gray" }),
+							/* @__PURE__ */ jsx(TechnicalRequirements, {
+								locale: currentLocale,
+								values: { technicalRequirements: formData.technicalRequirements },
+								attachment: formData.attachment,
+								onFieldChange: handleFieldChange,
+								onAttachmentChange: handleAttachmentChange
+							})
+						]
+					}),
+					/* @__PURE__ */ jsx("div", {
+						className: "\r\n    mt-10 flex justify-end\r\n    border-t border-brand-light-gray\r\n    pt-7\r\n  ",
+						children: /* @__PURE__ */ jsx("button", {
+							type: "submit",
+							className: "\r\n      inline-flex min-h-12\r\n      w-full sm:w-auto\r\n      items-center justify-center\r\n      rounded-lg\r\n      bg-brand-copper\r\n      px-7 py-3\r\n      text-sm font-semibold\r\n      text-white\r\n      transition-colors\r\n      hover:bg-brand-navy\r\n      focus-visible:outline-2\r\n      focus-visible:outline-offset-4\r\n      focus-visible:outline-brand-copper\r\n    ",
+							children: t("quotePage.submitButton")
+						})
+					})
+				]
 			})
 		})
 	});
@@ -4112,13 +4195,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-D2tp8C9v.js",
+			"module": "/assets/root-CZLGAXox.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-G00gnKNJ.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
-			"css": ["/assets/root-_HsQl4TW.css"],
+			"css": ["/assets/root-BJeBnI3s.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -4361,7 +4444,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/request-quote-BQWVj9dN.js",
+			"module": "/assets/request-quote-C14AgRxI.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/useTranslation-CPZWpSOI.js",
@@ -4425,8 +4508,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-c2c21184.js",
-	"version": "c2c21184",
+	"url": "/assets/manifest-23553f72.js",
+	"version": "23553f72",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build

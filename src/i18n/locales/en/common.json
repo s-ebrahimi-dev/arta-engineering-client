@@ -374,76 +374,95 @@
       }
     }
   },
-"quotePage": {
-  "eyebrow": "REQUEST A QUOTE",
-  "title": "Let's Discuss Your Industrial Requirements",
-  "description": "Share your technical and operational requirements with us. Our team will review your inquiry and get in touch to discuss a suitable solution.",
+  "quotePage": {
+    "eyebrow": "REQUEST A QUOTE",
+    "title": "Let's Discuss Your Industrial Requirements",
+    "description": "Share your technical and operational requirements with us. Our team will review your inquiry and get in touch to discuss a suitable solution.",
 
-  "formTitle": "Inquiry Information",
-  "formDescription": "Please complete the following information so we can better understand your requirements.",
-  "requiredNote": "Fields marked with an asterisk are required.",
+    "formTitle": "Inquiry Information",
+    "formDescription": "Please complete the following information so we can better understand your requirements.",
+    "requiredNote": "Fields marked with an asterisk are required.",
 
-  "contactTitle": "Let's Stay in Touch",
-  "contactDescription": "Contact us to learn more about our products and engineering solutions.",
+    "contactTitle": "Let's Stay in Touch",
+    "contactDescription": "Contact us to learn more about our products and engineering solutions.",
 
-  "contactSection": "Contact Information",
-  "contactSectionDescription": "Provide your personal information so we can follow up on your inquiry.",
+    "contactSection": "Contact Information",
+    "contactSectionDescription": "Provide your personal information so we can follow up on your inquiry.",
 
-  "companySection": "Company Information",
-  "companySectionDescription": "Your organization details help us better understand and evaluate your inquiry.",
+    "companySection": "Company Information",
+    "companySectionDescription": "Your organization details help us better understand and evaluate your inquiry.",
 
-  "optional": "Optional",
+    "optional": "Optional",
 
-  "fields": {
-    "firstName": "First Name",
-    "lastName": "Last Name",
-    "email": "Email Address",
-    "phone": "Phone Number",
-    "companyName": "Company Name",
-    "country": "Country",
-    "jobTitle": "Job Title",
+    "fields": {
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email Address",
+      "phone": "Phone Number",
+      "companyName": "Company Name",
+      "country": "Country",
+      "jobTitle": "Job Title",
 
-    "firstNamePlaceholder": "Enter your first name",
-    "lastNamePlaceholder": "Enter your last name",
-    "emailPlaceholder": "example@company.com",
-    "phonePlaceholder": "Phone number with country code",
-    "companyNamePlaceholder": "Your company or organization",
-    "countryPlaceholder": "Country of operation",
-    "jobTitlePlaceholder": "e.g. Procurement Manager",
+      "firstNamePlaceholder": "Enter your first name",
+      "lastNamePlaceholder": "Enter your last name",
+      "emailPlaceholder": "example@company.com",
+      "phonePlaceholder": "Phone number with country code",
+      "companyNamePlaceholder": "Your company or organization",
+      "countryPlaceholder": "Country of operation",
+      "jobTitlePlaceholder": "e.g. Procurement Manager",
 
-    "product": "Product of Interest",
-    "productPlaceholder": "Select a product",
-    "quantity": "Required Quantity",
-    "quantityPlaceholder": "Enter estimated quantity",
-    "requestType": "Request Type",
-    "requestTypePlaceholder": "Select request type"
+      "product": "Product of Interest",
+      "productPlaceholder": "Select a product",
+      "quantity": "Required Quantity",
+      "quantityPlaceholder": "Enter estimated quantity",
+      "requestType": "Request Type",
+      "requestTypePlaceholder": "Select request type"
+    },
+
+    "productSection": "Product Requirements",
+    "productSectionDescription": "Select the product and provide some initial information about your requirements.",
+
+    "requestTypes": {
+      "quotation": "Request for Quotation",
+      "technicalConsultation": "Technical Consultation",
+      "productAvailability": "Product Availability",
+      "other": "Other Inquiry"
+    },
+
+    "technicalSection": "Technical Requirements",
+    "technicalSectionDescription": "Describe your technical specifications, standards, and operating conditions.",
+
+    "technicalRequirements": "Technical Details and Project Requirements",
+    "technicalRequirementsPlaceholder": "For example, specify required pressure and temperature ranges, capacity, process conditions, or applicable technical standards.",
+    "technicalRequirementsHint": "Maximum 3,000 characters",
+
+    "attachmentTitle": "File Attachments",
+    "attachmentDescription": "You can attach a datasheet, technical drawing, or other documents related to your inquiry.",
+    "attachFile": "Choose File",
+    "removeAttachment": "Remove File",
+    "attachmentSizeLimit": "Maximum file size: 10 MB. Accepted formats: PDF, DOC, DOCX, XLS, XLSX, JPG, and PNG.",
+    "invalidFileType": "This file format is not supported.",
+    "fileTooLarge": "File size must not exceed 10 MB.",
+
+    "validationErrorToast": "The form is incomplete. Please review and correct the highlighted errors.",
+    "dismissNotification": "Dismiss notification",
+    "validationErrorToastTitle": "Please Review Your Inquiry",
+    "validationSuccessTitle": "Validation Completed Successfully",
+
+    "submitButton": "Review Inquiry",
+    "validationErrorTitle": "Please correct the following issues:",
+    "validationSuccess": "Your information passed the required-field and format checks. This form is not connected to a submission service yet, so your inquiry has not been sent.",
+
+    "validation": {
+      "firstNameRequired": "First name is required.",
+      "lastNameRequired": "Last name is required.",
+      "emailRequired": "Email address is required.",
+      "emailInvalid": "Please enter a valid email address.",
+      "productRequired": "Please select a product.",
+      "requestTypeRequired": "Please select a request type.",
+      "quantityInvalid": "Quantity must be a positive whole number."
+    }
   },
-
-  "productSection": "Product Requirements",
-  "productSectionDescription": "Select the product and provide some initial information about your requirements.",
-
-  "requestTypes": {
-    "quotation": "Request for Quotation",
-    "technicalConsultation": "Technical Consultation",
-    "productAvailability": "Product Availability",
-    "other": "Other Inquiry"
-  },
-
-  "technicalSection": "Technical Requirements",
-  "technicalSectionDescription": "Describe your technical specifications, standards, and operating conditions.",
-
-  "technicalRequirements": "Technical Details and Project Requirements",
-  "technicalRequirementsPlaceholder": "For example, specify required pressure and temperature ranges, capacity, process conditions, or applicable technical standards.",
-  "technicalRequirementsHint": "Maximum 3,000 characters",
-
-  "attachmentTitle": "File Attachments",
-  "attachmentDescription": "You can attach a datasheet, technical drawing, or other documents related to your inquiry.",
-  "attachFile": "Choose File",
-  "removeAttachment": "Remove File",
-  "attachmentSizeLimit": "Maximum file size: 10 MB. Accepted formats: PDF, DOC, DOCX, XLS, XLSX, JPG, and PNG.",
-  "invalidFileType": "This file format is not supported.",
-  "fileTooLarge": "File size must not exceed 10 MB."
-},
   "about": {
     "title": "About Us"
   },

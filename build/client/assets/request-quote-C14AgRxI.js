@@ -121,18 +121,51 @@ peer-focus-visible:outline-brand-copper\r
                 `,children:[(0,f.jsx)(l,{size:15,"aria-hidden":`true`}),o(`quotePage.removeAttachment`)]})]}),c&&(0,f.jsx)(`p`,{role:`alert`,className:`mt-3 text-sm text-red-600`,children:c}),(0,f.jsx)(`p`,{className:`\r
               mt-3 text-xs\r
               leading-6 text-brand-graphite/70\r
-            `,children:o(`quotePage.attachmentSizeLimit`)})]})]})]})}var x={firstName:``,lastName:``,email:``,phone:``,companyName:``,country:``,jobTitle:``,productSlug:``,quantity:``,requestType:``,technicalRequirements:``,attachment:null};function S({locale:e}){let t=e===`en`?`en`:`fa`,{t:n}=a(`common`,{lng:t}),[r]=o(),i=r.get(`product`)??``,c=s.some(e=>e.slug===i)?i:``,[l,u]=(0,m.useState)(()=>({...x,productSlug:c})),d=(e,t)=>{u(n=>({...n,[e]:t}))};return(0,f.jsx)(`section`,{"aria-labelledby":`quote-form-title`,className:`\r
+            `,children:o(`quotePage.attachmentSizeLimit`)})]})]})]})}function x(e){let t=[];if(e.firstName.trim()||t.push(`firstNameRequired`),e.lastName.trim()||t.push(`lastNameRequired`),e.email.trim()?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.email.trim())||t.push(`emailInvalid`):t.push(`emailRequired`),e.productSlug||t.push(`productRequired`),e.requestType||t.push(`requestTypeRequired`),e.quantity.trim()){let n=Number(e.quantity);(!Number.isSafeInteger(n)||n<1)&&t.push(`quantityInvalid`)}return t}var S={firstName:``,lastName:``,email:``,phone:``,companyName:``,country:``,jobTitle:``,productSlug:``,quantity:``,requestType:``,technicalRequirements:``,attachment:null};function C({locale:e}){let t=e===`en`?`en`:`fa`,{t:n}=a(`common`,{lng:t}),[r]=o(),i=r.get(`product`)??``,c=s.some(e=>e.slug===i)?i:``,[l,u]=(0,m.useState)(()=>({...S,productSlug:c})),[d,p]=(0,m.useState)([]),[v,y]=(0,m.useState)(!1),C=(e,t)=>{u(n=>({...n,[e]:t})),p([]),y(!1)};return(0,f.jsx)(`section`,{"aria-labelledby":`quote-form-title`,className:`\r
         bg-brand-off-white\r
         py-12 sm:py-16 lg:py-20\r
-      `,children:(0,f.jsx)(`div`,{className:`mx-auto max-w-4xl px-6 sm:px-8`,children:(0,f.jsxs)(`div`,{className:`\r
-            rounded-2xl\r
-            border border-brand-light-gray\r
-            bg-white\r
-            p-6\r
-            shadow-sm\r
-            sm:p-8 lg:p-10\r
-          `,children:[(0,f.jsxs)(`div`,{children:[(0,f.jsx)(`h2`,{id:`quote-form-title`,className:`\r
+      `,children:(0,f.jsx)(`div`,{className:`mx-auto max-w-4xl px-6 sm:px-8`,children:(0,f.jsxs)(`form`,{noValidate:!0,onSubmit:e=>{e.preventDefault();let t=x(l);p(t),y(t.length===0)},className:`\r
+    rounded-2xl\r
+    border border-brand-light-gray\r
+    bg-white\r
+    p-6\r
+    shadow-sm\r
+    sm:p-8 lg:p-10\r
+  `,children:[(0,f.jsxs)(`div`,{children:[(0,f.jsx)(`h2`,{id:`quote-form-title`,className:`\r
                 text-2xl font-bold\r
                 text-brand-navy\r
                 sm:text-3xl\r
-              `,children:n(`quotePage.formTitle`)}),(0,f.jsx)(`p`,{className:`mt-3 text-sm leading-7 text-brand-graphite`,children:n(`quotePage.formDescription`)}),(0,f.jsx)(`p`,{className:`mt-3 text-xs text-brand-graphite/70`,children:n(`quotePage.requiredNote`)})]}),(0,f.jsxs)(`div`,{className:`mt-10 space-y-10`,children:[(0,f.jsx)(h,{locale:t,values:{firstName:l.firstName,lastName:l.lastName,email:l.email,phone:l.phone},onFieldChange:d}),(0,f.jsx)(`div`,{className:`border-t border-brand-light-gray`}),(0,f.jsx)(g,{locale:t,values:{companyName:l.companyName,country:l.country,jobTitle:l.jobTitle},onFieldChange:d}),(0,f.jsx)(`div`,{className:`border-t border-brand-light-gray`}),(0,f.jsx)(_,{locale:t,values:{productSlug:l.productSlug,quantity:l.quantity,requestType:l.requestType},onFieldChange:d}),(0,f.jsx)(`div`,{className:`border-t border-brand-light-gray`}),(0,f.jsx)(b,{locale:t,values:{technicalRequirements:l.technicalRequirements},attachment:l.attachment,onFieldChange:d,onAttachmentChange:e=>{u(t=>({...t,attachment:e}))}})]})]})})})}var C=n(function(){let{locale:t}=e(),n=t===`en`?`en`:`fa`,{t:r}=a(`common`,{lng:n});return(0,f.jsxs)(`main`,{dir:n===`fa`?`rtl`:`ltr`,children:[(0,f.jsx)(p,{eyebrow:r(`quotePage.eyebrow`),title:r(`quotePage.title`),description:r(`quotePage.description`)}),(0,f.jsx)(S,{locale:n})]})});export{C as default};
+              `,children:n(`quotePage.formTitle`)}),(0,f.jsx)(`p`,{className:`mt-3 text-sm leading-7 text-brand-graphite`,children:n(`quotePage.formDescription`)}),(0,f.jsx)(`p`,{className:`mt-3 text-xs text-brand-graphite/70`,children:n(`quotePage.requiredNote`)})]}),d.length>0&&(0,f.jsxs)(`div`,{role:`alert`,className:`\r
+      mt-6 rounded-lg\r
+      border border-red-200\r
+      bg-red-50\r
+      p-4\r
+    `,children:[(0,f.jsx)(`p`,{className:`text-sm font-semibold text-red-700`,children:n(`quotePage.validationErrorTitle`)}),(0,f.jsx)(`ul`,{className:`\r
+        mt-3 list-inside\r
+        list-disc space-y-2\r
+        text-sm leading-6\r
+        text-red-600\r
+      `,children:d.map(e=>(0,f.jsx)(`li`,{children:n(`quotePage.validation.${e}`)},e))})]}),v&&(0,f.jsx)(`div`,{role:`status`,className:`\r
+      mt-6 rounded-lg\r
+      border border-emerald-200\r
+      bg-emerald-50\r
+      p-4\r
+    `,children:(0,f.jsx)(`p`,{className:`text-sm leading-7 text-emerald-800`,children:n(`quotePage.validationSuccess`)})}),(0,f.jsxs)(`div`,{className:`mt-10 space-y-10`,children:[(0,f.jsx)(h,{locale:t,values:{firstName:l.firstName,lastName:l.lastName,email:l.email,phone:l.phone},onFieldChange:C}),(0,f.jsx)(`div`,{className:`border-t border-brand-light-gray`}),(0,f.jsx)(g,{locale:t,values:{companyName:l.companyName,country:l.country,jobTitle:l.jobTitle},onFieldChange:C}),(0,f.jsx)(`div`,{className:`border-t border-brand-light-gray`}),(0,f.jsx)(_,{locale:t,values:{productSlug:l.productSlug,quantity:l.quantity,requestType:l.requestType},onFieldChange:C}),(0,f.jsx)(`div`,{className:`border-t border-brand-light-gray`}),(0,f.jsx)(b,{locale:t,values:{technicalRequirements:l.technicalRequirements},attachment:l.attachment,onFieldChange:C,onAttachmentChange:e=>{u(t=>({...t,attachment:e})),p([]),y(!1)}})]}),(0,f.jsx)(`div`,{className:`\r
+    mt-10 flex justify-end\r
+    border-t border-brand-light-gray\r
+    pt-7\r
+  `,children:(0,f.jsx)(`button`,{type:`submit`,className:`\r
+      inline-flex min-h-12\r
+      w-full sm:w-auto\r
+      items-center justify-center\r
+      rounded-lg\r
+      bg-brand-copper\r
+      px-7 py-3\r
+      text-sm font-semibold\r
+      text-white\r
+      transition-colors\r
+      hover:bg-brand-navy\r
+      focus-visible:outline-2\r
+      focus-visible:outline-offset-4\r
+      focus-visible:outline-brand-copper\r
+    `,children:n(`quotePage.submitButton`)})})]})})})}var w=n(function(){let{locale:t}=e(),n=t===`en`?`en`:`fa`,{t:r}=a(`common`,{lng:n});return(0,f.jsxs)(`main`,{dir:n===`fa`?`rtl`:`ltr`,children:[(0,f.jsx)(p,{eyebrow:r(`quotePage.eyebrow`),title:r(`quotePage.title`),description:r(`quotePage.description`)}),(0,f.jsx)(C,{locale:n})]})});export{w as default};

@@ -433,7 +433,26 @@
     "removeAttachment": "حذف فایل",
     "attachmentSizeLimit": "حداکثر حجم فایل: ۱۰ مگابایت. فرمت‌های مجاز: PDF، DOC، DOCX، XLS، XLSX، JPG و PNG.",
     "invalidFileType": "فرمت این فایل پشتیبانی نمی‌شود.",
-    "fileTooLarge": "حجم فایل نباید بیشتر از ۱۰ مگابایت باشد."
+    "fileTooLarge": "حجم فایل نباید بیشتر از ۱۰ مگابایت باشد.",
+
+    "validationErrorToast": "فرم کامل نیست. لطفاً خطاهای نمایش‌داده‌شده را اصلاح کنید.",
+"dismissNotification": "بستن اعلان",
+"validationErrorToastTitle": "فرم نیاز به اصلاح دارد",
+"validationSuccessTitle": "اعتبارسنجی با موفقیت انجام شد",
+
+    "submitButton": "بررسی درخواست",
+"validationErrorTitle": "لطفاً موارد زیر را اصلاح کنید:",
+"validationSuccess": "اطلاعات واردشده از نظر فیلدهای الزامی و قالب داده‌ها بررسی شد. این فرم هنوز به سرویس ارسال متصل نیست؛ بنابراین هیچ درخواستی ارسال نشده است.",
+
+"validation": {
+  "firstNameRequired": "وارد کردن نام الزامی است.",
+  "lastNameRequired": "وارد کردن نام خانوادگی الزامی است.",
+  "emailRequired": "وارد کردن آدرس ایمیل الزامی است.",
+  "emailInvalid": "آدرس ایمیل واردشده معتبر نیست.",
+  "productRequired": "انتخاب محصول الزامی است.",
+  "requestTypeRequired": "انتخاب نوع درخواست الزامی است.",
+  "quantityInvalid": "تعداد باید یک عدد صحیح و بزرگ‌تر از صفر باشد."
+}
   },
   "about": {
     "title": "درباره ما"

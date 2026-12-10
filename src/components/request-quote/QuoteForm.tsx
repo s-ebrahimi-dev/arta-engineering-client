@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import { useTranslation } from "react-i18next";
 
 import ContactInformation from "./ContactInformation";
 import CompanyInformation from "./CompanyInformation";
-
+import QuoteToast from "./QuoteToast";
 import type {
   QuoteFormData,
   QuoteFieldChangeHandler,
@@ -15,6 +15,21 @@ import { featuredProducts } from "../../features/products/data/featured-products
 
 import ProductRequirements from "./ProductRequirements";
 import TechnicalRequirements from "./TechnicalRequirements";
+import type { SubmitEvent } from "react";
+
+import {
+  validateQuoteForm,
+  type QuoteValidationErrorCode,
+} from "../../features/quote/validation";
+const validationFieldIds: Record<QuoteValidationErrorCode, string> = {
+  firstNameRequired: "quote-first-name",
+  lastNameRequired: "quote-last-name",
+  emailRequired: "quote-email",
+  emailInvalid: "quote-email",
+  productRequired: "quote-product",
+  requestTypeRequired: "quote-request-type",
+  quantityInvalid: "quote-quantity",
+};
 interface QuoteFormProps {
   locale: string;
 }
@@ -50,23 +65,76 @@ export default function QuoteForm({ locale }: QuoteFormProps) {
   )
     ? requestedProduct
     : "";
-
+  const [toast, setToast] = useState<{
+    type: "error" | "success";
+    title: string;
+    message: string;
+  } | null>(null);
   const [formData, setFormData] = useState<QuoteFormData>(() => ({
     ...initialFormData,
     productSlug: validProductSlug,
   }));
+  const [validationErrors, setValidationErrors] = useState<
+    QuoteValidationErrorCode[]
+  >([]);
 
+  // Toast Auto Dismiss
+  useEffect(() => {
+    if (!toast) return;
+
+    const timeoutId = window.setTimeout(() => {
+      setToast(null);
+    }, 5500);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+    };
+  }, [toast]);
   const handleFieldChange: QuoteFieldChangeHandler = (field, value) => {
     setFormData((previousData) => ({
       ...previousData,
       [field]: value,
     }));
+
+    setValidationErrors([]);
+    setToast(null);
   };
   const handleAttachmentChange = (file: File | null) => {
     setFormData((previousData) => ({
       ...previousData,
       attachment: file,
     }));
+
+    setValidationErrors([]);
+    setToast(null);
+  };
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const errors = validateQuoteForm(formData);
+
+    setValidationErrors(errors);
+
+    if (errors.length > 0) {
+      setToast({
+        type: "error",
+        title: t("quotePage.validationErrorToastTitle"),
+        message: t("quotePage.validationErrorToast"),
+      });
+
+      return;
+    }
+
+    setToast({
+      type: "success",
+      title: t("quotePage.validationSuccessTitle"),
+      message: t("quotePage.validationSuccess"),
+    });
+  };
+  const handleValidationErrorClick = (error: QuoteValidationErrorCode) => {
+    const fieldId = validationFieldIds[error];
+
+    document.getElementById(fieldId)?.focus();
   };
   return (
     <section
@@ -76,16 +144,27 @@ export default function QuoteForm({ locale }: QuoteFormProps) {
         py-12 sm:py-16 lg:py-20
       "
     >
+      {toast && (
+        <QuoteToast
+          type={toast.type}
+          title={toast.title}
+          message={toast.message}
+          closeLabel={t("quotePage.dismissNotification")}
+          onClose={() => setToast(null)}
+        />
+      )}
       <div className="mx-auto max-w-4xl px-6 sm:px-8">
-        <div
+        <form
+          noValidate
+          onSubmit={handleSubmit}
           className="
-            rounded-2xl
-            border border-brand-light-gray
-            bg-white
-            p-6
-            shadow-sm
-            sm:p-8 lg:p-10
-          "
+    rounded-2xl
+    border border-brand-light-gray
+    bg-white
+    p-6
+    shadow-sm
+    sm:p-8 lg:p-10
+  "
         >
           {/* Form Heading */}
           <div>
@@ -108,6 +187,53 @@ export default function QuoteForm({ locale }: QuoteFormProps) {
               {t("quotePage.requiredNote")}
             </p>
           </div>
+          {/* Validation Errors */}
+          {validationErrors.length > 0 && (
+            <div
+              role="alert"
+              className="
+      mt-6 rounded-lg
+      border border-red-200
+      bg-red-50
+      p-4
+    "
+            >
+              <p className="text-sm font-semibold text-red-700">
+                {t("quotePage.validationErrorTitle")}
+              </p>
+
+              <ul
+                className="
+        mt-3 list-inside
+        list-disc space-y-2
+        text-sm leading-6
+        text-red-600
+      "
+              >
+                {validationErrors.map((error) => (
+                  <li key={error}>
+                    <button
+                      type="button"
+                      onClick={() => handleValidationErrorClick(error)}
+                      className="
+        cursor-pointer
+        text-start
+        underline decoration-red-300
+        underline-offset-2
+        transition-colors
+        hover:text-red-800
+        focus-visible:outline-2
+        focus-visible:outline-offset-2
+        focus-visible:outline-red-600
+      "
+                    >
+                      {t(`quotePage.validation.${error}`)}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {/* Form Sections */}
           <div className="mt-10 space-y-10">
@@ -156,7 +282,36 @@ export default function QuoteForm({ locale }: QuoteFormProps) {
               onAttachmentChange={handleAttachmentChange}
             />
           </div>
-        </div>
+          {/* Submit Button */}
+          <div
+            className="
+    mt-10 flex justify-end
+    border-t border-brand-light-gray
+    pt-7
+  "
+          >
+            <button
+              type="submit"
+              className="
+      inline-flex min-h-12
+      w-full sm:w-auto
+      items-center justify-center
+      rounded-lg
+      bg-brand-copper
+      px-7 py-3
+      text-sm font-semibold
+      text-white
+      transition-colors
+      hover:bg-brand-navy
+      focus-visible:outline-2
+      focus-visible:outline-offset-4
+      focus-visible:outline-brand-copper
+    "
+            >
+              {t("quotePage.submitButton")}
+            </button>
+          </div>
+        </form>
       </div>
     </section>
   );
