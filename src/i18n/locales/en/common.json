@@ -258,6 +258,38 @@
     "emptyDescription": "We couldn't find any products matching your search or selected filters.",
     "resetFilters": "Clear Filters"
   },
+  "productDetail": {
+    "eyebrow": "PRODUCT DETAILS",
+    "overview": "Product Overview",
+    "technicalDescription": "Technical Description",
+    "keyFeatures": "Key Features",
+    "specifications": "Technical Specifications",
+    "downloadCatalog": "Download Product Catalog",
+    "catalogFile": "Product Catalog PDF",
+    "requestQuote": "Request a Quote for This Product",
+    "backToProducts": "Back to Products",
+    "notFound": "The requested product could not be found.",
+    "specificationParameter": "Parameter",
+    "specificationValue": "Value",
+    "items": {
+      "centrifugalPump": {
+        "technicalDescription": "A centrifugal pump is a type of dynamic pump that transfers energy to a fluid through a rotating impeller. This operating principle is used for fluid transfer across many industrial processes and facilities.",
+        "features": {
+          "fluidTransfer": "Suitable for fluid transfer applications across industrial processes and facilities.",
+          "operatingPrinciple": "Operates through energy transfer from a rotating impeller to the fluid.",
+          "selectionFactors": "Pump selection requires consideration of flow rate, head, fluid properties, and operating conditions."
+        },
+        "specifications": {
+          "flowRate": "Flow Rate",
+          "head": "Head",
+          "operatingTemperature": "Operating Temperature",
+          "pressure": "Operating Pressure",
+          "connection": "Connection Size",
+          "material": "Casing Material"
+        }
+      }
+    }
+  },
   "about": {
     "title": "About Us"
   },

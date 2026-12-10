@@ -258,6 +258,38 @@
     "emptyDescription": "محصولی مطابق جست‌وجو یا فیلتر انتخاب‌شده پیدا نکردیم.",
     "resetFilters": "حذف فیلترها"
   },
+  "productDetail": {
+    "eyebrow": "جزئیات محصول",
+    "overview": "معرفی محصول",
+    "technicalDescription": "توضیحات فنی",
+    "keyFeatures": "ویژگی‌های محصول",
+    "specifications": "مشخصات فنی",
+    "downloadCatalog": "دریافت کاتالوگ محصول",
+    "catalogFile": "فایل کاتالوگ PDF",
+    "requestQuote": "درخواست استعلام این محصول",
+    "backToProducts": "بازگشت به محصولات",
+    "notFound": "محصول موردنظر پیدا نشد.",
+    "specificationParameter": "پارامتر",
+    "specificationValue": "مقدار",
+    "items": {
+      "centrifugalPump": {
+        "technicalDescription": "پمپ سانتریفیوژ از جمله پمپ‌های دینامیکی است که با استفاده از پروانه دوار، انرژی را به سیال منتقل می‌کند. این سازوکار برای انتقال سیالات در بسیاری از فرایندها و تأسیسات صنعتی مورد استفاده قرار می‌گیرد.",
+        "features": {
+          "fluidTransfer": "قابل استفاده در کاربردهای انتقال سیالات در سامانه‌های فرایندی و تأسیسات صنعتی.",
+          "operatingPrinciple": "عملکرد مبتنی بر انتقال انرژی از پروانه دوار به سیال.",
+          "selectionFactors": "انتخاب پمپ مناسب مستلزم بررسی دبی، هد، ویژگی‌های سیال و شرایط عملیاتی است."
+        },
+        "specifications": {
+          "flowRate": "دبی",
+          "head": "ارتفاع پمپاژ",
+          "operatingTemperature": "دمای کاری",
+          "pressure": "فشار کاری",
+          "connection": "سایز اتصال",
+          "material": "جنس بدنه"
+        }
+      }
+    }
+  },
   "about": {
     "title": "درباره ما"
   },

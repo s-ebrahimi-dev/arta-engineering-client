@@ -1,0 +1,214 @@
+import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from"./lib-H5P4QrQc.js";import{n as i,t as a}from"./arrow-right-CjYOrw19.js";import{t as o}from"./useTranslation-CPZWpSOI.js";import{t as s}from"./featured-products-PvUfz2c6.js";import{t as c}from"./createLucideIcon-B2-RatoQ.js";var l={name:`check`,size:24,node:[[`path`,{d:`M20 6 9 17l-5-5`,key:`1gmf2c`}]]};l.node;var u=c(l),d={name:`file-down`,size:24,node:[[`path`,{d:`M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z`,key:`1oefj6`}],[`path`,{d:`M14 2v5a1 1 0 0 0 1 1h5`,key:`wfsgrz`}],[`path`,{d:`M12 18v-6`,key:`17g6i2`}],[`path`,{d:`m9 15 3 3 3-3`,key:`1npd3o`}]]};d.node;var f=c(d),p=n();function m({eyebrow:e,title:t,category:n,description:r,image:i,imageAlt:a}){return(0,p.jsxs)(`section`,{"aria-labelledby":`product-title`,className:`\r
+        grid grid-cols-1\r
+        items-center gap-10\r
+        lg:grid-cols-2\r
+        lg:gap-16\r
+      `,children:[(0,p.jsx)(`div`,{className:`\r
+        overflow-hidden\r
+        rounded-2xl\r
+        border border-brand-light-gray\r
+        bg-white\r
+        shadow-sm\r
+      `,children:(0,p.jsx)(`img`,{src:i,alt:a,fetchPriority:`high`,className:`\r
+            aspect-[4/3]\r
+            w-full\r
+            bg-white\r
+            object-contain\r
+            p-6 sm:p-10\r
+          `})}),(0,p.jsxs)(`div`,{children:[(0,p.jsx)(`p`,{className:`\r
+          text-xs font-semibold\r
+          tracking-widest\r
+          text-brand-copper\r
+          sm:text-sm\r
+        `,children:e}),(0,p.jsx)(`span`,{className:`\r
+          mt-6\r
+          inline-flex\r
+          rounded-full\r
+          bg-brand-copper/10\r
+          px-4 py-2\r
+          text-xs font-semibold\r
+          text-brand-copper\r
+        `,children:n}),(0,p.jsx)(`h1`,{id:`product-title`,className:`\r
+            mt-5\r
+            text-3xl font-bold\r
+            leading-[1.5]\r
+            text-brand-navy\r
+            sm:text-4xl\r
+            sm:leading-[1.4]\r
+          `,children:t}),(0,p.jsx)(`p`,{className:`\r
+          mt-6\r
+          max-w-2xl\r
+          text-base leading-8\r
+          text-brand-graphite\r
+          sm:text-lg sm:leading-9\r
+        `,children:r})]})]})}function h({title:e,description:t}){return(0,p.jsxs)(`section`,{"aria-label":e,className:`\r
+        border-t border-brand-light-gray\r
+        pt-10 sm:pt-12\r
+      `,children:[(0,p.jsx)(`h2`,{className:`\r
+        text-2xl font-bold\r
+        text-brand-navy\r
+        sm:text-3xl\r
+      `,children:e}),(0,p.jsx)(`p`,{className:`\r
+        mt-6 max-w-4xl\r
+        text-base leading-8\r
+        text-brand-graphite\r
+        sm:text-lg sm:leading-9\r
+      `,children:t})]})}function g({title:e,features:t}){return(0,p.jsxs)(`section`,{"aria-label":e,className:`\r
+        border-t border-brand-light-gray\r
+        pt-10 sm:pt-12\r
+      `,children:[(0,p.jsx)(`h2`,{className:`\r
+        text-2xl font-bold\r
+        text-brand-navy\r
+        sm:text-3xl\r
+      `,children:e}),(0,p.jsx)(`ul`,{className:`\r
+        mt-7 grid grid-cols-1\r
+        gap-5 md:grid-cols-2\r
+      `,children:t.map((e,t)=>(0,p.jsxs)(`li`,{className:`\r
+              flex items-start gap-3\r
+              rounded-xl\r
+              border border-brand-light-gray\r
+              bg-white\r
+              p-5\r
+            `,children:[(0,p.jsx)(`span`,{className:`\r
+              mt-0.5 grid size-8\r
+              shrink-0 place-items-center\r
+              rounded-full\r
+              bg-brand-copper/10\r
+              text-brand-copper\r
+            `,children:(0,p.jsx)(u,{size:17,"aria-hidden":`true`})}),(0,p.jsx)(`span`,{className:`\r
+              text-sm leading-7\r
+              text-brand-graphite\r
+            `,children:e})]},t))})]})}function _({title:e,parameterLabel:t,valueLabel:n,specifications:r}){return r.length===0?null:(0,p.jsxs)(`section`,{"aria-label":e,className:`\r
+        border-t border-brand-light-gray\r
+        pt-10 sm:pt-12\r
+      `,children:[(0,p.jsx)(`h2`,{className:`\r
+        text-2xl font-bold\r
+        text-brand-navy\r
+        sm:text-3xl\r
+      `,children:e}),(0,p.jsx)(`div`,{className:`\r
+        mt-7 overflow-x-auto\r
+        rounded-xl\r
+        border border-brand-light-gray\r
+        bg-white\r
+      `,children:(0,p.jsxs)(`table`,{className:`\r
+          w-full min-w-[320px]\r
+          border-collapse\r
+          text-start\r
+        `,children:[(0,p.jsx)(`thead`,{children:(0,p.jsxs)(`tr`,{className:`bg-brand-navy text-white`,children:[(0,p.jsx)(`th`,{className:`\r
+                px-5 py-4\r
+                text-start text-sm font-semibold\r
+              `,children:t}),(0,p.jsx)(`th`,{className:`\r
+                px-5 py-4\r
+                text-start text-sm font-semibold\r
+              `,children:n})]})}),(0,p.jsx)(`tbody`,{children:r.map((e,t)=>(0,p.jsxs)(`tr`,{className:`\r
+                  border-t border-brand-light-gray\r
+                  even:bg-brand-off-white\r
+                `,children:[(0,p.jsx)(`td`,{className:`\r
+                  px-5 py-4\r
+                  text-sm font-medium\r
+                  text-brand-navy\r
+                `,children:e.label}),(0,p.jsx)(`td`,{className:`\r
+                  px-5 py-4\r
+                  text-sm text-brand-graphite\r
+                `,children:e.value})]},`${e.label}-${t}`))})]})})]})}function v({title:e,fileName:t,href:n}){return(0,p.jsx)(`section`,{className:`\r
+        border-t border-brand-light-gray\r
+        pt-10 sm:pt-12\r
+      `,children:(0,p.jsxs)(`div`,{className:`\r
+        flex flex-col gap-5\r
+        rounded-2xl\r
+        border border-brand-light-gray\r
+        bg-white\r
+        p-6\r
+        sm:flex-row\r
+        sm:items-center\r
+        sm:justify-between\r
+      `,children:[(0,p.jsxs)(`div`,{className:`flex items-center gap-4`,children:[(0,p.jsx)(`span`,{className:`\r
+            grid size-12 shrink-0\r
+            place-items-center\r
+            rounded-xl\r
+            bg-brand-copper/10\r
+            text-brand-copper\r
+          `,children:(0,p.jsx)(f,{size:23,"aria-hidden":`true`})}),(0,p.jsxs)(`div`,{children:[(0,p.jsx)(`h2`,{className:`\r
+              text-lg font-bold\r
+              text-brand-navy\r
+            `,children:e}),(0,p.jsx)(`p`,{className:`\r
+              mt-1 text-xs\r
+              text-brand-graphite\r
+            `,children:t})]})]}),(0,p.jsxs)(`a`,{href:n,download:t,className:`\r
+            inline-flex min-h-11\r
+            items-center justify-center\r
+            gap-2 rounded-lg\r
+            bg-brand-navy\r
+            px-5 py-3\r
+            text-sm font-semibold\r
+            text-white\r
+            transition-colors\r
+            hover:bg-brand-blue\r
+            focus-visible:outline-2\r
+            focus-visible:outline-offset-4\r
+            focus-visible:outline-brand-copper\r
+          `,children:[(0,p.jsx)(f,{size:17,"aria-hidden":`true`}),e]})]})})}function y({title:e,href:t,locale:n}){return(0,p.jsx)(`section`,{className:`\r
+        relative isolate\r
+        overflow-hidden\r
+        rounded-2xl\r
+        bg-brand-navy\r
+        px-6 py-10\r
+        sm:px-10 sm:py-12\r
+      `,children:(0,p.jsxs)(`div`,{className:`\r
+        relative z-10\r
+        flex flex-col\r
+        gap-6\r
+        sm:flex-row\r
+        sm:items-center\r
+        sm:justify-between\r
+      `,children:[(0,p.jsx)(`h2`,{className:`\r
+          max-w-2xl\r
+          text-xl font-bold\r
+          leading-9 text-white\r
+          sm:text-2xl\r
+        `,children:e}),(0,p.jsxs)(r,{to:t,className:`\r
+            inline-flex min-h-12\r
+            shrink-0 items-center\r
+            justify-center gap-3\r
+            rounded-lg\r
+            bg-brand-copper\r
+            px-6 py-3\r
+            text-sm font-semibold\r
+            text-white\r
+            transition-colors duration-300\r
+            hover:bg-white\r
+            hover:text-brand-navy\r
+            focus-visible:outline-2\r
+            focus-visible:outline-offset-4\r
+            focus-visible:outline-brand-copper\r
+          `,children:[(0,p.jsx)(`span`,{children:e}),(0,p.jsx)(n===`fa`?i:a,{size:18,"aria-hidden":`true`})]})]})})}var b=t(function(){let{locale:t,slug:n}=e(),c=t===`en`?`en`:`fa`,{t:l}=o(`common`,{lng:c}),u=s.find(e=>e.slug===n),d=c===`fa`?i:a;if(!u)return(0,p.jsxs)(`main`,{dir:c===`fa`?`rtl`:`ltr`,className:`\r
+          flex min-h-[60vh]\r
+          flex-col items-center\r
+          justify-center gap-5\r
+          bg-brand-off-white\r
+          px-6 text-center\r
+        `,children:[(0,p.jsx)(`h1`,{className:`\r
+          text-3xl font-bold\r
+          text-brand-navy\r
+        `,children:`404`}),(0,p.jsx)(`p`,{className:`text-brand-graphite`,children:l(`productDetail.notFound`)}),(0,p.jsxs)(r,{to:`/${c}/products`,className:`\r
+            inline-flex items-center gap-2\r
+            text-sm font-semibold\r
+            text-brand-blue\r
+          `,children:[(0,p.jsx)(d,{size:17,"aria-hidden":`true`}),l(`productDetail.backToProducts`)]})]});let f=l(`featuredProducts.categories.${u.category}`),b=(u.featureKeys??[]).map(e=>l(e)),x=(u.specifications??[]).map(e=>({label:l(e.labelKey),value:e.value})),S=`/${c}/request-quote?product=${encodeURIComponent(u.slug)}`;return(0,p.jsx)(`main`,{dir:c===`fa`?`rtl`:`ltr`,className:`\r
+        bg-brand-off-white\r
+        py-12\r
+        sm:py-16\r
+        lg:py-20\r
+      `,children:(0,p.jsxs)(`div`,{className:`\r
+        mx-auto max-w-7xl\r
+        px-6 sm:px-8\r
+      `,children:[(0,p.jsx)(`nav`,{"aria-label":`Breadcrumb`,className:`mb-9`,children:(0,p.jsxs)(r,{to:`/${c}/products`,className:`\r
+              inline-flex items-center gap-2\r
+              text-sm font-medium\r
+              text-brand-blue\r
+              transition-colors\r
+              hover:text-brand-copper\r
+            `,children:[(0,p.jsx)(d,{size:17,"aria-hidden":`true`}),l(`productDetail.backToProducts`)]})}),(0,p.jsx)(m,{eyebrow:l(`productDetail.eyebrow`),title:l(u.titleKey),category:f,description:l(u.descriptionKey),image:u.image,imageAlt:l(u.titleKey)}),(0,p.jsxs)(`div`,{className:`\r
+          mt-16 space-y-12\r
+          sm:mt-20 sm:space-y-14\r
+        `,children:[u.technicalDescriptionKey&&(0,p.jsx)(h,{title:l(`productDetail.technicalDescription`),description:l(u.technicalDescriptionKey)}),b.length>0&&(0,p.jsx)(g,{title:l(`productDetail.keyFeatures`),features:b}),x.length>0&&(0,p.jsx)(_,{title:l(`productDetail.specifications`),parameterLabel:l(`productDetail.specificationParameter`),valueLabel:l(`productDetail.specificationValue`),specifications:x}),u.catalog&&(0,p.jsx)(v,{title:l(u.catalog.labelKey),fileName:u.catalog.fileName,href:u.catalog.href})]}),(0,p.jsx)(`div`,{className:`mt-16 sm:mt-20`,children:(0,p.jsx)(y,{title:l(`productDetail.requestQuote`),href:S,locale:c})})]})})});export{b as default};

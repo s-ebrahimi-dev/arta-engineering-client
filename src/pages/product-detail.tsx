@@ -6,6 +6,13 @@ import { useTranslation } from "react-i18next";
 
 import { featuredProducts } from "../features/products/data/featured-products";
 
+import ProductOverview from "../components/products/ProductOverview";
+import ProductTechnicalInfo from "../components/products/ProductTechnicalInfo";
+import ProductFeatures from "../components/products/ProductFeatures";
+import ProductSpecifications from "../components/products/ProductSpecifications";
+import ProductCatalogDownload from "../components/products/ProductCatalogDownload";
+import ProductQuoteCTA from "../components/products/ProductQuoteCTA";
+
 export default function ProductDetailPage() {
   const { locale, slug } = useParams();
 
@@ -22,170 +29,150 @@ export default function ProductDetailPage() {
   if (!product) {
     return (
       <main
+        dir={currentLocale === "fa" ? "rtl" : "ltr"}
         className="
-        flex min-h-[60vh]
-        flex-col items-center
-        justify-center gap-5
-        px-6 text-center
-      "
+          flex min-h-[60vh]
+          flex-col items-center
+          justify-center gap-5
+          bg-brand-off-white
+          px-6 text-center
+        "
       >
-        <h1 className="text-3xl font-bold text-brand-navy">404</h1>
+        <h1
+          className="
+          text-3xl font-bold
+          text-brand-navy
+        "
+        >
+          404
+        </h1>
 
-        <p className="text-brand-graphite">
-          {t("featuredProducts.detail.notFound")}
-        </p>
+        <p className="text-brand-graphite">{t("productDetail.notFound")}</p>
 
         <Link
           to={`/${currentLocale}/products`}
           className="
+            inline-flex items-center gap-2
             text-sm font-semibold
-            text-brand-blue underline
+            text-brand-blue
           "
         >
-          {t("featuredProducts.detail.backToProducts")}
+          <DirectionArrow size={17} aria-hidden="true" />
+
+          {t("productDetail.backToProducts")}
         </Link>
       </main>
     );
   }
 
-  const categoryKey = `featuredProducts.categories.${product.category}`;
+  const categoryLabel = t(`featuredProducts.categories.${product.category}`);
+
+  const features = (product.featureKeys ?? []).map((key) => t(key));
+
+  const specifications = (product.specifications ?? []).map(
+    (specification) => ({
+      label: t(specification.labelKey),
+      value: specification.value,
+    }),
+  );
+
+  const quoteHref = `/${currentLocale}/request-quote?product=${encodeURIComponent(product.slug)}`;
 
   return (
     <main
+      dir={currentLocale === "fa" ? "rtl" : "ltr"}
       className="
-      bg-brand-off-white
-      py-16 sm:py-20 lg:py-24
-    "
+        bg-brand-off-white
+        py-12
+        sm:py-16
+        lg:py-20
+      "
     >
-      <div className="mx-auto max-w-7xl px-6 sm:px-8">
-        {/* Back to Products */}
-        <Link
-          to={`/${currentLocale}/products`}
-          className="
-            inline-flex items-center gap-2
-            text-sm font-medium
-            text-brand-blue
-            transition-colors
-            hover:text-brand-copper
-          "
-        >
-          <DirectionArrow size={17} aria-hidden="true" />
+      <div
+        className="
+        mx-auto max-w-7xl
+        px-6 sm:px-8
+      "
+      >
+        {/* Breadcrumb */}
+        <nav aria-label="Breadcrumb" className="mb-9">
+          <Link
+            to={`/${currentLocale}/products`}
+            className="
+              inline-flex items-center gap-2
+              text-sm font-medium
+              text-brand-blue
+              transition-colors
+              hover:text-brand-copper
+            "
+          >
+            <DirectionArrow size={17} aria-hidden="true" />
 
-          <span>{t("featuredProducts.detail.backToProducts")}</span>
-        </Link>
+            {t("productDetail.backToProducts")}
+          </Link>
+        </nav>
 
-        {/* Product Details */}
-        <section
+        {/* Product Overview */}
+        <ProductOverview
+          eyebrow={t("productDetail.eyebrow")}
+          title={t(product.titleKey)}
+          category={categoryLabel}
+          description={t(product.descriptionKey)}
+          image={product.image}
+          imageAlt={t(product.titleKey)}
+        />
+
+        {/* Additional Product Information */}
+        <div
           className="
-          mt-10 grid grid-cols-1
-          items-center gap-10
-          lg:grid-cols-2 lg:gap-16
+          mt-16 space-y-12
+          sm:mt-20 sm:space-y-14
         "
         >
-          {/* Product Image */}
-          <div
-            className="
-            overflow-hidden
-            rounded-2xl
-            border border-brand-light-gray
-            bg-white
-            shadow-sm
-          "
-          >
-            <img
-              src={product.image}
-              alt={t(product.titleKey)}
-              className="
-                aspect-[4/3]
-                h-full w-full
-                object-cover
-              "
+          {/* Technical Description */}
+          {product.technicalDescriptionKey && (
+            <ProductTechnicalInfo
+              title={t("productDetail.technicalDescription")}
+              description={t(product.technicalDescriptionKey)}
             />
-          </div>
+          )}
 
-          {/* Product Information */}
-          <div>
-            <p
-              className="
-              text-xs font-semibold
-              tracking-widest
-              text-brand-copper
-              sm:text-sm
-            "
-            >
-              {t("featuredProducts.detail.eyebrow")}
-            </p>
-
-            <p
-              className="
-              mt-5 text-sm font-medium
-              text-brand-blue
-            "
-            >
-              {t(categoryKey)}
-            </p>
-
-            <h1
-              className="
-              mt-4
-              text-3xl font-bold leading-[1.5]
-              text-brand-navy
-              sm:text-4xl sm:leading-[1.4]
-            "
-            >
-              {t(product.titleKey)}
-            </h1>
-
-            <div
-              className="
-              mt-8 h-px w-full
-              bg-brand-light-gray
-            "
+          {/* Product Features */}
+          {features.length > 0 && (
+            <ProductFeatures
+              title={t("productDetail.keyFeatures")}
+              features={features}
             />
+          )}
 
-            <h2
-              className="
-              mt-8 text-xl font-bold
-              text-brand-navy
-            "
-            >
-              {t("featuredProducts.detail.overview")}
-            </h2>
+          {/* Technical Specifications */}
+          {specifications.length > 0 && (
+            <ProductSpecifications
+              title={t("productDetail.specifications")}
+              parameterLabel={t("productDetail.specificationParameter")}
+              valueLabel={t("productDetail.specificationValue")}
+              specifications={specifications}
+            />
+          )}
 
-            <p
-              className="
-              mt-4
-              text-base leading-8
-              text-brand-graphite
-            "
-            >
-              {t(product.descriptionKey)}
-            </p>
+          {/* Product Catalog PDF */}
+          {product.catalog && (
+            <ProductCatalogDownload
+              title={t(product.catalog.labelKey)}
+              fileName={product.catalog.fileName}
+              href={product.catalog.href}
+            />
+          )}
+        </div>
 
-            {/* Request a Quote */}
-            <Link
-              to={`/${currentLocale}/request-quote?product=${product.slug}`}
-              className="
-                mt-9
-                inline-flex min-h-12
-                items-center justify-center
-                gap-3 rounded-lg
-                bg-brand-copper
-                px-7 py-3
-                text-sm font-semibold text-white
-                transition-colors duration-300
-                hover:bg-brand-navy
-                focus-visible:outline-2
-                focus-visible:outline-offset-4
-                focus-visible:outline-brand-copper
-              "
-            >
-              <span>{t("featuredProducts.detail.requestQuote")}</span>
-
-              <DirectionArrow size={17} aria-hidden="true" />
-            </Link>
-          </div>
-        </section>
+        {/* Request a Quote */}
+        <div className="mt-16 sm:mt-20">
+          <ProductQuoteCTA
+            title={t("productDetail.requestQuote")}
+            href={quoteHref}
+            locale={currentLocale}
+          />
+        </div>
       </div>
     </main>
   );
