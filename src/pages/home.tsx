@@ -4,6 +4,7 @@ import CoreServices from "../components/home/CoreServices";
 import IndustriesWeServe from "../components/home/IndustriesWeServe";
 import FeaturedProducts from "../components/home/FeaturedProducts";
 import FeaturedProjects from "../components/home/FeaturedProjects";
+import OurApproach from "../components/home/OurApproach";
 
 export default function HomePage() {
   return (
@@ -19,6 +20,8 @@ export default function HomePage() {
       <FeaturedProducts />
 
       <FeaturedProjects />
+
+      <OurApproach />
     </main>
   );
 }

@@ -16,197 +16,221 @@
     }
   },
   "companyIntroduction": {
-  "eyebrow": "ABOUT ARTA ENGINEERING",
-  "title": "Engineering Beyond Equipment Supply",
-  "description": "Industrial operations require more than access to equipment. They need informed selection, technical evaluation, and dependable coordination throughout the procurement process.",
-  "supportingText": "Arta Engineering brings equipment supply and engineering support together to help organizations identify solutions aligned with their operational requirements.",
-  "cta": "Learn More About Us",
-  "imageAlt": "Industrial engineer reviewing mechanical equipment at an industrial facility"
-},
-"coreServices": {
-  "eyebrow": "OUR CORE SERVICES",
-  "title": "Engineering Capabilities for Industrial Operations",
-  "description": "From specialized equipment supply to engineering support, we provide solutions tailored to the needs of industrial operations and infrastructure projects.",
-  "learnMore": "Explore Service",
-  "items": {
-    "equipmentSupply": {
-      "description": "Supply of industrial pumps, valves, flow control, mechanical, and electrical equipment tailored to operational requirements."
-    },
-    "instrumentation": {
-      "description": "Pressure, temperature, flow, and level measurement instruments, along with industrial sensors and control solutions."
-    },
-    "engineering": {
-      "description": "Technical consultation, equipment selection, engineering support, and technical documentation for project requirements."
-    },
-    "procurement": {
-      "description": "Equipment sourcing, technical evaluation, supplier coordination, and procurement support."
-    },
-    "projectSupport": {
-      "description": "Technical coordination, equipment documentation, project supply support, and after-sales assistance."
-    }
-  }
-},
-"industries": {
-  "eyebrow": "INDUSTRIES WE SERVE",
-  "title": "Engineering Solutions Across Critical Industries",
-  "description": "From oil and gas to power generation and manufacturing, we provide solutions tailored to industrial and infrastructure requirements.",
-  "explore": "Explore Industry",
-  "items": {
-    "oilGas": {
-      "title": "Oil & Gas",
-      "description": "Supporting upstream, midstream, and downstream operations through equipment supply and engineering solutions.",
-      "imageAlt": "Oil and gas industrial facility with processing equipment"
-    },
-    "petrochemical": {
-      "title": "Petrochemical",
-      "description": "Process equipment supply, instrumentation, and engineering support for petrochemical facilities.",
-      "imageAlt": "Process towers and equipment at a petrochemical facility"
-    },
-    "powerGeneration": {
-      "title": "Power Generation",
-      "description": "Mechanical, electrical, and instrumentation equipment for power plants and energy generation facilities.",
-      "imageAlt": "Industrial turbine and power generation equipment"
-    },
-    "waterWastewater": {
-      "title": "Water & Wastewater",
-      "description": "Flow control, pumping, and instrumentation equipment for water treatment and wastewater facilities.",
-      "imageAlt": "Industrial water and wastewater treatment facility"
-    },
-    "manufacturing": {
-      "title": "Industrial Manufacturing",
-      "description": "Equipment supply and technical support for manufacturing lines and industrial production facilities.",
-      "imageAlt": "Industrial manufacturing factory and production machinery"
-    }
-  }
-},
-"featuredProducts": {
-  "eyebrow": "FEATURED PRODUCTS",
-  "title": "Selected Industrial Equipment for Critical Operations",
-  "description": "Explore a selection of industrial equipment and instrumentation for specialized industrial and infrastructure requirements.",
-  "viewAll": "View All Products",
-  "viewDetails": "View Product Details",
-  "categories": {
-    "pumps": "Pumps",
-    "valves": "Valves",
-    "instrumentation": "Instrumentation",
-    "electricalEquipment": "Electrical Equipment"
+    "eyebrow": "ABOUT ARTA ENGINEERING",
+    "title": "Engineering Beyond Equipment Supply",
+    "description": "Industrial operations require more than access to equipment. They need informed selection, technical evaluation, and dependable coordination throughout the procurement process.",
+    "supportingText": "Arta Engineering brings equipment supply and engineering support together to help organizations identify solutions aligned with their operational requirements.",
+    "cta": "Learn More About Us",
+    "imageAlt": "Industrial engineer reviewing mechanical equipment at an industrial facility"
   },
-  "items": {
-    "centrifugalPump": {
-      "title": "Industrial Centrifugal Pump",
-      "description": "Centrifugal pumps designed for fluid transfer across industrial processes and facilities."
-    },
-    "gateValve": {
-      "title": "Industrial Gate Valve",
-      "description": "Industrial valves designed to isolate flow in fluid transportation systems."
-    },
-    "pressureTransmitter": {
-      "title": "Pressure Transmitter",
-      "description": "Instrumentation for measuring and transmitting pressure data in process systems."
-    },
-    "flowMeter": {
-      "title": "Electromagnetic Flow Meter",
-      "description": "Flow measurement equipment for conductive fluids in industrial pipelines and facilities."
-    },
-    "electricMotor": {
-      "title": "Industrial Electric Motor",
-      "description": "Electric motors for driving industrial equipment and machinery."
-    },
-    "temperatureSensor": {
-      "title": "Industrial Temperature Sensor",
-      "description": "Temperature measurement instruments for monitoring thermal conditions in industrial processes."
+  "coreServices": {
+    "eyebrow": "OUR CORE SERVICES",
+    "title": "Engineering Capabilities for Industrial Operations",
+    "description": "From specialized equipment supply to engineering support, we provide solutions tailored to the needs of industrial operations and infrastructure projects.",
+    "learnMore": "Explore Service",
+    "items": {
+      "equipmentSupply": {
+        "description": "Supply of industrial pumps, valves, flow control, mechanical, and electrical equipment tailored to operational requirements."
+      },
+      "instrumentation": {
+        "description": "Pressure, temperature, flow, and level measurement instruments, along with industrial sensors and control solutions."
+      },
+      "engineering": {
+        "description": "Technical consultation, equipment selection, engineering support, and technical documentation for project requirements."
+      },
+      "procurement": {
+        "description": "Equipment sourcing, technical evaluation, supplier coordination, and procurement support."
+      },
+      "projectSupport": {
+        "description": "Technical coordination, equipment documentation, project supply support, and after-sales assistance."
+      }
     }
   },
-  "detail": {
-    "eyebrow": "PRODUCT DETAILS",
-    "overview": "Product Overview",
-    "requestQuote": "Request a Quote for This Product",
-    "backToProducts": "Back to Products",
-    "notFound": "The requested product could not be found."
-  }
-},
-"featuredProjects": {
-  "eyebrow": "FEATURED PROJECTS",
-  "title": "Industrial Engineering Case Studies",
-  "description": "Illustrative studies demonstrating engineering approaches, equipment selection, and procurement solutions for industrial requirements.",
-  "caseStudyLabel": "Concept Case Study",
-  "exploreCaseStudy": "Explore Case Study",
-  "viewAll": "View All Projects",
-  "items": {
-    "waterPumping": {
-      "title": "Industrial Water Pumping System",
-      "cardDescription": "A conceptual study of equipment selection and supply for an industrial water pumping system.",
-      "overview": "This conceptual scenario explores an equipment supply package for an industrial water pumping system. The main focus is on mechanical equipment selection, component coordination, and matching the proposed package to operational requirements.",
-      "scope": "Reviewing system requirements, selecting suitable pumps, identifying drive equipment, specifying required valves, and coordinating related instrumentation.",
-      "challenges": "Coordinating pump performance with operating conditions, selecting compatible equipment, and providing suitable flow monitoring and control within the system.",
-      "solution": "Proposing an integrated package consisting of pumps, electric motors, valves, and measurement instruments. Equipment selection is based on defined operational requirements and technical compatibility reviews.",
-      "coverAlt": "Industrial water pumping facility and fluid transfer equipment",
-      "gallery": {
-        "main": "Industrial centrifugal pump assembly",
-        "detail": "Water transfer and flow control equipment details"
+  "industries": {
+    "eyebrow": "INDUSTRIES WE SERVE",
+    "title": "Engineering Solutions Across Critical Industries",
+    "description": "From oil and gas to power generation and manufacturing, we provide solutions tailored to industrial and infrastructure requirements.",
+    "explore": "Explore Industry",
+    "items": {
+      "oilGas": {
+        "title": "Oil & Gas",
+        "description": "Supporting upstream, midstream, and downstream operations through equipment supply and engineering solutions.",
+        "imageAlt": "Oil and gas industrial facility with processing equipment"
       },
-      "equipment": {
-        "centrifugalPumps": "Industrial centrifugal pumps",
-        "electricMotors": "Industrial electric motors",
-        "isolationValves": "Isolation valves",
-        "flowMeters": "Industrial flow meters",
-        "pressureTransmitters": "Pressure transmitters"
-      }
-    },
-    "flowControl": {
-      "title": "Flow Control Equipment Supply",
-      "cardDescription": "An illustrative scenario for selecting and supplying valves and flow control equipment for process pipelines.",
-      "overview": "This case study presents a hypothetical equipment supply scenario for flow control across industrial pipelines. Its purpose is to demonstrate requirement review, equipment selection, and technical coordination within a supply package.",
-      "scope": "Reviewing process line specifications, identifying valve types, selecting control equipment, and preparing technical information required for procurement.",
-      "challenges": "Matching valve types to process conditions, reviewing control equipment compatibility, and ensuring technical consistency across the proposed equipment package.",
-      "solution": "Developing a proposed package of industrial valves, actuators, and pressure monitoring instruments, supported by technical specification and procurement documentation reviews.",
-      "coverAlt": "Industrial valves and process pipeline equipment",
-      "gallery": {
-        "main": "Flow control valves installed in industrial pipelines",
-        "detail": "Industrial valve and process piping details"
+      "petrochemical": {
+        "title": "Petrochemical",
+        "description": "Process equipment supply, instrumentation, and engineering support for petrochemical facilities.",
+        "imageAlt": "Process towers and equipment at a petrochemical facility"
       },
-      "equipment": {
-        "controlValves": "Industrial control valves",
-        "gateValves": "Gate valves",
-        "actuators": "Industrial actuators",
-        "pressureInstruments": "Pressure measurement instruments"
-      }
-    },
-    "instrumentation": {
-      "title": "Industrial Instrumentation Package",
-      "cardDescription": "A conceptual study of measurement equipment selection and coordination for a process system.",
-      "overview": "This illustrative scenario focuses on a conceptual instrumentation package for monitoring operating conditions in a process facility. Selecting suitable measurement instruments and coordinating their technical information are the main themes of this study.",
-      "scope": "Identifying measurement points, selecting pressure and temperature instruments, reviewing flow measurement options, and preparing technical documentation.",
-      "challenges": "Selecting instruments appropriate for each measurement parameter, reviewing compatibility with process conditions, and coordinating the information required for installation and operation.",
-      "solution": "Proposing a coordinated package of pressure transmitters, temperature sensors, and flow measurement instruments, supported by an equipment schedule and relevant technical documentation.",
-      "coverAlt": "Industrial instrumentation equipment and process transmitters",
-      "gallery": {
-        "main": "Pressure measurement instruments in a process facility",
-        "detail": "Industrial temperature and flow measurement equipment"
+      "powerGeneration": {
+        "title": "Power Generation",
+        "description": "Mechanical, electrical, and instrumentation equipment for power plants and energy generation facilities.",
+        "imageAlt": "Industrial turbine and power generation equipment"
       },
-      "equipment": {
-        "pressureTransmitters": "Pressure transmitters",
-        "temperatureSensors": "Industrial temperature sensors",
-        "flowMeters": "Industrial flow meters",
-        "signalAccessories": "Instrumentation accessories and connections"
+      "waterWastewater": {
+        "title": "Water & Wastewater",
+        "description": "Flow control, pumping, and instrumentation equipment for water treatment and wastewater facilities.",
+        "imageAlt": "Industrial water and wastewater treatment facility"
+      },
+      "manufacturing": {
+        "title": "Industrial Manufacturing",
+        "description": "Equipment supply and technical support for manufacturing lines and industrial production facilities.",
+        "imageAlt": "Industrial manufacturing factory and production machinery"
       }
     }
-  }
-},
-"projectDetail": {
-  "eyebrow": "CONCEPT CASE STUDY",
-  "conceptNotice": "This is an illustrative concept prepared for portfolio demonstration. It does not represent an executed project or an actual company's project history.",
-  "industry": "Related Industry",
-  "overview": "Project Overview",
-  "scope": "Project Scope",
-  "challenges": "Challenges",
-  "proposedSolution": "Proposed Solution",
-  "equipmentInvolved": "Equipment Involved",
-  "gallery": "Project Gallery",
-  "relatedServices": "Related Services",
-  "backToProjects": "Back to Projects",
-  "notFound": "The requested case study could not be found."
-},
+  },
+  "featuredProducts": {
+    "eyebrow": "FEATURED PRODUCTS",
+    "title": "Selected Industrial Equipment for Critical Operations",
+    "description": "Explore a selection of industrial equipment and instrumentation for specialized industrial and infrastructure requirements.",
+    "viewAll": "View All Products",
+    "viewDetails": "View Product Details",
+    "categories": {
+      "pumps": "Pumps",
+      "valves": "Valves",
+      "instrumentation": "Instrumentation",
+      "electricalEquipment": "Electrical Equipment"
+    },
+    "items": {
+      "centrifugalPump": {
+        "title": "Industrial Centrifugal Pump",
+        "description": "Centrifugal pumps designed for fluid transfer across industrial processes and facilities."
+      },
+      "gateValve": {
+        "title": "Industrial Gate Valve",
+        "description": "Industrial valves designed to isolate flow in fluid transportation systems."
+      },
+      "pressureTransmitter": {
+        "title": "Pressure Transmitter",
+        "description": "Instrumentation for measuring and transmitting pressure data in process systems."
+      },
+      "flowMeter": {
+        "title": "Electromagnetic Flow Meter",
+        "description": "Flow measurement equipment for conductive fluids in industrial pipelines and facilities."
+      },
+      "electricMotor": {
+        "title": "Industrial Electric Motor",
+        "description": "Electric motors for driving industrial equipment and machinery."
+      },
+      "temperatureSensor": {
+        "title": "Industrial Temperature Sensor",
+        "description": "Temperature measurement instruments for monitoring thermal conditions in industrial processes."
+      }
+    },
+    "detail": {
+      "eyebrow": "PRODUCT DETAILS",
+      "overview": "Product Overview",
+      "requestQuote": "Request a Quote for This Product",
+      "backToProducts": "Back to Products",
+      "notFound": "The requested product could not be found."
+    }
+  },
+  "featuredProjects": {
+    "eyebrow": "FEATURED PROJECTS",
+    "title": "Industrial Engineering Case Studies",
+    "description": "Illustrative studies demonstrating engineering approaches, equipment selection, and procurement solutions for industrial requirements.",
+    "caseStudyLabel": "Concept Case Study",
+    "exploreCaseStudy": "Explore Case Study",
+    "viewAll": "View All Projects",
+    "items": {
+      "waterPumping": {
+        "title": "Industrial Water Pumping System",
+        "cardDescription": "A conceptual study of equipment selection and supply for an industrial water pumping system.",
+        "overview": "This conceptual scenario explores an equipment supply package for an industrial water pumping system. The main focus is on mechanical equipment selection, component coordination, and matching the proposed package to operational requirements.",
+        "scope": "Reviewing system requirements, selecting suitable pumps, identifying drive equipment, specifying required valves, and coordinating related instrumentation.",
+        "challenges": "Coordinating pump performance with operating conditions, selecting compatible equipment, and providing suitable flow monitoring and control within the system.",
+        "solution": "Proposing an integrated package consisting of pumps, electric motors, valves, and measurement instruments. Equipment selection is based on defined operational requirements and technical compatibility reviews.",
+        "coverAlt": "Industrial water pumping facility and fluid transfer equipment",
+        "gallery": {
+          "main": "Industrial centrifugal pump assembly",
+          "detail": "Water transfer and flow control equipment details"
+        },
+        "equipment": {
+          "centrifugalPumps": "Industrial centrifugal pumps",
+          "electricMotors": "Industrial electric motors",
+          "isolationValves": "Isolation valves",
+          "flowMeters": "Industrial flow meters",
+          "pressureTransmitters": "Pressure transmitters"
+        }
+      },
+      "flowControl": {
+        "title": "Flow Control Equipment Supply",
+        "cardDescription": "An illustrative scenario for selecting and supplying valves and flow control equipment for process pipelines.",
+        "overview": "This case study presents a hypothetical equipment supply scenario for flow control across industrial pipelines. Its purpose is to demonstrate requirement review, equipment selection, and technical coordination within a supply package.",
+        "scope": "Reviewing process line specifications, identifying valve types, selecting control equipment, and preparing technical information required for procurement.",
+        "challenges": "Matching valve types to process conditions, reviewing control equipment compatibility, and ensuring technical consistency across the proposed equipment package.",
+        "solution": "Developing a proposed package of industrial valves, actuators, and pressure monitoring instruments, supported by technical specification and procurement documentation reviews.",
+        "coverAlt": "Industrial valves and process pipeline equipment",
+        "gallery": {
+          "main": "Flow control valves installed in industrial pipelines",
+          "detail": "Industrial valve and process piping details"
+        },
+        "equipment": {
+          "controlValves": "Industrial control valves",
+          "gateValves": "Gate valves",
+          "actuators": "Industrial actuators",
+          "pressureInstruments": "Pressure measurement instruments"
+        }
+      },
+      "instrumentation": {
+        "title": "Industrial Instrumentation Package",
+        "cardDescription": "A conceptual study of measurement equipment selection and coordination for a process system.",
+        "overview": "This illustrative scenario focuses on a conceptual instrumentation package for monitoring operating conditions in a process facility. Selecting suitable measurement instruments and coordinating their technical information are the main themes of this study.",
+        "scope": "Identifying measurement points, selecting pressure and temperature instruments, reviewing flow measurement options, and preparing technical documentation.",
+        "challenges": "Selecting instruments appropriate for each measurement parameter, reviewing compatibility with process conditions, and coordinating the information required for installation and operation.",
+        "solution": "Proposing a coordinated package of pressure transmitters, temperature sensors, and flow measurement instruments, supported by an equipment schedule and relevant technical documentation.",
+        "coverAlt": "Industrial instrumentation equipment and process transmitters",
+        "gallery": {
+          "main": "Pressure measurement instruments in a process facility",
+          "detail": "Industrial temperature and flow measurement equipment"
+        },
+        "equipment": {
+          "pressureTransmitters": "Pressure transmitters",
+          "temperatureSensors": "Industrial temperature sensors",
+          "flowMeters": "Industrial flow meters",
+          "signalAccessories": "Instrumentation accessories and connections"
+        }
+      }
+    }
+  },
+  "projectDetail": {
+    "eyebrow": "CONCEPT CASE STUDY",
+    "conceptNotice": "This is an illustrative concept prepared for portfolio demonstration. It does not represent an executed project or an actual company's project history.",
+    "industry": "Related Industry",
+    "overview": "Project Overview",
+    "scope": "Project Scope",
+    "challenges": "Challenges",
+    "proposedSolution": "Proposed Solution",
+    "equipmentInvolved": "Equipment Involved",
+    "gallery": "Project Gallery",
+    "relatedServices": "Related Services",
+    "backToProjects": "Back to Projects",
+    "notFound": "The requested case study could not be found."
+  },
+  "ourApproach": {
+    "eyebrow": "OUR APPROACH",
+    "title": "A Structured Process for Industrial Solutions",
+    "description": "From understanding operational requirements to equipment sourcing and support, each step focuses on technical requirements and project needs.",
+    "stepsLabel": "Collaboration Process",
+    "steps": {
+      "requirements": {
+        "title": "Understanding Requirements",
+        "description": "Reviewing operational needs, process conditions, and project scope to define supply requirements."
+      },
+      "evaluation": {
+        "title": "Technical Evaluation",
+        "description": "Reviewing specifications and assessing equipment options against technical and operational requirements."
+      },
+      "sourcing": {
+        "title": "Equipment Sourcing",
+        "description": "Identifying supply options, coordinating with suppliers, and reviewing the required technical documentation."
+      },
+      "delivery": {
+        "title": "Delivery & Support",
+        "description": "Coordinating delivery activities and providing technical follow-up and support within the agreed scope."
+      }
+    }
+  },
   "about": {
     "title": "About Us"
   },

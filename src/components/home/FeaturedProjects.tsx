@@ -3,7 +3,6 @@ import { Link, useParams } from "react-router";
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   Droplets,
   Gauge,
   GitBranch,
@@ -224,18 +223,7 @@ export default function FeaturedProjects({
                     {t("featuredProjects.caseStudyLabel")}
                   </span>
 
-                  {/* Project Number */}
-                  <span
-                    dir="ltr"
-                    className="
-                      absolute top-5 end-5
-                      text-sm font-semibold
-                      tracking-widest
-                      text-white
-                    "
-                  >
-                    0{index + 1}
-                  </span>
+                 
                 </Link>
 
                 {/* Project Content */}
@@ -299,15 +287,18 @@ export default function FeaturedProjects({
                     >
                       <span>{t("featuredProjects.exploreCaseStudy")}</span>
 
-                      <ArrowUpRight
+                      <DirectionArrow
                         size={17}
                         aria-hidden="true"
-                        className="
-                          transition-transform duration-300
-                          group-hover/link:translate-x-0.5
-                          group-hover/link:-translate-y-0.5
-                          motion-reduce:transition-none
-                        "
+                        className={`
+    transition-transform duration-300
+    ${
+      currentLocale === "fa"
+        ? "group-hover/link:-translate-x-1"
+        : "group-hover/link:translate-x-1"
+    }
+    motion-reduce:transition-none
+  `}
                       />
                     </Link>
                   </div>

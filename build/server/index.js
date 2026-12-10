@@ -5,7 +5,7 @@ import { jsx, jsxs } from "react/jsx-runtime";
 import i18n from "i18next";
 import { initReactI18next, useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, ClipboardCheck, DraftingCompass, Droplets, Factory, Flame, FlaskConical, Gauge, GitBranch, Menu, PackageSearch, Settings2, X, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, ClipboardCheck, ClipboardList, DraftingCompass, Droplets, Factory, Flame, FlaskConical, Gauge, GitBranch, Menu, PackageSearch, Settings2, Truck, X, Zap } from "lucide-react";
 // \0rolldown/runtime.js
 var __defProp = Object.defineProperty;
 var __exportAll = (all, flags) => {
@@ -250,6 +250,30 @@ i18n.use(initReactI18next).init({
 				"backToProjects": "Back to Projects",
 				"notFound": "The requested case study could not be found."
 			},
+			ourApproach: {
+				"eyebrow": "OUR APPROACH",
+				"title": "A Structured Process for Industrial Solutions",
+				"description": "From understanding operational requirements to equipment sourcing and support, each step focuses on technical requirements and project needs.",
+				"stepsLabel": "Collaboration Process",
+				"steps": {
+					"requirements": {
+						"title": "Understanding Requirements",
+						"description": "Reviewing operational needs, process conditions, and project scope to define supply requirements."
+					},
+					"evaluation": {
+						"title": "Technical Evaluation",
+						"description": "Reviewing specifications and assessing equipment options against technical and operational requirements."
+					},
+					"sourcing": {
+						"title": "Equipment Sourcing",
+						"description": "Identifying supply options, coordinating with suppliers, and reviewing the required technical documentation."
+					},
+					"delivery": {
+						"title": "Delivery & Support",
+						"description": "Coordinating delivery activities and providing technical follow-up and support within the agreed scope."
+					}
+				}
+			},
 			about: { "title": "About Us" },
 			language: {
 				"label": "Change language",
@@ -493,6 +517,30 @@ i18n.use(initReactI18next).init({
 				"relatedServices": "خدمات مرتبط",
 				"backToProjects": "بازگشت به پروژه‌ها",
 				"notFound": "مطالعه موردی موردنظر پیدا نشد."
+			},
+			ourApproach: {
+				"eyebrow": "رویکرد همکاری ما",
+				"title": "فرآیندی ساختاریافته برای راهکارهای صنعتی",
+				"description": "از شناخت نیازهای عملیاتی تا تأمین تجهیزات و پشتیبانی، هر مرحله با تمرکز بر الزامات فنی و نیازهای پروژه دنبال می‌شود.",
+				"stepsLabel": "مراحل فرآیند همکاری",
+				"steps": {
+					"requirements": {
+						"title": "شناخت نیازها",
+						"description": "بررسی نیازهای عملیاتی، شرایط فرایند و محدوده مورد انتظار پروژه برای تعریف الزامات تأمین."
+					},
+					"evaluation": {
+						"title": "ارزیابی فنی",
+						"description": "بررسی مشخصات و تطبیق گزینه‌های تجهیزات با الزامات فنی و شرایط بهره‌برداری."
+					},
+					"sourcing": {
+						"title": "تأمین تجهیزات",
+						"description": "شناسایی گزینه‌های تأمین، هماهنگی با تأمین‌کنندگان و بررسی مستندات فنی موردنیاز."
+					},
+					"delivery": {
+						"title": "تحویل و پشتیبانی",
+						"description": "هماهنگی مراحل تحویل و ارائه پیگیری و پشتیبانی فنی متناسب با محدوده همکاری."
+					}
+				}
 			},
 			about: { "title": "درباره ما" },
 			language: {
@@ -1612,7 +1660,7 @@ var featuredProjects = [
 			src: "/images/projects/industrial-instrumentation.jpg",
 			altKey: "featuredProjects.items.instrumentation.gallery.main"
 		}, {
-			src: "/images/projects/industrial-instrumentation-detail.jpg",
+			src: "/images/projects/industrial-instrumentation-detail.webp",
 			altKey: "featuredProjects.items.instrumentation.gallery.detail"
 		}],
 		equipmentKeys: [
@@ -1714,11 +1762,6 @@ function FeaturedProjects({ showViewAll = true }) {
 								/* @__PURE__ */ jsx("span", {
 									className: "\r\n                    absolute top-4 start-4\r\n                    rounded-md\r\n                    border border-white/30\r\n                    bg-brand-navy/85\r\n                    px-3 py-2\r\n                    text-xs font-semibold\r\n                    text-white\r\n                    backdrop-blur-sm\r\n                  ",
 									children: t("featuredProjects.caseStudyLabel")
-								}),
-								/* @__PURE__ */ jsxs("span", {
-									dir: "ltr",
-									className: "\r\n                      absolute top-5 end-5\r\n                      text-sm font-semibold\r\n                      tracking-widest\r\n                      text-white\r\n                    ",
-									children: ["0", index + 1]
 								})
 							]
 						}), /* @__PURE__ */ jsxs("div", {
@@ -1742,10 +1785,14 @@ function FeaturedProjects({ showViewAll = true }) {
 										to: projectPath,
 										"aria-label": `${t("featuredProjects.exploreCaseStudy")}: ${t(project.titleKey)}`,
 										className: "\r\n                        group/link\r\n                        inline-flex min-h-10\r\n                        items-center gap-2\r\n                        text-sm font-semibold\r\n                        text-brand-blue\r\n                        transition-colors\r\n                        hover:text-brand-copper\r\n                        focus-visible:outline-2\r\n                        focus-visible:outline-offset-4\r\n                        focus-visible:outline-brand-copper\r\n                      ",
-										children: [/* @__PURE__ */ jsx("span", { children: t("featuredProjects.exploreCaseStudy") }), /* @__PURE__ */ jsx(ArrowUpRight, {
+										children: [/* @__PURE__ */ jsx("span", { children: t("featuredProjects.exploreCaseStudy") }), /* @__PURE__ */ jsx(DirectionArrow, {
 											size: 17,
 											"aria-hidden": "true",
-											className: "\r\n                          transition-transform duration-300\r\n                          group-hover/link:translate-x-0.5\r\n                          group-hover/link:-translate-y-0.5\r\n                          motion-reduce:transition-none\r\n                        "
+											className: `
+    transition-transform duration-300
+    ${currentLocale === "fa" ? "group-hover/link:-translate-x-1" : "group-hover/link:translate-x-1"}
+    motion-reduce:transition-none
+  `
 										})]
 									})
 								})
@@ -1753,6 +1800,124 @@ function FeaturedProjects({ showViewAll = true }) {
 						})]
 					}, project.slug);
 				})
+			})]
+		})
+	});
+}
+// src/features/approach/data/approach-steps.ts
+var approachSteps = [
+	{
+		number: "01",
+		icon: "requirements",
+		titleKey: "ourApproach.steps.requirements.title",
+		descriptionKey: "ourApproach.steps.requirements.description"
+	},
+	{
+		number: "02",
+		icon: "evaluation",
+		titleKey: "ourApproach.steps.evaluation.title",
+		descriptionKey: "ourApproach.steps.evaluation.description"
+	},
+	{
+		number: "03",
+		icon: "sourcing",
+		titleKey: "ourApproach.steps.sourcing.title",
+		descriptionKey: "ourApproach.steps.sourcing.description"
+	},
+	{
+		number: "04",
+		icon: "delivery",
+		titleKey: "ourApproach.steps.delivery.title",
+		descriptionKey: "ourApproach.steps.delivery.description"
+	}
+];
+// src/components/home/OurApproach.tsx
+var approachIcons = {
+	requirements: ClipboardList,
+	evaluation: ClipboardCheck,
+	sourcing: PackageSearch,
+	delivery: Truck
+};
+function OurApproach() {
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	return /* @__PURE__ */ jsx("section", {
+		dir: currentLocale === "fa" ? "rtl" : "ltr",
+		"aria-labelledby": "our-approach-title",
+		className: "\r\n        bg-white\r\n        py-20\r\n        sm:py-24\r\n        lg:py-28\r\n      ",
+		children: /* @__PURE__ */ jsxs("div", {
+			className: "mx-auto max-w-7xl px-6 sm:px-8",
+			children: [/* @__PURE__ */ jsxs("div", {
+				className: "mb-14 max-w-3xl",
+				children: [
+					/* @__PURE__ */ jsxs("div", {
+						className: "flex items-center gap-3",
+						children: [/* @__PURE__ */ jsx("span", {
+							"aria-hidden": "true",
+							className: "h-px w-10 shrink-0 bg-brand-copper"
+						}), /* @__PURE__ */ jsx("p", {
+							className: "\r\n              text-xs font-semibold\r\n              tracking-widest\r\n              text-brand-copper\r\n              sm:text-sm\r\n            ",
+							children: t("ourApproach.eyebrow")
+						})]
+					}),
+					/* @__PURE__ */ jsx("h2", {
+						id: "our-approach-title",
+						className: "\r\n              mt-6\r\n              text-3xl font-bold leading-[1.5]\r\n              text-brand-navy\r\n              sm:text-4xl sm:leading-[1.4]\r\n              lg:text-5xl lg:leading-[1.3]\r\n            ",
+						children: t("ourApproach.title")
+					}),
+					/* @__PURE__ */ jsx("p", {
+						className: "\r\n            mt-5 max-w-2xl\r\n            text-base leading-8\r\n            text-brand-graphite\r\n            sm:text-lg sm:leading-9\r\n          ",
+						children: t("ourApproach.description")
+					})
+				]
+			}), /* @__PURE__ */ jsxs("ol", {
+				"aria-label": t("ourApproach.stepsLabel"),
+				className: "\r\n            relative grid grid-cols-1\r\n            gap-9\r\n            md:grid-cols-4 md:gap-6\r\n          ",
+				children: [
+					/* @__PURE__ */ jsx("div", {
+						"aria-hidden": "true",
+						className: "\r\n              absolute start-[27px]\r\n              top-7 bottom-7\r\n              w-px\r\n              bg-brand-light-gray\r\n              md:hidden\r\n            "
+					}),
+					/* @__PURE__ */ jsx("div", {
+						"aria-hidden": "true",
+						className: "\r\n              absolute start-[12.5%] end-[12.5%]\r\n              top-7\r\n              hidden h-px\r\n              bg-brand-light-gray\r\n              md:block\r\n            "
+					}),
+					approachSteps.map((step) => {
+						const Icon = approachIcons[step.icon];
+						return /* @__PURE__ */ jsx("li", {
+							className: "\r\n                  relative z-10\r\n                  min-w-0\r\n                ",
+							children: /* @__PURE__ */ jsxs("div", {
+								className: "\r\n                  flex items-start gap-4\r\n                  md:flex-col\r\n                  md:items-center\r\n                  md:gap-5\r\n                  md:text-center\r\n                ",
+								children: [/* @__PURE__ */ jsx("div", {
+									className: "\r\n                    relative z-10\r\n                    grid size-14 shrink-0\r\n                    place-items-center\r\n                    rounded-full\r\n                    border-4 border-white\r\n                    bg-brand-navy\r\n                    text-brand-copper\r\n                    shadow-sm\r\n                  ",
+									children: /* @__PURE__ */ jsx(Icon, {
+										size: 23,
+										strokeWidth: 1.7,
+										"aria-hidden": "true"
+									})
+								}), /* @__PURE__ */ jsxs("div", {
+									className: "\r\n                    min-w-0 flex-1\r\n                    pt-1\r\n                    md:flex-none\r\n                    md:pt-0\r\n                  ",
+									children: [
+										/* @__PURE__ */ jsx("p", {
+											dir: "ltr",
+											className: "\r\n                        text-xs font-bold\r\n                        tracking-widest\r\n                        text-brand-copper\r\n                      ",
+											children: step.number
+										}),
+										/* @__PURE__ */ jsx("h3", {
+											className: "\r\n                      mt-2\r\n                      text-lg font-bold\r\n                      leading-8\r\n                      text-brand-navy\r\n                      sm:text-xl\r\n                    ",
+											children: t(step.titleKey)
+										}),
+										/* @__PURE__ */ jsx("p", {
+											className: "\r\n                      mt-3\r\n                      text-sm leading-7\r\n                      text-brand-graphite\r\n                      md:mx-auto\r\n                    ",
+											children: t(step.descriptionKey)
+										})
+									]
+								})]
+							})
+						}, step.number);
+					})
+				]
 			})]
 		})
 	});
@@ -1766,7 +1931,8 @@ var home_default = UNSAFE_withComponentProps(function HomePage() {
 		/* @__PURE__ */ jsx(CoreServices, {}),
 		/* @__PURE__ */ jsx(IndustriesWeServe, {}),
 		/* @__PURE__ */ jsx(FeaturedProducts, {}),
-		/* @__PURE__ */ jsx(FeaturedProjects, {})
+		/* @__PURE__ */ jsx(FeaturedProjects, {}),
+		/* @__PURE__ */ jsx(OurApproach, {})
 	] });
 });
 // src/pages/about.tsx
@@ -2139,13 +2305,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-DX2YPm7i.js",
+			"module": "/assets/root-1xMA8eVU.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
-			"css": ["/assets/root-BPEqcTGd.css"],
+			"css": ["/assets/root-CSY_y-Hs.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -2212,17 +2378,17 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-BCY6Lq3p.js",
+			"module": "/assets/home-zGOzK7EA.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
 				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/createLucideIcon-B2-RatoQ.js",
 				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/FeaturedProjects-D1IIrroM.js",
+				"/assets/FeaturedProjects-C5Nai--a.js",
 				"/assets/featured-products-HQC3LufO.js",
 				"/assets/i18nInstance-xwDAy2u7.js",
-				"/assets/featured-projects-XuLFkZEA.js"
+				"/assets/featured-projects-DdQ4oTlS.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -2268,15 +2434,15 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/projects-hHy0-c5w.js",
+			"module": "/assets/projects-nBHZmCmR.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
-				"/assets/FeaturedProjects-D1IIrroM.js",
+				"/assets/FeaturedProjects-C5Nai--a.js",
 				"/assets/lib-H5P4QrQc.js",
 				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/createLucideIcon-B2-RatoQ.js",
 				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/featured-projects-XuLFkZEA.js",
+				"/assets/featured-projects-DdQ4oTlS.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -2298,13 +2464,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/project-detail-Q5Ivq0_M.js",
+			"module": "/assets/project-detail-BlzpVVaF.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
 				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/featured-projects-XuLFkZEA.js",
+				"/assets/featured-projects-DdQ4oTlS.js",
 				"/assets/createLucideIcon-B2-RatoQ.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
@@ -2391,8 +2557,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-e8f8fe65.js",
-	"version": "e8f8fe65",
+	"url": "/assets/manifest-7ffb836d.js",
+	"version": "7ffb836d",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build
