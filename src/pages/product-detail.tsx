@@ -75,7 +75,7 @@ export default function ProductDetailPage() {
       value: specification.value,
     }),
   );
-
+  const catalog = product.catalog?.[currentLocale];
   const quoteHref = `/${currentLocale}/request-quote?product=${encodeURIComponent(product.slug)}`;
 
   return (
@@ -156,11 +156,11 @@ export default function ProductDetailPage() {
           )}
 
           {/* Product Catalog PDF */}
-          {product.catalog && (
+          {catalog && (
             <ProductCatalogDownload
-              title={t(product.catalog.labelKey)}
-              fileName={product.catalog.fileName}
-              href={product.catalog.href}
+              title={t(catalog.labelKey)}
+              fileName={catalog.fileName}
+              href={catalog.href}
             />
           )}
         </div>

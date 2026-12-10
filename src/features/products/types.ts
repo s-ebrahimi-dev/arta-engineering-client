@@ -18,6 +18,11 @@ export interface ProductCatalogFile {
   labelKey: string;
 }
 
+// Product Catalogs by Language
+export type ProductCatalogs = Partial<
+  Record<"fa" | "en", ProductCatalogFile>
+>;
+
 // Main Product Model
 export interface Product {
   // Basic Information
@@ -37,7 +42,7 @@ export interface Product {
   specifications?: ProductSpecification[];
 
   // Product Catalog
-  catalog?: ProductCatalogFile;
+  catalog?: ProductCatalogs;
 }
 
 // Featured Product
