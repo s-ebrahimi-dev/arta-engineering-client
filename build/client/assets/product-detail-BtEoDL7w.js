@@ -1,4 +1,4 @@
-import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from"./lib-H5P4QrQc.js";import{n as i,t as a}from"./arrow-right-CjYOrw19.js";import{t as o}from"./useTranslation-CPZWpSOI.js";import{t as s}from"./featured-products-DJEpvJQ6.js";import{t as c}from"./createLucideIcon-B2-RatoQ.js";var l={name:`check`,size:24,node:[[`path`,{d:`M20 6 9 17l-5-5`,key:`1gmf2c`}]]};l.node;var u=c(l),d={name:`file-down`,size:24,node:[[`path`,{d:`M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z`,key:`1oefj6`}],[`path`,{d:`M14 2v5a1 1 0 0 0 1 1h5`,key:`wfsgrz`}],[`path`,{d:`M12 18v-6`,key:`17g6i2`}],[`path`,{d:`m9 15 3 3 3-3`,key:`1npd3o`}]]};d.node;var f=c(d),p=n();function m({eyebrow:e,title:t,category:n,description:r,image:i,imageAlt:a}){return(0,p.jsxs)(`section`,{"aria-labelledby":`product-title`,className:`\r
+import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from"./lib-G00gnKNJ.js";import{n as i,t as a}from"./arrow-right-CjYOrw19.js";import{t as o}from"./useTranslation-CPZWpSOI.js";import{t as s}from"./featured-products-C1S28-qo.js";import{t as c}from"./createLucideIcon-B2-RatoQ.js";var l={name:`check`,size:24,node:[[`path`,{d:`M20 6 9 17l-5-5`,key:`1gmf2c`}]]};l.node;var u=c(l),d={name:`file-down`,size:24,node:[[`path`,{d:`M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z`,key:`1oefj6`}],[`path`,{d:`M14 2v5a1 1 0 0 0 1 1h5`,key:`wfsgrz`}],[`path`,{d:`M12 18v-6`,key:`17g6i2`}],[`path`,{d:`m9 15 3 3 3-3`,key:`1npd3o`}]]};d.node;var f=c(d),p=n();function m({eyebrow:e,title:t,category:n,description:r,image:i,imageAlt:a}){return(0,p.jsxs)(`section`,{"aria-labelledby":`product-title`,className:`\r
         grid grid-cols-1\r
         items-center gap-10\r
         lg:grid-cols-2\r
@@ -86,11 +86,15 @@ import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from".
         text-brand-navy\r
         sm:text-3xl\r
       `,children:e}),(0,p.jsx)(`div`,{className:`\r
-        mt-7 overflow-x-auto\r
-        rounded-xl\r
-        border border-brand-light-gray\r
-        bg-white\r
-      `,children:(0,p.jsxs)(`table`,{className:`\r
+    mt-7\r
+    overflow-hidden\r
+    rounded-xl\r
+    border border-brand-light-gray\r
+    bg-white\r
+  `,children:(0,p.jsx)(`div`,{className:`\r
+      overflow-x-auto\r
+      overscroll-x-contain\r
+    `,children:(0,p.jsxs)(`table`,{className:`\r
           w-full min-w-[320px]\r
           border-collapse\r
           text-start\r
@@ -112,7 +116,7 @@ import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from".
     text-sm text-brand-graphite
     ${i===`right`?`text-right`:`text-left`}
     [direction:ltr]
-  `,children:e.value})]},`${e.label}-${t}`))})]})})]})}function v({title:e,fileName:t,href:n}){return(0,p.jsx)(`section`,{className:`\r
+  `,children:e.value})]},`${e.label}-${t}`))})]})})})]})}function v({title:e,fileName:t,href:n}){return(0,p.jsx)(`section`,{className:`\r
         border-t border-brand-light-gray\r
         pt-10 sm:pt-12\r
       `,children:(0,p.jsxs)(`div`,{className:`\r

@@ -374,6 +374,67 @@
       }
     }
   },
+  "quotePage": {
+    "eyebrow": "درخواست استعلام قیمت",
+    "title": "بیایید درباره نیاز صنعتی شما صحبت کنیم",
+    "description": "نیازهای فنی و عملیاتی خود را با ما در میان بگذارید. تیم ما درخواست شما را بررسی کرده و برای ارائه راهکار مناسب با شما ارتباط برقرار خواهد کرد.",
+    "formTitle": "اطلاعات درخواست",
+    "formDescription": "لطفاً اطلاعات زیر را تکمیل کنید تا بتوانیم درخواست شما را بهتر بررسی کنیم.",
+    "requiredNote": "فیلدهای دارای علامت ستاره الزامی هستند.",
+    "contactTitle": "در ارتباط باشیم",
+    "contactDescription": "برای دریافت اطلاعات بیشتر درباره محصولات و راهکارهای مهندسی با ما در ارتباط باشید.",
+    "contactSection": "اطلاعات تماس",
+    "contactSectionDescription": "اطلاعات فردی خود را برای پیگیری درخواست وارد کنید.",
+    "companySection": "اطلاعات شرکت",
+    "companySectionDescription": "اطلاعات سازمانی به ما کمک می‌کند درخواست شما را بهتر ارزیابی کنیم.",
+    "optional": "اختیاری",
+
+    "fields": {
+      "firstName": "نام",
+      "lastName": "نام خانوادگی",
+      "email": "آدرس ایمیل",
+      "phone": "شماره تماس",
+      "companyName": "نام شرکت",
+      "country": "کشور",
+      "jobTitle": "سمت شغلی",
+
+      "firstNamePlaceholder": "نام خود را وارد کنید",
+      "lastNamePlaceholder": "نام خانوادگی خود را وارد کنید",
+      "emailPlaceholder": "example@company.com",
+      "phonePlaceholder": "شماره تماس با کد کشور",
+      "companyNamePlaceholder": "نام شرکت یا سازمان",
+      "countryPlaceholder": "کشور محل فعالیت",
+      "jobTitlePlaceholder": "مثلاً مدیر خرید یا مدیر فنی",
+      "product": "محصول موردنظر",
+      "productPlaceholder": "یک محصول را انتخاب کنید",
+      "quantity": "تعداد موردنیاز",
+      "quantityPlaceholder": "تعداد تقریبی را وارد کنید",
+      "requestType": "نوع درخواست",
+      "requestTypePlaceholder": "نوع درخواست خود را انتخاب کنید"
+    },
+    "productSection": "نیازمندی‌های محصول",
+    "productSectionDescription": "محصول موردنظر و اطلاعات اولیه درخواست خود را مشخص کنید.",
+
+    "requestTypes": {
+      "quotation": "درخواست پیش‌فاکتور و قیمت",
+      "technicalConsultation": "مشاوره فنی",
+      "productAvailability": "بررسی موجودی محصول",
+      "other": "سایر درخواست‌ها"
+    },
+    "technicalSection": "نیازهای فنی",
+    "technicalSectionDescription": "مشخصات فنی، استانداردها و شرایط عملیاتی موردنیاز خود را توضیح دهید.",
+    "technicalRequirements": "توضیحات فنی و نیازهای پروژه",
+    "technicalRequirementsPlaceholder": "برای مثال، محدوده فشار و دما، ظرفیت موردنیاز، شرایط فرایندی یا استانداردهای فنی را شرح دهید.",
+    "technicalRequirementsHint": "حداکثر ۳۰۰۰ کاراکتر",
+
+    "attachmentTitle": "فایل‌های پیوست",
+    "attachmentDescription": "در صورت نیاز می‌توانید دیتاشیت، نقشه فنی یا اسناد مرتبط با درخواست خود را ضمیمه کنید.",
+    "attachFile": "انتخاب فایل",
+    "removeAttachment": "حذف فایل",
+    "attachmentSizeLimit": "حداکثر حجم فایل: ۱۰ مگابایت. فرمت‌های مجاز: PDF، DOC، DOCX، XLS، XLSX، JPG و PNG.",
+    "invalidFileType": "فرمت این فایل پشتیبانی نمی‌شود.",
+    "fileTooLarge": "حجم فایل نباید بیشتر از ۱۰ مگابایت باشد."
+  },
   "about": {
     "title": "درباره ما"
   },

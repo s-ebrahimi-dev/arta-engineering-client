@@ -1,0 +1,1 @@
+import{s as e,t}from"./jsx-runtime-Bh5mhta-.js";import{t as n}from"./FeaturedProjects-B6WNS1OX.js";var r=t(),i=e(function(){return(0,r.jsx)(`main`,{children:(0,r.jsx)(n,{showViewAll:!1})})});export{i as default};

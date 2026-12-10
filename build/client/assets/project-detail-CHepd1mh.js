@@ -1,4 +1,4 @@
-import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from"./lib-H5P4QrQc.js";import{n as i,t as a}from"./arrow-right-CjYOrw19.js";import{t as o}from"./useTranslation-CPZWpSOI.js";import{t as s}from"./featured-projects-DdQ4oTlS.js";var c=n(),l=t(function(){let{locale:t,slug:n}=e(),l=t===`en`?`en`:`fa`,{t:u}=o(`common`,{lng:l}),d=s.find(e=>e.slug===n),f=l===`fa`?i:a;return d?(0,c.jsx)(`main`,{className:`\r
+import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from"./lib-G00gnKNJ.js";import{n as i,t as a}from"./arrow-right-CjYOrw19.js";import{t as o}from"./useTranslation-CPZWpSOI.js";import{t as s}from"./featured-projects-DdQ4oTlS.js";var c=n(),l=t(function(){let{locale:t,slug:n}=e(),l=t===`en`?`en`:`fa`,{t:u}=o(`common`,{lng:l}),d=s.find(e=>e.slug===n),f=l===`fa`?i:a;return d?(0,c.jsx)(`main`,{className:`\r
       bg-brand-off-white\r
       py-12 sm:py-16 lg:py-20\r
     `,children:(0,c.jsxs)(`div`,{className:`mx-auto max-w-7xl px-6 sm:px-8`,children:[(0,c.jsxs)(r,{to:`/${l}/projects`,className:`\r

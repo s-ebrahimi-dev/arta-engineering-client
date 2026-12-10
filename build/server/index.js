@@ -1,11 +1,11 @@
-import { Link, Links, Meta, NavLink, Navigate, Outlet, Scripts, ScrollRestoration, ServerRouter, UNSAFE_withComponentProps, UNSAFE_withHydrateFallbackProps, useLocation, useNavigate, useParams } from "react-router";
+import { Link, Links, Meta, NavLink, Navigate, Outlet, Scripts, ScrollRestoration, ServerRouter, UNSAFE_withComponentProps, UNSAFE_withHydrateFallbackProps, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import { isbot } from "isbot";
 import { renderToReadableStream } from "react-dom/server";
 import { jsx, jsxs } from "react/jsx-runtime";
 import i18n from "i18next";
 import { initReactI18next, useTranslation } from "react-i18next";
-import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, ClipboardCheck, ClipboardList, DraftingCompass, Droplets, Factory, FileDown, Flame, FlaskConical, Gauge, GitBranch, Menu, PackageSearch, Search, Settings2, Truck, X, Zap } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Check, ClipboardCheck, ClipboardList, DraftingCompass, Droplets, Factory, FileDown, Flame, FlaskConical, Gauge, GitBranch, Menu, PackageSearch, Paperclip, Search, Settings2, Truck, X, Zap } from "lucide-react";
 // \0rolldown/runtime.js
 var __defProp = Object.defineProperty;
 var __exportAll = (all, flags) => {
@@ -412,6 +412,63 @@ i18n.use(initReactI18next).init({
 						}
 					}
 				}
+			},
+			quotePage: {
+				"eyebrow": "REQUEST A QUOTE",
+				"title": "Let's Discuss Your Industrial Requirements",
+				"description": "Share your technical and operational requirements with us. Our team will review your inquiry and get in touch to discuss a suitable solution.",
+				"formTitle": "Inquiry Information",
+				"formDescription": "Please complete the following information so we can better understand your requirements.",
+				"requiredNote": "Fields marked with an asterisk are required.",
+				"contactTitle": "Let's Stay in Touch",
+				"contactDescription": "Contact us to learn more about our products and engineering solutions.",
+				"contactSection": "Contact Information",
+				"contactSectionDescription": "Provide your personal information so we can follow up on your inquiry.",
+				"companySection": "Company Information",
+				"companySectionDescription": "Your organization details help us better understand and evaluate your inquiry.",
+				"optional": "Optional",
+				"fields": {
+					"firstName": "First Name",
+					"lastName": "Last Name",
+					"email": "Email Address",
+					"phone": "Phone Number",
+					"companyName": "Company Name",
+					"country": "Country",
+					"jobTitle": "Job Title",
+					"firstNamePlaceholder": "Enter your first name",
+					"lastNamePlaceholder": "Enter your last name",
+					"emailPlaceholder": "example@company.com",
+					"phonePlaceholder": "Phone number with country code",
+					"companyNamePlaceholder": "Your company or organization",
+					"countryPlaceholder": "Country of operation",
+					"jobTitlePlaceholder": "e.g. Procurement Manager",
+					"product": "Product of Interest",
+					"productPlaceholder": "Select a product",
+					"quantity": "Required Quantity",
+					"quantityPlaceholder": "Enter estimated quantity",
+					"requestType": "Request Type",
+					"requestTypePlaceholder": "Select request type"
+				},
+				"productSection": "Product Requirements",
+				"productSectionDescription": "Select the product and provide some initial information about your requirements.",
+				"requestTypes": {
+					"quotation": "Request for Quotation",
+					"technicalConsultation": "Technical Consultation",
+					"productAvailability": "Product Availability",
+					"other": "Other Inquiry"
+				},
+				"technicalSection": "Technical Requirements",
+				"technicalSectionDescription": "Describe your technical specifications, standards, and operating conditions.",
+				"technicalRequirements": "Technical Details and Project Requirements",
+				"technicalRequirementsPlaceholder": "For example, specify required pressure and temperature ranges, capacity, process conditions, or applicable technical standards.",
+				"technicalRequirementsHint": "Maximum 3,000 characters",
+				"attachmentTitle": "File Attachments",
+				"attachmentDescription": "You can attach a datasheet, technical drawing, or other documents related to your inquiry.",
+				"attachFile": "Choose File",
+				"removeAttachment": "Remove File",
+				"attachmentSizeLimit": "Maximum file size: 10 MB. Accepted formats: PDF, DOC, DOCX, XLS, XLSX, JPG, and PNG.",
+				"invalidFileType": "This file format is not supported.",
+				"fileTooLarge": "File size must not exceed 10 MB."
 			},
 			about: { "title": "About Us" },
 			language: {
@@ -820,6 +877,63 @@ i18n.use(initReactI18next).init({
 					}
 				}
 			},
+			quotePage: {
+				"eyebrow": "درخواست استعلام قیمت",
+				"title": "بیایید درباره نیاز صنعتی شما صحبت کنیم",
+				"description": "نیازهای فنی و عملیاتی خود را با ما در میان بگذارید. تیم ما درخواست شما را بررسی کرده و برای ارائه راهکار مناسب با شما ارتباط برقرار خواهد کرد.",
+				"formTitle": "اطلاعات درخواست",
+				"formDescription": "لطفاً اطلاعات زیر را تکمیل کنید تا بتوانیم درخواست شما را بهتر بررسی کنیم.",
+				"requiredNote": "فیلدهای دارای علامت ستاره الزامی هستند.",
+				"contactTitle": "در ارتباط باشیم",
+				"contactDescription": "برای دریافت اطلاعات بیشتر درباره محصولات و راهکارهای مهندسی با ما در ارتباط باشید.",
+				"contactSection": "اطلاعات تماس",
+				"contactSectionDescription": "اطلاعات فردی خود را برای پیگیری درخواست وارد کنید.",
+				"companySection": "اطلاعات شرکت",
+				"companySectionDescription": "اطلاعات سازمانی به ما کمک می‌کند درخواست شما را بهتر ارزیابی کنیم.",
+				"optional": "اختیاری",
+				"fields": {
+					"firstName": "نام",
+					"lastName": "نام خانوادگی",
+					"email": "آدرس ایمیل",
+					"phone": "شماره تماس",
+					"companyName": "نام شرکت",
+					"country": "کشور",
+					"jobTitle": "سمت شغلی",
+					"firstNamePlaceholder": "نام خود را وارد کنید",
+					"lastNamePlaceholder": "نام خانوادگی خود را وارد کنید",
+					"emailPlaceholder": "example@company.com",
+					"phonePlaceholder": "شماره تماس با کد کشور",
+					"companyNamePlaceholder": "نام شرکت یا سازمان",
+					"countryPlaceholder": "کشور محل فعالیت",
+					"jobTitlePlaceholder": "مثلاً مدیر خرید یا مدیر فنی",
+					"product": "محصول موردنظر",
+					"productPlaceholder": "یک محصول را انتخاب کنید",
+					"quantity": "تعداد موردنیاز",
+					"quantityPlaceholder": "تعداد تقریبی را وارد کنید",
+					"requestType": "نوع درخواست",
+					"requestTypePlaceholder": "نوع درخواست خود را انتخاب کنید"
+				},
+				"productSection": "نیازمندی‌های محصول",
+				"productSectionDescription": "محصول موردنظر و اطلاعات اولیه درخواست خود را مشخص کنید.",
+				"requestTypes": {
+					"quotation": "درخواست پیش‌فاکتور و قیمت",
+					"technicalConsultation": "مشاوره فنی",
+					"productAvailability": "بررسی موجودی محصول",
+					"other": "سایر درخواست‌ها"
+				},
+				"technicalSection": "نیازهای فنی",
+				"technicalSectionDescription": "مشخصات فنی، استانداردها و شرایط عملیاتی موردنیاز خود را توضیح دهید.",
+				"technicalRequirements": "توضیحات فنی و نیازهای پروژه",
+				"technicalRequirementsPlaceholder": "برای مثال، محدوده فشار و دما، ظرفیت موردنیاز، شرایط فرایندی یا استانداردهای فنی را شرح دهید.",
+				"technicalRequirementsHint": "حداکثر ۳۰۰۰ کاراکتر",
+				"attachmentTitle": "فایل‌های پیوست",
+				"attachmentDescription": "در صورت نیاز می‌توانید دیتاشیت، نقشه فنی یا اسناد مرتبط با درخواست خود را ضمیمه کنید.",
+				"attachFile": "انتخاب فایل",
+				"removeAttachment": "حذف فایل",
+				"attachmentSizeLimit": "حداکثر حجم فایل: ۱۰ مگابایت. فرمت‌های مجاز: PDF، DOC، DOCX، XLS، XLSX، JPG و PNG.",
+				"invalidFileType": "فرمت این فایل پشتیبانی نمی‌شود.",
+				"fileTooLarge": "حجم فایل نباید بیشتر از ۱۰ مگابایت باشد."
+			},
 			about: { "title": "درباره ما" },
 			language: {
 				"label": "تغییر زبان",
@@ -887,6 +1001,27 @@ function Layout({ children }) {
 			/* @__PURE__ */ jsx("meta", {
 				name: "viewport",
 				content: "width=device-width, initial-scale=1.0"
+			}),
+			/* @__PURE__ */ jsx("link", {
+				rel: "icon",
+				type: "image/svg+xml",
+				href: "/favicon.svg"
+			}),
+			/* @__PURE__ */ jsx("link", {
+				rel: "icon",
+				type: "image/x-icon",
+				href: "/favicon.ico"
+			}),
+			/* @__PURE__ */ jsx("link", {
+				rel: "icon",
+				type: "image/png",
+				sizes: "32x32",
+				href: "/favicon-32.png"
+			}),
+			/* @__PURE__ */ jsx("link", {
+				rel: "apple-touch-icon",
+				sizes: "180x180",
+				href: "/favicon-180.png"
 			}),
 			/* @__PURE__ */ jsx(Meta, {}),
 			/* @__PURE__ */ jsx(Links, {})
@@ -1008,13 +1143,21 @@ function Header() {
 				/* @__PURE__ */ jsxs(Link, {
 					to: `/${currentLocale}`,
 					"aria-label": t("brand.name"),
-					className: "shrink-0",
-					children: [/* @__PURE__ */ jsx("span", {
-						className: "block text-lg font-bold tracking-wider text-brand-navy",
-						children: t("brand.name")
-					}), /* @__PURE__ */ jsx("span", {
-						className: "mt-1 hidden text-xs text-brand-graphite sm:block",
-						children: t("brand.tagline")
+					className: "inline-flex shrink-0 items-center gap-3",
+					children: [/* @__PURE__ */ jsx("img", {
+						src: "/images/brand/arta-symbol-light.svg",
+						alt: "",
+						"aria-hidden": "true",
+						className: "size-10 shrink-0 object-contain"
+					}), /* @__PURE__ */ jsxs("span", {
+						className: "flex flex-col",
+						children: [/* @__PURE__ */ jsx("span", {
+							className: "text-sm font-bold tracking-wider text-brand-navy",
+							children: t("brand.name")
+						}), /* @__PURE__ */ jsx("span", {
+							className: "mt-1 hidden text-xs text-brand-graphite sm:block",
+							children: t("brand.tagline")
+						})]
 					})]
 				}),
 				/* @__PURE__ */ jsxs("div", {
@@ -2006,7 +2149,19 @@ var featuredProducts = [
 				labelKey: "productDetail.items.temperatureSensor.specifications.processConnection",
 				value: "1/2 in NPT"
 			}
-		]
+		],
+		catalog: {
+			fa: {
+				href: "/catalogs/industrial-temperature-sensor/catalog-fa.pdf",
+				fileName: "catalog-fa.pdf",
+				labelKey: "productDetail.catalogFile"
+			},
+			en: {
+				href: "/catalogs/industrial-temperature-sensor/catalog-en.pdf",
+				fileName: "catalog-en.pdf",
+				labelKey: "productDetail.catalogFile"
+			}
+		}
 	}
 ];
 // src/components/home/FeaturedProducts.tsx
@@ -3072,33 +3227,36 @@ function ProductSpecifications({ title, parameterLabel, valueLabel, specificatio
 			className: "\r\n        text-2xl font-bold\r\n        text-brand-navy\r\n        sm:text-3xl\r\n      ",
 			children: title
 		}), /* @__PURE__ */ jsx("div", {
-			className: "\r\n        mt-7 overflow-x-auto\r\n        rounded-xl\r\n        border border-brand-light-gray\r\n        bg-white\r\n      ",
-			children: /* @__PURE__ */ jsxs("table", {
-				className: "\r\n          w-full min-w-[320px]\r\n          border-collapse\r\n          text-start\r\n        ",
-				children: [/* @__PURE__ */ jsx("thead", { children: /* @__PURE__ */ jsxs("tr", {
-					className: "bg-brand-navy text-white",
-					children: [/* @__PURE__ */ jsx("th", {
-						className: "\r\n                px-5 py-4\r\n                text-start text-sm font-semibold\r\n              ",
-						children: parameterLabel
-					}), /* @__PURE__ */ jsx("th", {
-						className: "\r\n                px-5 py-4\r\n                text-start text-sm font-semibold\r\n              ",
-						children: valueLabel
-					})]
-				}) }), /* @__PURE__ */ jsx("tbody", { children: specifications.map((specification, index) => /* @__PURE__ */ jsxs("tr", {
-					className: "\r\n                  border-t border-brand-light-gray\r\n                  even:bg-brand-off-white\r\n                ",
-					children: [/* @__PURE__ */ jsx("td", {
-						className: "\r\n                  px-5 py-4\r\n                  text-sm font-medium\r\n                  text-brand-navy\r\n                ",
-						children: specification.label
-					}), /* @__PURE__ */ jsx("td", {
-						className: `
+			className: "\r\n    mt-7\r\n    overflow-hidden\r\n    rounded-xl\r\n    border border-brand-light-gray\r\n    bg-white\r\n  ",
+			children: /* @__PURE__ */ jsx("div", {
+				className: "\r\n      overflow-x-auto\r\n      overscroll-x-contain\r\n    ",
+				children: /* @__PURE__ */ jsxs("table", {
+					className: "\r\n          w-full min-w-[320px]\r\n          border-collapse\r\n          text-start\r\n        ",
+					children: [/* @__PURE__ */ jsx("thead", { children: /* @__PURE__ */ jsxs("tr", {
+						className: "bg-brand-navy text-white",
+						children: [/* @__PURE__ */ jsx("th", {
+							className: "\r\n                px-5 py-4\r\n                text-start text-sm font-semibold\r\n              ",
+							children: parameterLabel
+						}), /* @__PURE__ */ jsx("th", {
+							className: "\r\n                px-5 py-4\r\n                text-start text-sm font-semibold\r\n              ",
+							children: valueLabel
+						})]
+					}) }), /* @__PURE__ */ jsx("tbody", { children: specifications.map((specification, index) => /* @__PURE__ */ jsxs("tr", {
+						className: "\r\n                  border-t border-brand-light-gray\r\n                  even:bg-brand-off-white\r\n                ",
+						children: [/* @__PURE__ */ jsx("td", {
+							className: "\r\n                  px-5 py-4\r\n                  text-sm font-medium\r\n                  text-brand-navy\r\n                ",
+							children: specification.label
+						}), /* @__PURE__ */ jsx("td", {
+							className: `
     px-5 py-4
     text-sm text-brand-graphite
     ${valueAlignment === "right" ? "text-right" : "text-left"}
     [direction:ltr]
   `,
-						children: specification.value
-					})]
-				}, `${specification.label}-${index}`)) })]
+							children: specification.value
+						})]
+					}, `${specification.label}-${index}`)) })]
+				})
 			})
 		})]
 	});
@@ -3257,6 +3415,609 @@ var product_detail_default = UNSAFE_withComponentProps(function ProductDetailPag
 		})
 	});
 });
+// src/components/request-quote/QuoteHero.tsx
+function QuoteHero({ eyebrow, title, description }) {
+	return /* @__PURE__ */ jsx("section", {
+		className: "\r\n  border-b border-brand-light-gray\r\n  bg-brand-navy\r\n  pt-24 pb-16\r\n  sm:pt-28 sm:pb-20\r\n  lg:pt-34 lg:pb-24\r\n",
+		children: /* @__PURE__ */ jsx("div", {
+			className: "\r\n          mx-auto max-w-7xl\r\n          px-6 sm:px-8\r\n        ",
+			children: /* @__PURE__ */ jsxs("div", {
+				className: "max-w-3xl",
+				children: [
+					/* @__PURE__ */ jsx("p", {
+						className: "\r\n              text-xs font-semibold\r\n              tracking-widest\r\n              text-brand-copper\r\n              sm:text-sm\r\n            ",
+						children: eyebrow
+					}),
+					/* @__PURE__ */ jsx("h1", {
+						className: "\r\n              mt-5\r\n              text-3xl font-bold\r\n              leading-[1.5]\r\n              text-white\r\n              sm:text-4xl sm:leading-[1.4]\r\n              lg:text-5xl lg:leading-[1.3]\r\n            ",
+						children: title
+					}),
+					/* @__PURE__ */ jsx("p", {
+						className: "\r\n              mt-6 max-w-2xl\r\n              text-sm leading-8\r\n              text-white/75\r\n              sm:text-base\r\n            ",
+						children: description
+					})
+				]
+			})
+		})
+	});
+}
+// src/components/request-quote/ContactInformation.tsx
+function ContactInformation({ locale, values, onFieldChange }) {
+	const { t } = useTranslation("common", { lng: locale === "en" ? "en" : "fa" });
+	const inputClassName = `
+    mt-2 min-h-12 w-full
+    rounded-lg border border-brand-light-gray
+    bg-brand-off-white
+    px-4 py-3
+    text-sm text-brand-graphite
+    outline-none transition-colors
+    placeholder:text-brand-graphite/50
+    focus:border-brand-copper
+    focus:ring-2 focus:ring-brand-copper/10
+  `;
+	return /* @__PURE__ */ jsxs("fieldset", { children: [
+		/* @__PURE__ */ jsx("legend", {
+			className: "\r\n          text-lg font-bold\r\n          text-brand-navy\r\n          sm:text-xl\r\n        ",
+			children: t("quotePage.contactSection")
+		}),
+		/* @__PURE__ */ jsx("p", {
+			className: "mt-2 text-sm leading-7 text-brand-graphite",
+			children: t("quotePage.contactSectionDescription")
+		}),
+		/* @__PURE__ */ jsxs("div", {
+			className: "mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2",
+			children: [
+				/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("label", {
+					htmlFor: "quote-first-name",
+					className: "text-sm font-medium text-brand-navy",
+					children: [t("quotePage.fields.firstName"), " *"]
+				}), /* @__PURE__ */ jsx("input", {
+					id: "quote-first-name",
+					name: "firstName",
+					type: "text",
+					autoComplete: "given-name",
+					dir: "auto",
+					required: true,
+					value: values.firstName,
+					onChange: (event) => onFieldChange("firstName", event.target.value),
+					placeholder: t("quotePage.fields.firstNamePlaceholder"),
+					className: inputClassName
+				})] }),
+				/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("label", {
+					htmlFor: "quote-last-name",
+					className: "text-sm font-medium text-brand-navy",
+					children: [t("quotePage.fields.lastName"), " *"]
+				}), /* @__PURE__ */ jsx("input", {
+					id: "quote-last-name",
+					name: "lastName",
+					type: "text",
+					autoComplete: "family-name",
+					dir: "auto",
+					required: true,
+					value: values.lastName,
+					onChange: (event) => onFieldChange("lastName", event.target.value),
+					placeholder: t("quotePage.fields.lastNamePlaceholder"),
+					className: inputClassName
+				})] }),
+				/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("label", {
+					htmlFor: "quote-email",
+					className: "text-sm font-medium text-brand-navy",
+					children: [t("quotePage.fields.email"), " *"]
+				}), /* @__PURE__ */ jsx("input", {
+					id: "quote-email",
+					name: "email",
+					type: "email",
+					autoComplete: "email",
+					dir: "ltr",
+					required: true,
+					value: values.email,
+					onChange: (event) => onFieldChange("email", event.target.value),
+					placeholder: t("quotePage.fields.emailPlaceholder"),
+					className: inputClassName
+				})] }),
+				/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("label", {
+					htmlFor: "quote-phone",
+					className: "text-sm font-medium text-brand-navy",
+					children: [t("quotePage.fields.phone"), /* @__PURE__ */ jsxs("span", {
+						className: "ms-1 text-xs text-brand-graphite/60",
+						children: [
+							"(",
+							t("quotePage.optional"),
+							")"
+						]
+					})]
+				}), /* @__PURE__ */ jsx("input", {
+					id: "quote-phone",
+					name: "phone",
+					type: "tel",
+					autoComplete: "tel",
+					inputMode: "tel",
+					dir: "ltr",
+					value: values.phone,
+					onChange: (event) => onFieldChange("phone", event.target.value),
+					placeholder: t("quotePage.fields.phonePlaceholder"),
+					className: inputClassName
+				})] })
+			]
+		})
+	] });
+}
+// src/components/request-quote/CompanyInformation.tsx
+function CompanyInformation({ locale, values, onFieldChange }) {
+	const { t } = useTranslation("common", { lng: locale === "en" ? "en" : "fa" });
+	const inputClassName = `
+    mt-2 min-h-12 w-full
+    rounded-lg border border-brand-light-gray
+    bg-brand-off-white
+    px-4 py-3
+    text-sm text-brand-graphite
+    outline-none transition-colors
+    placeholder:text-brand-graphite/50
+    focus:border-brand-copper
+    focus:ring-2 focus:ring-brand-copper/10
+  `;
+	return /* @__PURE__ */ jsxs("fieldset", { children: [
+		/* @__PURE__ */ jsx("legend", {
+			className: "\r\n          text-lg font-bold\r\n          text-brand-navy\r\n          sm:text-xl\r\n        ",
+			children: t("quotePage.companySection")
+		}),
+		/* @__PURE__ */ jsx("p", {
+			className: "mt-2 text-sm leading-7 text-brand-graphite",
+			children: t("quotePage.companySectionDescription")
+		}),
+		/* @__PURE__ */ jsxs("div", {
+			className: "mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2",
+			children: [
+				/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("label", {
+					htmlFor: "quote-company",
+					className: "text-sm font-medium text-brand-navy",
+					children: [t("quotePage.fields.companyName"), /* @__PURE__ */ jsxs("span", {
+						className: "ms-1 text-xs text-brand-graphite/60",
+						children: [
+							"(",
+							t("quotePage.optional"),
+							")"
+						]
+					})]
+				}), /* @__PURE__ */ jsx("input", {
+					id: "quote-company",
+					name: "companyName",
+					type: "text",
+					autoComplete: "organization",
+					dir: "auto",
+					value: values.companyName,
+					onChange: (event) => onFieldChange("companyName", event.target.value),
+					placeholder: t("quotePage.fields.companyNamePlaceholder"),
+					className: inputClassName
+				})] }),
+				/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("label", {
+					htmlFor: "quote-country",
+					className: "text-sm font-medium text-brand-navy",
+					children: [t("quotePage.fields.country"), /* @__PURE__ */ jsxs("span", {
+						className: "ms-1 text-xs text-brand-graphite/60",
+						children: [
+							"(",
+							t("quotePage.optional"),
+							")"
+						]
+					})]
+				}), /* @__PURE__ */ jsx("input", {
+					id: "quote-country",
+					name: "country",
+					type: "text",
+					autoComplete: "country-name",
+					dir: "auto",
+					value: values.country,
+					onChange: (event) => onFieldChange("country", event.target.value),
+					placeholder: t("quotePage.fields.countryPlaceholder"),
+					className: inputClassName
+				})] }),
+				/* @__PURE__ */ jsxs("div", {
+					className: "sm:col-span-2",
+					children: [/* @__PURE__ */ jsxs("label", {
+						htmlFor: "quote-job-title",
+						className: "text-sm font-medium text-brand-navy",
+						children: [t("quotePage.fields.jobTitle"), /* @__PURE__ */ jsxs("span", {
+							className: "ms-1 text-xs text-brand-graphite/60",
+							children: [
+								"(",
+								t("quotePage.optional"),
+								")"
+							]
+						})]
+					}), /* @__PURE__ */ jsx("input", {
+						id: "quote-job-title",
+						name: "jobTitle",
+						type: "text",
+						autoComplete: "organization-title",
+						dir: "auto",
+						value: values.jobTitle,
+						onChange: (event) => onFieldChange("jobTitle", event.target.value),
+						placeholder: t("quotePage.fields.jobTitlePlaceholder"),
+						className: inputClassName
+					})]
+				})
+			]
+		})
+	] });
+}
+// src/components/request-quote/ProductRequirements.tsx
+function ProductRequirements({ locale, values, onFieldChange }) {
+	const { t } = useTranslation("common", { lng: locale === "en" ? "en" : "fa" });
+	const inputClassName = `
+    mt-2 min-h-12 w-full
+    rounded-lg border border-brand-light-gray
+    bg-brand-off-white
+    px-4 py-3
+    text-sm text-brand-graphite
+    outline-none transition-colors
+    focus:border-brand-copper
+    focus:ring-2 focus:ring-brand-copper/10
+  `;
+	return /* @__PURE__ */ jsxs("fieldset", { children: [
+		/* @__PURE__ */ jsx("legend", {
+			className: "\r\n          text-lg font-bold\r\n          text-brand-navy\r\n          sm:text-xl\r\n        ",
+			children: t("quotePage.productSection")
+		}),
+		/* @__PURE__ */ jsx("p", {
+			className: "mt-2 text-sm leading-7 text-brand-graphite",
+			children: t("quotePage.productSectionDescription")
+		}),
+		/* @__PURE__ */ jsxs("div", {
+			className: "mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2",
+			children: [
+				/* @__PURE__ */ jsxs("div", {
+					className: "sm:col-span-2",
+					children: [/* @__PURE__ */ jsxs("label", {
+						htmlFor: "quote-product",
+						className: "text-sm font-medium text-brand-navy",
+						children: [t("quotePage.fields.product"), " *"]
+					}), /* @__PURE__ */ jsxs("select", {
+						id: "quote-product",
+						name: "productSlug",
+						required: true,
+						value: values.productSlug,
+						onChange: (event) => onFieldChange("productSlug", event.target.value),
+						className: inputClassName,
+						children: [/* @__PURE__ */ jsx("option", {
+							value: "",
+							children: t("quotePage.fields.productPlaceholder")
+						}), featuredProducts.map((product) => /* @__PURE__ */ jsx("option", {
+							value: product.slug,
+							children: t(product.titleKey)
+						}, product.slug))]
+					})]
+				}),
+				/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("label", {
+					htmlFor: "quote-quantity",
+					className: "text-sm font-medium text-brand-navy",
+					children: [t("quotePage.fields.quantity"), /* @__PURE__ */ jsxs("span", {
+						className: "ms-1 text-xs text-brand-graphite/60",
+						children: [
+							"(",
+							t("quotePage.optional"),
+							")"
+						]
+					})]
+				}), /* @__PURE__ */ jsx("input", {
+					id: "quote-quantity",
+					name: "quantity",
+					type: "number",
+					min: "1",
+					step: "1",
+					inputMode: "numeric",
+					dir: "ltr",
+					value: values.quantity,
+					onChange: (event) => onFieldChange("quantity", event.target.value),
+					placeholder: t("quotePage.fields.quantityPlaceholder"),
+					className: inputClassName
+				})] }),
+				/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("label", {
+					htmlFor: "quote-request-type",
+					className: "text-sm font-medium text-brand-navy",
+					children: [t("quotePage.fields.requestType"), " *"]
+				}), /* @__PURE__ */ jsxs("select", {
+					id: "quote-request-type",
+					name: "requestType",
+					required: true,
+					value: values.requestType,
+					onChange: (event) => onFieldChange("requestType", event.target.value),
+					className: inputClassName,
+					children: [
+						/* @__PURE__ */ jsx("option", {
+							value: "",
+							children: t("quotePage.fields.requestTypePlaceholder")
+						}),
+						/* @__PURE__ */ jsx("option", {
+							value: "quotation",
+							children: t("quotePage.requestTypes.quotation")
+						}),
+						/* @__PURE__ */ jsx("option", {
+							value: "technicalConsultation",
+							children: t("quotePage.requestTypes.technicalConsultation")
+						}),
+						/* @__PURE__ */ jsx("option", {
+							value: "productAvailability",
+							children: t("quotePage.requestTypes.productAvailability")
+						}),
+						/* @__PURE__ */ jsx("option", {
+							value: "other",
+							children: t("quotePage.requestTypes.other")
+						})
+					]
+				})] })
+			]
+		})
+	] });
+}
+// src/components/request-quote/TechnicalRequirements.tsx
+var allowedExtensions = [
+	"pdf",
+	"doc",
+	"docx",
+	"xls",
+	"xlsx",
+	"jpg",
+	"jpeg",
+	"png"
+];
+var MAX_FILE_SIZE = 0xa00000;
+function TechnicalRequirements({ locale, values, attachment, onFieldChange, onAttachmentChange }) {
+	const { t } = useTranslation("common", { lng: locale === "en" ? "en" : "fa" });
+	const fileInputRef = useRef(null);
+	const [fileError, setFileError] = useState("");
+	function handleFileChange(event) {
+		const selectedFile = event.currentTarget.files?.[0];
+		if (!selectedFile) return;
+		const extension = selectedFile.name.split(".").pop()?.toLowerCase() ?? "";
+		if (!allowedExtensions.includes(extension)) {
+			setFileError(t("quotePage.invalidFileType"));
+			onAttachmentChange(null);
+			event.currentTarget.value = "";
+			return;
+		}
+		if (selectedFile.size > MAX_FILE_SIZE) {
+			setFileError(t("quotePage.fileTooLarge"));
+			onAttachmentChange(null);
+			event.currentTarget.value = "";
+			return;
+		}
+		setFileError("");
+		onAttachmentChange(selectedFile);
+	}
+	function handleRemoveFile() {
+		onAttachmentChange(null);
+		setFileError("");
+		if (fileInputRef.current) fileInputRef.current.value = "";
+	}
+	return /* @__PURE__ */ jsxs("fieldset", { children: [
+		/* @__PURE__ */ jsx("legend", {
+			className: "\r\n          text-lg font-bold\r\n          text-brand-navy\r\n          sm:text-xl\r\n        ",
+			children: t("quotePage.technicalSection")
+		}),
+		/* @__PURE__ */ jsx("p", {
+			className: "mt-2 text-sm leading-7 text-brand-graphite",
+			children: t("quotePage.technicalSectionDescription")
+		}),
+		/* @__PURE__ */ jsxs("div", {
+			className: "mt-6 space-y-7",
+			children: [/* @__PURE__ */ jsxs("div", { children: [
+				/* @__PURE__ */ jsxs("label", {
+					htmlFor: "quote-technical-requirements",
+					className: "text-sm font-medium text-brand-navy",
+					children: [t("quotePage.technicalRequirements"), /* @__PURE__ */ jsxs("span", {
+						className: "ms-1 text-xs text-brand-graphite/60",
+						children: [
+							"(",
+							t("quotePage.optional"),
+							")"
+						]
+					})]
+				}),
+				/* @__PURE__ */ jsx("textarea", {
+					id: "quote-technical-requirements",
+					name: "technicalRequirements",
+					rows: 6,
+					maxLength: 3e3,
+					dir: "auto",
+					value: values.technicalRequirements,
+					onChange: (event) => onFieldChange("technicalRequirements", event.target.value),
+					placeholder: t("quotePage.technicalRequirementsPlaceholder"),
+					className: "\r\n              mt-2 min-h-36 w-full\r\n              resize-y\r\n              rounded-lg\r\n              border border-brand-light-gray\r\n              bg-brand-off-white\r\n              px-4 py-3\r\n              text-sm leading-7\r\n              text-brand-graphite\r\n              outline-none\r\n              transition-colors\r\n              placeholder:text-brand-graphite/50\r\n              focus:border-brand-copper\r\n              focus:ring-2\r\n              focus:ring-brand-copper/10\r\n            "
+				}),
+				/* @__PURE__ */ jsx("p", {
+					className: "mt-2 text-xs text-brand-graphite/60",
+					children: t("quotePage.technicalRequirementsHint")
+				})
+			] }), /* @__PURE__ */ jsxs("div", { children: [
+				/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("h3", {
+					className: "text-sm font-semibold text-brand-navy",
+					children: [t("quotePage.attachmentTitle"), /* @__PURE__ */ jsxs("span", {
+						className: "ms-1 text-xs font-normal text-brand-graphite/60",
+						children: [
+							"(",
+							t("quotePage.optional"),
+							")"
+						]
+					})]
+				}), /* @__PURE__ */ jsx("p", {
+					className: "mt-2 text-sm leading-7 text-brand-graphite",
+					children: t("quotePage.attachmentDescription")
+				})] }),
+				/* @__PURE__ */ jsxs("div", {
+					className: "mt-4",
+					children: [/* @__PURE__ */ jsx("input", {
+						ref: fileInputRef,
+						id: "quote-attachment",
+						name: "attachment",
+						type: "file",
+						accept: ".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png",
+						onChange: handleFileChange,
+						className: "peer sr-only"
+					}), /* @__PURE__ */ jsxs("label", {
+						htmlFor: "quote-attachment",
+						className: "\r\n                inline-flex min-h-11\r\n                cursor-pointer\r\n                items-center justify-center\r\n                gap-2 rounded-lg\r\n                border border-brand-copper\r\n                bg-white\r\n                px-5 py-3\r\n                text-sm font-semibold\r\n                text-brand-navy\r\n                transition-colors\r\n                hover:bg-brand-copper/5\r\n               peer-focus-visible:outline-2\r\npeer-focus-visible:outline-offset-4\r\npeer-focus-visible:outline-brand-copper\r\n              ",
+						children: [/* @__PURE__ */ jsx(Paperclip, {
+							size: 17,
+							"aria-hidden": "true"
+						}), t("quotePage.attachFile")]
+					})]
+				}),
+				attachment && /* @__PURE__ */ jsxs("div", {
+					className: "\r\n                mt-4 flex flex-wrap\r\n                items-center justify-between\r\n                gap-3 rounded-lg\r\n                border border-brand-light-gray\r\n                bg-brand-off-white\r\n                px-4 py-3\r\n              ",
+					children: [/* @__PURE__ */ jsxs("div", {
+						className: "flex min-w-0 items-center gap-2",
+						children: [/* @__PURE__ */ jsx(Paperclip, {
+							size: 17,
+							className: "shrink-0 text-brand-copper",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ jsx("span", {
+							className: "\r\n                    truncate text-sm\r\n                    text-brand-graphite\r\n                  ",
+							children: attachment.name
+						})]
+					}), /* @__PURE__ */ jsxs("button", {
+						type: "button",
+						onClick: handleRemoveFile,
+						className: "\r\n                  inline-flex shrink-0\r\n                  items-center gap-1\r\n                  text-xs font-semibold\r\n                  text-red-600\r\n                  transition-colors\r\n                  hover:text-red-800\r\n                  focus-visible:outline-2\r\n                  focus-visible:outline-offset-2\r\n                ",
+						children: [/* @__PURE__ */ jsx(X, {
+							size: 15,
+							"aria-hidden": "true"
+						}), t("quotePage.removeAttachment")]
+					})]
+				}),
+				fileError && /* @__PURE__ */ jsx("p", {
+					role: "alert",
+					className: "mt-3 text-sm text-red-600",
+					children: fileError
+				}),
+				/* @__PURE__ */ jsx("p", {
+					className: "\r\n              mt-3 text-xs\r\n              leading-6 text-brand-graphite/70\r\n            ",
+					children: t("quotePage.attachmentSizeLimit")
+				})
+			] })]
+		})
+	] });
+}
+// src/components/request-quote/QuoteForm.tsx
+var initialFormData = {
+	firstName: "",
+	lastName: "",
+	email: "",
+	phone: "",
+	companyName: "",
+	country: "",
+	jobTitle: "",
+	productSlug: "",
+	quantity: "",
+	requestType: "",
+	technicalRequirements: "",
+	attachment: null
+};
+function QuoteForm({ locale }) {
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	const [searchParams] = useSearchParams();
+	const requestedProduct = searchParams.get("product") ?? "";
+	const validProductSlug = featuredProducts.some((product) => product.slug === requestedProduct) ? requestedProduct : "";
+	const [formData, setFormData] = useState(() => ({
+		...initialFormData,
+		productSlug: validProductSlug
+	}));
+	const handleFieldChange = (field, value) => {
+		setFormData((previousData) => ({
+			...previousData,
+			[field]: value
+		}));
+	};
+	const handleAttachmentChange = (file) => {
+		setFormData((previousData) => ({
+			...previousData,
+			attachment: file
+		}));
+	};
+	return /* @__PURE__ */ jsx("section", {
+		"aria-labelledby": "quote-form-title",
+		className: "\r\n        bg-brand-off-white\r\n        py-12 sm:py-16 lg:py-20\r\n      ",
+		children: /* @__PURE__ */ jsx("div", {
+			className: "mx-auto max-w-4xl px-6 sm:px-8",
+			children: /* @__PURE__ */ jsxs("div", {
+				className: "\r\n            rounded-2xl\r\n            border border-brand-light-gray\r\n            bg-white\r\n            p-6\r\n            shadow-sm\r\n            sm:p-8 lg:p-10\r\n          ",
+				children: [/* @__PURE__ */ jsxs("div", { children: [
+					/* @__PURE__ */ jsx("h2", {
+						id: "quote-form-title",
+						className: "\r\n                text-2xl font-bold\r\n                text-brand-navy\r\n                sm:text-3xl\r\n              ",
+						children: t("quotePage.formTitle")
+					}),
+					/* @__PURE__ */ jsx("p", {
+						className: "mt-3 text-sm leading-7 text-brand-graphite",
+						children: t("quotePage.formDescription")
+					}),
+					/* @__PURE__ */ jsx("p", {
+						className: "mt-3 text-xs text-brand-graphite/70",
+						children: t("quotePage.requiredNote")
+					})
+				] }), /* @__PURE__ */ jsxs("div", {
+					className: "mt-10 space-y-10",
+					children: [
+						/* @__PURE__ */ jsx(ContactInformation, {
+							locale: currentLocale,
+							values: {
+								firstName: formData.firstName,
+								lastName: formData.lastName,
+								email: formData.email,
+								phone: formData.phone
+							},
+							onFieldChange: handleFieldChange
+						}),
+						/* @__PURE__ */ jsx("div", { className: "border-t border-brand-light-gray" }),
+						/* @__PURE__ */ jsx(CompanyInformation, {
+							locale: currentLocale,
+							values: {
+								companyName: formData.companyName,
+								country: formData.country,
+								jobTitle: formData.jobTitle
+							},
+							onFieldChange: handleFieldChange
+						}),
+						/* @__PURE__ */ jsx("div", { className: "border-t border-brand-light-gray" }),
+						/* @__PURE__ */ jsx(ProductRequirements, {
+							locale: currentLocale,
+							values: {
+								productSlug: formData.productSlug,
+								quantity: formData.quantity,
+								requestType: formData.requestType
+							},
+							onFieldChange: handleFieldChange
+						}),
+						/* @__PURE__ */ jsx("div", { className: "border-t border-brand-light-gray" }),
+						/* @__PURE__ */ jsx(TechnicalRequirements, {
+							locale: currentLocale,
+							values: { technicalRequirements: formData.technicalRequirements },
+							attachment: formData.attachment,
+							onFieldChange: handleFieldChange,
+							onAttachmentChange: handleAttachmentChange
+						})
+					]
+				})]
+			})
+		})
+	});
+}
+// src/pages/request-quote.tsx
+var request_quote_exports = /* @__PURE__ */ __exportAll({ default: () => request_quote_default });
+var request_quote_default = UNSAFE_withComponentProps(function RequestQuotePage() {
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	return /* @__PURE__ */ jsxs("main", {
+		dir: currentLocale === "fa" ? "rtl" : "ltr",
+		children: [/* @__PURE__ */ jsx(QuoteHero, {
+			eyebrow: t("quotePage.eyebrow"),
+			title: t("quotePage.title"),
+			description: t("quotePage.description")
+		}), /* @__PURE__ */ jsx(QuoteForm, { locale: currentLocale })]
+	});
+});
 // src/components/shared/SectionPlaceholder.tsx
 var SectionPlaceholder_exports = /* @__PURE__ */ __exportAll({ default: () => SectionPlaceholder_default });
 var sectionTitleKeys = {
@@ -3351,13 +4112,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-Bx2_0H2v.js",
+			"module": "/assets/root-D2tp8C9v.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
-				"/assets/lib-H5P4QrQc.js",
+				"/assets/lib-G00gnKNJ.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
-			"css": ["/assets/root-BARx21ei.css"],
+			"css": ["/assets/root-_HsQl4TW.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -3397,11 +4158,12 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/locale-layout-BaodpxYx.js",
+			"module": "/assets/locale-layout-jtMELg_6.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
-				"/assets/lib-H5P4QrQc.js",
+				"/assets/lib-G00gnKNJ.js",
 				"/assets/createLucideIcon-B2-RatoQ.js",
+				"/assets/x-Tsp8e8AK.js",
 				"/assets/useTranslation-CPZWpSOI.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
@@ -3424,16 +4186,16 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-CEtSzPwo.js",
+			"module": "/assets/home-DAsQ8xDC.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
-				"/assets/lib-H5P4QrQc.js",
+				"/assets/lib-G00gnKNJ.js",
 				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/createLucideIcon-B2-RatoQ.js",
 				"/assets/package-search-CORANEx0.js",
 				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/FeaturedProjects-C5Nai--a.js",
-				"/assets/featured-products-DJEpvJQ6.js",
+				"/assets/FeaturedProjects-B6WNS1OX.js",
+				"/assets/featured-products-C1S28-qo.js",
 				"/assets/i18nInstance-xwDAy2u7.js",
 				"/assets/featured-projects-DdQ4oTlS.js"
 			],
@@ -3481,11 +4243,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/projects-nBHZmCmR.js",
+			"module": "/assets/projects-Bok0flKm.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
-				"/assets/FeaturedProjects-C5Nai--a.js",
-				"/assets/lib-H5P4QrQc.js",
+				"/assets/FeaturedProjects-B6WNS1OX.js",
+				"/assets/lib-G00gnKNJ.js",
 				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/createLucideIcon-B2-RatoQ.js",
 				"/assets/useTranslation-CPZWpSOI.js",
@@ -3511,10 +4273,10 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/project-detail-BlzpVVaF.js",
+			"module": "/assets/project-detail-CHepd1mh.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
-				"/assets/lib-H5P4QrQc.js",
+				"/assets/lib-G00gnKNJ.js",
 				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/useTranslation-CPZWpSOI.js",
 				"/assets/featured-projects-DdQ4oTlS.js",
@@ -3540,15 +4302,15 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/products-BfcLR7qb.js",
+			"module": "/assets/products-BNXun8q2.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
-				"/assets/lib-H5P4QrQc.js",
+				"/assets/lib-G00gnKNJ.js",
 				"/assets/createLucideIcon-B2-RatoQ.js",
 				"/assets/package-search-CORANEx0.js",
 				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/featured-products-DJEpvJQ6.js",
+				"/assets/featured-products-C1S28-qo.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -3570,14 +4332,43 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/product-detail-DTUz1wgP.js",
+			"module": "/assets/product-detail-BtEoDL7w.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
-				"/assets/lib-H5P4QrQc.js",
+				"/assets/lib-G00gnKNJ.js",
 				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/featured-products-DJEpvJQ6.js",
+				"/assets/featured-products-C1S28-qo.js",
 				"/assets/createLucideIcon-B2-RatoQ.js",
+				"/assets/i18nInstance-xwDAy2u7.js"
+			],
+			"css": [],
+			"clientActionModule": void 0,
+			"clientLoaderModule": void 0,
+			"clientMiddlewareModule": void 0,
+			"hydrateFallbackModule": void 0
+		},
+		"pages/request-quote": {
+			"id": "pages/request-quote",
+			"parentId": "routes/locale-layout",
+			"path": "request-quote",
+			"index": void 0,
+			"caseSensitive": void 0,
+			"hasAction": false,
+			"hasLoader": false,
+			"hasClientAction": false,
+			"hasClientLoader": false,
+			"hasClientMiddleware": false,
+			"hasDefaultExport": true,
+			"hasErrorBoundary": false,
+			"module": "/assets/request-quote-BQWVj9dN.js",
+			"imports": [
+				"/assets/jsx-runtime-Bh5mhta-.js",
+				"/assets/useTranslation-CPZWpSOI.js",
+				"/assets/lib-G00gnKNJ.js",
+				"/assets/featured-products-C1S28-qo.js",
+				"/assets/createLucideIcon-B2-RatoQ.js",
+				"/assets/x-Tsp8e8AK.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -3599,10 +4390,10 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/SectionPlaceholder-yhoyDWWu.js",
+			"module": "/assets/SectionPlaceholder-eQSSHVOd.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
-				"/assets/lib-H5P4QrQc.js",
+				"/assets/lib-G00gnKNJ.js",
 				"/assets/useTranslation-CPZWpSOI.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
@@ -3625,8 +4416,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/not-found-D2gDH5pG.js",
-			"imports": ["/assets/jsx-runtime-Bh5mhta-.js", "/assets/lib-H5P4QrQc.js"],
+			"module": "/assets/not-found-9h1S2UBJ.js",
+			"imports": ["/assets/jsx-runtime-Bh5mhta-.js", "/assets/lib-G00gnKNJ.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -3634,8 +4425,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-ceda22c1.js",
-	"version": "ceda22c1",
+	"url": "/assets/manifest-c2c21184.js",
+	"version": "c2c21184",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build
@@ -3679,7 +4470,9 @@ var prerender = [
 	"/fa/projects/industrial-instrumentation-package",
 	"/en/projects/industrial-water-system",
 	"/en/projects/flow-control-equipment-supply",
-	"/en/projects/industrial-instrumentation-package"
+	"/en/projects/industrial-instrumentation-package",
+	"/fa/request-quote",
+	"/en/request-quote"
 ];
 var routeDiscovery = { "mode": "initial" };
 var publicPath = "/";
@@ -3756,6 +4549,14 @@ var routes = {
 		index: void 0,
 		caseSensitive: void 0,
 		module: product_detail_exports
+	},
+	"pages/request-quote": {
+		id: "pages/request-quote",
+		parentId: "routes/locale-layout",
+		path: "request-quote",
+		index: void 0,
+		caseSensitive: void 0,
+		module: request_quote_exports
 	},
 	"components/shared/SectionPlaceholder": {
 		id: "components/shared/SectionPlaceholder",
