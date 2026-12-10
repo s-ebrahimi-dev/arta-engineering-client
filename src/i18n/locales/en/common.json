@@ -354,6 +354,23 @@
           "protectionClass": "Protection Rating",
           "insulationClass": "Insulation Class"
         }
+      },
+      "temperatureSensor": {
+        "technicalDescription": "An industrial temperature sensor is a primary instrument used for temperature measurement and monitoring in industrial processes. These sensors use technologies such as Resistance Temperature Detectors (RTDs) or thermocouples to convert temperature changes into measurable electrical quantities. In RTD technology, the electrical resistance of the sensing element changes with temperature, while thermocouples generate a voltage through the Seebeck effect in response to a temperature difference. The sensor type, protective sheath material, and process connection should be selected according to operating conditions.",
+
+        "features": {
+          "measurementPrinciples": "RTD and thermocouple measurement technologies to suit different process requirements",
+          "processMonitoring": "Temperature monitoring of industrial equipment and process fluids across various applications",
+          "systemIntegration": "Connection to measurement, control, and automation systems through compatible inputs or a temperature transmitter"
+        },
+        "specifications": {
+          "sensorType": "Sensor Type",
+          "measurementRange": "Measurement Range",
+          "accuracyClass": "Accuracy Class",
+          "wiringConfiguration": "Wiring Configuration",
+          "sheathMaterial": "Sheath Material",
+          "processConnection": "Process Connection"
+        }
       }
     }
   },

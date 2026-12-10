@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 310" role="img" aria-labelledby="title desc">
+<title id="title">ARTA Engineering symbol</title>
+<desc id="desc">A geometric structural A emblem crossed by a copper flow ribbon.</desc>
+<defs>
+  <linearGradient id="steelGradient" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#101923"/>
+    <stop offset="1" stop-color="#324D61"/>
+  </linearGradient>
+  <linearGradient id="copperGradient" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#D99A6B"/>
+    <stop offset="0.52" stop-color="#C47D50"/>
+    <stop offset="1" stop-color="#A85F3D"/>
+  </linearGradient>
+  <linearGradient id="copperSweep" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#B86E49"/>
+    <stop offset="0.48" stop-color="#C47D50"/>
+    <stop offset="1" stop-color="#D99A6B"/>
+  </linearGradient>
+</defs>
+<g transform="translate(8 8) scale(1)">
+  <path d="M30 282 L188 34 Q195 22 208 22 H258 L94 282 Z" fill="url(#steelGradient)"/>
+  <path d="M220 119 L320 282 H392 L264 73 H226 L250 117 Z" fill="url(#steelGradient)"/>
+  <path d="M199 22 H258 L315 116 H256 Z" fill="url(#copperGradient)"/>
+  <path d="M82 282 C157 204 267 109 420 101 C310 133 220 207 157 282 Z" fill="url(#copperSweep)"/>
+</g>
+</svg>

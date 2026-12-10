@@ -14,7 +14,7 @@ export default [
 
     route("products", "./pages/products.tsx"),
     route("products/:slug", "./pages/product-detail.tsx"),
-
+    route('request-quote', './pages/request-quote.tsx'),
     route(":section", "./components/shared/SectionPlaceholder.tsx"),
   ]),
 

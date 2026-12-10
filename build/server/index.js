@@ -378,6 +378,38 @@ i18n.use(initReactI18next).init({
 							"powerSupply": "Power Supply",
 							"linerElectrodeMaterial": "Liner / Electrode Material"
 						}
+					},
+					"electricMotor": {
+						"technicalDescription": "An industrial electric motor is an electromechanical device that converts electrical energy into mechanical energy, typically as rotational motion at the output shaft. These motors are used to drive industrial machinery and systems such as pumps, fans, compressors, and conveyors. Motor type, power rating, speed, supply voltage, cooling method, and mounting arrangement must be selected according to the operating requirements and system specifications.",
+						"features": {
+							"energyConversion": "Conversion of electrical energy into mechanical motion for industrial equipment",
+							"industrialApplications": "Suitable for applications such as pumps, fans, compressors, and material handling systems",
+							"systemIntegration": "Integration with mechanical equipment and industrial control and drive systems, depending on motor type"
+						},
+						"specifications": {
+							"ratedPower": "Rated Power",
+							"ratedVoltage": "Rated Voltage",
+							"frequency": "Frequency",
+							"ratedSpeed": "Rated Speed",
+							"protectionClass": "Protection Rating",
+							"insulationClass": "Insulation Class"
+						}
+					},
+					"temperatureSensor": {
+						"technicalDescription": "An industrial temperature sensor is a primary instrument used for temperature measurement and monitoring in industrial processes. These sensors use technologies such as Resistance Temperature Detectors (RTDs) or thermocouples to convert temperature changes into measurable electrical quantities. In RTD technology, the electrical resistance of the sensing element changes with temperature, while thermocouples generate a voltage through the Seebeck effect in response to a temperature difference. The sensor type, protective sheath material, and process connection should be selected according to operating conditions.",
+						"features": {
+							"measurementPrinciples": "RTD and thermocouple measurement technologies to suit different process requirements",
+							"processMonitoring": "Temperature monitoring of industrial equipment and process fluids across various applications",
+							"systemIntegration": "Connection to measurement, control, and automation systems through compatible inputs or a temperature transmitter"
+						},
+						"specifications": {
+							"sensorType": "Sensor Type",
+							"measurementRange": "Measurement Range",
+							"accuracyClass": "Accuracy Class",
+							"wiringConfiguration": "Wiring Configuration",
+							"sheathMaterial": "Sheath Material",
+							"processConnection": "Process Connection"
+						}
 					}
 				}
 			},
@@ -752,6 +784,38 @@ i18n.use(initReactI18next).init({
 							"outputSignal": "سیگنال خروجی",
 							"powerSupply": "ولتاژ تغذیه",
 							"linerElectrodeMaterial": "جنس لاینر و الکترود"
+						}
+					},
+					"electricMotor": {
+						"technicalDescription": "الکتروموتور صنعتی دستگاهی الکترومکانیکی است که انرژی الکتریکی را به انرژی مکانیکی، معمولاً به شکل حرکت دورانی محور، تبدیل می‌کند. این تجهیزات برای راه‌اندازی ماشین‌آلات و سیستم‌های صنعتی مانند پمپ‌ها، فن‌ها، کمپرسورها و نوارهای نقاله به کار می‌روند. نوع موتور، توان، سرعت، ولتاژ تغذیه، روش خنک‌کاری و شرایط نصب باید بر اساس نیازهای عملیاتی و مشخصات سیستم انتخاب شوند.",
+						"features": {
+							"energyConversion": "تبدیل انرژی الکتریکی به حرکت مکانیکی برای به‌کارگیری در تجهیزات صنعتی",
+							"industrialApplications": "قابل استفاده در کاربردهایی مانند پمپ‌ها، فن‌ها، کمپرسورها و سیستم‌های انتقال مواد",
+							"systemIntegration": "قابلیت یکپارچه‌سازی با تجهیزات مکانیکی و سامانه‌های کنترل و راه‌اندازی صنعتی، متناسب با نوع موتور"
+						},
+						"specifications": {
+							"ratedPower": "توان نامی",
+							"ratedVoltage": "ولتاژ نامی",
+							"frequency": "فرکانس",
+							"ratedSpeed": "سرعت نامی",
+							"protectionClass": "درجه حفاظت",
+							"insulationClass": "کلاس عایق‌بندی"
+						}
+					},
+					"temperatureSensor": {
+						"technicalDescription": "سنسور دمای صنعتی یکی از تجهیزات اصلی اندازه‌گیری و پایش دما در فرایندهای صنعتی است. این حسگرها با استفاده از فناوری‌هایی مانند حسگر مقاومتی RTD یا ترموکوپل، تغییرات دما را به یک کمیت الکتریکی قابل اندازه‌گیری تبدیل می‌کنند. در فناوری RTD، مقاومت الکتریکی عنصر حسگر با تغییر دما تغییر می‌کند؛ درحالی‌که ترموکوپل با استفاده از اثر سیبک، ولتاژی متناسب با اختلاف دما ایجاد می‌کند. انتخاب نوع حسگر، جنس غلاف محافظ و اتصال فرایندی باید متناسب با شرایط عملیاتی انجام شود.",
+						"features": {
+							"measurementPrinciples": "پشتیبانی از فناوری‌های اندازه‌گیری RTD و Thermocouple متناسب با نیاز فرایند",
+							"processMonitoring": "قابلیت پایش دمای تجهیزات و سیالات در کاربردهای مختلف صنعتی",
+							"systemIntegration": "قابلیت اتصال به تجهیزات اندازه‌گیری، کنترل و اتوماسیون از طریق ورودی سازگار یا ترانسمیتر دما"
+						},
+						"specifications": {
+							"sensorType": "نوع حسگر",
+							"measurementRange": "محدوده اندازه‌گیری دما",
+							"accuracyClass": "کلاس دقت",
+							"wiringConfiguration": "آرایش سیم‌بندی",
+							"sheathMaterial": "جنس غلاف محافظ",
+							"processConnection": "اتصال فرایندی"
 						}
 					}
 				}
@@ -1840,21 +1904,109 @@ var featuredProducts = [
 				labelKey: "productDetail.items.flowMeter.specifications.linerElectrodeMaterial",
 				value: "PTFE / Stainless Steel 316L"
 			}
-		]
+		],
+		catalog: {
+			fa: {
+				href: "/catalogs/electromagnetic-flow-meter/catalog-fa.pdf",
+				fileName: "catalog-fa.pdf",
+				labelKey: "productDetail.catalogFile"
+			},
+			en: {
+				href: "/catalogs/electromagnetic-flow-meter/catalog-en.pdf",
+				fileName: "catalog-en.pdf",
+				labelKey: "productDetail.catalogFile"
+			}
+		}
 	},
 	{
 		slug: "industrial-electric-motor",
 		category: "electricalEquipment",
 		image: "/images/products/industrial-electric-motor.jpg",
 		titleKey: "featuredProducts.items.electricMotor.title",
-		descriptionKey: "featuredProducts.items.electricMotor.description"
+		descriptionKey: "featuredProducts.items.electricMotor.description",
+		technicalDescriptionKey: "productDetail.items.electricMotor.technicalDescription",
+		featureKeys: [
+			"productDetail.items.electricMotor.features.energyConversion",
+			"productDetail.items.electricMotor.features.industrialApplications",
+			"productDetail.items.electricMotor.features.systemIntegration"
+		],
+		specifications: [
+			{
+				labelKey: "productDetail.items.electricMotor.specifications.ratedPower",
+				value: "7.5 kW"
+			},
+			{
+				labelKey: "productDetail.items.electricMotor.specifications.ratedVoltage",
+				value: "400 V AC"
+			},
+			{
+				labelKey: "productDetail.items.electricMotor.specifications.frequency",
+				value: "50 Hz"
+			},
+			{
+				labelKey: "productDetail.items.electricMotor.specifications.ratedSpeed",
+				value: "1,450 rpm"
+			},
+			{
+				labelKey: "productDetail.items.electricMotor.specifications.protectionClass",
+				value: "IP55"
+			},
+			{
+				labelKey: "productDetail.items.electricMotor.specifications.insulationClass",
+				value: "Class F"
+			}
+		],
+		catalog: {
+			fa: {
+				href: "/catalogs/industrial-electric-motor/catalog-fa.pdf",
+				fileName: "catalog-fa.pdf",
+				labelKey: "productDetail.catalogFile"
+			},
+			en: {
+				href: "/catalogs/industrial-electric-motor/catalog-en.pdf",
+				fileName: "catalog-en.pdf",
+				labelKey: "productDetail.catalogFile"
+			}
+		}
 	},
 	{
 		slug: "industrial-temperature-sensor",
 		category: "instrumentation",
 		image: "/images/products/industrial-temperature-sensor.jpg",
 		titleKey: "featuredProducts.items.temperatureSensor.title",
-		descriptionKey: "featuredProducts.items.temperatureSensor.description"
+		descriptionKey: "featuredProducts.items.temperatureSensor.description",
+		technicalDescriptionKey: "productDetail.items.temperatureSensor.technicalDescription",
+		featureKeys: [
+			"productDetail.items.temperatureSensor.features.measurementPrinciples",
+			"productDetail.items.temperatureSensor.features.processMonitoring",
+			"productDetail.items.temperatureSensor.features.systemIntegration"
+		],
+		specifications: [
+			{
+				labelKey: "productDetail.items.temperatureSensor.specifications.sensorType",
+				value: "Pt100 RTD"
+			},
+			{
+				labelKey: "productDetail.items.temperatureSensor.specifications.measurementRange",
+				value: "−30 to 250 °C"
+			},
+			{
+				labelKey: "productDetail.items.temperatureSensor.specifications.accuracyClass",
+				value: "IEC 60751 Class A"
+			},
+			{
+				labelKey: "productDetail.items.temperatureSensor.specifications.wiringConfiguration",
+				value: "3-wire"
+			},
+			{
+				labelKey: "productDetail.items.temperatureSensor.specifications.sheathMaterial",
+				value: "Stainless Steel 316L"
+			},
+			{
+				labelKey: "productDetail.items.temperatureSensor.specifications.processConnection",
+				value: "1/2 in NPT"
+			}
+		]
 	}
 ];
 // src/components/home/FeaturedProducts.tsx
@@ -3199,7 +3351,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-D5I--vDf.js",
+			"module": "/assets/root-Bx2_0H2v.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
@@ -3272,7 +3424,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-BKuotqPE.js",
+			"module": "/assets/home-CEtSzPwo.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
@@ -3281,7 +3433,7 @@ var server_manifest_default = {
 				"/assets/package-search-CORANEx0.js",
 				"/assets/useTranslation-CPZWpSOI.js",
 				"/assets/FeaturedProjects-C5Nai--a.js",
-				"/assets/featured-products-ItjGytUQ.js",
+				"/assets/featured-products-DJEpvJQ6.js",
 				"/assets/i18nInstance-xwDAy2u7.js",
 				"/assets/featured-projects-DdQ4oTlS.js"
 			],
@@ -3388,7 +3540,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/products-CF1DVdjS.js",
+			"module": "/assets/products-BfcLR7qb.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
@@ -3396,7 +3548,7 @@ var server_manifest_default = {
 				"/assets/package-search-CORANEx0.js",
 				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/featured-products-ItjGytUQ.js",
+				"/assets/featured-products-DJEpvJQ6.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -3418,13 +3570,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/product-detail-CGiYiOGS.js",
+			"module": "/assets/product-detail-DTUz1wgP.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
 				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/featured-products-ItjGytUQ.js",
+				"/assets/featured-products-DJEpvJQ6.js",
 				"/assets/createLucideIcon-B2-RatoQ.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
@@ -3482,8 +3634,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-dbe4e5eb.js",
-	"version": "dbe4e5eb",
+	"url": "/assets/manifest-ceda22c1.js",
+	"version": "ceda22c1",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build

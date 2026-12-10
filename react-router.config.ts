@@ -46,5 +46,8 @@ export default {
     "/en/projects/industrial-water-system",
     "/en/projects/flow-control-equipment-supply",
     "/en/projects/industrial-instrumentation-package",
+
+    "/fa/request-quote",
+    "/en/request-quote",
   ],
 } satisfies Config;

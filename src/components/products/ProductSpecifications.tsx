@@ -42,74 +42,83 @@ export default function ProductSpecifications({
 
       <div
         className="
-        mt-7 overflow-x-auto
-        rounded-xl
-        border border-brand-light-gray
-        bg-white
-      "
+    mt-7
+    overflow-hidden
+    rounded-xl
+    border border-brand-light-gray
+    bg-white
+  "
       >
-        <table
+        {/* Horizontal Scroll Container */}
+        <div
           className="
+      overflow-x-auto
+      overscroll-x-contain
+    "
+        >
+          <table
+            className="
           w-full min-w-[320px]
           border-collapse
           text-start
         "
-        >
-          <thead>
-            <tr className="bg-brand-navy text-white">
-              <th
-                className="
+          >
+            <thead>
+              <tr className="bg-brand-navy text-white">
+                <th
+                  className="
                 px-5 py-4
                 text-start text-sm font-semibold
               "
-              >
-                {parameterLabel}
-              </th>
+                >
+                  {parameterLabel}
+                </th>
 
-              <th
-                className="
+                <th
+                  className="
                 px-5 py-4
                 text-start text-sm font-semibold
               "
-              >
-                {valueLabel}
-              </th>
-            </tr>
-          </thead>
+                >
+                  {valueLabel}
+                </th>
+              </tr>
+            </thead>
 
-          <tbody>
-            {specifications.map((specification, index) => (
-              <tr
-                key={`${specification.label}-${index}`}
-                className="
+            <tbody>
+              {specifications.map((specification, index) => (
+                <tr
+                  key={`${specification.label}-${index}`}
+                  className="
                   border-t border-brand-light-gray
                   even:bg-brand-off-white
                 "
-              >
-                <td
-                  className="
+                >
+                  <td
+                    className="
                   px-5 py-4
                   text-sm font-medium
                   text-brand-navy
                 "
-                >
-                  {specification.label}
-                </td>
+                  >
+                    {specification.label}
+                  </td>
 
-                <td
-                  className={`
+                  <td
+                    className={`
     px-5 py-4
     text-sm text-brand-graphite
     ${valueAlignment === "right" ? "text-right" : "text-left"}
     [direction:ltr]
   `}
-                >
-                  {specification.value}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                  >
+                    {specification.value}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
   );

@@ -286,5 +286,57 @@ export const featuredProducts: Product[] = [
     image: "/images/products/industrial-temperature-sensor.jpg",
     titleKey: "featuredProducts.items.temperatureSensor.title",
     descriptionKey: "featuredProducts.items.temperatureSensor.description",
+    technicalDescriptionKey:
+      "productDetail.items.temperatureSensor.technicalDescription",
+
+    featureKeys: [
+      "productDetail.items.temperatureSensor.features.measurementPrinciples",
+      "productDetail.items.temperatureSensor.features.processMonitoring",
+      "productDetail.items.temperatureSensor.features.systemIntegration",
+    ],
+    specifications: [
+      {
+        labelKey:
+          "productDetail.items.temperatureSensor.specifications.sensorType",
+        value: "Pt100 RTD",
+      },
+      {
+        labelKey:
+          "productDetail.items.temperatureSensor.specifications.measurementRange",
+        value: "−30 to 250 °C",
+      },
+      {
+        labelKey:
+          "productDetail.items.temperatureSensor.specifications.accuracyClass",
+        value: "IEC 60751 Class A",
+      },
+      {
+        labelKey:
+          "productDetail.items.temperatureSensor.specifications.wiringConfiguration",
+        value: "3-wire",
+      },
+      {
+        labelKey:
+          "productDetail.items.temperatureSensor.specifications.sheathMaterial",
+        value: "Stainless Steel 316L",
+      },
+      {
+        labelKey:
+          "productDetail.items.temperatureSensor.specifications.processConnection",
+        value: "1/2 in NPT",
+      },
+    ],
+    catalog: {
+      fa: {
+        href: "/catalogs/industrial-temperature-sensor/catalog-fa.pdf",
+        fileName: "catalog-fa.pdf",
+        labelKey: "productDetail.catalogFile",
+      },
+      en: {
+        href: "/catalogs/industrial-temperature-sensor/catalog-en.pdf",
+        fileName: "catalog-en.pdf",
+        labelKey: "productDetail.catalogFile",
+      },
+    },
   },
 ];
