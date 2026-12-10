@@ -62,6 +62,41 @@ export const featuredProducts: Product[] = [
     image: "/images/products/industrial-gate-valve.webp",
     titleKey: "featuredProducts.items.gateValve.title",
     descriptionKey: "featuredProducts.items.gateValve.description",
+    technicalDescriptionKey:
+      "productDetail.items.gateValve.technicalDescription",
+
+    featureKeys: [
+      "productDetail.items.gateValve.features.flowIsolation",
+      "productDetail.items.gateValve.features.lowFlowResistance",
+      "productDetail.items.gateValve.features.industrialApplications",
+    ],
+    specifications: [
+      {
+        labelKey: "productDetail.items.gateValve.specifications.sizeRange",
+        value: "DN 50–600",
+      },
+      {
+        labelKey: "productDetail.items.gateValve.specifications.pressureClass",
+        value: "PN 10–40",
+      },
+      {
+        labelKey:
+          "productDetail.items.gateValve.specifications.operatingTemperature",
+        value: "−20 to 250 °C",
+      },
+      {
+        labelKey: "productDetail.items.gateValve.specifications.bodyMaterial",
+        value: "Carbon Steel / Stainless Steel",
+      },
+      {
+        labelKey: "productDetail.items.gateValve.specifications.endConnection",
+        value: "Flanged",
+      },
+      {
+        labelKey: "productDetail.items.gateValve.specifications.operation",
+        value: "Handwheel / Gear Operator",
+      },
+    ],
   },
   {
     slug: "pressure-transmitter",

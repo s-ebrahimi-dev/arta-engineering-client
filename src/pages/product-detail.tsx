@@ -152,6 +152,7 @@ export default function ProductDetailPage() {
               parameterLabel={t("productDetail.specificationParameter")}
               valueLabel={t("productDetail.specificationValue")}
               specifications={specifications}
+              valueAlignment={currentLocale === "fa" ? "right" : "left"}
             />
           )}
 

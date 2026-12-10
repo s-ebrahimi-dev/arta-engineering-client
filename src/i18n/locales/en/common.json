@@ -287,6 +287,22 @@
           "connection": "Connection Size",
           "material": "Casing Material"
         }
+      },
+      "gateValve": {
+        "technicalDescription": "An industrial gate valve is an isolation valve that uses a vertically moving gate to open or close the flow passage. It is primarily designed for fully open or fully closed operation and is generally not intended for continuous flow regulation.",
+        "features": {
+          "flowIsolation": "Designed for full flow isolation in industrial pipelines",
+          "lowFlowResistance": "Relatively low pressure loss when fully open",
+          "industrialApplications": "Suitable for water, oil, gas, and industrial process systems, depending on valve design and materials"
+        },
+        "specifications": {
+          "sizeRange": "Size Range",
+          "pressureClass": "Pressure Class",
+          "operatingTemperature": "Operating Temperature",
+          "bodyMaterial": "Body Material",
+          "endConnection": "End Connection",
+          "operation": "Operation"
+        }
       }
     }
   },
