@@ -12,6 +12,7 @@ export default [
 
     route("projects/:slug", "./pages/project-detail.tsx"),
 
+    route("products", "./pages/products.tsx"),
     route("products/:slug", "./pages/product-detail.tsx"),
 
     route(":section", "./components/shared/SectionPlaceholder.tsx"),

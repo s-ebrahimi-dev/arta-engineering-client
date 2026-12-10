@@ -231,6 +231,33 @@
       }
     }
   },
+  "finalCta": {
+    "eyebrow": "LET'S DISCUSS YOUR REQUIREMENTS",
+    "title": "Looking for the Right Industrial Solution?",
+    "description": "Share your project requirements and explore a suitable path for equipment selection and procurement.",
+    "button": "Request a Quote"
+  },
+  "productsPage": {
+    "eyebrow": "PRODUCT CATALOG",
+    "title": "Industrial Equipment & Products",
+    "description": "Explore a selection of industrial equipment and instrumentation for specialized industrial and infrastructure requirements.",
+    "searchPlaceholder": "Search by product name or category...",
+    "searchLabel": "Search products",
+    "filters": {
+      "label": "Product Categories",
+      "all": "All Products"
+    },
+    "sort": {
+      "label": "Sort By",
+      "featured": "Featured Products",
+      "nameAsc": "Name: A to Z",
+      "nameDesc": "Name: Z to A"
+    },
+    "resultsCount": "{{count}} products found",
+    "emptyTitle": "No Products Found",
+    "emptyDescription": "We couldn't find any products matching your search or selected filters.",
+    "resetFilters": "Clear Filters"
+  },
   "about": {
     "title": "About Us"
   },

@@ -4,8 +4,8 @@ import { renderToReadableStream } from "react-dom/server";
 import { jsx, jsxs } from "react/jsx-runtime";
 import i18n from "i18next";
 import { initReactI18next, useTranslation } from "react-i18next";
-import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, ClipboardCheck, ClipboardList, DraftingCompass, Droplets, Factory, Flame, FlaskConical, Gauge, GitBranch, Menu, PackageSearch, Settings2, Truck, X, Zap } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft, ArrowRight, ClipboardCheck, ClipboardList, DraftingCompass, Droplets, Factory, Flame, FlaskConical, Gauge, GitBranch, Menu, PackageSearch, Search, Settings2, Truck, X, Zap } from "lucide-react";
 // \0rolldown/runtime.js
 var __defProp = Object.defineProperty;
 var __exportAll = (all, flags) => {
@@ -273,6 +273,33 @@ i18n.use(initReactI18next).init({
 						"description": "Coordinating delivery activities and providing technical follow-up and support within the agreed scope."
 					}
 				}
+			},
+			finalCta: {
+				"eyebrow": "LET'S DISCUSS YOUR REQUIREMENTS",
+				"title": "Looking for the Right Industrial Solution?",
+				"description": "Share your project requirements and explore a suitable path for equipment selection and procurement.",
+				"button": "Request a Quote"
+			},
+			productsPage: {
+				"eyebrow": "PRODUCT CATALOG",
+				"title": "Industrial Equipment & Products",
+				"description": "Explore a selection of industrial equipment and instrumentation for specialized industrial and infrastructure requirements.",
+				"searchPlaceholder": "Search by product name or category...",
+				"searchLabel": "Search products",
+				"filters": {
+					"label": "Product Categories",
+					"all": "All Products"
+				},
+				"sort": {
+					"label": "Sort By",
+					"featured": "Featured Products",
+					"nameAsc": "Name: A to Z",
+					"nameDesc": "Name: Z to A"
+				},
+				"resultsCount": "{{count}} products found",
+				"emptyTitle": "No Products Found",
+				"emptyDescription": "We couldn't find any products matching your search or selected filters.",
+				"resetFilters": "Clear Filters"
 			},
 			about: { "title": "About Us" },
 			language: {
@@ -542,6 +569,33 @@ i18n.use(initReactI18next).init({
 					}
 				}
 			},
+			finalCta: {
+				"eyebrow": "برای شروع همکاری آماده‌اید؟",
+				"title": "به دنبال راهکار مناسب برای نیازهای صنعتی خود هستید؟",
+				"description": "نیازهای فنی پروژه خود را با ما در میان بگذارید تا مسیر مناسب برای انتخاب و تأمین تجهیزات بررسی شود.",
+				"button": "درخواست استعلام"
+			},
+			productsPage: {
+				"eyebrow": "کاتالوگ محصولات",
+				"title": "تجهیزات و محصولات صنعتی",
+				"description": "مجموعه‌ای از تجهیزات صنعتی و ابزار دقیق برای پاسخ‌گویی به نیازهای تخصصی صنایع و تأسیسات زیرساختی.",
+				"searchPlaceholder": "جست‌وجوی نام محصول یا دسته‌بندی...",
+				"searchLabel": "جست‌وجوی محصولات",
+				"filters": {
+					"label": "دسته‌بندی محصولات",
+					"all": "همه محصولات"
+				},
+				"sort": {
+					"label": "مرتب‌سازی",
+					"featured": "محصولات منتخب",
+					"nameAsc": "نام محصول: الف تا ی",
+					"nameDesc": "نام محصول: ی تا الف"
+				},
+				"resultsCount": "تعداد محصولات: {{count}}",
+				"emptyTitle": "محصولی پیدا نشد",
+				"emptyDescription": "محصولی مطابق جست‌وجو یا فیلتر انتخاب‌شده پیدا نکردیم.",
+				"resetFilters": "حذف فیلترها"
+			},
 			about: { "title": "درباره ما" },
 			language: {
 				"label": "تغییر زبان",
@@ -804,7 +858,7 @@ function Footer() {
 	const { t } = useTranslation("common", { lng: currentLocale });
 	const currentYear = (/* @__PURE__ */ new Date()).getFullYear();
 	return /* @__PURE__ */ jsxs("footer", {
-		className: "bg-brand-navy text-brand-off-white",
+		className: "border-t border-white/10\r\n  bg-[#0B1D2E] text-brand-off-white",
 		children: [/* @__PURE__ */ jsxs("div", {
 			className: "mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-14 sm:grid-cols-2 xl:grid-cols-4",
 			children: [
@@ -1922,6 +1976,71 @@ function OurApproach() {
 		})
 	});
 }
+// src/components/home/FinalCTA.tsx
+function FinalCTA() {
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	const DirectionArrow = currentLocale === "fa" ? ArrowLeft : ArrowRight;
+	return /* @__PURE__ */ jsxs("section", {
+		dir: currentLocale === "fa" ? "rtl" : "ltr",
+		"aria-labelledby": "final-cta-title",
+		className: "\r\n  relative isolate\r\n  overflow-hidden\r\n  bg-brand-navy\r\n  py-16\r\n  text-white\r\n  sm:py-20\r\n  lg:py-24\r\n",
+		children: [
+			/* @__PURE__ */ jsx("div", {
+				"aria-hidden": "true",
+				className: "\r\n          pointer-events-none\r\n          absolute -end-24 -top-32\r\n          size-80\r\n          rounded-full\r\n          border border-white/10\r\n          sm:size-96\r\n        "
+			}),
+			/* @__PURE__ */ jsx("div", {
+				"aria-hidden": "true",
+				className: "\r\n          pointer-events-none\r\n          absolute -end-12 -top-20\r\n          size-56\r\n          rounded-full\r\n          border border-brand-copper/20\r\n          sm:size-72\r\n        "
+			}),
+			/* @__PURE__ */ jsx("div", {
+				className: "\r\n        relative z-10\r\n        mx-auto\r\n        max-w-7xl\r\n        px-6 sm:px-8\r\n      ",
+				children: /* @__PURE__ */ jsxs("div", {
+					className: "\r\n          max-w-4xl\r\n          text-start\r\n        ",
+					children: [
+						/* @__PURE__ */ jsxs("div", {
+							className: "flex items-center gap-3",
+							children: [/* @__PURE__ */ jsx("span", {
+								"aria-hidden": "true",
+								className: "\r\n                h-px w-10 shrink-0\r\n                bg-brand-copper\r\n              "
+							}), /* @__PURE__ */ jsx("p", {
+								className: "\r\n              text-xs font-semibold\r\n              tracking-widest\r\n              text-brand-copper\r\n              sm:text-sm\r\n            ",
+								children: t("finalCta.eyebrow")
+							})]
+						}),
+						/* @__PURE__ */ jsx("h2", {
+							id: "final-cta-title",
+							className: "\r\n              mt-7\r\n              max-w-3xl\r\n              text-3xl font-bold\r\n              leading-[1.5]\r\n              text-white\r\n              sm:text-4xl sm:leading-[1.4]\r\n              lg:text-5xl lg:leading-[1.3]\r\n            ",
+							children: t("finalCta.title")
+						}),
+						/* @__PURE__ */ jsx("p", {
+							className: "\r\n            mt-6\r\n            max-w-2xl\r\n            text-base leading-8\r\n            text-slate-300\r\n            sm:text-lg sm:leading-9\r\n          ",
+							children: t("finalCta.description")
+						}),
+						/* @__PURE__ */ jsx("div", {
+							className: "mt-9",
+							children: /* @__PURE__ */ jsxs(Link, {
+								to: `/${currentLocale}/request-quote`,
+								className: "\r\n                group\r\n                inline-flex min-h-12\r\n                items-center justify-center\r\n                gap-3\r\n                rounded-lg\r\n                bg-brand-copper\r\n                px-7 py-3\r\n                text-sm font-semibold\r\n                text-white\r\n                shadow-sm\r\n                transition-all duration-300\r\n                hover:bg-white\r\n                hover:text-brand-navy\r\n                hover:shadow-lg\r\n                focus-visible:outline-2\r\n                focus-visible:outline-offset-4\r\n                focus-visible:outline-brand-copper\r\n                motion-reduce:transition-none\r\n              ",
+								children: [/* @__PURE__ */ jsx("span", { children: t("finalCta.button") }), /* @__PURE__ */ jsx(DirectionArrow, {
+									size: 18,
+									"aria-hidden": "true",
+									className: `
+                  transition-transform duration-300
+                  ${currentLocale === "fa" ? "group-hover:-translate-x-1" : "group-hover:translate-x-1"}
+                  motion-reduce:transition-none
+                `
+								})]
+							})
+						})
+					]
+				})
+			})
+		]
+	});
+}
 // src/pages/home.tsx
 var home_exports = /* @__PURE__ */ __exportAll({ default: () => home_default });
 var home_default = UNSAFE_withComponentProps(function HomePage() {
@@ -1932,7 +2051,8 @@ var home_default = UNSAFE_withComponentProps(function HomePage() {
 		/* @__PURE__ */ jsx(IndustriesWeServe, {}),
 		/* @__PURE__ */ jsx(FeaturedProducts, {}),
 		/* @__PURE__ */ jsx(FeaturedProjects, {}),
-		/* @__PURE__ */ jsx(OurApproach, {})
+		/* @__PURE__ */ jsx(OurApproach, {}),
+		/* @__PURE__ */ jsx(FinalCTA, {})
 	] });
 });
 // src/pages/about.tsx
@@ -2129,6 +2249,269 @@ var project_detail_default = UNSAFE_withComponentProps(function ProjectDetailPag
 		})
 	});
 });
+// src/components/products/ProductCatalog.tsx
+var categoryFilters = [
+	{
+		value: "all",
+		labelKey: "productsPage.filters.all"
+	},
+	{
+		value: "pumps",
+		labelKey: "featuredProducts.categories.pumps"
+	},
+	{
+		value: "valves",
+		labelKey: "featuredProducts.categories.valves"
+	},
+	{
+		value: "instrumentation",
+		labelKey: "featuredProducts.categories.instrumentation"
+	},
+	{
+		value: "electricalEquipment",
+		labelKey: "featuredProducts.categories.electricalEquipment"
+	}
+];
+function ProductCatalog() {
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	const [searchTerm, setSearchTerm] = useState("");
+	const [selectedCategory, setSelectedCategory] = useState("all");
+	const [sortBy, setSortBy] = useState("featured");
+	const filteredProducts = useMemo(() => {
+		const normalizedQuery = searchTerm.trim().normalize("NFC").toLocaleLowerCase(currentLocale);
+		let result = featuredProducts.filter((product) => {
+			const matchesCategory = selectedCategory === "all" || product.category === selectedCategory;
+			const searchableContent = [
+				t(product.titleKey),
+				t(product.descriptionKey),
+				t(`featuredProducts.categories.${product.category}`),
+				product.slug
+			].join(" ").normalize("NFC").toLocaleLowerCase(currentLocale);
+			const matchesSearch = normalizedQuery === "" || searchableContent.includes(normalizedQuery);
+			return matchesCategory && matchesSearch;
+		});
+		if (sortBy === "nameAsc") result = [...result].sort((a, b) => t(a.titleKey).localeCompare(t(b.titleKey), currentLocale));
+		if (sortBy === "nameDesc") result = [...result].sort((a, b) => t(b.titleKey).localeCompare(t(a.titleKey), currentLocale));
+		return result;
+	}, [
+		searchTerm,
+		selectedCategory,
+		sortBy,
+		currentLocale,
+		t
+	]);
+	function resetFilters() {
+		setSearchTerm("");
+		setSelectedCategory("all");
+		setSortBy("featured");
+	}
+	const DirectionArrow = currentLocale === "fa" ? ArrowLeft : ArrowRight;
+	return /* @__PURE__ */ jsx("section", {
+		dir: currentLocale === "fa" ? "rtl" : "ltr",
+		"aria-labelledby": "products-page-title",
+		className: "\r\n        bg-brand-off-white\r\n        py-16\r\n        sm:py-20\r\n        lg:py-24\r\n      ",
+		children: /* @__PURE__ */ jsxs("div", {
+			className: "mx-auto max-w-7xl px-6 sm:px-8",
+			children: [
+				/* @__PURE__ */ jsxs("header", {
+					className: "max-w-3xl",
+					children: [
+						/* @__PURE__ */ jsxs("div", {
+							className: "flex items-center gap-3",
+							children: [/* @__PURE__ */ jsx("span", {
+								"aria-hidden": "true",
+								className: "\r\n                h-px w-10 shrink-0\r\n                bg-brand-copper\r\n              "
+							}), /* @__PURE__ */ jsx("p", {
+								className: "\r\n              text-xs font-semibold\r\n              tracking-widest\r\n              text-brand-copper\r\n              sm:text-sm\r\n            ",
+								children: t("productsPage.eyebrow")
+							})]
+						}),
+						/* @__PURE__ */ jsx("h1", {
+							id: "products-page-title",
+							className: "\r\n              mt-6\r\n              text-3xl font-bold\r\n              leading-[1.5]\r\n              text-brand-navy\r\n              sm:text-4xl sm:leading-[1.4]\r\n              lg:text-5xl lg:leading-[1.3]\r\n            ",
+							children: t("productsPage.title")
+						}),
+						/* @__PURE__ */ jsx("p", {
+							className: "\r\n            mt-5 max-w-2xl\r\n            text-base leading-8\r\n            text-brand-graphite\r\n            sm:text-lg sm:leading-9\r\n          ",
+							children: t("productsPage.description")
+						})
+					]
+				}),
+				/* @__PURE__ */ jsxs("div", {
+					className: "\r\n          mt-12\r\n          rounded-2xl\r\n          border border-brand-light-gray\r\n          bg-white\r\n          p-5 sm:p-6\r\n        ",
+					children: [/* @__PURE__ */ jsxs("div", {
+						className: "\r\n            grid grid-cols-1 gap-5\r\n            lg:grid-cols-[1fr_auto]\r\n            lg:items-end\r\n          ",
+						children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+							htmlFor: "product-search",
+							className: "\r\n                  mb-3 block\r\n                  text-sm font-semibold\r\n                  text-brand-navy\r\n                ",
+							children: t("productsPage.searchLabel")
+						}), /* @__PURE__ */ jsxs("div", {
+							className: "relative",
+							children: [/* @__PURE__ */ jsx(Search, {
+								size: 19,
+								"aria-hidden": "true",
+								className: "\r\n                    absolute start-4 top-1/2\r\n                    -translate-y-1/2\r\n                    text-brand-graphite/60\r\n                  "
+							}), /* @__PURE__ */ jsx("input", {
+								id: "product-search",
+								type: "search",
+								dir: "auto",
+								value: searchTerm,
+								onChange: (event) => setSearchTerm(event.target.value),
+								placeholder: t("productsPage.searchPlaceholder"),
+								className: "\r\n                    min-h-12 w-full\r\n                    rounded-lg\r\n                    border border-brand-light-gray\r\n                    bg-brand-off-white\r\n                    ps-12 pe-4 py-3\r\n                    text-sm text-brand-navy\r\n                    outline-none\r\n                    transition-colors\r\n                    placeholder:text-brand-graphite/50\r\n                    focus:border-brand-copper\r\n                    focus:ring-2\r\n                    focus:ring-brand-copper/15\r\n                  "
+							})]
+						})] }), /* @__PURE__ */ jsxs("div", {
+							className: "lg:w-64",
+							children: [/* @__PURE__ */ jsx("label", {
+								htmlFor: "product-sort",
+								className: "\r\n                  mb-3 block\r\n                  text-sm font-semibold\r\n                  text-brand-navy\r\n                ",
+								children: t("productsPage.sort.label")
+							}), /* @__PURE__ */ jsxs("select", {
+								id: "product-sort",
+								value: sortBy,
+								onChange: (event) => setSortBy(event.target.value),
+								className: "\r\n                  min-h-12 w-full\r\n                  rounded-lg\r\n                  border border-brand-light-gray\r\n                  bg-brand-off-white\r\n                  px-4 py-3\r\n                  text-sm text-brand-navy\r\n                  outline-none\r\n                  transition-colors\r\n                  focus:border-brand-copper\r\n                  focus:ring-2\r\n                  focus:ring-brand-copper/15\r\n                ",
+								children: [
+									/* @__PURE__ */ jsx("option", {
+										value: "featured",
+										children: t("productsPage.sort.featured")
+									}),
+									/* @__PURE__ */ jsx("option", {
+										value: "nameAsc",
+										children: t("productsPage.sort.nameAsc")
+									}),
+									/* @__PURE__ */ jsx("option", {
+										value: "nameDesc",
+										children: t("productsPage.sort.nameDesc")
+									})
+								]
+							})]
+						})]
+					}), /* @__PURE__ */ jsxs("div", {
+						className: "mt-7",
+						children: [/* @__PURE__ */ jsx("p", {
+							className: "\r\n              mb-3 text-sm font-semibold\r\n              text-brand-navy\r\n            ",
+							children: t("productsPage.filters.label")
+						}), /* @__PURE__ */ jsx("div", {
+							className: "\r\n              flex flex-wrap\r\n              gap-2\r\n            ",
+							children: categoryFilters.map((category) => {
+								const isActive = selectedCategory === category.value;
+								return /* @__PURE__ */ jsx("button", {
+									type: "button",
+									"aria-pressed": isActive,
+									onClick: () => setSelectedCategory(category.value),
+									className: `
+                      min-h-10 rounded-lg
+                      border px-4 py-2
+                      text-sm font-medium
+                      transition-colors duration-200
+                      focus-visible:outline-2
+                      focus-visible:outline-offset-2
+                      focus-visible:outline-brand-copper
+                      ${isActive ? "border-brand-navy bg-brand-navy text-white" : "border-brand-light-gray bg-white text-brand-graphite hover:border-brand-copper hover:text-brand-copper"}
+                    `,
+									children: t(category.labelKey)
+								}, category.value);
+							})
+						})]
+					})]
+				}),
+				/* @__PURE__ */ jsx("div", {
+					className: "\r\n          mt-9 mb-6\r\n          flex flex-wrap\r\n          items-center justify-between\r\n          gap-3\r\n        ",
+					children: /* @__PURE__ */ jsx("p", {
+						"aria-live": "polite",
+						className: "\r\n              text-sm font-medium\r\n              text-brand-graphite\r\n            ",
+						children: t("productsPage.resultsCount", { count: filteredProducts.length })
+					})
+				}),
+				filteredProducts.length > 0 ? /* @__PURE__ */ jsx("div", {
+					className: "\r\n            grid grid-cols-1 gap-6\r\n            sm:grid-cols-2\r\n            lg:grid-cols-3\r\n          ",
+					children: filteredProducts.map((product) => /* @__PURE__ */ jsxs("article", {
+						className: "\r\n                  group flex h-full flex-col\r\n                  overflow-hidden\r\n                  rounded-2xl\r\n                  border border-brand-light-gray\r\n                  bg-white\r\n                  shadow-sm\r\n                  transition-all duration-300\r\n                  hover:-translate-y-1\r\n                  hover:shadow-xl\r\n                  motion-reduce:transform-none\r\n                ",
+						children: [/* @__PURE__ */ jsx(Link, {
+							to: `/${currentLocale}/products/${product.slug}`,
+							tabIndex: -1,
+							"aria-hidden": "true",
+							className: "\r\n                    relative block\r\n                    aspect-[4/3]\r\n                    overflow-hidden\r\n                    bg-white\r\n                  ",
+							children: /* @__PURE__ */ jsx("img", {
+								src: product.image,
+								alt: "",
+								loading: "lazy",
+								decoding: "async",
+								onError: (event) => {
+									event.currentTarget.style.display = "none";
+								},
+								className: "\r\n                      h-full w-full\r\n                      bg-white\r\n                      object-contain\r\n                      p-5 sm:p-6\r\n                      transition-transform duration-500\r\n                      group-hover:scale-105\r\n                      motion-reduce:transition-none\r\n                    "
+							})
+						}), /* @__PURE__ */ jsxs("div", {
+							className: "\r\n                  flex flex-1 flex-col\r\n                  bg-brand-off-white\r\n                  p-5 sm:p-6\r\n                ",
+							children: [
+								/* @__PURE__ */ jsx("span", {
+									className: "\r\n                    mb-4 inline-flex w-fit\r\n                    rounded-full\r\n                    bg-brand-copper/10\r\n                    px-3 py-1\r\n                    text-xs font-semibold\r\n                    text-brand-copper\r\n                  ",
+									children: t(`featuredProducts.categories.${product.category}`)
+								}),
+								/* @__PURE__ */ jsx("h2", {
+									className: "\r\n                    text-lg font-bold\r\n                    leading-8\r\n                    text-brand-navy\r\n                    sm:text-xl\r\n                  ",
+									children: t(product.titleKey)
+								}),
+								/* @__PURE__ */ jsx("p", {
+									className: "\r\n                    mt-3\r\n                    text-sm leading-7\r\n                    text-brand-graphite\r\n                  ",
+									children: t(product.descriptionKey)
+								}),
+								/* @__PURE__ */ jsx("div", {
+									className: "mt-auto pt-7",
+									children: /* @__PURE__ */ jsxs(Link, {
+										to: `/${currentLocale}/products/${product.slug}`,
+										className: "\r\n                        group/link\r\n                        inline-flex min-h-10\r\n                        items-center gap-2\r\n                        text-sm font-semibold\r\n                        text-brand-blue\r\n                        transition-colors\r\n                        hover:text-brand-copper\r\n                        focus-visible:outline-2\r\n                        focus-visible:outline-offset-4\r\n                        focus-visible:outline-brand-copper\r\n                      ",
+										children: [/* @__PURE__ */ jsx("span", { children: t("featuredProducts.viewDetails") }), /* @__PURE__ */ jsx(DirectionArrow, {
+											size: 17,
+											"aria-hidden": "true",
+											className: `
+                          transition-transform duration-300
+                          ${currentLocale === "fa" ? "group-hover/link:-translate-x-1" : "group-hover/link:translate-x-1"}
+                        `
+										})]
+									})
+								})
+							]
+						})]
+					}, product.slug))
+				}) : /* @__PURE__ */ jsxs("div", {
+					className: "\r\n            flex min-h-72\r\n            flex-col items-center\r\n            justify-center\r\n            rounded-2xl\r\n            border border-dashed\r\n            border-brand-light-gray\r\n            bg-white\r\n            px-6 py-12\r\n            text-center\r\n          ",
+					children: [
+						/* @__PURE__ */ jsx(PackageSearch, {
+							size: 42,
+							strokeWidth: 1.4,
+							"aria-hidden": "true",
+							className: "text-brand-copper"
+						}),
+						/* @__PURE__ */ jsx("h2", {
+							className: "\r\n              mt-5 text-xl font-bold\r\n              text-brand-navy\r\n            ",
+							children: t("productsPage.emptyTitle")
+						}),
+						/* @__PURE__ */ jsx("p", {
+							className: "\r\n              mt-3 max-w-md\r\n              text-sm leading-7\r\n              text-brand-graphite\r\n            ",
+							children: t("productsPage.emptyDescription")
+						}),
+						/* @__PURE__ */ jsx("button", {
+							type: "button",
+							onClick: resetFilters,
+							className: "\r\n                mt-6 rounded-lg\r\n                bg-brand-navy\r\n                px-5 py-3\r\n                text-sm font-semibold\r\n                text-white\r\n                transition-colors\r\n                hover:bg-brand-blue\r\n                focus-visible:outline-2\r\n                focus-visible:outline-offset-4\r\n                focus-visible:outline-brand-copper\r\n              ",
+							children: t("productsPage.resetFilters")
+						})
+					]
+				})
+			]
+		})
+	});
+}
+// src/pages/products.tsx
+var products_exports = /* @__PURE__ */ __exportAll({ default: () => products_default });
+var products_default = UNSAFE_withComponentProps(function ProductsPage() {
+	return /* @__PURE__ */ jsx("main", { children: /* @__PURE__ */ jsx(ProductCatalog, {}) });
+});
 // src/pages/product-detail.tsx
 var product_detail_exports = /* @__PURE__ */ __exportAll({ default: () => product_detail_default });
 var product_detail_default = UNSAFE_withComponentProps(function ProductDetailPage() {
@@ -2305,13 +2688,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-1xMA8eVU.js",
+			"module": "/assets/root-CaM6_G_i.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
-			"css": ["/assets/root-CSY_y-Hs.css"],
+			"css": ["/assets/root-CThTzX8N.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -2351,7 +2734,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/locale-layout-0iK938aw.js",
+			"module": "/assets/locale-layout-BaodpxYx.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
@@ -2378,12 +2761,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-zGOzK7EA.js",
+			"module": "/assets/home-B47tBAXY.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
 				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/createLucideIcon-B2-RatoQ.js",
+				"/assets/package-search-CORANEx0.js",
 				"/assets/useTranslation-CPZWpSOI.js",
 				"/assets/FeaturedProjects-C5Nai--a.js",
 				"/assets/featured-products-HQC3LufO.js",
@@ -2480,6 +2864,36 @@ var server_manifest_default = {
 			"clientMiddlewareModule": void 0,
 			"hydrateFallbackModule": void 0
 		},
+		"pages/products": {
+			"id": "pages/products",
+			"parentId": "routes/locale-layout",
+			"path": "products",
+			"index": void 0,
+			"caseSensitive": void 0,
+			"hasAction": false,
+			"hasLoader": false,
+			"hasClientAction": false,
+			"hasClientLoader": false,
+			"hasClientMiddleware": false,
+			"hasDefaultExport": true,
+			"hasErrorBoundary": false,
+			"module": "/assets/products-BpFcp0P1.js",
+			"imports": [
+				"/assets/jsx-runtime-Bh5mhta-.js",
+				"/assets/lib-H5P4QrQc.js",
+				"/assets/createLucideIcon-B2-RatoQ.js",
+				"/assets/package-search-CORANEx0.js",
+				"/assets/arrow-right-CjYOrw19.js",
+				"/assets/useTranslation-CPZWpSOI.js",
+				"/assets/featured-products-HQC3LufO.js",
+				"/assets/i18nInstance-xwDAy2u7.js"
+			],
+			"css": [],
+			"clientActionModule": void 0,
+			"clientLoaderModule": void 0,
+			"clientMiddlewareModule": void 0,
+			"hydrateFallbackModule": void 0
+		},
 		"pages/product-detail": {
 			"id": "pages/product-detail",
 			"parentId": "routes/locale-layout",
@@ -2557,8 +2971,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-7ffb836d.js",
-	"version": "7ffb836d",
+	"url": "/assets/manifest-5b32022f.js",
+	"version": "5b32022f",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build
@@ -2663,6 +3077,14 @@ var routes = {
 		index: void 0,
 		caseSensitive: void 0,
 		module: project_detail_exports
+	},
+	"pages/products": {
+		id: "pages/products",
+		parentId: "routes/locale-layout",
+		path: "products",
+		index: void 0,
+		caseSensitive: void 0,
+		module: products_exports
 	},
 	"pages/product-detail": {
 		id: "pages/product-detail",

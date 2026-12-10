@@ -5,6 +5,7 @@ import IndustriesWeServe from "../components/home/IndustriesWeServe";
 import FeaturedProducts from "../components/home/FeaturedProducts";
 import FeaturedProjects from "../components/home/FeaturedProjects";
 import OurApproach from "../components/home/OurApproach";
+import FinalCTA from "../components/home/FinalCTA";
 
 export default function HomePage() {
   return (
@@ -22,6 +23,8 @@ export default function HomePage() {
       <FeaturedProjects />
 
       <OurApproach />
+
+      <FinalCTA />
     </main>
   );
 }
