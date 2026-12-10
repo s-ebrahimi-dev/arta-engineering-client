@@ -314,22 +314,40 @@ i18n.use(initReactI18next).init({
 				"notFound": "The requested product could not be found.",
 				"specificationParameter": "Parameter",
 				"specificationValue": "Value",
-				"items": { "centrifugalPump": {
-					"technicalDescription": "A centrifugal pump is a type of dynamic pump that transfers energy to a fluid through a rotating impeller. This operating principle is used for fluid transfer across many industrial processes and facilities.",
-					"features": {
-						"fluidTransfer": "Suitable for fluid transfer applications across industrial processes and facilities.",
-						"operatingPrinciple": "Operates through energy transfer from a rotating impeller to the fluid.",
-						"selectionFactors": "Pump selection requires consideration of flow rate, head, fluid properties, and operating conditions."
+				"items": {
+					"centrifugalPump": {
+						"technicalDescription": "A centrifugal pump is a type of dynamic pump that transfers energy to a fluid through a rotating impeller. This operating principle is used for fluid transfer across many industrial processes and facilities.",
+						"features": {
+							"fluidTransfer": "Suitable for fluid transfer applications across industrial processes and facilities.",
+							"operatingPrinciple": "Operates through energy transfer from a rotating impeller to the fluid.",
+							"selectionFactors": "Pump selection requires consideration of flow rate, head, fluid properties, and operating conditions."
+						},
+						"specifications": {
+							"flowRate": "Flow Rate",
+							"head": "Head",
+							"operatingTemperature": "Operating Temperature",
+							"pressure": "Operating Pressure",
+							"connection": "Connection Size",
+							"material": "Casing Material"
+						}
 					},
-					"specifications": {
-						"flowRate": "Flow Rate",
-						"head": "Head",
-						"operatingTemperature": "Operating Temperature",
-						"pressure": "Operating Pressure",
-						"connection": "Connection Size",
-						"material": "Casing Material"
+					"gateValve": {
+						"technicalDescription": "An industrial gate valve is an isolation valve that uses a vertically moving gate to open or close the flow passage. It is primarily designed for fully open or fully closed operation and is generally not intended for continuous flow regulation.",
+						"features": {
+							"flowIsolation": "Designed for full flow isolation in industrial pipelines",
+							"lowFlowResistance": "Relatively low pressure loss when fully open",
+							"industrialApplications": "Suitable for water, oil, gas, and industrial process systems, depending on valve design and materials"
+						},
+						"specifications": {
+							"sizeRange": "Size Range",
+							"pressureClass": "Pressure Class",
+							"operatingTemperature": "Operating Temperature",
+							"bodyMaterial": "Body Material",
+							"endConnection": "End Connection",
+							"operation": "Operation"
+						}
 					}
-				} }
+				}
 			},
 			about: { "title": "About Us" },
 			language: {
@@ -639,22 +657,40 @@ i18n.use(initReactI18next).init({
 				"notFound": "محصول موردنظر پیدا نشد.",
 				"specificationParameter": "پارامتر",
 				"specificationValue": "مقدار",
-				"items": { "centrifugalPump": {
-					"technicalDescription": "پمپ سانتریفیوژ از جمله پمپ‌های دینامیکی است که با استفاده از پروانه دوار، انرژی را به سیال منتقل می‌کند. این سازوکار برای انتقال سیالات در بسیاری از فرایندها و تأسیسات صنعتی مورد استفاده قرار می‌گیرد.",
-					"features": {
-						"fluidTransfer": "قابل استفاده در کاربردهای انتقال سیالات در سامانه‌های فرایندی و تأسیسات صنعتی.",
-						"operatingPrinciple": "عملکرد مبتنی بر انتقال انرژی از پروانه دوار به سیال.",
-						"selectionFactors": "انتخاب پمپ مناسب مستلزم بررسی دبی، هد، ویژگی‌های سیال و شرایط عملیاتی است."
+				"items": {
+					"centrifugalPump": {
+						"technicalDescription": "پمپ سانتریفیوژ از جمله پمپ‌های دینامیکی است که با استفاده از پروانه دوار، انرژی را به سیال منتقل می‌کند. این سازوکار برای انتقال سیالات در بسیاری از فرایندها و تأسیسات صنعتی مورد استفاده قرار می‌گیرد.",
+						"features": {
+							"fluidTransfer": "قابل استفاده در کاربردهای انتقال سیالات در سامانه‌های فرایندی و تأسیسات صنعتی.",
+							"operatingPrinciple": "عملکرد مبتنی بر انتقال انرژی از پروانه دوار به سیال.",
+							"selectionFactors": "انتخاب پمپ مناسب مستلزم بررسی دبی، هد، ویژگی‌های سیال و شرایط عملیاتی است."
+						},
+						"specifications": {
+							"flowRate": "دبی",
+							"head": "ارتفاع پمپاژ",
+							"operatingTemperature": "دمای کاری",
+							"pressure": "فشار کاری",
+							"connection": "سایز اتصال",
+							"material": "جنس بدنه"
+						}
 					},
-					"specifications": {
-						"flowRate": "دبی",
-						"head": "ارتفاع پمپاژ",
-						"operatingTemperature": "دمای کاری",
-						"pressure": "فشار کاری",
-						"connection": "سایز اتصال",
-						"material": "جنس بدنه"
+					"gateValve": {
+						"technicalDescription": "شیر دروازه‌ای صنعتی نوعی شیر قطع و وصل است که با حرکت عمودی یک عضو مسدودکننده (Gate) مسیر جریان سیال را باز یا بسته می‌کند. این شیرها عمدتاً برای قطع کامل یا برقراری جریان در خطوط انتقال طراحی شده‌اند و معمولاً برای تنظیم پیوسته دبی مناسب نیستند.",
+						"features": {
+							"flowIsolation": "مناسب برای قطع و وصل کامل جریان در خطوط صنعتی",
+							"lowFlowResistance": "افت فشار نسبتاً پایین در حالت کاملاً باز",
+							"industrialApplications": "قابل استفاده در سیستم‌های انتقال آب، نفت، گاز و فرایندهای صنعتی، متناسب با طراحی و جنس شیر"
+						},
+						"specifications": {
+							"sizeRange": "محدوده سایز",
+							"pressureClass": "کلاس فشاری",
+							"operatingTemperature": "دمای کاری",
+							"bodyMaterial": "جنس بدنه",
+							"endConnection": "نوع اتصال",
+							"operation": "نوع عملکرد"
+						}
 					}
-				} }
+				}
 			},
 			about: { "title": "درباره ما" },
 			language: {
@@ -1606,7 +1642,39 @@ var featuredProducts = [
 		category: "valves",
 		image: "/images/products/industrial-gate-valve.webp",
 		titleKey: "featuredProducts.items.gateValve.title",
-		descriptionKey: "featuredProducts.items.gateValve.description"
+		descriptionKey: "featuredProducts.items.gateValve.description",
+		technicalDescriptionKey: "productDetail.items.gateValve.technicalDescription",
+		featureKeys: [
+			"productDetail.items.gateValve.features.flowIsolation",
+			"productDetail.items.gateValve.features.lowFlowResistance",
+			"productDetail.items.gateValve.features.industrialApplications"
+		],
+		specifications: [
+			{
+				labelKey: "productDetail.items.gateValve.specifications.sizeRange",
+				value: "DN 50–600"
+			},
+			{
+				labelKey: "productDetail.items.gateValve.specifications.pressureClass",
+				value: "PN 10–40"
+			},
+			{
+				labelKey: "productDetail.items.gateValve.specifications.operatingTemperature",
+				value: "−20 to 250 °C"
+			},
+			{
+				labelKey: "productDetail.items.gateValve.specifications.bodyMaterial",
+				value: "Carbon Steel / Stainless Steel"
+			},
+			{
+				labelKey: "productDetail.items.gateValve.specifications.endConnection",
+				value: "Flanged"
+			},
+			{
+				labelKey: "productDetail.items.gateValve.specifications.operation",
+				value: "Handwheel / Gear Operator"
+			}
+		]
 	},
 	{
 		slug: "pressure-transmitter",
@@ -2691,7 +2759,7 @@ function ProductFeatures({ title, features }) {
 	});
 }
 // src/components/products/ProductSpecifications.tsx
-function ProductSpecifications({ title, parameterLabel, valueLabel, specifications }) {
+function ProductSpecifications({ title, parameterLabel, valueLabel, specifications, valueAlignment }) {
 	if (specifications.length === 0) return null;
 	return /* @__PURE__ */ jsxs("section", {
 		"aria-label": title,
@@ -2718,7 +2786,12 @@ function ProductSpecifications({ title, parameterLabel, valueLabel, specificatio
 						className: "\r\n                  px-5 py-4\r\n                  text-sm font-medium\r\n                  text-brand-navy\r\n                ",
 						children: specification.label
 					}), /* @__PURE__ */ jsx("td", {
-						className: "\r\n                  px-5 py-4\r\n                  text-sm text-brand-graphite text-right [direction:ltr]\r\n                ",
+						className: `
+    px-5 py-4
+    text-sm text-brand-graphite
+    ${valueAlignment === "right" ? "text-right" : "text-left"}
+    [direction:ltr]
+  `,
 						children: specification.value
 					})]
 				}, `${specification.label}-${index}`)) })]
@@ -2858,7 +2931,8 @@ var product_detail_default = UNSAFE_withComponentProps(function ProductDetailPag
 							title: t("productDetail.specifications"),
 							parameterLabel: t("productDetail.specificationParameter"),
 							valueLabel: t("productDetail.specificationValue"),
-							specifications
+							specifications,
+							valueAlignment: currentLocale === "fa" ? "right" : "left"
 						}),
 						catalog && /* @__PURE__ */ jsx(ProductCatalogDownload, {
 							title: t(catalog.labelKey),
@@ -2973,13 +3047,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-BflX7DAx.js",
+			"module": "/assets/root-Cx-H59pR.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
-			"css": ["/assets/root-CwdziWQi.css"],
+			"css": ["/assets/root-BARx21ei.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -3046,7 +3120,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-k2oWTPrp.js",
+			"module": "/assets/home--6dSk2kE.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
@@ -3055,7 +3129,7 @@ var server_manifest_default = {
 				"/assets/package-search-CORANEx0.js",
 				"/assets/useTranslation-CPZWpSOI.js",
 				"/assets/FeaturedProjects-C5Nai--a.js",
-				"/assets/featured-products-Dh_CfdAw.js",
+				"/assets/featured-products-CAk6I9rM.js",
 				"/assets/i18nInstance-xwDAy2u7.js",
 				"/assets/featured-projects-DdQ4oTlS.js"
 			],
@@ -3162,7 +3236,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/products-DdPwLl-K.js",
+			"module": "/assets/products-C4P7FhSl.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
@@ -3170,7 +3244,7 @@ var server_manifest_default = {
 				"/assets/package-search-CORANEx0.js",
 				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/featured-products-Dh_CfdAw.js",
+				"/assets/featured-products-CAk6I9rM.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -3192,13 +3266,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/product-detail-BhMKdlx1.js",
+			"module": "/assets/product-detail-D6egnayf.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
 				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/featured-products-Dh_CfdAw.js",
+				"/assets/featured-products-CAk6I9rM.js",
 				"/assets/createLucideIcon-B2-RatoQ.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
@@ -3256,8 +3330,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-fa216f0b.js",
-	"version": "fa216f0b",
+	"url": "/assets/manifest-d32d34f6.js",
+	"version": "d32d34f6",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build

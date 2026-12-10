@@ -97,6 +97,18 @@ export const featuredProducts: Product[] = [
         value: "Handwheel / Gear Operator",
       },
     ],
+    catalog: {
+      fa: {
+        href: "/catalogs/industrial-gate-valve/catalog-fa.pdf",
+        fileName: "catalog-fa.pdf",
+        labelKey: "productDetail.catalogFile",
+      },
+      en: {
+        href: "/catalogs/industrial-gate-valve/catalog-en.pdf",
+        fileName: "catalog-en.pdf",
+        labelKey: "productDetail.catalogFile",
+      },
+    },
   },
   {
     slug: "pressure-transmitter",
