@@ -320,6 +320,14 @@ i18n.use(initReactI18next).init({
 						"fluidTransfer": "Suitable for fluid transfer applications across industrial processes and facilities.",
 						"operatingPrinciple": "Operates through energy transfer from a rotating impeller to the fluid.",
 						"selectionFactors": "Pump selection requires consideration of flow rate, head, fluid properties, and operating conditions."
+					},
+					"specifications": {
+						"flowRate": "Flow Rate",
+						"head": "Head",
+						"operatingTemperature": "Operating Temperature",
+						"pressure": "Operating Pressure",
+						"connection": "Connection Size",
+						"material": "Casing Material"
 					}
 				} }
 			},
@@ -637,6 +645,14 @@ i18n.use(initReactI18next).init({
 						"fluidTransfer": "قابل استفاده در کاربردهای انتقال سیالات در سامانه‌های فرایندی و تأسیسات صنعتی.",
 						"operatingPrinciple": "عملکرد مبتنی بر انتقال انرژی از پروانه دوار به سیال.",
 						"selectionFactors": "انتخاب پمپ مناسب مستلزم بررسی دبی، هد، ویژگی‌های سیال و شرایط عملیاتی است."
+					},
+					"specifications": {
+						"flowRate": "دبی",
+						"head": "ارتفاع پمپاژ",
+						"operatingTemperature": "دمای کاری",
+						"pressure": "فشار کاری",
+						"connection": "سایز اتصال",
+						"material": "جنس بدنه"
 					}
 				} }
 			},
@@ -1545,7 +1561,45 @@ var featuredProducts = [
 			"productDetail.items.centrifugalPump.features.fluidTransfer",
 			"productDetail.items.centrifugalPump.features.operatingPrinciple",
 			"productDetail.items.centrifugalPump.features.selectionFactors"
-		]
+		],
+		specifications: [
+			{
+				labelKey: "productDetail.items.centrifugalPump.specifications.flowRate",
+				value: "10–250 m³/h"
+			},
+			{
+				labelKey: "productDetail.items.centrifugalPump.specifications.head",
+				value: "10–100 m"
+			},
+			{
+				labelKey: "productDetail.items.centrifugalPump.specifications.operatingTemperature",
+				value: "−10 to 120 °C"
+			},
+			{
+				labelKey: "productDetail.items.centrifugalPump.specifications.pressure",
+				value: "Up to 16 bar"
+			},
+			{
+				labelKey: "productDetail.items.centrifugalPump.specifications.connection",
+				value: "DN 25–200"
+			},
+			{
+				labelKey: "productDetail.items.centrifugalPump.specifications.material",
+				value: "Cast iron / Stainless steel"
+			}
+		],
+		catalog: {
+			fa: {
+				href: "/catalogs/centrifugal-pump/catalog-fa.pdf",
+				fileName: "catalog-fa.pdf",
+				labelKey: "productDetail.catalogFile"
+			},
+			en: {
+				href: "/catalogs/centrifugal-pump/catalog-en.pdf",
+				fileName: "catalog-en.pdf",
+				labelKey: "productDetail.catalogFile"
+			}
+		}
 	},
 	{
 		slug: "industrial-gate-valve",
@@ -2664,7 +2718,7 @@ function ProductSpecifications({ title, parameterLabel, valueLabel, specificatio
 						className: "\r\n                  px-5 py-4\r\n                  text-sm font-medium\r\n                  text-brand-navy\r\n                ",
 						children: specification.label
 					}), /* @__PURE__ */ jsx("td", {
-						className: "\r\n                  px-5 py-4\r\n                  text-sm text-brand-graphite\r\n                ",
+						className: "\r\n                  px-5 py-4\r\n                  text-sm text-brand-graphite text-right [direction:ltr]\r\n                ",
 						children: specification.value
 					})]
 				}, `${specification.label}-${index}`)) })]
@@ -2761,6 +2815,7 @@ var product_detail_default = UNSAFE_withComponentProps(function ProductDetailPag
 		label: t(specification.labelKey),
 		value: specification.value
 	}));
+	const catalog = product.catalog?.[currentLocale];
 	const quoteHref = `/${currentLocale}/request-quote?product=${encodeURIComponent(product.slug)}`;
 	return /* @__PURE__ */ jsx("main", {
 		dir: currentLocale === "fa" ? "rtl" : "ltr",
@@ -2805,10 +2860,10 @@ var product_detail_default = UNSAFE_withComponentProps(function ProductDetailPag
 							valueLabel: t("productDetail.specificationValue"),
 							specifications
 						}),
-						product.catalog && /* @__PURE__ */ jsx(ProductCatalogDownload, {
-							title: t(product.catalog.labelKey),
-							fileName: product.catalog.fileName,
-							href: product.catalog.href
+						catalog && /* @__PURE__ */ jsx(ProductCatalogDownload, {
+							title: t(catalog.labelKey),
+							fileName: catalog.fileName,
+							href: catalog.href
 						})
 					]
 				}),
@@ -2918,13 +2973,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-DS2n4u-D.js",
+			"module": "/assets/root-BflX7DAx.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
-			"css": ["/assets/root-DIsdnxbG.css"],
+			"css": ["/assets/root-CwdziWQi.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -2991,7 +3046,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-W9QZctxT.js",
+			"module": "/assets/home-k2oWTPrp.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
@@ -3000,7 +3055,7 @@ var server_manifest_default = {
 				"/assets/package-search-CORANEx0.js",
 				"/assets/useTranslation-CPZWpSOI.js",
 				"/assets/FeaturedProjects-C5Nai--a.js",
-				"/assets/featured-products-PvUfz2c6.js",
+				"/assets/featured-products-Dh_CfdAw.js",
 				"/assets/i18nInstance-xwDAy2u7.js",
 				"/assets/featured-projects-DdQ4oTlS.js"
 			],
@@ -3107,7 +3162,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/products-CXHZm3qK.js",
+			"module": "/assets/products-DdPwLl-K.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
@@ -3115,7 +3170,7 @@ var server_manifest_default = {
 				"/assets/package-search-CORANEx0.js",
 				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/featured-products-PvUfz2c6.js",
+				"/assets/featured-products-Dh_CfdAw.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -3137,13 +3192,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/product-detail-TmK9_LLf.js",
+			"module": "/assets/product-detail-BhMKdlx1.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
 				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/featured-products-PvUfz2c6.js",
+				"/assets/featured-products-Dh_CfdAw.js",
 				"/assets/createLucideIcon-B2-RatoQ.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
@@ -3201,8 +3256,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-be292458.js",
-	"version": "be292458",
+	"url": "/assets/manifest-fa216f0b.js",
+	"version": "fa216f0b",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build

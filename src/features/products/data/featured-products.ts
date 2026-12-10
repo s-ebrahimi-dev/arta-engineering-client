@@ -43,6 +43,18 @@ export const featuredProducts: Product[] = [
         value: "Cast iron / Stainless steel",
       },
     ],
+    catalog: {
+      fa: {
+        href: "/catalogs/centrifugal-pump/catalog-fa.pdf",
+        fileName: "catalog-fa.pdf",
+        labelKey: "productDetail.catalogFile",
+      },
+      en: {
+        href: "/catalogs/centrifugal-pump/catalog-en.pdf",
+        fileName: "catalog-en.pdf",
+        labelKey: "productDetail.catalogFile",
+      },
+    },
   },
   {
     slug: "industrial-gate-valve",

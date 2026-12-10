@@ -1,4 +1,4 @@
-import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from"./lib-H5P4QrQc.js";import{n as i,t as a}from"./arrow-right-CjYOrw19.js";import{t as o}from"./useTranslation-CPZWpSOI.js";import{t as s}from"./featured-products-PvUfz2c6.js";import{t as c}from"./createLucideIcon-B2-RatoQ.js";var l={name:`check`,size:24,node:[[`path`,{d:`M20 6 9 17l-5-5`,key:`1gmf2c`}]]};l.node;var u=c(l),d={name:`file-down`,size:24,node:[[`path`,{d:`M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z`,key:`1oefj6`}],[`path`,{d:`M14 2v5a1 1 0 0 0 1 1h5`,key:`wfsgrz`}],[`path`,{d:`M12 18v-6`,key:`17g6i2`}],[`path`,{d:`m9 15 3 3 3-3`,key:`1npd3o`}]]};d.node;var f=c(d),p=n();function m({eyebrow:e,title:t,category:n,description:r,image:i,imageAlt:a}){return(0,p.jsxs)(`section`,{"aria-labelledby":`product-title`,className:`\r
+import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from"./lib-H5P4QrQc.js";import{n as i,t as a}from"./arrow-right-CjYOrw19.js";import{t as o}from"./useTranslation-CPZWpSOI.js";import{t as s}from"./featured-products-Dh_CfdAw.js";import{t as c}from"./createLucideIcon-B2-RatoQ.js";var l={name:`check`,size:24,node:[[`path`,{d:`M20 6 9 17l-5-5`,key:`1gmf2c`}]]};l.node;var u=c(l),d={name:`file-down`,size:24,node:[[`path`,{d:`M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z`,key:`1oefj6`}],[`path`,{d:`M14 2v5a1 1 0 0 0 1 1h5`,key:`wfsgrz`}],[`path`,{d:`M12 18v-6`,key:`17g6i2`}],[`path`,{d:`m9 15 3 3 3-3`,key:`1npd3o`}]]};d.node;var f=c(d),p=n();function m({eyebrow:e,title:t,category:n,description:r,image:i,imageAlt:a}){return(0,p.jsxs)(`section`,{"aria-labelledby":`product-title`,className:`\r
         grid grid-cols-1\r
         items-center gap-10\r
         lg:grid-cols-2\r
@@ -109,7 +109,7 @@ import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from".
                   text-brand-navy\r
                 `,children:e.label}),(0,p.jsx)(`td`,{className:`\r
                   px-5 py-4\r
-                  text-sm text-brand-graphite\r
+                  text-sm text-brand-graphite text-right [direction:ltr]\r
                 `,children:e.value})]},`${e.label}-${t}`))})]})})]})}function v({title:e,fileName:t,href:n}){return(0,p.jsx)(`section`,{className:`\r
         border-t border-brand-light-gray\r
         pt-10 sm:pt-12\r
@@ -194,7 +194,7 @@ import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from".
             inline-flex items-center gap-2\r
             text-sm font-semibold\r
             text-brand-blue\r
-          `,children:[(0,p.jsx)(d,{size:17,"aria-hidden":`true`}),l(`productDetail.backToProducts`)]})]});let f=l(`featuredProducts.categories.${u.category}`),b=(u.featureKeys??[]).map(e=>l(e)),x=(u.specifications??[]).map(e=>({label:l(e.labelKey),value:e.value})),S=`/${c}/request-quote?product=${encodeURIComponent(u.slug)}`;return(0,p.jsx)(`main`,{dir:c===`fa`?`rtl`:`ltr`,className:`\r
+          `,children:[(0,p.jsx)(d,{size:17,"aria-hidden":`true`}),l(`productDetail.backToProducts`)]})]});let f=l(`featuredProducts.categories.${u.category}`),b=(u.featureKeys??[]).map(e=>l(e)),x=(u.specifications??[]).map(e=>({label:l(e.labelKey),value:e.value})),S=u.catalog?.[c],C=`/${c}/request-quote?product=${encodeURIComponent(u.slug)}`;return(0,p.jsx)(`main`,{dir:c===`fa`?`rtl`:`ltr`,className:`\r
         bg-brand-off-white\r
         py-12\r
         sm:py-16\r
@@ -211,4 +211,4 @@ import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from".
             `,children:[(0,p.jsx)(d,{size:17,"aria-hidden":`true`}),l(`productDetail.backToProducts`)]})}),(0,p.jsx)(m,{eyebrow:l(`productDetail.eyebrow`),title:l(u.titleKey),category:f,description:l(u.descriptionKey),image:u.image,imageAlt:l(u.titleKey)}),(0,p.jsxs)(`div`,{className:`\r
           mt-16 space-y-12\r
           sm:mt-20 sm:space-y-14\r
-        `,children:[u.technicalDescriptionKey&&(0,p.jsx)(h,{title:l(`productDetail.technicalDescription`),description:l(u.technicalDescriptionKey)}),b.length>0&&(0,p.jsx)(g,{title:l(`productDetail.keyFeatures`),features:b}),x.length>0&&(0,p.jsx)(_,{title:l(`productDetail.specifications`),parameterLabel:l(`productDetail.specificationParameter`),valueLabel:l(`productDetail.specificationValue`),specifications:x}),u.catalog&&(0,p.jsx)(v,{title:l(u.catalog.labelKey),fileName:u.catalog.fileName,href:u.catalog.href})]}),(0,p.jsx)(`div`,{className:`mt-16 sm:mt-20`,children:(0,p.jsx)(y,{title:l(`productDetail.requestQuote`),href:S,locale:c})})]})})});export{b as default};
+        `,children:[u.technicalDescriptionKey&&(0,p.jsx)(h,{title:l(`productDetail.technicalDescription`),description:l(u.technicalDescriptionKey)}),b.length>0&&(0,p.jsx)(g,{title:l(`productDetail.keyFeatures`),features:b}),x.length>0&&(0,p.jsx)(_,{title:l(`productDetail.specifications`),parameterLabel:l(`productDetail.specificationParameter`),valueLabel:l(`productDetail.specificationValue`),specifications:x}),S&&(0,p.jsx)(v,{title:l(S.labelKey),fileName:S.fileName,href:S.href})]}),(0,p.jsx)(`div`,{className:`mt-16 sm:mt-20`,children:(0,p.jsx)(y,{title:l(`productDetail.requestQuote`),href:C,locale:c})})]})})});export{b as default};
