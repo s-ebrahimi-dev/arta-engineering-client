@@ -362,6 +362,22 @@ i18n.use(initReactI18next).init({
 							"processConnection": "Process Connection",
 							"wettedMaterial": "Wetted Parts Material"
 						}
+					},
+					"flowMeter": {
+						"technicalDescription": "An electromagnetic flow meter is an instrument designed to measure the volumetric flow rate of electrically conductive liquids. It uses a magnetic field and measuring electrodes to determine flow through the measuring tube based on Faraday's law of electromagnetic induction. Since there are no moving parts in the flow path, this technology is suitable for many industrial applications. Fluid conductivity and material compatibility must be considered when selecting the instrument.",
+						"features": {
+							"conductiveLiquidMeasurement": "Measurement of volumetric flow rates in liquids with sufficient electrical conductivity",
+							"noMovingParts": "No moving parts in the flow path, resulting in negligible pressure loss under suitable design conditions",
+							"automationIntegration": "Integration with industrial monitoring and control systems, depending on the instrument's output and configuration"
+						},
+						"specifications": {
+							"flowVelocityRange": "Flow Velocity Range",
+							"nominalSize": "Nominal Size",
+							"accuracy": "Measurement Accuracy",
+							"outputSignal": "Output Signal",
+							"powerSupply": "Power Supply",
+							"linerElectrodeMaterial": "Liner / Electrode Material"
+						}
 					}
 				}
 			},
@@ -720,6 +736,22 @@ i18n.use(initReactI18next).init({
 							"supplyVoltage": "ولتاژ تغذیه",
 							"processConnection": "اتصال فرایندی",
 							"wettedMaterial": "جنس قطعات در تماس با سیال"
+						}
+					},
+					"flowMeter": {
+						"technicalDescription": "فلومتر الکترومغناطیسی ابزاری برای اندازه‌گیری دبی حجمی مایعات رسانای الکتریکی است. این دستگاه با استفاده از میدان مغناطیسی و الکترودهای اندازه‌گیری، جریان عبوری از لوله را بر اساس اصل القای الکترومغناطیسی فارادی محاسبه می‌کند. از آنجا که در مسیر عبور سیال قطعات متحرک وجود ندارد، این فناوری برای بسیاری از کاربردهای صنعتی مناسب است؛ البته رسانایی سیال و سازگاری مواد سازنده با فرایند باید در انتخاب دستگاه در نظر گرفته شوند.",
+						"features": {
+							"conductiveLiquidMeasurement": "اندازه‌گیری دبی حجمی مایعات دارای رسانایی الکتریکی مناسب",
+							"noMovingParts": "نبود قطعات متحرک در مسیر جریان و ایجاد افت فشار ناچیز در شرایط طراحی مناسب",
+							"automationIntegration": "قابلیت اتصال به سامانه‌های پایش و کنترل صنعتی، متناسب با خروجی و پیکربندی دستگاه"
+						},
+						"specifications": {
+							"flowVelocityRange": "محدوده سرعت جریان",
+							"nominalSize": "قطر اسمی",
+							"accuracy": "دقت اندازه‌گیری",
+							"outputSignal": "سیگنال خروجی",
+							"powerSupply": "ولتاژ تغذیه",
+							"linerElectrodeMaterial": "جنس لاینر و الکترود"
 						}
 					}
 				}
@@ -1757,14 +1789,58 @@ var featuredProducts = [
 				labelKey: "productDetail.items.pressureTransmitter.specifications.wettedMaterial",
 				value: "Stainless Steel 316L"
 			}
-		]
+		],
+		catalog: {
+			fa: {
+				href: "/catalogs/pressure-transmitter/catalog-fa.pdf",
+				fileName: "catalog-fa.pdf",
+				labelKey: "productDetail.catalogFile"
+			},
+			en: {
+				href: "/catalogs/pressure-transmitter/catalog-en.pdf",
+				fileName: "catalog-en.pdf",
+				labelKey: "productDetail.catalogFile"
+			}
+		}
 	},
 	{
 		slug: "electromagnetic-flow-meter",
 		category: "instrumentation",
 		image: "/images/products/electromagnetic-flow-meter.jpg",
 		titleKey: "featuredProducts.items.flowMeter.title",
-		descriptionKey: "featuredProducts.items.flowMeter.description"
+		descriptionKey: "featuredProducts.items.flowMeter.description",
+		technicalDescriptionKey: "productDetail.items.flowMeter.technicalDescription",
+		featureKeys: [
+			"productDetail.items.flowMeter.features.conductiveLiquidMeasurement",
+			"productDetail.items.flowMeter.features.noMovingParts",
+			"productDetail.items.flowMeter.features.automationIntegration"
+		],
+		specifications: [
+			{
+				labelKey: "productDetail.items.flowMeter.specifications.flowVelocityRange",
+				value: "0.3–10 m/s"
+			},
+			{
+				labelKey: "productDetail.items.flowMeter.specifications.nominalSize",
+				value: "DN 25–300"
+			},
+			{
+				labelKey: "productDetail.items.flowMeter.specifications.accuracy",
+				value: "±0.5% of reading"
+			},
+			{
+				labelKey: "productDetail.items.flowMeter.specifications.outputSignal",
+				value: "4–20 mA / Pulse"
+			},
+			{
+				labelKey: "productDetail.items.flowMeter.specifications.powerSupply",
+				value: "24 V DC"
+			},
+			{
+				labelKey: "productDetail.items.flowMeter.specifications.linerElectrodeMaterial",
+				value: "PTFE / Stainless Steel 316L"
+			}
+		]
 	},
 	{
 		slug: "industrial-electric-motor",
@@ -3123,7 +3199,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-CbdIkl5k.js",
+			"module": "/assets/root-D5I--vDf.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
@@ -3196,7 +3272,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-DVE9Wsfl.js",
+			"module": "/assets/home-BKuotqPE.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
@@ -3205,7 +3281,7 @@ var server_manifest_default = {
 				"/assets/package-search-CORANEx0.js",
 				"/assets/useTranslation-CPZWpSOI.js",
 				"/assets/FeaturedProjects-C5Nai--a.js",
-				"/assets/featured-products-DY9Mf0j5.js",
+				"/assets/featured-products-ItjGytUQ.js",
 				"/assets/i18nInstance-xwDAy2u7.js",
 				"/assets/featured-projects-DdQ4oTlS.js"
 			],
@@ -3312,7 +3388,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/products-BPQUISGJ.js",
+			"module": "/assets/products-CF1DVdjS.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
@@ -3320,7 +3396,7 @@ var server_manifest_default = {
 				"/assets/package-search-CORANEx0.js",
 				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/featured-products-DY9Mf0j5.js",
+				"/assets/featured-products-ItjGytUQ.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -3342,13 +3418,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/product-detail-CyqiJcCN.js",
+			"module": "/assets/product-detail-CGiYiOGS.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
 				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/featured-products-DY9Mf0j5.js",
+				"/assets/featured-products-ItjGytUQ.js",
 				"/assets/createLucideIcon-B2-RatoQ.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
@@ -3406,8 +3482,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-cceb5cb8.js",
-	"version": "cceb5cb8",
+	"url": "/assets/manifest-dbe4e5eb.js",
+	"version": "dbe4e5eb",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build

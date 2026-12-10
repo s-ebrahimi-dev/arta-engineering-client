@@ -175,6 +175,54 @@ export const featuredProducts: Product[] = [
     image: "/images/products/electromagnetic-flow-meter.jpg",
     titleKey: "featuredProducts.items.flowMeter.title",
     descriptionKey: "featuredProducts.items.flowMeter.description",
+    technicalDescriptionKey:
+      "productDetail.items.flowMeter.technicalDescription",
+
+    featureKeys: [
+      "productDetail.items.flowMeter.features.conductiveLiquidMeasurement",
+      "productDetail.items.flowMeter.features.noMovingParts",
+      "productDetail.items.flowMeter.features.automationIntegration",
+    ],
+    specifications: [
+      {
+        labelKey:
+          "productDetail.items.flowMeter.specifications.flowVelocityRange",
+        value: "0.3–10 m/s",
+      },
+      {
+        labelKey: "productDetail.items.flowMeter.specifications.nominalSize",
+        value: "DN 25–300",
+      },
+      {
+        labelKey: "productDetail.items.flowMeter.specifications.accuracy",
+        value: "±0.5% of reading",
+      },
+      {
+        labelKey: "productDetail.items.flowMeter.specifications.outputSignal",
+        value: "4–20 mA / Pulse",
+      },
+      {
+        labelKey: "productDetail.items.flowMeter.specifications.powerSupply",
+        value: "24 V DC",
+      },
+      {
+        labelKey:
+          "productDetail.items.flowMeter.specifications.linerElectrodeMaterial",
+        value: "PTFE / Stainless Steel 316L",
+      },
+    ],
+    catalog: {
+      fa: {
+        href: "/catalogs/electromagnetic-flow-meter/catalog-fa.pdf",
+        fileName: "catalog-fa.pdf",
+        labelKey: "productDetail.catalogFile",
+      },
+      en: {
+        href: "/catalogs/electromagnetic-flow-meter/catalog-en.pdf",
+        fileName: "catalog-en.pdf",
+        labelKey: "productDetail.catalogFile",
+      },
+    },
   },
   {
     slug: "industrial-electric-motor",
@@ -182,6 +230,55 @@ export const featuredProducts: Product[] = [
     image: "/images/products/industrial-electric-motor.jpg",
     titleKey: "featuredProducts.items.electricMotor.title",
     descriptionKey: "featuredProducts.items.electricMotor.description",
+    technicalDescriptionKey:
+      "productDetail.items.electricMotor.technicalDescription",
+
+    featureKeys: [
+      "productDetail.items.electricMotor.features.energyConversion",
+      "productDetail.items.electricMotor.features.industrialApplications",
+      "productDetail.items.electricMotor.features.systemIntegration",
+    ],
+    specifications: [
+      {
+        labelKey: "productDetail.items.electricMotor.specifications.ratedPower",
+        value: "7.5 kW",
+      },
+      {
+        labelKey:
+          "productDetail.items.electricMotor.specifications.ratedVoltage",
+        value: "400 V AC",
+      },
+      {
+        labelKey: "productDetail.items.electricMotor.specifications.frequency",
+        value: "50 Hz",
+      },
+      {
+        labelKey: "productDetail.items.electricMotor.specifications.ratedSpeed",
+        value: "1,450 rpm",
+      },
+      {
+        labelKey:
+          "productDetail.items.electricMotor.specifications.protectionClass",
+        value: "IP55",
+      },
+      {
+        labelKey:
+          "productDetail.items.electricMotor.specifications.insulationClass",
+        value: "Class F",
+      },
+    ],
+    catalog: {
+      fa: {
+        href: "/catalogs/industrial-electric-motor/catalog-fa.pdf",
+        fileName: "catalog-fa.pdf",
+        labelKey: "productDetail.catalogFile",
+      },
+      en: {
+        href: "/catalogs/industrial-electric-motor/catalog-en.pdf",
+        fileName: "catalog-en.pdf",
+        labelKey: "productDetail.catalogFile",
+      },
+    },
   },
   {
     slug: "industrial-temperature-sensor",

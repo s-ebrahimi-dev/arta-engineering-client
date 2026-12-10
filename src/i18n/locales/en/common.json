@@ -320,6 +320,40 @@
           "processConnection": "Process Connection",
           "wettedMaterial": "Wetted Parts Material"
         }
+      },
+      "flowMeter": {
+        "technicalDescription": "An electromagnetic flow meter is an instrument designed to measure the volumetric flow rate of electrically conductive liquids. It uses a magnetic field and measuring electrodes to determine flow through the measuring tube based on Faraday's law of electromagnetic induction. Since there are no moving parts in the flow path, this technology is suitable for many industrial applications. Fluid conductivity and material compatibility must be considered when selecting the instrument.",
+
+        "features": {
+          "conductiveLiquidMeasurement": "Measurement of volumetric flow rates in liquids with sufficient electrical conductivity",
+          "noMovingParts": "No moving parts in the flow path, resulting in negligible pressure loss under suitable design conditions",
+          "automationIntegration": "Integration with industrial monitoring and control systems, depending on the instrument's output and configuration"
+        },
+        "specifications": {
+          "flowVelocityRange": "Flow Velocity Range",
+          "nominalSize": "Nominal Size",
+          "accuracy": "Measurement Accuracy",
+          "outputSignal": "Output Signal",
+          "powerSupply": "Power Supply",
+          "linerElectrodeMaterial": "Liner / Electrode Material"
+        }
+      },
+      "electricMotor": {
+        "technicalDescription": "An industrial electric motor is an electromechanical device that converts electrical energy into mechanical energy, typically as rotational motion at the output shaft. These motors are used to drive industrial machinery and systems such as pumps, fans, compressors, and conveyors. Motor type, power rating, speed, supply voltage, cooling method, and mounting arrangement must be selected according to the operating requirements and system specifications.",
+
+        "features": {
+          "energyConversion": "Conversion of electrical energy into mechanical motion for industrial equipment",
+          "industrialApplications": "Suitable for applications such as pumps, fans, compressors, and material handling systems",
+          "systemIntegration": "Integration with mechanical equipment and industrial control and drive systems, depending on motor type"
+        },
+        "specifications": {
+          "ratedPower": "Rated Power",
+          "ratedVoltage": "Rated Voltage",
+          "frequency": "Frequency",
+          "ratedSpeed": "Rated Speed",
+          "protectionClass": "Protection Rating",
+          "insulationClass": "Insulation Class"
+        }
       }
     }
   },
