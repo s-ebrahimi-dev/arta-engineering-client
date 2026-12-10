@@ -116,6 +116,58 @@ export const featuredProducts: Product[] = [
     image: "/images/products/pressure-transmitter.jpg",
     titleKey: "featuredProducts.items.pressureTransmitter.title",
     descriptionKey: "featuredProducts.items.pressureTransmitter.description",
+    technicalDescriptionKey:
+      "productDetail.items.pressureTransmitter.technicalDescription",
+
+    featureKeys: [
+      "productDetail.items.pressureTransmitter.features.pressureMeasurement",
+      "productDetail.items.pressureTransmitter.features.signalTransmission",
+      "productDetail.items.pressureTransmitter.features.processIntegration",
+    ],
+    specifications: [
+      {
+        labelKey:
+          "productDetail.items.pressureTransmitter.specifications.measurementRange",
+        value: "0–10 bar",
+      },
+      {
+        labelKey:
+          "productDetail.items.pressureTransmitter.specifications.outputSignal",
+        value: "4–20 mA",
+      },
+      {
+        labelKey:
+          "productDetail.items.pressureTransmitter.specifications.accuracy",
+        value: "±0.5% FS",
+      },
+      {
+        labelKey:
+          "productDetail.items.pressureTransmitter.specifications.supplyVoltage",
+        value: "12–36 V DC",
+      },
+      {
+        labelKey:
+          "productDetail.items.pressureTransmitter.specifications.processConnection",
+        value: "1/2 in NPT",
+      },
+      {
+        labelKey:
+          "productDetail.items.pressureTransmitter.specifications.wettedMaterial",
+        value: "Stainless Steel 316L",
+      },
+    ],
+    catalog: {
+      fa: {
+        href: "/catalogs/pressure-transmitter/catalog-fa.pdf",
+        fileName: "catalog-fa.pdf",
+        labelKey: "productDetail.catalogFile",
+      },
+      en: {
+        href: "/catalogs/pressure-transmitter/catalog-en.pdf",
+        fileName: "catalog-en.pdf",
+        labelKey: "productDetail.catalogFile",
+      },
+    },
   },
   {
     slug: "electromagnetic-flow-meter",

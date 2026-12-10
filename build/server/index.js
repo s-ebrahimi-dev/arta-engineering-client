@@ -346,6 +346,22 @@ i18n.use(initReactI18next).init({
 							"endConnection": "End Connection",
 							"operation": "Operation"
 						}
+					},
+					"pressureTransmitter": {
+						"technicalDescription": "An industrial pressure transmitter is an instrument designed to measure the pressure of fluids and convert the measured value into a standardized electrical signal. This signal can be used for process indication, monitoring, and control within industrial automation systems. The measurement technology, output type, and operating range depend on the selected model and configuration.",
+						"features": {
+							"pressureMeasurement": "Continuous measurement of fluid pressure within the instrument's specified operating range",
+							"signalTransmission": "Conversion of measured pressure into an electrical signal for transmission to control systems",
+							"processIntegration": "Integration with industrial monitoring, control, and automation equipment, depending on the output configuration"
+						},
+						"specifications": {
+							"measurementRange": "Pressure Measurement Range",
+							"outputSignal": "Output Signal",
+							"accuracy": "Measurement Accuracy",
+							"supplyVoltage": "Power Supply",
+							"processConnection": "Process Connection",
+							"wettedMaterial": "Wetted Parts Material"
+						}
 					}
 				}
 			},
@@ -688,6 +704,22 @@ i18n.use(initReactI18next).init({
 							"bodyMaterial": "جنس بدنه",
 							"endConnection": "نوع اتصال",
 							"operation": "نوع عملکرد"
+						}
+					},
+					"pressureTransmitter": {
+						"technicalDescription": "ترانسمیتر فشار صنعتی ابزاری برای اندازه‌گیری فشار سیالات و تبدیل مقدار اندازه‌گیری‌شده به یک سیگنال الکتریکی استاندارد است. این سیگنال می‌تواند برای نمایش، پایش و کنترل فرایند در سیستم‌های اتوماسیون صنعتی مورد استفاده قرار گیرد. فناوری اندازه‌گیری، نوع خروجی و محدوده عملکرد دستگاه به مدل و پیکربندی انتخاب‌شده بستگی دارد.",
+						"features": {
+							"pressureMeasurement": "اندازه‌گیری پیوسته فشار سیالات در محدوده کاری تعریف‌شده برای دستگاه",
+							"signalTransmission": "تبدیل فشار اندازه‌گیری‌شده به سیگنال الکتریکی برای انتقال اطلاعات به سیستم‌های کنترلی",
+							"processIntegration": "قابلیت یکپارچه‌سازی با تجهیزات پایش، کنترل و اتوماسیون صنعتی، متناسب با نوع خروجی"
+						},
+						"specifications": {
+							"measurementRange": "محدوده اندازه‌گیری فشار",
+							"outputSignal": "سیگنال خروجی",
+							"accuracy": "دقت اندازه‌گیری",
+							"supplyVoltage": "ولتاژ تغذیه",
+							"processConnection": "اتصال فرایندی",
+							"wettedMaterial": "جنس قطعات در تماس با سیال"
 						}
 					}
 				}
@@ -1674,14 +1706,58 @@ var featuredProducts = [
 				labelKey: "productDetail.items.gateValve.specifications.operation",
 				value: "Handwheel / Gear Operator"
 			}
-		]
+		],
+		catalog: {
+			fa: {
+				href: "/catalogs/industrial-gate-valve/catalog-fa.pdf",
+				fileName: "catalog-fa.pdf",
+				labelKey: "productDetail.catalogFile"
+			},
+			en: {
+				href: "/catalogs/industrial-gate-valve/catalog-en.pdf",
+				fileName: "catalog-en.pdf",
+				labelKey: "productDetail.catalogFile"
+			}
+		}
 	},
 	{
 		slug: "pressure-transmitter",
 		category: "instrumentation",
 		image: "/images/products/pressure-transmitter.jpg",
 		titleKey: "featuredProducts.items.pressureTransmitter.title",
-		descriptionKey: "featuredProducts.items.pressureTransmitter.description"
+		descriptionKey: "featuredProducts.items.pressureTransmitter.description",
+		technicalDescriptionKey: "productDetail.items.pressureTransmitter.technicalDescription",
+		featureKeys: [
+			"productDetail.items.pressureTransmitter.features.pressureMeasurement",
+			"productDetail.items.pressureTransmitter.features.signalTransmission",
+			"productDetail.items.pressureTransmitter.features.processIntegration"
+		],
+		specifications: [
+			{
+				labelKey: "productDetail.items.pressureTransmitter.specifications.measurementRange",
+				value: "0–10 bar"
+			},
+			{
+				labelKey: "productDetail.items.pressureTransmitter.specifications.outputSignal",
+				value: "4–20 mA"
+			},
+			{
+				labelKey: "productDetail.items.pressureTransmitter.specifications.accuracy",
+				value: "±0.5% FS"
+			},
+			{
+				labelKey: "productDetail.items.pressureTransmitter.specifications.supplyVoltage",
+				value: "12–36 V DC"
+			},
+			{
+				labelKey: "productDetail.items.pressureTransmitter.specifications.processConnection",
+				value: "1/2 in NPT"
+			},
+			{
+				labelKey: "productDetail.items.pressureTransmitter.specifications.wettedMaterial",
+				value: "Stainless Steel 316L"
+			}
+		]
 	},
 	{
 		slug: "electromagnetic-flow-meter",
@@ -3047,7 +3123,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-Cx-H59pR.js",
+			"module": "/assets/root-CbdIkl5k.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
@@ -3120,7 +3196,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home--6dSk2kE.js",
+			"module": "/assets/home-DVE9Wsfl.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
@@ -3129,7 +3205,7 @@ var server_manifest_default = {
 				"/assets/package-search-CORANEx0.js",
 				"/assets/useTranslation-CPZWpSOI.js",
 				"/assets/FeaturedProjects-C5Nai--a.js",
-				"/assets/featured-products-CAk6I9rM.js",
+				"/assets/featured-products-DY9Mf0j5.js",
 				"/assets/i18nInstance-xwDAy2u7.js",
 				"/assets/featured-projects-DdQ4oTlS.js"
 			],
@@ -3236,7 +3312,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/products-C4P7FhSl.js",
+			"module": "/assets/products-BPQUISGJ.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
@@ -3244,7 +3320,7 @@ var server_manifest_default = {
 				"/assets/package-search-CORANEx0.js",
 				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/featured-products-CAk6I9rM.js",
+				"/assets/featured-products-DY9Mf0j5.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -3266,13 +3342,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/product-detail-D6egnayf.js",
+			"module": "/assets/product-detail-CyqiJcCN.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-H5P4QrQc.js",
 				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/featured-products-CAk6I9rM.js",
+				"/assets/featured-products-DY9Mf0j5.js",
 				"/assets/createLucideIcon-B2-RatoQ.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
@@ -3330,8 +3406,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-d32d34f6.js",
-	"version": "d32d34f6",
+	"url": "/assets/manifest-cceb5cb8.js",
+	"version": "cceb5cb8",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build

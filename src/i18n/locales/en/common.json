@@ -303,6 +303,23 @@
           "endConnection": "End Connection",
           "operation": "Operation"
         }
+      },
+      "pressureTransmitter": {
+        "technicalDescription": "An industrial pressure transmitter is an instrument designed to measure the pressure of fluids and convert the measured value into a standardized electrical signal. This signal can be used for process indication, monitoring, and control within industrial automation systems. The measurement technology, output type, and operating range depend on the selected model and configuration.",
+
+        "features": {
+          "pressureMeasurement": "Continuous measurement of fluid pressure within the instrument's specified operating range",
+          "signalTransmission": "Conversion of measured pressure into an electrical signal for transmission to control systems",
+          "processIntegration": "Integration with industrial monitoring, control, and automation equipment, depending on the output configuration"
+        },
+        "specifications": {
+          "measurementRange": "Pressure Measurement Range",
+          "outputSignal": "Output Signal",
+          "accuracy": "Measurement Accuracy",
+          "supplyVoltage": "Power Supply",
+          "processConnection": "Process Connection",
+          "wettedMaterial": "Wetted Parts Material"
+        }
       }
     }
   },
