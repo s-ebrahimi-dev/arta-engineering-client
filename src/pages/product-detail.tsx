@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { featuredProducts } from "../features/products/data/featured-products";
-
+import { useProducts } from "../features/products/hooks/use-products";
 import ProductOverview from "../components/products/ProductOverview";
 import ProductTechnicalInfo from "../components/products/ProductTechnicalInfo";
 import ProductFeatures from "../components/products/ProductFeatures";
@@ -21,8 +21,8 @@ export default function ProductDetailPage() {
   const { t } = useTranslation("common", {
     lng: currentLocale,
   });
-
-  const product = featuredProducts.find((item) => item.slug === slug);
+  const { products } = useProducts(featuredProducts);
+ const product = products.find((item) => item.slug === slug);
 
   const DirectionArrow = currentLocale === "fa" ? ArrowLeft : ArrowRight;
 

@@ -5,7 +5,7 @@ import { jsx, jsxs } from "react/jsx-runtime";
 import i18n from "i18next";
 import { initReactI18next, useTranslation } from "react-i18next";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, ClipboardCheck, ClipboardList, DraftingCompass, Droplets, Factory, FileDown, Flame, FlaskConical, Gauge, GitBranch, Menu, PackageSearch, Paperclip, Search, Settings2, Truck, X, Zap } from "lucide-react";
+import { AlertCircle, ArrowLeft, ArrowRight, Check, CheckCircle2, ClipboardCheck, ClipboardList, DraftingCompass, Droplets, Factory, FileDown, Flame, FlaskConical, Gauge, GitBranch, Menu, PackageSearch, Paperclip, Search, Settings2, Truck, X, Zap } from "lucide-react";
 // \0rolldown/runtime.js
 var __defProp = Object.defineProperty;
 var __exportAll = (all, flags) => {
@@ -469,6 +469,10 @@ i18n.use(initReactI18next).init({
 				"attachmentSizeLimit": "Maximum file size: 10 MB. Accepted formats: PDF, DOC, DOCX, XLS, XLSX, JPG, and PNG.",
 				"invalidFileType": "This file format is not supported.",
 				"fileTooLarge": "File size must not exceed 10 MB.",
+				"validationErrorToast": "The form is incomplete. Please review and correct the highlighted errors.",
+				"dismissNotification": "Dismiss notification",
+				"validationErrorToastTitle": "Please Review Your Inquiry",
+				"validationSuccessTitle": "Validation Completed Successfully",
 				"submitButton": "Review Inquiry",
 				"validationErrorTitle": "Please correct the following issues:",
 				"validationSuccess": "Your information passed the required-field and format checks. This form is not connected to a submission service yet, so your inquiry has not been sent.",
@@ -945,6 +949,10 @@ i18n.use(initReactI18next).init({
 				"attachmentSizeLimit": "حداکثر حجم فایل: ۱۰ مگابایت. فرمت‌های مجاز: PDF، DOC، DOCX، XLS، XLSX، JPG و PNG.",
 				"invalidFileType": "فرمت این فایل پشتیبانی نمی‌شود.",
 				"fileTooLarge": "حجم فایل نباید بیشتر از ۱۰ مگابایت باشد.",
+				"validationErrorToast": "فرم کامل نیست. لطفاً خطاهای نمایش‌داده‌شده را اصلاح کنید.",
+				"dismissNotification": "بستن اعلان",
+				"validationErrorToastTitle": "فرم نیاز به اصلاح دارد",
+				"validationSuccessTitle": "اعتبارسنجی با موفقیت انجام شد",
 				"submitButton": "بررسی درخواست",
 				"validationErrorTitle": "لطفاً موارد زیر را اصلاح کنید:",
 				"validationSuccess": "اطلاعات واردشده از نظر فیلدهای الزامی و قالب داده‌ها بررسی شد. این فرم هنوز به سرویس ارسال متصل نیست؛ بنابراین هیچ درخواستی ارسال نشده است.",
@@ -1146,9 +1154,20 @@ function Header() {
 	const currentLocale = locale === "en" ? "en" : "fa";
 	const { t } = useTranslation("common", { lng: currentLocale });
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+	const [isScrolled, setIsScrolled] = useState(false);
 	useEffect(() => {
 		setIsMobileMenuOpen(false);
 	}, [pathname]);
+	useEffect(() => {
+		const handleScroll = () => {
+			setIsScrolled(window.scrollY > 32);
+		};
+		handleScroll();
+		window.addEventListener("scroll", handleScroll, { passive: true });
+		return () => {
+			window.removeEventListener("scroll", handleScroll);
+		};
+	}, []);
 	const navigationLinks = (isMobile = false) => mainNavigation.map((item) => /* @__PURE__ */ jsx(NavLink, {
 		to: `/${currentLocale}/${item.path}`,
 		onClick: () => setIsMobileMenuOpen(false),
@@ -1159,80 +1178,113 @@ function Header() {
 		].join(" "),
 		children: t(item.labelKey)
 	}, item.path));
-	return /* @__PURE__ */ jsxs("header", {
-		className: "absolute top-0 z-50 w-full border-b border-brand-light-gray bg-brand-off-white/95 backdrop-blur",
-		children: [/* @__PURE__ */ jsxs("div", {
-			className: "mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8",
-			children: [
-				/* @__PURE__ */ jsxs(Link, {
-					to: `/${currentLocale}`,
-					"aria-label": t("brand.name"),
-					className: "inline-flex shrink-0 items-center gap-3",
-					children: [/* @__PURE__ */ jsx("img", {
-						src: "/images/brand/arta-symbol-light.svg",
-						alt: "",
-						"aria-hidden": "true",
-						className: "size-10 shrink-0 object-contain"
-					}), /* @__PURE__ */ jsxs("span", {
-						className: "flex flex-col",
-						children: [/* @__PURE__ */ jsx("span", {
-							className: "text-sm font-bold tracking-wider text-brand-navy",
-							children: t("brand.name")
-						}), /* @__PURE__ */ jsx("span", {
-							className: "mt-1 hidden text-xs text-brand-graphite sm:block",
-							children: t("brand.tagline")
+	return /* @__PURE__ */ jsx("header", {
+		className: `
+    fixed inset-x-0 top-0 z-50
+    flex justify-center
+    transition-[padding] duration-400 ease-in-out
+    ${isScrolled ? "px-3 pt-3 sm:px-6 sm:pt-4" : "px-0 pt-0"}
+  `,
+		children: /* @__PURE__ */ jsxs("div", {
+			className: `
+    w-full
+   transition-[max-width,border-radius,box-shadow,background-color]
+duration-400 ease-in-out
+    ${isScrolled ? `
+          max-w-6xl
+          overflow-hidden
+          rounded-2xl
+          border border-brand-light-gray
+          bg-brand-off-white/95
+          shadow-xl
+          backdrop-blur-xl
+        ` : `
+          max-w-full
+          rounded-none
+          border-b border-brand-light-gray
+          bg-brand-off-white/95
+          backdrop-blur
+        `}
+  `,
+			children: [/* @__PURE__ */ jsxs("div", {
+				className: `
+    mx-auto flex w-full max-w-7xl
+    items-center justify-between gap-4
+    px-4 sm:px-6 lg:px-8
+    transition-all duration-400 ease-in-out
+    ${isScrolled ? "py-3 sm:px-5 lg:px-6" : "py-4"}
+  `,
+				children: [
+					/* @__PURE__ */ jsxs(Link, {
+						to: `/${currentLocale}`,
+						"aria-label": t("brand.name"),
+						className: "inline-flex shrink-0 items-center gap-3",
+						children: [/* @__PURE__ */ jsx("img", {
+							src: "/images/brand/arta-symbol-light.svg",
+							alt: "",
+							"aria-hidden": "true",
+							className: "size-10 shrink-0 object-contain"
+						}), /* @__PURE__ */ jsxs("span", {
+							className: "flex flex-col",
+							children: [/* @__PURE__ */ jsx("span", {
+								className: "text-sm font-bold tracking-wider text-brand-navy",
+								children: t("brand.name")
+							}), /* @__PURE__ */ jsx("span", {
+								className: "mt-1 hidden text-xs text-brand-graphite sm:block",
+								children: t("brand.tagline")
+							})]
 						})]
-					})]
-				}),
-				/* @__PURE__ */ jsxs("div", {
-					className: "hidden items-center gap-3 xl:flex",
-					children: [
-						/* @__PURE__ */ jsx("nav", {
-							"aria-label": t("navigation.primary"),
-							className: "flex items-center gap-1",
-							children: navigationLinks()
-						}),
-						/* @__PURE__ */ jsx(LanguageSwitcher, {}),
-						/* @__PURE__ */ jsx(Link, {
-							to: `/${currentLocale}/request-quote`,
-							className: "inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-lg bg-brand-copper px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-copper",
-							children: t("navigation.requestQuote")
-						})
-					]
-				}),
-				/* @__PURE__ */ jsxs("div", {
-					className: "flex items-center gap-2 xl:hidden",
-					children: [/* @__PURE__ */ jsx(LanguageSwitcher, {}), /* @__PURE__ */ jsx("button", {
-						type: "button",
-						"aria-label": isMobileMenuOpen ? t("navigation.closeMenu") : t("navigation.openMenu"),
-						"aria-expanded": isMobileMenuOpen,
-						"aria-controls": "mobile-navigation",
-						onClick: () => setIsMobileMenuOpen((previous) => !previous),
-						className: "inline-flex size-10 items-center justify-center rounded-lg border border-brand-light-gray text-brand-navy transition-colors hover:border-brand-copper hover:text-brand-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-copper",
-						children: isMobileMenuOpen ? /* @__PURE__ */ jsx(X, {
-							size: 22,
-							"aria-hidden": "true"
-						}) : /* @__PURE__ */ jsx(Menu, {
-							size: 22,
-							"aria-hidden": "true"
-						})
+					}),
+					/* @__PURE__ */ jsxs("div", {
+						className: "hidden items-center gap-3 xl:flex",
+						children: [
+							/* @__PURE__ */ jsx("nav", {
+								"aria-label": t("navigation.primary"),
+								className: "flex items-center gap-1",
+								children: navigationLinks()
+							}),
+							/* @__PURE__ */ jsx(LanguageSwitcher, {}),
+							/* @__PURE__ */ jsx(Link, {
+								to: `/${currentLocale}/request-quote`,
+								className: "inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-lg bg-brand-copper px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-copper",
+								children: t("navigation.requestQuote")
+							})
+						]
+					}),
+					/* @__PURE__ */ jsxs("div", {
+						className: "flex items-center gap-2 xl:hidden",
+						children: [/* @__PURE__ */ jsx(LanguageSwitcher, {}), /* @__PURE__ */ jsx("button", {
+							type: "button",
+							"aria-label": isMobileMenuOpen ? t("navigation.closeMenu") : t("navigation.openMenu"),
+							"aria-expanded": isMobileMenuOpen,
+							"aria-controls": "mobile-navigation",
+							onClick: () => setIsMobileMenuOpen((previous) => !previous),
+							className: "inline-flex size-10 items-center justify-center rounded-lg border border-brand-light-gray text-brand-navy transition-colors hover:border-brand-copper hover:text-brand-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-copper",
+							children: isMobileMenuOpen ? /* @__PURE__ */ jsx(X, {
+								size: 22,
+								"aria-hidden": "true"
+							}) : /* @__PURE__ */ jsx(Menu, {
+								size: 22,
+								"aria-hidden": "true"
+							})
+						})]
+					})
+				]
+			}), /* @__PURE__ */ jsx("div", {
+				id: "mobile-navigation",
+				className: isMobileMenuOpen ? "border-t border-brand-light-gray bg-brand-off-white xl:hidden" : "hidden",
+				children: /* @__PURE__ */ jsxs("nav", {
+					"aria-label": t("navigation.primary"),
+					className: "mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6",
+					children: [navigationLinks(true), /* @__PURE__ */ jsx(Link, {
+						to: `/${currentLocale}/request-quote`,
+						onClick: () => setIsMobileMenuOpen(false),
+						className: "mt-3 inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-copper px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-navy",
+						children: t("navigation.requestQuote")
 					})]
 				})
-			]
-		}), /* @__PURE__ */ jsx("div", {
-			id: "mobile-navigation",
-			className: isMobileMenuOpen ? "border-t border-brand-light-gray bg-brand-off-white xl:hidden" : "hidden",
-			children: /* @__PURE__ */ jsxs("nav", {
-				"aria-label": t("navigation.primary"),
-				className: "mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6",
-				children: [navigationLinks(true), /* @__PURE__ */ jsx(Link, {
-					to: `/${currentLocale}/request-quote`,
-					onClick: () => setIsMobileMenuOpen(false),
-					className: "mt-3 inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-copper px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-navy",
-					children: t("navigation.requestQuote")
-				})]
-			})
-		})]
+			})]
+		})
 	});
 }
 // src/components/layout/Footer.tsx
@@ -3665,6 +3717,65 @@ function CompanyInformation({ locale, values, onFieldChange }) {
 		})
 	] });
 }
+// src/components/request-quote/QuoteToast.tsx
+function QuoteToast({ type, title, message, closeLabel, onClose }) {
+	const isError = type === "error";
+	return /* @__PURE__ */ jsxs("div", {
+		role: isError ? "alert" : "status",
+		"aria-live": isError ? "assertive" : "polite",
+		className: "\r\n        arta-quote-toast\r\n        fixed end-4 top-24 sm:top-28\r\n        z-[100]\r\n        w-[calc(100%-2rem)]\r\n        max-w-md\r\n        overflow-hidden\r\n        rounded-2xl\r\n        border border-brand-light-gray\r\n        bg-white\r\n        shadow-[0_12px_40px_rgba(18,43,67,0.16)]\r\n      ",
+		children: [/* @__PURE__ */ jsxs("div", {
+			className: "flex items-start gap-3 p-4 sm:p-5",
+			children: [
+				/* @__PURE__ */ jsx("span", {
+					className: `
+            flex size-11 shrink-0
+            items-center justify-center
+            rounded-xl
+            ${isError ? "bg-red-50 text-red-600" : "bg-emerald-50 text-emerald-600"}
+          `,
+					children: isError ? /* @__PURE__ */ jsx(AlertCircle, {
+						size: 23,
+						"aria-hidden": "true"
+					}) : /* @__PURE__ */ jsx(CheckCircle2, {
+						size: 23,
+						"aria-hidden": "true"
+					})
+				}),
+				/* @__PURE__ */ jsxs("div", {
+					className: "min-w-0 flex-1",
+					children: [/* @__PURE__ */ jsx("h3", {
+						className: `
+              text-sm font-bold
+              ${isError ? "text-red-700" : "text-emerald-700"}
+            `,
+						children: title
+					}), /* @__PURE__ */ jsx("p", {
+						className: "\r\n              mt-1.5\r\n              text-sm leading-7\r\n              text-brand-graphite\r\n            ",
+						children: message
+					})]
+				}),
+				/* @__PURE__ */ jsx("button", {
+					type: "button",
+					onClick: onClose,
+					"aria-label": closeLabel,
+					className: "\r\n            inline-flex size-8 shrink-0\r\n            items-center justify-center\r\n            rounded-lg\r\n            text-brand-graphite/50\r\n            transition-colors\r\n            hover:bg-brand-light-gray\r\n            hover:text-brand-navy\r\n            focus-visible:outline-2\r\n            focus-visible:outline-offset-2\r\n            focus-visible:outline-brand-copper\r\n          ",
+					children: /* @__PURE__ */ jsx(X, {
+						size: 18,
+						"aria-hidden": "true"
+					})
+				})
+			]
+		}), /* @__PURE__ */ jsx("div", {
+			className: "h-1 w-full bg-brand-light-gray/50",
+			children: /* @__PURE__ */ jsx("div", { className: `
+            arta-quote-toast-progress
+            h-full w-full
+            ${isError ? "bg-red-500" : "bg-emerald-500"}
+          ` })
+		})]
+	});
+}
 // src/components/request-quote/ProductRequirements.tsx
 function ProductRequirements({ locale, values, onFieldChange }) {
 	const { t } = useTranslation("common", { lng: locale === "en" ? "en" : "fa" });
@@ -3938,6 +4049,15 @@ function validateQuoteForm(data) {
 	return errors;
 }
 // src/components/request-quote/QuoteForm.tsx
+var validationFieldIds = {
+	firstNameRequired: "quote-first-name",
+	lastNameRequired: "quote-last-name",
+	emailRequired: "quote-email",
+	emailInvalid: "quote-email",
+	productRequired: "quote-product",
+	requestTypeRequired: "quote-request-type",
+	quantityInvalid: "quote-quantity"
+};
 var initialFormData = {
 	firstName: "",
 	lastName: "",
@@ -3958,19 +4078,28 @@ function QuoteForm({ locale }) {
 	const [searchParams] = useSearchParams();
 	const requestedProduct = searchParams.get("product") ?? "";
 	const validProductSlug = featuredProducts.some((product) => product.slug === requestedProduct) ? requestedProduct : "";
+	const [toast, setToast] = useState(null);
 	const [formData, setFormData] = useState(() => ({
 		...initialFormData,
 		productSlug: validProductSlug
 	}));
 	const [validationErrors, setValidationErrors] = useState([]);
-	const [validationPassed, setValidationPassed] = useState(false);
+	useEffect(() => {
+		if (!toast) return;
+		const timeoutId = window.setTimeout(() => {
+			setToast(null);
+		}, 5500);
+		return () => {
+			window.clearTimeout(timeoutId);
+		};
+	}, [toast]);
 	const handleFieldChange = (field, value) => {
 		setFormData((previousData) => ({
 			...previousData,
 			[field]: value
 		}));
 		setValidationErrors([]);
-		setValidationPassed(false);
+		setToast(null);
 	};
 	const handleAttachmentChange = (file) => {
 		setFormData((previousData) => ({
@@ -3978,18 +4107,40 @@ function QuoteForm({ locale }) {
 			attachment: file
 		}));
 		setValidationErrors([]);
-		setValidationPassed(false);
+		setToast(null);
 	};
 	const handleSubmit = (event) => {
 		event.preventDefault();
 		const errors = validateQuoteForm(formData);
 		setValidationErrors(errors);
-		setValidationPassed(errors.length === 0);
+		if (errors.length > 0) {
+			setToast({
+				type: "error",
+				title: t("quotePage.validationErrorToastTitle"),
+				message: t("quotePage.validationErrorToast")
+			});
+			return;
+		}
+		setToast({
+			type: "success",
+			title: t("quotePage.validationSuccessTitle"),
+			message: t("quotePage.validationSuccess")
+		});
 	};
-	return /* @__PURE__ */ jsx("section", {
+	const handleValidationErrorClick = (error) => {
+		const fieldId = validationFieldIds[error];
+		document.getElementById(fieldId)?.focus();
+	};
+	return /* @__PURE__ */ jsxs("section", {
 		"aria-labelledby": "quote-form-title",
 		className: "\r\n        bg-brand-off-white\r\n        py-12 sm:py-16 lg:py-20\r\n      ",
-		children: /* @__PURE__ */ jsx("div", {
+		children: [toast && /* @__PURE__ */ jsx(QuoteToast, {
+			type: toast.type,
+			title: toast.title,
+			message: toast.message,
+			closeLabel: t("quotePage.dismissNotification"),
+			onClose: () => setToast(null)
+		}), /* @__PURE__ */ jsx("div", {
 			className: "mx-auto max-w-4xl px-6 sm:px-8",
 			children: /* @__PURE__ */ jsxs("form", {
 				noValidate: true,
@@ -4019,16 +4170,13 @@ function QuoteForm({ locale }) {
 							children: t("quotePage.validationErrorTitle")
 						}), /* @__PURE__ */ jsx("ul", {
 							className: "\r\n        mt-3 list-inside\r\n        list-disc space-y-2\r\n        text-sm leading-6\r\n        text-red-600\r\n      ",
-							children: validationErrors.map((error) => /* @__PURE__ */ jsx("li", { children: t(`quotePage.validation.${error}`) }, error))
+							children: validationErrors.map((error) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("button", {
+								type: "button",
+								onClick: () => handleValidationErrorClick(error),
+								className: "\r\n        cursor-pointer\r\n        text-start\r\n        underline decoration-red-300\r\n        underline-offset-2\r\n        transition-colors\r\n        hover:text-red-800\r\n        focus-visible:outline-2\r\n        focus-visible:outline-offset-2\r\n        focus-visible:outline-red-600\r\n      ",
+								children: t(`quotePage.validation.${error}`)
+							}) }, error))
 						})]
-					}),
-					validationPassed && /* @__PURE__ */ jsx("div", {
-						role: "status",
-						className: "\r\n      mt-6 rounded-lg\r\n      border border-emerald-200\r\n      bg-emerald-50\r\n      p-4\r\n    ",
-						children: /* @__PURE__ */ jsx("p", {
-							className: "text-sm leading-7 text-emerald-800",
-							children: t("quotePage.validationSuccess")
-						})
 					}),
 					/* @__PURE__ */ jsxs("div", {
 						className: "mt-10 space-y-10",
@@ -4083,7 +4231,7 @@ function QuoteForm({ locale }) {
 					})
 				]
 			})
-		})
+		})]
 	});
 }
 // src/pages/request-quote.tsx
@@ -4195,13 +4343,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-CZLGAXox.js",
+			"module": "/assets/root-DN63y-V3.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-G00gnKNJ.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
-			"css": ["/assets/root-BJeBnI3s.css"],
+			"css": ["/assets/root-Cckb26FC.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -4241,7 +4389,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/locale-layout-jtMELg_6.js",
+			"module": "/assets/locale-layout-C4Bolwq9.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-G00gnKNJ.js",
@@ -4444,14 +4592,14 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/request-quote-C14AgRxI.js",
+			"module": "/assets/request-quote-_-SkLadF.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/lib-G00gnKNJ.js",
-				"/assets/featured-products-C1S28-qo.js",
 				"/assets/createLucideIcon-B2-RatoQ.js",
 				"/assets/x-Tsp8e8AK.js",
+				"/assets/lib-G00gnKNJ.js",
+				"/assets/featured-products-C1S28-qo.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -4508,8 +4656,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-23553f72.js",
-	"version": "23553f72",
+	"url": "/assets/manifest-b771585e.js",
+	"version": "b771585e",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build

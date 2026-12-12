@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { featuredProducts } from "../../features/products/data/featured-products";
-
+import { useProducts } from "../../features/products/hooks/use-products";
 export default function FeaturedProducts() {
   const { locale } = useParams();
 
@@ -14,7 +14,7 @@ export default function FeaturedProducts() {
   const { t } = useTranslation("common", {
     lng: currentLocale,
   });
-
+const { products } = useProducts(featuredProducts);
   const DirectionArrow = currentLocale === "fa" ? ArrowLeft : ArrowRight;
 
   return (
@@ -116,7 +116,7 @@ export default function FeaturedProducts() {
           lg:grid-cols-3
         "
         >
-          {featuredProducts.map((product) => (
+          {products.map((product) => (
             <article
               key={product.slug}
               className="

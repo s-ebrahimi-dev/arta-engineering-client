@@ -12,7 +12,7 @@ import type {
 import { useSearchParams } from "react-router";
 
 import { featuredProducts } from "../../features/products/data/featured-products";
-
+import { useProducts } from "../../features/products/hooks/use-products";
 import ProductRequirements from "./ProductRequirements";
 import TechnicalRequirements from "./TechnicalRequirements";
 import type { SubmitEvent } from "react";
@@ -56,11 +56,12 @@ export default function QuoteForm({ locale }: QuoteFormProps) {
   const { t } = useTranslation("common", {
     lng: currentLocale,
   });
+  const { products } = useProducts(featuredProducts);
   const [searchParams] = useSearchParams();
 
   const requestedProduct = searchParams.get("product") ?? "";
 
-  const validProductSlug = featuredProducts.some(
+  const validProductSlug = products.some(
     (product) => product.slug === requestedProduct,
   )
     ? requestedProduct

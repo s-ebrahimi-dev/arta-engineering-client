@@ -7,7 +7,7 @@ import { Search, PackageSearch, ArrowLeft, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { featuredProducts } from "../../features/products/data/featured-products";
-
+import { useProducts } from "../../features/products/hooks/use-products";
 import type { ProductCategory } from "../../features/products/types";
 
 // Category Filter Type
@@ -51,7 +51,7 @@ export default function ProductCatalog() {
   const { t } = useTranslation("common", {
     lng: currentLocale,
   });
-
+const { products } = useProducts(featuredProducts);
   // Search State
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -69,7 +69,7 @@ export default function ProductCatalog() {
       .normalize("NFC")
       .toLocaleLowerCase(currentLocale);
 
-    let result = featuredProducts.filter((product) => {
+   let result = products.filter((product) => {
       // Category Filter
       const matchesCategory =
         selectedCategory === "all" || product.category === selectedCategory;
@@ -105,7 +105,7 @@ export default function ProductCatalog() {
     }
 
     return result;
-  }, [searchTerm, selectedCategory, sortBy, currentLocale, t]);
+  }, [searchTerm, selectedCategory, sortBy, currentLocale, t, products]);
 
   // Reset All Filters
   function resetFilters() {

@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { featuredProducts } from "../../features/products/data/featured-products";
-
+import { useProducts } from "../../features/products/hooks/use-products";
 import type {
   QuoteFormData,
   QuoteFieldChangeHandler,
@@ -25,7 +25,7 @@ export default function ProductRequirements({
   const { t } = useTranslation("common", {
     lng: currentLocale,
   });
-
+  const { products } = useProducts(featuredProducts);
   const inputClassName = `
     mt-2 min-h-12 w-full
     rounded-lg border border-brand-light-gray
@@ -75,7 +75,7 @@ export default function ProductRequirements({
           >
             <option value="">{t("quotePage.fields.productPlaceholder")}</option>
 
-            {featuredProducts.map((product) => (
+            {products.map((product) => (
               <option key={product.slug} value={product.slug}>
                 {t(product.titleKey)}
               </option>
