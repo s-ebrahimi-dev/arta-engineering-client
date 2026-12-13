@@ -1,3 +1,4 @@
+import type { Product } from "../types";
 import type { ProductRepository } from "./product.repository";
 
 import { mapApiProductToProduct } from "../mappers/product.mapper";
@@ -14,23 +15,23 @@ const API_BASE_URL = (
 const PRODUCTS_ENDPOINT = `${API_BASE_URL}/api/products`;
 
 export class ApiProductRepository implements ProductRepository {
-  private async handleError(response: Response): Promise<never> {
-    let message = `Request failed with status ${response.status}.`;
+  // Cache the products request for the application lifetime.
+  private productsRequest: Promise<Product[]> | null = null;
 
-    try {
-      const body = await response.json();
-
-      if (body?.error?.message) {
-        message = body.error.message;
-      }
-    } catch {
-      // Keep the default error message.
+  // Return the existing request if one is already available.
+  getAll(): Promise<Product[]> {
+    if (!this.productsRequest) {
+      this.productsRequest = this.fetchAll().catch((error: unknown) => {
+        // Allow retry when the request fails.
+        this.productsRequest = null;
+        throw error;
+      });
     }
 
-    throw new Error(message);
+    return this.productsRequest;
   }
 
-  async getAll(): Promise<import("../types").Product[]> {
+  private async fetchAll(): Promise<Product[]> {
     const response = await fetch(PRODUCTS_ENDPOINT, {
       headers: {
         Accept: "application/json",
@@ -41,8 +42,7 @@ export class ApiProductRepository implements ProductRepository {
       await this.handleError(response);
     }
 
-    const result =
-      (await response.json()) as ProductsResponseDto;
+    const result = (await response.json()) as ProductsResponseDto;
 
     if (!Array.isArray(result.data)) {
       throw new Error("Invalid products response from API.");
@@ -51,9 +51,7 @@ export class ApiProductRepository implements ProductRepository {
     return result.data.map(mapApiProductToProduct);
   }
 
-  async getBySlug(
-    slug: string,
-  ): Promise<import("../types").Product | null> {
+  async getBySlug(slug: string): Promise<Product | null> {
     const response = await fetch(
       `${PRODUCTS_ENDPOINT}/${encodeURIComponent(slug)}`,
       {
@@ -71,13 +69,28 @@ export class ApiProductRepository implements ProductRepository {
       await this.handleError(response);
     }
 
-    const result =
-      (await response.json()) as SingleProductResponseDto;
+    const result = (await response.json()) as SingleProductResponseDto;
 
     if (!result.data) {
       throw new Error("Invalid product response from API.");
     }
 
     return mapApiProductToProduct(result.data);
+  }
+
+  private async handleError(response: Response): Promise<never> {
+    let message = `Request failed with status ${response.status}.`;
+
+    try {
+      const body = await response.json();
+
+      if (body?.error?.message) {
+        message = body.error.message;
+      }
+    } catch {
+      // Keep the default error message.
+    }
+
+    throw new Error(message);
   }
 }
