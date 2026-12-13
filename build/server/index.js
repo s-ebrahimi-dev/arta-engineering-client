@@ -2240,11 +2240,118 @@ var featuredProducts = [
 		}
 	}
 ];
+// src/features/products/repositories/demo-product.repository.ts
+var DATABASE_NAME = "arta-engineering-demo";
+var DATABASE_VERSION = 1;
+var PRODUCT_STORE = "products";
+function openDatabase() {
+	return new Promise((resolve, reject) => {
+		if (typeof indexedDB === "undefined") {
+			reject(/* @__PURE__ */ new Error("IndexedDB is not available in this environment."));
+			return;
+		}
+		const request = indexedDB.open(DATABASE_NAME, DATABASE_VERSION);
+		request.onupgradeneeded = () => {
+			const database = request.result;
+			if (!database.objectStoreNames.contains(PRODUCT_STORE)) {
+				const store = database.createObjectStore(PRODUCT_STORE, { keyPath: "slug" });
+				featuredProducts.forEach((product) => {
+					store.add(product);
+				});
+			}
+		};
+		request.onsuccess = () => {
+			resolve(request.result);
+		};
+		request.onerror = () => {
+			reject(request.error ?? /* @__PURE__ */ new Error("Failed to open IndexedDB."));
+		};
+		request.onblocked = () => {
+			reject(/* @__PURE__ */ new Error("IndexedDB upgrade is blocked."));
+		};
+	});
+}
+var DemoProductRepository = class {
+	async read(createRequest) {
+		const database = await openDatabase();
+		return new Promise((resolve, reject) => {
+			let result;
+			try {
+				const transaction = database.transaction(PRODUCT_STORE, "readonly");
+				const request = createRequest(transaction.objectStore(PRODUCT_STORE));
+				request.onsuccess = () => {
+					result = request.result;
+				};
+				transaction.oncomplete = () => {
+					database.close();
+					resolve(result);
+				};
+				transaction.onerror = () => {
+					database.close();
+					reject(transaction.error ?? /* @__PURE__ */ new Error("IndexedDB transaction failed."));
+				};
+				transaction.onabort = () => {
+					database.close();
+					reject(transaction.error ?? /* @__PURE__ */ new Error("IndexedDB transaction was aborted."));
+				};
+			} catch (error) {
+				database.close();
+				reject(error);
+			}
+		});
+	}
+	async getAll() {
+		return this.read((store) => store.getAll());
+	}
+	async getBySlug(slug) {
+		return await this.read((store) => store.get(slug)) ?? null;
+	}
+};
+// src/features/products/repositories/product-repository.factory.ts
+var demoProductRepository = new DemoProductRepository();
+function getProductRepository() {
+	return demoProductRepository;
+}
+// src/features/products/hooks/use-products.ts
+var productRepository = getProductRepository();
+function useProducts(initialProducts) {
+	const [products, setProducts] = useState(initialProducts);
+	const [isLoading, setIsLoading] = useState(true);
+	const [error, setError] = useState(null);
+	useEffect(() => {
+		let isActive = true;
+		async function loadProducts() {
+			try {
+				setIsLoading(true);
+				setError(null);
+				const result = await productRepository.getAll();
+				if (isActive) setProducts(result);
+			} catch (cause) {
+				if (isActive) {
+					const repositoryError = cause instanceof Error ? cause : /* @__PURE__ */ new Error("Failed to load products.");
+					setError(repositoryError);
+				}
+			} finally {
+				if (isActive) setIsLoading(false);
+			}
+		}
+		loadProducts();
+		return () => {
+			isActive = false;
+		};
+	}, [initialProducts]);
+	return {
+		products,
+		isLoading,
+		error
+	};
+}
 // src/components/home/FeaturedProducts.tsx
 function FeaturedProducts() {
 	const { locale } = useParams();
 	const currentLocale = locale === "en" ? "en" : "fa";
 	const { t } = useTranslation("common", { lng: currentLocale });
+	const { products } = useProducts(featuredProducts);
 	const DirectionArrow = currentLocale === "fa" ? ArrowLeft : ArrowRight;
 	return /* @__PURE__ */ jsx("section", {
 		"aria-labelledby": "featured-products-title",
@@ -2286,7 +2393,7 @@ function FeaturedProducts() {
 				})]
 			}), /* @__PURE__ */ jsx("div", {
 				className: "\r\n          grid grid-cols-1 gap-6\r\n          sm:grid-cols-2\r\n          lg:grid-cols-3\r\n        ",
-				children: featuredProducts.map((product) => /* @__PURE__ */ jsxs("article", {
+				children: products.map((product) => /* @__PURE__ */ jsxs("article", {
 					className: "\r\n                group flex h-full flex-col\r\n                overflow-hidden\r\n                rounded-2xl\r\n                border border-brand-light-gray\r\n                bg-brand-off-white\r\n                shadow-sm\r\n                transition-all duration-300\r\n                hover:-translate-y-1\r\n                hover:shadow-xl\r\n                motion-reduce:transform-none\r\n              ",
 					children: [/* @__PURE__ */ jsxs(Link, {
 						to: `/${currentLocale}/products/${product.slug}`,
@@ -2983,12 +3090,13 @@ function ProductCatalog() {
 	const { locale } = useParams();
 	const currentLocale = locale === "en" ? "en" : "fa";
 	const { t } = useTranslation("common", { lng: currentLocale });
+	const { products } = useProducts(featuredProducts);
 	const [searchTerm, setSearchTerm] = useState("");
 	const [selectedCategory, setSelectedCategory] = useState("all");
 	const [sortBy, setSortBy] = useState("featured");
 	const filteredProducts = useMemo(() => {
 		const normalizedQuery = searchTerm.trim().normalize("NFC").toLocaleLowerCase(currentLocale);
-		let result = featuredProducts.filter((product) => {
+		let result = products.filter((product) => {
 			const matchesCategory = selectedCategory === "all" || product.category === selectedCategory;
 			const searchableContent = [
 				t(product.titleKey),
@@ -3007,7 +3115,8 @@ function ProductCatalog() {
 		selectedCategory,
 		sortBy,
 		currentLocale,
-		t
+		t,
+		products
 	]);
 	function resetFilters() {
 		setSearchTerm("");
@@ -3396,7 +3505,8 @@ var product_detail_default = UNSAFE_withComponentProps(function ProductDetailPag
 	const { locale, slug } = useParams();
 	const currentLocale = locale === "en" ? "en" : "fa";
 	const { t } = useTranslation("common", { lng: currentLocale });
-	const product = featuredProducts.find((item) => item.slug === slug);
+	const { products } = useProducts(featuredProducts);
+	const product = products.find((item) => item.slug === slug);
 	const DirectionArrow = currentLocale === "fa" ? ArrowLeft : ArrowRight;
 	if (!product) return /* @__PURE__ */ jsxs("main", {
 		dir: currentLocale === "fa" ? "rtl" : "ltr",
@@ -3779,6 +3889,7 @@ function QuoteToast({ type, title, message, closeLabel, onClose }) {
 // src/components/request-quote/ProductRequirements.tsx
 function ProductRequirements({ locale, values, onFieldChange }) {
 	const { t } = useTranslation("common", { lng: locale === "en" ? "en" : "fa" });
+	const { products } = useProducts(featuredProducts);
 	const inputClassName = `
     mt-2 min-h-12 w-full
     rounded-lg border border-brand-light-gray
@@ -3817,7 +3928,7 @@ function ProductRequirements({ locale, values, onFieldChange }) {
 						children: [/* @__PURE__ */ jsx("option", {
 							value: "",
 							children: t("quotePage.fields.productPlaceholder")
-						}), featuredProducts.map((product) => /* @__PURE__ */ jsx("option", {
+						}), products.map((product) => /* @__PURE__ */ jsx("option", {
 							value: product.slug,
 							children: t(product.titleKey)
 						}, product.slug))]
@@ -4075,9 +4186,10 @@ var initialFormData = {
 function QuoteForm({ locale }) {
 	const currentLocale = locale === "en" ? "en" : "fa";
 	const { t } = useTranslation("common", { lng: currentLocale });
+	const { products } = useProducts(featuredProducts);
 	const [searchParams] = useSearchParams();
 	const requestedProduct = searchParams.get("product") ?? "";
-	const validProductSlug = featuredProducts.some((product) => product.slug === requestedProduct) ? requestedProduct : "";
+	const validProductSlug = products.some((product) => product.slug === requestedProduct) ? requestedProduct : "";
 	const [toast, setToast] = useState(null);
 	const [formData, setFormData] = useState(() => ({
 		...initialFormData,
@@ -4417,7 +4529,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-DAsQ8xDC.js",
+			"module": "/assets/home-DA5etCS0.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-G00gnKNJ.js",
@@ -4426,7 +4538,7 @@ var server_manifest_default = {
 				"/assets/package-search-CORANEx0.js",
 				"/assets/useTranslation-CPZWpSOI.js",
 				"/assets/FeaturedProjects-B6WNS1OX.js",
-				"/assets/featured-products-C1S28-qo.js",
+				"/assets/use-products-C2pCcGKv.js",
 				"/assets/i18nInstance-xwDAy2u7.js",
 				"/assets/featured-projects-DdQ4oTlS.js"
 			],
@@ -4533,7 +4645,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/products-BNXun8q2.js",
+			"module": "/assets/products-KVl3OX9u.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-G00gnKNJ.js",
@@ -4541,7 +4653,7 @@ var server_manifest_default = {
 				"/assets/package-search-CORANEx0.js",
 				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/featured-products-C1S28-qo.js",
+				"/assets/use-products-C2pCcGKv.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -4563,13 +4675,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/product-detail-BtEoDL7w.js",
+			"module": "/assets/product-detail-rvQNOcGG.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-G00gnKNJ.js",
 				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/featured-products-C1S28-qo.js",
+				"/assets/use-products-C2pCcGKv.js",
 				"/assets/createLucideIcon-B2-RatoQ.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
@@ -4592,14 +4704,14 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/request-quote-_-SkLadF.js",
+			"module": "/assets/request-quote-CZ9hPH7M.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/useTranslation-CPZWpSOI.js",
 				"/assets/createLucideIcon-B2-RatoQ.js",
 				"/assets/x-Tsp8e8AK.js",
 				"/assets/lib-G00gnKNJ.js",
-				"/assets/featured-products-C1S28-qo.js",
+				"/assets/use-products-C2pCcGKv.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -4656,8 +4768,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-b771585e.js",
-	"version": "b771585e",
+	"url": "/assets/manifest-f80d4d21.js",
+	"version": "f80d4d21",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build
