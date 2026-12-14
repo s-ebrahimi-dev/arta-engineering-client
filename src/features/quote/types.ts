@@ -38,3 +38,44 @@ export type QuoteFieldChangeHandler = (
   field: QuoteField,
   value: string,
 ) => void;
+// Quote Request Locale
+export type QuoteRequestLocale = "fa" | "en";
+
+// Quote Request Status
+export type QuoteRequestStatus =
+  | "NEW"
+  | "UNDER_REVIEW"
+  | "QUOTED"
+  | "CLOSED";
+
+// Normalized Quote Submission Input
+export interface CreateQuoteRequestInput {
+  firstName: string;
+  lastName: string;
+  email: string;
+
+  phone: string | null;
+
+  companyName: string | null;
+  country: string | null;
+  jobTitle: string | null;
+
+  productSlug: string;
+  quantity: number | null;
+
+  requestType: QuoteRequestType;
+
+  technicalRequirements: string | null;
+
+  locale: QuoteRequestLocale;
+
+  attachment: File | null;
+}
+
+// Quote Submission Result
+export interface QuoteSubmissionResult {
+  id: string;
+  referenceCode: string;
+  status: QuoteRequestStatus;
+  createdAt: string;
+}
