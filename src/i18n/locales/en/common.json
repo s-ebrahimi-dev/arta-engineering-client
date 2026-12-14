@@ -449,7 +449,7 @@
     "validationErrorToastTitle": "Please Review Your Inquiry",
     "validationSuccessTitle": "Validation Completed Successfully",
 
-    "submitButton": "Review Inquiry",
+    "submitButton": "Submit request",
     "validationErrorTitle": "Please correct the following issues:",
     "validationSuccess": "Your information passed the required-field and format checks. This form is not connected to a submission service yet, so your inquiry has not been sent.",
 
@@ -461,7 +461,13 @@
       "productRequired": "Please select a product.",
       "requestTypeRequired": "Please select a request type.",
       "quantityInvalid": "Quantity must be a positive whole number."
-    }
+    },
+    "submittingButton": "Submitting request...",
+    "submissionSuccessTitle": "Request submitted",
+    "submissionSuccess": "Your request has been submitted successfully. Reference code: {{referenceCode}}",
+    "demoSubmissionSuccess": "Your request has been saved in this browser. This is a demo submission and has not been sent to the company. Demo reference code: {{referenceCode}}",
+    "submissionErrorTitle": "Submission failed",
+    "submissionError": "We couldn't submit your request. Please try again."
   },
   "about": {
     "title": "About Us"

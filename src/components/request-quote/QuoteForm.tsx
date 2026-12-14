@@ -16,7 +16,10 @@ import { useProducts } from "../../features/products/hooks/use-products";
 import ProductRequirements from "./ProductRequirements";
 import TechnicalRequirements from "./TechnicalRequirements";
 import type { SubmitEvent } from "react";
+import { getQuoteRequestRepository } from "../../features/quote/repositories/quote-request-repository.factory";
 
+import type { CreateQuoteRequestInput } from "../../features/quote/types";
+import { isDemoQuoteRequestMode } from "../../features/quote/repositories/quote-request-repository.factory";
 import {
   validateQuoteForm,
   type QuoteValidationErrorCode,
@@ -50,6 +53,7 @@ const initialFormData: QuoteFormData = {
   technicalRequirements: "",
   attachment: null,
 };
+const quoteRequestRepository = getQuoteRequestRepository();
 export default function QuoteForm({ locale }: QuoteFormProps) {
   const currentLocale = locale === "en" ? "en" : "fa";
 
@@ -78,6 +82,7 @@ export default function QuoteForm({ locale }: QuoteFormProps) {
   const [validationErrors, setValidationErrors] = useState<
     QuoteValidationErrorCode[]
   >([]);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Toast Auto Dismiss
   useEffect(() => {
@@ -109,8 +114,10 @@ export default function QuoteForm({ locale }: QuoteFormProps) {
     setValidationErrors([]);
     setToast(null);
   };
-  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    if (isSubmitting) return;
 
     const errors = validateQuoteForm(formData);
 
@@ -126,11 +133,53 @@ export default function QuoteForm({ locale }: QuoteFormProps) {
       return;
     }
 
-    setToast({
-      type: "success",
-      title: t("quotePage.validationSuccessTitle"),
-      message: t("quotePage.validationSuccess"),
-    });
+    if (!formData.requestType) return;
+
+    setIsSubmitting(true);
+
+    try {
+      const input: CreateQuoteRequestInput = {
+        firstName: formData.firstName.trim(),
+        lastName: formData.lastName.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim() || null,
+
+        companyName: formData.companyName.trim() || null,
+        country: formData.country.trim() || null,
+        jobTitle: formData.jobTitle.trim() || null,
+
+        productSlug: formData.productSlug,
+        quantity: formData.quantity.trim() ? Number(formData.quantity) : null,
+
+        requestType: formData.requestType,
+        technicalRequirements: formData.technicalRequirements.trim() || null,
+
+        locale: currentLocale,
+        attachment: formData.attachment,
+      };
+
+      const result = await quoteRequestRepository.create(input);
+
+      const successMessageKey = isDemoQuoteRequestMode()
+        ? "quotePage.demoSubmissionSuccess"
+        : "quotePage.submissionSuccess";
+
+      setToast({
+        type: "success",
+        title: t("quotePage.submissionSuccessTitle"),
+        message: t(successMessageKey, {
+          referenceCode: result.referenceCode,
+        }),
+      });
+    } catch {
+      setToast({
+        type: "error",
+        title: t("quotePage.submissionErrorTitle"),
+        message: t("quotePage.submissionError"),
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
   const handleValidationErrorClick = (error: QuoteValidationErrorCode) => {
     const fieldId = validationFieldIds[error];
@@ -293,23 +342,28 @@ export default function QuoteForm({ locale }: QuoteFormProps) {
           >
             <button
               type="submit"
+              disabled={isSubmitting}
               className="
-      inline-flex min-h-12
-      w-full sm:w-auto
-      items-center justify-center
-      rounded-lg
-      bg-brand-copper
-      px-7 py-3
-      text-sm font-semibold
-      text-white
-      transition-colors
-      hover:bg-brand-navy
-      focus-visible:outline-2
-      focus-visible:outline-offset-4
-      focus-visible:outline-brand-copper
-    "
+    inline-flex min-h-12
+    w-full sm:w-auto
+    items-center justify-center
+    rounded-lg
+    bg-brand-copper
+    px-7 py-3
+    text-sm font-semibold
+    text-white
+    transition-colors
+    hover:bg-brand-navy
+    disabled:cursor-not-allowed
+    disabled:opacity-60
+    focus-visible:outline-2
+    focus-visible:outline-offset-4
+    focus-visible:outline-brand-copper
+  "
             >
-              {t("quotePage.submitButton")}
+              {isSubmitting
+                ? t("quotePage.submittingButton")
+                : t("quotePage.submitButton")}
             </button>
           </div>
         </form>

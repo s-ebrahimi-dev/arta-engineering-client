@@ -440,7 +440,7 @@
 "validationErrorToastTitle": "فرم نیاز به اصلاح دارد",
 "validationSuccessTitle": "اعتبارسنجی با موفقیت انجام شد",
 
-    "submitButton": "بررسی درخواست",
+    "submitButton": "ثبت درخواست",
 "validationErrorTitle": "لطفاً موارد زیر را اصلاح کنید:",
 "validationSuccess": "اطلاعات واردشده از نظر فیلدهای الزامی و قالب داده‌ها بررسی شد. این فرم هنوز به سرویس ارسال متصل نیست؛ بنابراین هیچ درخواستی ارسال نشده است.",
 
@@ -452,7 +452,13 @@
   "productRequired": "انتخاب محصول الزامی است.",
   "requestTypeRequired": "انتخاب نوع درخواست الزامی است.",
   "quantityInvalid": "تعداد باید یک عدد صحیح و بزرگ‌تر از صفر باشد."
-}
+},
+"submittingButton": "در حال ثبت درخواست...",
+"submissionSuccessTitle": "درخواست ثبت شد",
+"submissionSuccess": "درخواست شما با موفقیت ارسال شد. کد پیگیری: {{referenceCode}}",
+"demoSubmissionSuccess": "درخواست شما در این مرورگر ذخیره شد. این یک ثبت آزمایشی است و برای شرکت ارسال نشده است. کد پیگیری نمایشی: {{referenceCode}}",
+"submissionErrorTitle": "خطا در ثبت درخواست",
+"submissionError": "ثبت درخواست با مشکل مواجه شد. لطفاً دوباره تلاش کنید."
   },
   "about": {
     "title": "درباره ما"
