@@ -1,4 +1,4 @@
-import{R as e,ct as t,s as n,t as r,ut as i}from"./jsx-runtime-Bh5mhta-.js";import{t as a}from"./useTranslation-CPZWpSOI.js";import{t as o}from"./createLucideIcon-B2-RatoQ.js";import{t as s}from"./x-Tsp8e8AK.js";import{i as c}from"./lib-G00gnKNJ.js";import{n as l,t as u}from"./use-products-C2pCcGKv.js";var d={name:`circle-check`,size:24,node:[[`circle`,{cx:`12`,cy:`12`,r:`10`,key:`1mglay`}],[`path`,{d:`m16 9-5.5 5.5L8 12`,key:`xofnsj`}]],aliases:[`check-circle-2`]};d.node;var f=o(d),p={name:`circle-exclamation-point`,size:24,node:[[`circle`,{cx:`12`,cy:`12`,r:`10`,key:`1mglay`}],[`line`,{x1:`12`,x2:`12`,y1:`8`,y2:`12`,key:`1pkeuh`}],[`line`,{x1:`12`,x2:`12.01`,y1:`16`,y2:`16`,key:`4dfq90`}]],aliases:[`alert-circle`,`circle-alert`]};p.node;var m=o(p),h={name:`paperclip`,size:24,node:[[`path`,{d:`m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551`,key:`1miecu`}]]};h.node;var g=o(h),_=r();function v({eyebrow:e,title:t,description:n}){return(0,_.jsx)(`section`,{className:`\r
+import{R as e,ct as t,s as n,t as r,ut as i}from"./jsx-runtime-Bh5mhta-.js";import{t as a}from"./useTranslation-CPZWpSOI.js";import{t as o}from"./createLucideIcon-B2-RatoQ.js";import{t as s}from"./x-Tsp8e8AK.js";import{i as c}from"./lib-G00gnKNJ.js";import{n as l,t as u}from"./use-products-CDMDgxpz.js";var d={name:`circle-check`,size:24,node:[[`circle`,{cx:`12`,cy:`12`,r:`10`,key:`1mglay`}],[`path`,{d:`m16 9-5.5 5.5L8 12`,key:`xofnsj`}]],aliases:[`check-circle-2`]};d.node;var f=o(d),p={name:`circle-exclamation-point`,size:24,node:[[`circle`,{cx:`12`,cy:`12`,r:`10`,key:`1mglay`}],[`line`,{x1:`12`,x2:`12`,y1:`8`,y2:`12`,key:`1pkeuh`}],[`line`,{x1:`12`,x2:`12.01`,y1:`16`,y2:`16`,key:`4dfq90`}]],aliases:[`alert-circle`,`circle-alert`]};p.node;var m=o(p),h={name:`paperclip`,size:24,node:[[`path`,{d:`m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551`,key:`1miecu`}]]};h.node;var g=o(h),_=r();function v({eyebrow:e,title:t,description:n}){return(0,_.jsx)(`section`,{className:`\r
   border-b border-brand-light-gray\r
   bg-brand-navy\r
   pt-24 pb-16\r
@@ -159,10 +159,10 @@ peer-focus-visible:outline-brand-copper\r
                 `,children:[(0,_.jsx)(s,{size:15,"aria-hidden":`true`}),o(`quotePage.removeAttachment`)]})]}),l&&(0,_.jsx)(`p`,{role:`alert`,className:`mt-3 text-sm text-red-600`,children:l}),(0,_.jsx)(`p`,{className:`\r
               mt-3 text-xs\r
               leading-6 text-brand-graphite/70\r
-            `,children:o(`quotePage.attachmentSizeLimit`)})]})]})]})}function D(e){let t=[];if(e.firstName.trim()||t.push(`firstNameRequired`),e.lastName.trim()||t.push(`lastNameRequired`),e.email.trim()?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.email.trim())||t.push(`emailInvalid`):t.push(`emailRequired`),e.productSlug||t.push(`productRequired`),e.requestType||t.push(`requestTypeRequired`),e.quantity.trim()){let n=Number(e.quantity);(!Number.isSafeInteger(n)||n<1)&&t.push(`quantityInvalid`)}return t}var O={firstNameRequired:`quote-first-name`,lastNameRequired:`quote-last-name`,emailRequired:`quote-email`,emailInvalid:`quote-email`,productRequired:`quote-product`,requestTypeRequired:`quote-request-type`,quantityInvalid:`quote-quantity`},k={firstName:``,lastName:``,email:``,phone:``,companyName:``,country:``,jobTitle:``,productSlug:``,quantity:``,requestType:``,technicalRequirements:``,attachment:null};function A({locale:e}){let t=e===`en`?`en`:`fa`,{t:n}=a(`common`,{lng:t}),{products:r}=u(l),[i]=c(),o=i.get(`product`)??``,s=r.some(e=>e.slug===o)?o:``,[d,f]=(0,y.useState)(null),[p,m]=(0,y.useState)(()=>({...k,productSlug:s})),[h,g]=(0,y.useState)([]);(0,y.useEffect)(()=>{if(!d)return;let e=window.setTimeout(()=>{f(null)},5500);return()=>{window.clearTimeout(e)}},[d]);let v=(e,t)=>{m(n=>({...n,[e]:t})),g([]),f(null)},w=e=>{m(t=>({...t,attachment:e})),g([]),f(null)},T=e=>{e.preventDefault();let t=D(p);g(t),t.length>0?f({type:`error`,title:n(`quotePage.validationErrorToastTitle`),message:n(`quotePage.validationErrorToast`)}):f({type:`success`,title:n(`quotePage.validationSuccessTitle`),message:n(`quotePage.validationSuccess`)})},A=e=>{let t=O[e];document.getElementById(t)?.focus()};return(0,_.jsxs)(`section`,{"aria-labelledby":`quote-form-title`,className:`\r
+            `,children:o(`quotePage.attachmentSizeLimit`)})]})]})]})}var D=`http://localhost:4000`,O=class{async create(e){let t=new FormData;t.append(`firstName`,e.firstName),t.append(`lastName`,e.lastName),t.append(`email`,e.email),t.append(`productSlug`,e.productSlug),t.append(`requestType`,e.requestType),t.append(`locale`,e.locale),e.phone&&t.append(`phone`,e.phone),e.companyName&&t.append(`companyName`,e.companyName),e.country&&t.append(`country`,e.country),e.jobTitle&&t.append(`jobTitle`,e.jobTitle),e.quantity!==null&&t.append(`quantity`,String(e.quantity)),e.technicalRequirements&&t.append(`technicalRequirements`,e.technicalRequirements),e.attachment&&t.append(`attachment`,e.attachment);let n=await fetch(`${D}/api/quote-requests`,{method:`POST`,body:t});if(!n.ok)throw Error(`Failed to submit quote request (${n.status}).`);return(await n.json()).data}},k=`api`;function A(){if(k===`api`)return new O}var j=A();function M(){return j}function N(){return!1}function P(e){let t=[];if(e.firstName.trim()||t.push(`firstNameRequired`),e.lastName.trim()||t.push(`lastNameRequired`),e.email.trim()?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.email.trim())||t.push(`emailInvalid`):t.push(`emailRequired`),e.productSlug||t.push(`productRequired`),e.requestType||t.push(`requestTypeRequired`),e.quantity.trim()){let n=Number(e.quantity);(!Number.isSafeInteger(n)||n<1)&&t.push(`quantityInvalid`)}return t}var F={firstNameRequired:`quote-first-name`,lastNameRequired:`quote-last-name`,emailRequired:`quote-email`,emailInvalid:`quote-email`,productRequired:`quote-product`,requestTypeRequired:`quote-request-type`,quantityInvalid:`quote-quantity`},I={firstName:``,lastName:``,email:``,phone:``,companyName:``,country:``,jobTitle:``,productSlug:``,quantity:``,requestType:``,technicalRequirements:``,attachment:null},L=M();function R({locale:e}){let t=e===`en`?`en`:`fa`,{t:n}=a(`common`,{lng:t}),{products:r}=u(l),[i]=c(),o=i.get(`product`)??``,s=r.some(e=>e.slug===o)?o:``,[d,f]=(0,y.useState)(null),[p,m]=(0,y.useState)(()=>({...I,productSlug:s})),[h,g]=(0,y.useState)([]),[v,w]=(0,y.useState)(!1);(0,y.useEffect)(()=>{if(!d)return;let e=window.setTimeout(()=>{f(null)},5500);return()=>{window.clearTimeout(e)}},[d]);let T=(e,t)=>{m(n=>({...n,[e]:t})),g([]),f(null)},D=e=>{m(t=>({...t,attachment:e})),g([]),f(null)},O=async e=>{if(e.preventDefault(),v)return;let r=P(p);if(g(r),r.length>0)f({type:`error`,title:n(`quotePage.validationErrorToastTitle`),message:n(`quotePage.validationErrorToast`)});else if(p.requestType){w(!0);try{let e={firstName:p.firstName.trim(),lastName:p.lastName.trim(),email:p.email.trim(),phone:p.phone.trim()||null,companyName:p.companyName.trim()||null,country:p.country.trim()||null,jobTitle:p.jobTitle.trim()||null,productSlug:p.productSlug,quantity:p.quantity.trim()?Number(p.quantity):null,requestType:p.requestType,technicalRequirements:p.technicalRequirements.trim()||null,locale:t,attachment:p.attachment},r=await L.create(e),i=N()?`quotePage.demoSubmissionSuccess`:`quotePage.submissionSuccess`;f({type:`success`,title:n(`quotePage.submissionSuccessTitle`),message:n(i,{referenceCode:r.referenceCode})})}catch{f({type:`error`,title:n(`quotePage.submissionErrorTitle`),message:n(`quotePage.submissionError`)})}finally{w(!1)}}},k=e=>{let t=F[e];document.getElementById(t)?.focus()};return(0,_.jsxs)(`section`,{"aria-labelledby":`quote-form-title`,className:`\r
         bg-brand-off-white\r
         py-12 sm:py-16 lg:py-20\r
-      `,children:[d&&(0,_.jsx)(S,{type:d.type,title:d.title,message:d.message,closeLabel:n(`quotePage.dismissNotification`),onClose:()=>f(null)}),(0,_.jsx)(`div`,{className:`mx-auto max-w-4xl px-6 sm:px-8`,children:(0,_.jsxs)(`form`,{noValidate:!0,onSubmit:T,className:`\r
+      `,children:[d&&(0,_.jsx)(S,{type:d.type,title:d.title,message:d.message,closeLabel:n(`quotePage.dismissNotification`),onClose:()=>f(null)}),(0,_.jsx)(`div`,{className:`mx-auto max-w-4xl px-6 sm:px-8`,children:(0,_.jsxs)(`form`,{noValidate:!0,onSubmit:O,className:`\r
     rounded-2xl\r
     border border-brand-light-gray\r
     bg-white\r
@@ -183,7 +183,7 @@ peer-focus-visible:outline-brand-copper\r
         list-disc space-y-2\r
         text-sm leading-6\r
         text-red-600\r
-      `,children:h.map(e=>(0,_.jsx)(`li`,{children:(0,_.jsx)(`button`,{type:`button`,onClick:()=>A(e),className:`\r
+      `,children:h.map(e=>(0,_.jsx)(`li`,{children:(0,_.jsx)(`button`,{type:`button`,onClick:()=>k(e),className:`\r
         cursor-pointer\r
         text-start\r
         underline decoration-red-300\r
@@ -193,22 +193,24 @@ peer-focus-visible:outline-brand-copper\r
         focus-visible:outline-2\r
         focus-visible:outline-offset-2\r
         focus-visible:outline-red-600\r
-      `,children:n(`quotePage.validation.${e}`)})},e))})]}),(0,_.jsxs)(`div`,{className:`mt-10 space-y-10`,children:[(0,_.jsx)(b,{locale:t,values:{firstName:p.firstName,lastName:p.lastName,email:p.email,phone:p.phone},onFieldChange:v}),(0,_.jsx)(`div`,{className:`border-t border-brand-light-gray`}),(0,_.jsx)(x,{locale:t,values:{companyName:p.companyName,country:p.country,jobTitle:p.jobTitle},onFieldChange:v}),(0,_.jsx)(`div`,{className:`border-t border-brand-light-gray`}),(0,_.jsx)(C,{locale:t,values:{productSlug:p.productSlug,quantity:p.quantity,requestType:p.requestType},onFieldChange:v}),(0,_.jsx)(`div`,{className:`border-t border-brand-light-gray`}),(0,_.jsx)(E,{locale:t,values:{technicalRequirements:p.technicalRequirements},attachment:p.attachment,onFieldChange:v,onAttachmentChange:w})]}),(0,_.jsx)(`div`,{className:`\r
+      `,children:n(`quotePage.validation.${e}`)})},e))})]}),(0,_.jsxs)(`div`,{className:`mt-10 space-y-10`,children:[(0,_.jsx)(b,{locale:t,values:{firstName:p.firstName,lastName:p.lastName,email:p.email,phone:p.phone},onFieldChange:T}),(0,_.jsx)(`div`,{className:`border-t border-brand-light-gray`}),(0,_.jsx)(x,{locale:t,values:{companyName:p.companyName,country:p.country,jobTitle:p.jobTitle},onFieldChange:T}),(0,_.jsx)(`div`,{className:`border-t border-brand-light-gray`}),(0,_.jsx)(C,{locale:t,values:{productSlug:p.productSlug,quantity:p.quantity,requestType:p.requestType},onFieldChange:T}),(0,_.jsx)(`div`,{className:`border-t border-brand-light-gray`}),(0,_.jsx)(E,{locale:t,values:{technicalRequirements:p.technicalRequirements},attachment:p.attachment,onFieldChange:T,onAttachmentChange:D})]}),(0,_.jsx)(`div`,{className:`\r
     mt-10 flex justify-end\r
     border-t border-brand-light-gray\r
     pt-7\r
-  `,children:(0,_.jsx)(`button`,{type:`submit`,className:`\r
-      inline-flex min-h-12\r
-      w-full sm:w-auto\r
-      items-center justify-center\r
-      rounded-lg\r
-      bg-brand-copper\r
-      px-7 py-3\r
-      text-sm font-semibold\r
-      text-white\r
-      transition-colors\r
-      hover:bg-brand-navy\r
-      focus-visible:outline-2\r
-      focus-visible:outline-offset-4\r
-      focus-visible:outline-brand-copper\r
-    `,children:n(`quotePage.submitButton`)})})]})})]})}var j=n(function(){let{locale:t}=e(),n=t===`en`?`en`:`fa`,{t:r}=a(`common`,{lng:n});return(0,_.jsxs)(`main`,{dir:n===`fa`?`rtl`:`ltr`,children:[(0,_.jsx)(v,{eyebrow:r(`quotePage.eyebrow`),title:r(`quotePage.title`),description:r(`quotePage.description`)}),(0,_.jsx)(A,{locale:n})]})});export{j as default};
+  `,children:(0,_.jsx)(`button`,{type:`submit`,disabled:v,className:`\r
+    inline-flex min-h-12\r
+    w-full sm:w-auto\r
+    items-center justify-center\r
+    rounded-lg\r
+    bg-brand-copper\r
+    px-7 py-3\r
+    text-sm font-semibold\r
+    text-white\r
+    transition-colors\r
+    hover:bg-brand-navy\r
+    disabled:cursor-not-allowed\r
+    disabled:opacity-60\r
+    focus-visible:outline-2\r
+    focus-visible:outline-offset-4\r
+    focus-visible:outline-brand-copper\r
+  `,children:n(v?`quotePage.submittingButton`:`quotePage.submitButton`)})})]})})]})}var z=n(function(){let{locale:t}=e(),n=t===`en`?`en`:`fa`,{t:r}=a(`common`,{lng:n});return(0,_.jsxs)(`main`,{dir:n===`fa`?`rtl`:`ltr`,children:[(0,_.jsx)(v,{eyebrow:r(`quotePage.eyebrow`),title:r(`quotePage.title`),description:r(`quotePage.description`)}),(0,_.jsx)(R,{locale:n})]})});export{z as default};

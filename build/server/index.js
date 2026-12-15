@@ -473,7 +473,7 @@ i18n.use(initReactI18next).init({
 				"dismissNotification": "Dismiss notification",
 				"validationErrorToastTitle": "Please Review Your Inquiry",
 				"validationSuccessTitle": "Validation Completed Successfully",
-				"submitButton": "Review Inquiry",
+				"submitButton": "Submit request",
 				"validationErrorTitle": "Please correct the following issues:",
 				"validationSuccess": "Your information passed the required-field and format checks. This form is not connected to a submission service yet, so your inquiry has not been sent.",
 				"validation": {
@@ -484,7 +484,13 @@ i18n.use(initReactI18next).init({
 					"productRequired": "Please select a product.",
 					"requestTypeRequired": "Please select a request type.",
 					"quantityInvalid": "Quantity must be a positive whole number."
-				}
+				},
+				"submittingButton": "Submitting request...",
+				"submissionSuccessTitle": "Request submitted",
+				"submissionSuccess": "Your request has been submitted successfully. Reference code: {{referenceCode}}",
+				"demoSubmissionSuccess": "Your request has been saved in this browser. This is a demo submission and has not been sent to the company. Demo reference code: {{referenceCode}}",
+				"submissionErrorTitle": "Submission failed",
+				"submissionError": "We couldn't submit your request. Please try again."
 			},
 			about: { "title": "About Us" },
 			language: {
@@ -953,7 +959,7 @@ i18n.use(initReactI18next).init({
 				"dismissNotification": "بستن اعلان",
 				"validationErrorToastTitle": "فرم نیاز به اصلاح دارد",
 				"validationSuccessTitle": "اعتبارسنجی با موفقیت انجام شد",
-				"submitButton": "بررسی درخواست",
+				"submitButton": "ثبت درخواست",
 				"validationErrorTitle": "لطفاً موارد زیر را اصلاح کنید:",
 				"validationSuccess": "اطلاعات واردشده از نظر فیلدهای الزامی و قالب داده‌ها بررسی شد. این فرم هنوز به سرویس ارسال متصل نیست؛ بنابراین هیچ درخواستی ارسال نشده است.",
 				"validation": {
@@ -964,7 +970,13 @@ i18n.use(initReactI18next).init({
 					"productRequired": "انتخاب محصول الزامی است.",
 					"requestTypeRequired": "انتخاب نوع درخواست الزامی است.",
 					"quantityInvalid": "تعداد باید یک عدد صحیح و بزرگ‌تر از صفر باشد."
-				}
+				},
+				"submittingButton": "در حال ثبت درخواست...",
+				"submissionSuccessTitle": "درخواست ثبت شد",
+				"submissionSuccess": "درخواست شما با موفقیت ارسال شد. کد پیگیری: {{referenceCode}}",
+				"demoSubmissionSuccess": "درخواست شما در این مرورگر ذخیره شد. این یک ثبت آزمایشی است و برای شرکت ارسال نشده است. کد پیگیری نمایشی: {{referenceCode}}",
+				"submissionErrorTitle": "خطا در ثبت درخواست",
+				"submissionError": "ثبت درخواست با مشکل مواجه شد. لطفاً دوباره تلاش کنید."
 			},
 			about: { "title": "درباره ما" },
 			language: {
@@ -2240,77 +2252,67 @@ var featuredProducts = [
 		}
 	}
 ];
-// src/features/products/repositories/demo-product.repository.ts
-var DATABASE_NAME = "arta-engineering-demo";
-var DATABASE_VERSION = 1;
-var PRODUCT_STORE = "products";
-function openDatabase() {
-	return new Promise((resolve, reject) => {
-		if (typeof indexedDB === "undefined") {
-			reject(/* @__PURE__ */ new Error("IndexedDB is not available in this environment."));
-			return;
-		}
-		const request = indexedDB.open(DATABASE_NAME, DATABASE_VERSION);
-		request.onupgradeneeded = () => {
-			const database = request.result;
-			if (!database.objectStoreNames.contains(PRODUCT_STORE)) {
-				const store = database.createObjectStore(PRODUCT_STORE, { keyPath: "slug" });
-				featuredProducts.forEach((product) => {
-					store.add(product);
-				});
-			}
-		};
-		request.onsuccess = () => {
-			resolve(request.result);
-		};
-		request.onerror = () => {
-			reject(request.error ?? /* @__PURE__ */ new Error("Failed to open IndexedDB."));
-		};
-		request.onblocked = () => {
-			reject(/* @__PURE__ */ new Error("IndexedDB upgrade is blocked."));
-		};
-	});
+// src/features/products/mappers/product.mapper.ts
+var categoryMap = {
+	PUMPS: "pumps",
+	VALVES: "valves",
+	INSTRUMENTATION: "instrumentation",
+	ELECTRICAL_EQUIPMENT: "electricalEquipment"
+};
+var productContentBySlug = new Map(featuredProducts.map((product) => [product.slug, product]));
+function mapApiProductToProduct(apiProduct) {
+	const productContent = productContentBySlug.get(apiProduct.slug);
+	if (!productContent) throw new Error(`Frontend content not found for product: ${apiProduct.slug}`);
+	return {
+		...productContent,
+		category: categoryMap[apiProduct.category]
+	};
 }
-var DemoProductRepository = class {
-	async read(createRequest) {
-		const database = await openDatabase();
-		return new Promise((resolve, reject) => {
-			let result;
-			try {
-				const transaction = database.transaction(PRODUCT_STORE, "readonly");
-				const request = createRequest(transaction.objectStore(PRODUCT_STORE));
-				request.onsuccess = () => {
-					result = request.result;
-				};
-				transaction.oncomplete = () => {
-					database.close();
-					resolve(result);
-				};
-				transaction.onerror = () => {
-					database.close();
-					reject(transaction.error ?? /* @__PURE__ */ new Error("IndexedDB transaction failed."));
-				};
-				transaction.onabort = () => {
-					database.close();
-					reject(transaction.error ?? /* @__PURE__ */ new Error("IndexedDB transaction was aborted."));
-				};
-			} catch (error) {
-				database.close();
-				reject(error);
-			}
+// src/features/products/repositories/api-product.repository.ts
+var PRODUCTS_ENDPOINT = `${"http://localhost:4000".replace(/\/+$/, "")}/api/products`;
+var ApiProductRepository = class {
+	productsRequest = null;
+	getAll() {
+		if (!this.productsRequest) this.productsRequest = this.fetchAll().catch((error) => {
+			this.productsRequest = null;
+			throw error;
 		});
+		return this.productsRequest;
 	}
-	async getAll() {
-		return this.read((store) => store.getAll());
+	async fetchAll() {
+		const response = await fetch(PRODUCTS_ENDPOINT, { headers: { Accept: "application/json" } });
+		if (!response.ok) await this.handleError(response);
+		const result = await response.json();
+		if (!Array.isArray(result.data)) throw new Error("Invalid products response from API.");
+		return result.data.map(mapApiProductToProduct);
 	}
 	async getBySlug(slug) {
-		return await this.read((store) => store.get(slug)) ?? null;
+		const response = await fetch(`${PRODUCTS_ENDPOINT}/${encodeURIComponent(slug)}`, { headers: { Accept: "application/json" } });
+		if (response.status === 404) return null;
+		if (!response.ok) await this.handleError(response);
+		const result = await response.json();
+		if (!result.data) throw new Error("Invalid product response from API.");
+		return mapApiProductToProduct(result.data);
+	}
+	async handleError(response) {
+		let message = `Request failed with status ${response.status}.`;
+		try {
+			const body = await response.json();
+			if (body?.error?.message) message = body.error.message;
+		} catch {}
+		throw new Error(message);
 	}
 };
 // src/features/products/repositories/product-repository.factory.ts
-var demoProductRepository = new DemoProductRepository();
+var dataMode$1 = "api";
+function createProductRepository() {
+	switch (dataMode$1) {
+		case "api": return new ApiProductRepository();
+	}
+}
+var productRepository$1 = createProductRepository();
 function getProductRepository() {
-	return demoProductRepository;
+	return productRepository$1;
 }
 // src/features/products/hooks/use-products.ts
 var productRepository = getProductRepository();
@@ -4144,6 +4146,46 @@ function TechnicalRequirements({ locale, values, attachment, onFieldChange, onAt
 		})
 	] });
 }
+// src/features/quote/repositories/api-quote-request.repository.ts
+var API_BASE_URL = "http://localhost:4000";
+var ApiQuoteRequestRepository = class {
+	async create(input) {
+		const formData = new FormData();
+		formData.append("firstName", input.firstName);
+		formData.append("lastName", input.lastName);
+		formData.append("email", input.email);
+		formData.append("productSlug", input.productSlug);
+		formData.append("requestType", input.requestType);
+		formData.append("locale", input.locale);
+		if (input.phone) formData.append("phone", input.phone);
+		if (input.companyName) formData.append("companyName", input.companyName);
+		if (input.country) formData.append("country", input.country);
+		if (input.jobTitle) formData.append("jobTitle", input.jobTitle);
+		if (input.quantity !== null) formData.append("quantity", String(input.quantity));
+		if (input.technicalRequirements) formData.append("technicalRequirements", input.technicalRequirements);
+		if (input.attachment) formData.append("attachment", input.attachment);
+		const response = await fetch(`${API_BASE_URL}/api/quote-requests`, {
+			method: "POST",
+			body: formData
+		});
+		if (!response.ok) throw new Error(`Failed to submit quote request (${response.status}).`);
+		return (await response.json()).data;
+	}
+};
+// src/features/quote/repositories/quote-request-repository.factory.ts
+var dataMode = "api";
+function createQuoteRequestRepository() {
+	switch (dataMode) {
+		case "api": return new ApiQuoteRequestRepository();
+	}
+}
+var quoteRequestRepository$1 = createQuoteRequestRepository();
+function getQuoteRequestRepository() {
+	return quoteRequestRepository$1;
+}
+function isDemoQuoteRequestMode() {
+	return false;
+}
 // src/features/quote/validation.ts
 function validateQuoteForm(data) {
 	const errors = [];
@@ -4183,6 +4225,7 @@ var initialFormData = {
 	technicalRequirements: "",
 	attachment: null
 };
+var quoteRequestRepository = getQuoteRequestRepository();
 function QuoteForm({ locale }) {
 	const currentLocale = locale === "en" ? "en" : "fa";
 	const { t } = useTranslation("common", { lng: currentLocale });
@@ -4196,6 +4239,7 @@ function QuoteForm({ locale }) {
 		productSlug: validProductSlug
 	}));
 	const [validationErrors, setValidationErrors] = useState([]);
+	const [isSubmitting, setIsSubmitting] = useState(false);
 	useEffect(() => {
 		if (!toast) return;
 		const timeoutId = window.setTimeout(() => {
@@ -4221,8 +4265,9 @@ function QuoteForm({ locale }) {
 		setValidationErrors([]);
 		setToast(null);
 	};
-	const handleSubmit = (event) => {
+	const handleSubmit = async (event) => {
 		event.preventDefault();
+		if (isSubmitting) return;
 		const errors = validateQuoteForm(formData);
 		setValidationErrors(errors);
 		if (errors.length > 0) {
@@ -4233,11 +4278,40 @@ function QuoteForm({ locale }) {
 			});
 			return;
 		}
-		setToast({
-			type: "success",
-			title: t("quotePage.validationSuccessTitle"),
-			message: t("quotePage.validationSuccess")
-		});
+		if (!formData.requestType) return;
+		setIsSubmitting(true);
+		try {
+			const input = {
+				firstName: formData.firstName.trim(),
+				lastName: formData.lastName.trim(),
+				email: formData.email.trim(),
+				phone: formData.phone.trim() || null,
+				companyName: formData.companyName.trim() || null,
+				country: formData.country.trim() || null,
+				jobTitle: formData.jobTitle.trim() || null,
+				productSlug: formData.productSlug,
+				quantity: formData.quantity.trim() ? Number(formData.quantity) : null,
+				requestType: formData.requestType,
+				technicalRequirements: formData.technicalRequirements.trim() || null,
+				locale: currentLocale,
+				attachment: formData.attachment
+			};
+			const result = await quoteRequestRepository.create(input);
+			const successMessageKey = isDemoQuoteRequestMode() ? "quotePage.demoSubmissionSuccess" : "quotePage.submissionSuccess";
+			setToast({
+				type: "success",
+				title: t("quotePage.submissionSuccessTitle"),
+				message: t(successMessageKey, { referenceCode: result.referenceCode })
+			});
+		} catch {
+			setToast({
+				type: "error",
+				title: t("quotePage.submissionErrorTitle"),
+				message: t("quotePage.submissionError")
+			});
+		} finally {
+			setIsSubmitting(false);
+		}
 	};
 	const handleValidationErrorClick = (error) => {
 		const fieldId = validationFieldIds[error];
@@ -4337,8 +4411,9 @@ function QuoteForm({ locale }) {
 						className: "\r\n    mt-10 flex justify-end\r\n    border-t border-brand-light-gray\r\n    pt-7\r\n  ",
 						children: /* @__PURE__ */ jsx("button", {
 							type: "submit",
-							className: "\r\n      inline-flex min-h-12\r\n      w-full sm:w-auto\r\n      items-center justify-center\r\n      rounded-lg\r\n      bg-brand-copper\r\n      px-7 py-3\r\n      text-sm font-semibold\r\n      text-white\r\n      transition-colors\r\n      hover:bg-brand-navy\r\n      focus-visible:outline-2\r\n      focus-visible:outline-offset-4\r\n      focus-visible:outline-brand-copper\r\n    ",
-							children: t("quotePage.submitButton")
+							disabled: isSubmitting,
+							className: "\r\n    inline-flex min-h-12\r\n    w-full sm:w-auto\r\n    items-center justify-center\r\n    rounded-lg\r\n    bg-brand-copper\r\n    px-7 py-3\r\n    text-sm font-semibold\r\n    text-white\r\n    transition-colors\r\n    hover:bg-brand-navy\r\n    disabled:cursor-not-allowed\r\n    disabled:opacity-60\r\n    focus-visible:outline-2\r\n    focus-visible:outline-offset-4\r\n    focus-visible:outline-brand-copper\r\n  ",
+							children: isSubmitting ? t("quotePage.submittingButton") : t("quotePage.submitButton")
 						})
 					})
 				]
@@ -4455,13 +4530,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-DN63y-V3.js",
+			"module": "/assets/root-BX85UFmM.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-G00gnKNJ.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
-			"css": ["/assets/root-Cckb26FC.css"],
+			"css": ["/assets/root-yGgx7k8g.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -4529,7 +4604,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-DA5etCS0.js",
+			"module": "/assets/home-Cmsc0U5U.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-G00gnKNJ.js",
@@ -4538,7 +4613,7 @@ var server_manifest_default = {
 				"/assets/package-search-CORANEx0.js",
 				"/assets/useTranslation-CPZWpSOI.js",
 				"/assets/FeaturedProjects-B6WNS1OX.js",
-				"/assets/use-products-C2pCcGKv.js",
+				"/assets/use-products-CDMDgxpz.js",
 				"/assets/i18nInstance-xwDAy2u7.js",
 				"/assets/featured-projects-DdQ4oTlS.js"
 			],
@@ -4645,7 +4720,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/products-KVl3OX9u.js",
+			"module": "/assets/products-BIozj20b.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-G00gnKNJ.js",
@@ -4653,7 +4728,7 @@ var server_manifest_default = {
 				"/assets/package-search-CORANEx0.js",
 				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/use-products-C2pCcGKv.js",
+				"/assets/use-products-CDMDgxpz.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -4675,13 +4750,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/product-detail-rvQNOcGG.js",
+			"module": "/assets/product-detail-ChPcwaO9.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-G00gnKNJ.js",
 				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/use-products-C2pCcGKv.js",
+				"/assets/use-products-CDMDgxpz.js",
 				"/assets/createLucideIcon-B2-RatoQ.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
@@ -4704,14 +4779,14 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/request-quote-CZ9hPH7M.js",
+			"module": "/assets/request-quote-BKGX_n7-.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/useTranslation-CPZWpSOI.js",
 				"/assets/createLucideIcon-B2-RatoQ.js",
 				"/assets/x-Tsp8e8AK.js",
 				"/assets/lib-G00gnKNJ.js",
-				"/assets/use-products-C2pCcGKv.js",
+				"/assets/use-products-CDMDgxpz.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -4768,8 +4843,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-f80d4d21.js",
-	"version": "f80d4d21",
+	"url": "/assets/manifest-050a75ca.js",
+	"version": "050a75ca",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build

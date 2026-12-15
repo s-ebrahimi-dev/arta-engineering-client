@@ -23,18 +23,9 @@ interface TechnicalRequirementsProps {
   onAttachmentChange: (file: File | null) => void;
 }
 
-const allowedExtensions = [
-  "pdf",
-  "doc",
-  "docx",
-  "xls",
-  "xlsx",
-  "jpg",
-  "jpeg",
-  "png",
-];
+const allowedExtensions = ["pdf"];
 
-const MAX_FILE_SIZE = 10 * 1024 * 1024;
+const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 export default function TechnicalRequirements({
   locale,
@@ -173,7 +164,7 @@ export default function TechnicalRequirements({
               id="quote-attachment"
               name="attachment"
               type="file"
-              accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"
+              accept=".pdf,application/pdf"
               onChange={handleFileChange}
               className="peer sr-only"
             />

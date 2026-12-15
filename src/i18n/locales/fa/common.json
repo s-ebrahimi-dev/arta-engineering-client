@@ -431,34 +431,45 @@
     "attachmentDescription": "در صورت نیاز می‌توانید دیتاشیت، نقشه فنی یا اسناد مرتبط با درخواست خود را ضمیمه کنید.",
     "attachFile": "انتخاب فایل",
     "removeAttachment": "حذف فایل",
-    "attachmentSizeLimit": "حداکثر حجم فایل: ۱۰ مگابایت. فرمت‌های مجاز: PDF، DOC، DOCX، XLS، XLSX، JPG و PNG.",
-    "invalidFileType": "فرمت این فایل پشتیبانی نمی‌شود.",
-    "fileTooLarge": "حجم فایل نباید بیشتر از ۱۰ مگابایت باشد.",
-
+    "attachmentSizeLimit": "حداکثر حجم فایل: ۵ مگابایت. فرمت مجاز: PDF.",
+    "invalidFileType": "فقط فایل‌های PDF مجاز هستند.",
+    "fileTooLarge": "حجم فایل نباید بیشتر از ۵ مگابایت باشد.",
+    
     "validationErrorToast": "فرم کامل نیست. لطفاً خطاهای نمایش‌داده‌شده را اصلاح کنید.",
-"dismissNotification": "بستن اعلان",
-"validationErrorToastTitle": "فرم نیاز به اصلاح دارد",
-"validationSuccessTitle": "اعتبارسنجی با موفقیت انجام شد",
+    "dismissNotification": "بستن اعلان",
+    "validationErrorToastTitle": "فرم نیاز به اصلاح دارد",
+    "validationSuccessTitle": "اعتبارسنجی با موفقیت انجام شد",
 
     "submitButton": "ثبت درخواست",
-"validationErrorTitle": "لطفاً موارد زیر را اصلاح کنید:",
-"validationSuccess": "اطلاعات واردشده از نظر فیلدهای الزامی و قالب داده‌ها بررسی شد. این فرم هنوز به سرویس ارسال متصل نیست؛ بنابراین هیچ درخواستی ارسال نشده است.",
+    "validationErrorTitle": "لطفاً موارد زیر را اصلاح کنید:",
+    "validationSuccess": "اطلاعات واردشده از نظر فیلدهای الزامی و قالب داده‌ها بررسی شد. این فرم هنوز به سرویس ارسال متصل نیست؛ بنابراین هیچ درخواستی ارسال نشده است.",
 
-"validation": {
-  "firstNameRequired": "وارد کردن نام الزامی است.",
-  "lastNameRequired": "وارد کردن نام خانوادگی الزامی است.",
-  "emailRequired": "وارد کردن آدرس ایمیل الزامی است.",
-  "emailInvalid": "آدرس ایمیل واردشده معتبر نیست.",
-  "productRequired": "انتخاب محصول الزامی است.",
-  "requestTypeRequired": "انتخاب نوع درخواست الزامی است.",
-  "quantityInvalid": "تعداد باید یک عدد صحیح و بزرگ‌تر از صفر باشد."
-},
-"submittingButton": "در حال ثبت درخواست...",
-"submissionSuccessTitle": "درخواست ثبت شد",
-"submissionSuccess": "درخواست شما با موفقیت ارسال شد. کد پیگیری: {{referenceCode}}",
-"demoSubmissionSuccess": "درخواست شما در این مرورگر ذخیره شد. این یک ثبت آزمایشی است و برای شرکت ارسال نشده است. کد پیگیری نمایشی: {{referenceCode}}",
-"submissionErrorTitle": "خطا در ثبت درخواست",
-"submissionError": "ثبت درخواست با مشکل مواجه شد. لطفاً دوباره تلاش کنید."
+    "validation": {
+      "firstNameRequired": "وارد کردن نام الزامی است.",
+      "lastNameRequired": "وارد کردن نام خانوادگی الزامی است.",
+      "emailRequired": "وارد کردن آدرس ایمیل الزامی است.",
+      "emailInvalid": "آدرس ایمیل واردشده معتبر نیست.",
+      "productRequired": "انتخاب محصول الزامی است.",
+      "requestTypeRequired": "انتخاب نوع درخواست الزامی است.",
+      "quantityInvalid": "تعداد باید یک عدد صحیح و بزرگ‌تر از صفر باشد."
+    },
+    "submittingButton": "در حال ثبت درخواست...",
+    "submissionSuccessTitle": "درخواست ثبت شد",
+    "submissionSuccess": "درخواست شما با موفقیت ارسال شد. کد پیگیری: {{referenceCode}}",
+    "demoSubmissionSuccess": "درخواست شما در این مرورگر ذخیره شد. این یک ثبت آزمایشی است و برای شرکت ارسال نشده است. کد پیگیری نمایشی: {{referenceCode}}",
+    "submissionErrorTitle": "خطا در ثبت درخواست",
+    "submissionError": "ثبت درخواست با مشکل مواجه شد. لطفاً دوباره تلاش کنید.",
+    "confirmation": {
+      "title": "درخواست شما دریافت شد",
+      "description": "درخواست شما با موفقیت ارسال شد. لطفاً کد پیگیری را برای مراجعات بعدی نگهداری کنید.",
+      "demoTitle": "درخواست آزمایشی شما ذخیره شد",
+      "demoDescription": "این درخواست فقط در همین مرورگر ذخیره شده و برای شرکت ارسال نشده است.",
+      "referenceCodeLabel": "کد پیگیری شما",
+      "copyButton": "کپی کد پیگیری",
+      "copiedMessage": "کد پیگیری با موفقیت کپی شد.",
+      "copyErrorMessage": "کپی کد پیگیری انجام نشد. لطفاً آن را دستی کپی کنید.",
+      "newRequestButton": "ثبت درخواست جدید"
+    }
   },
   "about": {
     "title": "درباره ما"

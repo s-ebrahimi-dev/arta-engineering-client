@@ -440,9 +440,9 @@
     "attachmentDescription": "You can attach a datasheet, technical drawing, or other documents related to your inquiry.",
     "attachFile": "Choose File",
     "removeAttachment": "Remove File",
-    "attachmentSizeLimit": "Maximum file size: 10 MB. Accepted formats: PDF, DOC, DOCX, XLS, XLSX, JPG, and PNG.",
-    "invalidFileType": "This file format is not supported.",
-    "fileTooLarge": "File size must not exceed 10 MB.",
+    "attachmentSizeLimit": "Maximum file size: 5 MB. Accepted format: PDF.",
+    "invalidFileType": "Only PDF files are allowed.",
+    "fileTooLarge": "File size must not exceed 5 MB.",
 
     "validationErrorToast": "The form is incomplete. Please review and correct the highlighted errors.",
     "dismissNotification": "Dismiss notification",
@@ -467,7 +467,18 @@
     "submissionSuccess": "Your request has been submitted successfully. Reference code: {{referenceCode}}",
     "demoSubmissionSuccess": "Your request has been saved in this browser. This is a demo submission and has not been sent to the company. Demo reference code: {{referenceCode}}",
     "submissionErrorTitle": "Submission failed",
-    "submissionError": "We couldn't submit your request. Please try again."
+    "submissionError": "We couldn't submit your request. Please try again.",
+    "confirmation": {
+      "title": "Your request has been received",
+      "description": "Your inquiry has been successfully submitted. Please keep your reference code for future follow-ups.",
+      "demoTitle": "Your demo request has been saved",
+      "demoDescription": "This request is saved only in this browser. It has not been sent to the company.",
+      "referenceCodeLabel": "Your Reference Code",
+      "copyButton": "Copy reference code",
+      "copiedMessage": "Reference code copied successfully.",
+      "copyErrorMessage": "Unable to copy the reference code. Please copy it manually.",
+      "newRequestButton": "Submit another request"
+    }
   },
   "about": {
     "title": "About Us"
