@@ -466,9 +466,9 @@ i18n.use(initReactI18next).init({
 				"attachmentDescription": "You can attach a datasheet, technical drawing, or other documents related to your inquiry.",
 				"attachFile": "Choose File",
 				"removeAttachment": "Remove File",
-				"attachmentSizeLimit": "Maximum file size: 10 MB. Accepted formats: PDF, DOC, DOCX, XLS, XLSX, JPG, and PNG.",
-				"invalidFileType": "This file format is not supported.",
-				"fileTooLarge": "File size must not exceed 10 MB.",
+				"attachmentSizeLimit": "Maximum file size: 5 MB. Accepted format: PDF.",
+				"invalidFileType": "Only PDF files are allowed.",
+				"fileTooLarge": "File size must not exceed 5 MB.",
 				"validationErrorToast": "The form is incomplete. Please review and correct the highlighted errors.",
 				"dismissNotification": "Dismiss notification",
 				"validationErrorToastTitle": "Please Review Your Inquiry",
@@ -490,7 +490,18 @@ i18n.use(initReactI18next).init({
 				"submissionSuccess": "Your request has been submitted successfully. Reference code: {{referenceCode}}",
 				"demoSubmissionSuccess": "Your request has been saved in this browser. This is a demo submission and has not been sent to the company. Demo reference code: {{referenceCode}}",
 				"submissionErrorTitle": "Submission failed",
-				"submissionError": "We couldn't submit your request. Please try again."
+				"submissionError": "We couldn't submit your request. Please try again.",
+				"confirmation": {
+					"title": "Your request has been received",
+					"description": "Your inquiry has been successfully submitted. Please keep your reference code for future follow-ups.",
+					"demoTitle": "Your demo request has been saved",
+					"demoDescription": "This request is saved only in this browser. It has not been sent to the company.",
+					"referenceCodeLabel": "Your Reference Code",
+					"copyButton": "Copy reference code",
+					"copiedMessage": "Reference code copied successfully.",
+					"copyErrorMessage": "Unable to copy the reference code. Please copy it manually.",
+					"newRequestButton": "Submit another request"
+				}
 			},
 			about: { "title": "About Us" },
 			language: {
@@ -952,9 +963,9 @@ i18n.use(initReactI18next).init({
 				"attachmentDescription": "در صورت نیاز می‌توانید دیتاشیت، نقشه فنی یا اسناد مرتبط با درخواست خود را ضمیمه کنید.",
 				"attachFile": "انتخاب فایل",
 				"removeAttachment": "حذف فایل",
-				"attachmentSizeLimit": "حداکثر حجم فایل: ۱۰ مگابایت. فرمت‌های مجاز: PDF، DOC، DOCX، XLS، XLSX، JPG و PNG.",
-				"invalidFileType": "فرمت این فایل پشتیبانی نمی‌شود.",
-				"fileTooLarge": "حجم فایل نباید بیشتر از ۱۰ مگابایت باشد.",
+				"attachmentSizeLimit": "حداکثر حجم فایل: ۵ مگابایت. فرمت مجاز: PDF.",
+				"invalidFileType": "فقط فایل‌های PDF مجاز هستند.",
+				"fileTooLarge": "حجم فایل نباید بیشتر از ۵ مگابایت باشد.",
 				"validationErrorToast": "فرم کامل نیست. لطفاً خطاهای نمایش‌داده‌شده را اصلاح کنید.",
 				"dismissNotification": "بستن اعلان",
 				"validationErrorToastTitle": "فرم نیاز به اصلاح دارد",
@@ -976,7 +987,18 @@ i18n.use(initReactI18next).init({
 				"submissionSuccess": "درخواست شما با موفقیت ارسال شد. کد پیگیری: {{referenceCode}}",
 				"demoSubmissionSuccess": "درخواست شما در این مرورگر ذخیره شد. این یک ثبت آزمایشی است و برای شرکت ارسال نشده است. کد پیگیری نمایشی: {{referenceCode}}",
 				"submissionErrorTitle": "خطا در ثبت درخواست",
-				"submissionError": "ثبت درخواست با مشکل مواجه شد. لطفاً دوباره تلاش کنید."
+				"submissionError": "ثبت درخواست با مشکل مواجه شد. لطفاً دوباره تلاش کنید.",
+				"confirmation": {
+					"title": "درخواست شما دریافت شد",
+					"description": "درخواست شما با موفقیت ارسال شد. لطفاً کد پیگیری را برای مراجعات بعدی نگهداری کنید.",
+					"demoTitle": "درخواست آزمایشی شما ذخیره شد",
+					"demoDescription": "این درخواست فقط در همین مرورگر ذخیره شده و برای شرکت ارسال نشده است.",
+					"referenceCodeLabel": "کد پیگیری شما",
+					"copyButton": "کپی کد پیگیری",
+					"copiedMessage": "کد پیگیری با موفقیت کپی شد.",
+					"copyErrorMessage": "کپی کد پیگیری انجام نشد. لطفاً آن را دستی کپی کنید.",
+					"newRequestButton": "ثبت درخواست جدید"
+				}
 			},
 			about: { "title": "درباره ما" },
 			language: {
@@ -3999,17 +4021,8 @@ function ProductRequirements({ locale, values, onFieldChange }) {
 	] });
 }
 // src/components/request-quote/TechnicalRequirements.tsx
-var allowedExtensions = [
-	"pdf",
-	"doc",
-	"docx",
-	"xls",
-	"xlsx",
-	"jpg",
-	"jpeg",
-	"png"
-];
-var MAX_FILE_SIZE = 0xa00000;
+var allowedExtensions = ["pdf"];
+var MAX_FILE_SIZE = 5242880;
 function TechnicalRequirements({ locale, values, attachment, onFieldChange, onAttachmentChange }) {
 	const { t } = useTranslation("common", { lng: locale === "en" ? "en" : "fa" });
 	const fileInputRef = useRef(null);
@@ -4099,7 +4112,7 @@ function TechnicalRequirements({ locale, values, attachment, onFieldChange, onAt
 						id: "quote-attachment",
 						name: "attachment",
 						type: "file",
-						accept: ".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png",
+						accept: ".pdf,application/pdf",
 						onChange: handleFileChange,
 						className: "peer sr-only"
 					}), /* @__PURE__ */ jsxs("label", {
@@ -4234,6 +4247,8 @@ function QuoteForm({ locale }) {
 	const requestedProduct = searchParams.get("product") ?? "";
 	const validProductSlug = products.some((product) => product.slug === requestedProduct) ? requestedProduct : "";
 	const [toast, setToast] = useState(null);
+	const [submissionResult, setSubmissionResult] = useState(null);
+	const [copyStatus, setCopyStatus] = useState(null);
 	const [formData, setFormData] = useState(() => ({
 		...initialFormData,
 		productSlug: validProductSlug
@@ -4249,6 +4264,24 @@ function QuoteForm({ locale }) {
 			window.clearTimeout(timeoutId);
 		};
 	}, [toast]);
+	useEffect(() => {
+		if (copyStatus === "copied") {
+			const timeoutId = window.setTimeout(() => {
+				setCopyStatus("fading");
+			}, 2500);
+			return () => {
+				window.clearTimeout(timeoutId);
+			};
+		}
+		if (copyStatus === "fading") {
+			const timeoutId = window.setTimeout(() => {
+				setCopyStatus(null);
+			}, 500);
+			return () => {
+				window.clearTimeout(timeoutId);
+			};
+		}
+	}, [copyStatus]);
 	const handleFieldChange = (field, value) => {
 		setFormData((previousData) => ({
 			...previousData,
@@ -4262,6 +4295,25 @@ function QuoteForm({ locale }) {
 			...previousData,
 			attachment: file
 		}));
+		setValidationErrors([]);
+		setToast(null);
+	};
+	const handleCopyReferenceCode = async () => {
+		if (!submissionResult) return;
+		try {
+			await navigator.clipboard.writeText(submissionResult.referenceCode);
+			setCopyStatus("copied");
+		} catch {
+			setCopyStatus("error");
+		}
+	};
+	const handleNewRequest = () => {
+		setSubmissionResult(null);
+		setCopyStatus(null);
+		setFormData({
+			...initialFormData,
+			productSlug: validProductSlug
+		});
 		setValidationErrors([]);
 		setToast(null);
 	};
@@ -4297,6 +4349,7 @@ function QuoteForm({ locale }) {
 				attachment: formData.attachment
 			};
 			const result = await quoteRequestRepository.create(input);
+			setSubmissionResult(result);
 			const successMessageKey = isDemoQuoteRequestMode() ? "quotePage.demoSubmissionSuccess" : "quotePage.submissionSuccess";
 			setToast({
 				type: "success",
@@ -4318,7 +4371,7 @@ function QuoteForm({ locale }) {
 		document.getElementById(fieldId)?.focus();
 	};
 	return /* @__PURE__ */ jsxs("section", {
-		"aria-labelledby": "quote-form-title",
+		"aria-labelledby": submissionResult ? "quote-confirmation-title" : "quote-form-title",
 		className: "\r\n        bg-brand-off-white\r\n        py-12 sm:py-16 lg:py-20\r\n      ",
 		children: [toast && /* @__PURE__ */ jsx(QuoteToast, {
 			type: toast.type,
@@ -4328,10 +4381,87 @@ function QuoteForm({ locale }) {
 			onClose: () => setToast(null)
 		}), /* @__PURE__ */ jsx("div", {
 			className: "mx-auto max-w-4xl px-6 sm:px-8",
-			children: /* @__PURE__ */ jsxs("form", {
+			children: submissionResult ? /* @__PURE__ */ jsx("section", {
+				"aria-labelledby": "quote-confirmation-title",
+				role: "status",
+				"aria-live": "polite",
+				className: "\r\n      rounded-2xl\r\n      border border-brand-light-gray\r\n      bg-white\r\n      p-6\r\n      shadow-sm\r\n      sm:p-8 lg:p-10\r\n    ",
+				children: /* @__PURE__ */ jsxs("div", {
+					className: "mx-auto max-w-2xl text-center",
+					children: [
+						/* @__PURE__ */ jsx("div", {
+							"aria-hidden": "true",
+							className: "\r\n          mx-auto flex size-16\r\n          items-center justify-center\r\n          rounded-full\r\n          bg-green-50\r\n          text-3xl font-bold\r\n          text-green-600\r\n        ",
+							children: "✓"
+						}),
+						/* @__PURE__ */ jsx("h2", {
+							id: "quote-confirmation-title",
+							className: "\r\n          mt-6 text-2xl font-bold\r\n          text-brand-navy\r\n          sm:text-3xl\r\n        ",
+							children: t(isDemoQuoteRequestMode() ? "quotePage.confirmation.demoTitle" : "quotePage.confirmation.title")
+						}),
+						/* @__PURE__ */ jsx("p", {
+							className: "mt-4 text-sm leading-7 text-brand-graphite",
+							children: t(isDemoQuoteRequestMode() ? "quotePage.confirmation.demoDescription" : "quotePage.confirmation.description")
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "\r\n          mt-8 rounded-xl\r\n          border border-brand-light-gray\r\n          bg-brand-off-white\r\n          p-5 sm:p-6\r\n        ",
+							children: [
+								/* @__PURE__ */ jsx("p", {
+									className: "text-sm font-medium text-brand-graphite",
+									children: t("quotePage.confirmation.referenceCodeLabel")
+								}),
+								/* @__PURE__ */ jsx("code", {
+									className: "\r\n            mt-3 block\r\n            break-all\r\n            text-xl font-bold\r\n            tracking-wide\r\n            text-brand-navy\r\n            sm:text-2xl\r\n          ",
+									children: submissionResult.referenceCode
+								}),
+								/* @__PURE__ */ jsxs("div", {
+									className: "mt-5 flex flex-wrap items-center justify-center gap-3",
+									children: [/* @__PURE__ */ jsx("button", {
+										type: "button",
+										onClick: handleCopyReferenceCode,
+										className: "\r\n      inline-flex min-h-11\r\n      items-center justify-center\r\n      rounded-lg\r\n      border border-brand-copper\r\n      px-5 py-2\r\n      text-sm font-semibold\r\n      text-brand-copper\r\n      transition-colors\r\n      hover:bg-brand-copper\r\n      hover:text-white\r\n      focus-visible:outline-2\r\n      focus-visible:outline-offset-4\r\n      focus-visible:outline-brand-copper\r\n    ",
+										children: t("quotePage.confirmation.copyButton")
+									}), (copyStatus === "copied" || copyStatus === "fading") && /* @__PURE__ */ jsxs("div", {
+										role: "status",
+										className: `
+        inline-flex items-center gap-2
+        text-sm font-medium
+        text-green-600
+        transition-opacity duration-500
+        ${copyStatus === "copied" ? "opacity-100" : "opacity-0"}
+      `,
+										children: [/* @__PURE__ */ jsx("svg", {
+											"aria-hidden": "true",
+											viewBox: "0 0 24 24",
+											fill: "none",
+											stroke: "currentColor",
+											strokeWidth: "2.5",
+											strokeLinecap: "round",
+											strokeLinejoin: "round",
+											className: "size-5 shrink-0",
+											children: /* @__PURE__ */ jsx("path", { d: "M5 12.5 9.2 16.5 19 7" })
+										}), /* @__PURE__ */ jsx("span", { children: t("quotePage.confirmation.copiedMessage") })]
+									})]
+								}),
+								copyStatus === "error" && /* @__PURE__ */ jsx("p", {
+									role: "alert",
+									className: "mt-3 text-sm text-red-600",
+									children: t("quotePage.confirmation.copyErrorMessage")
+								})
+							]
+						}),
+						/* @__PURE__ */ jsx("button", {
+							type: "button",
+							onClick: handleNewRequest,
+							className: "\r\n          mt-8 inline-flex\r\n          min-h-12 items-center justify-center\r\n          rounded-lg\r\n          bg-brand-copper\r\n          px-7 py-3\r\n          text-sm font-semibold\r\n          text-white\r\n          transition-colors\r\n          hover:bg-brand-navy\r\n          focus-visible:outline-2\r\n          focus-visible:outline-offset-4\r\n          focus-visible:outline-brand-copper\r\n        ",
+							children: t("quotePage.confirmation.newRequestButton")
+						})
+					]
+				})
+			}) : /* @__PURE__ */ jsxs("form", {
 				noValidate: true,
 				onSubmit: handleSubmit,
-				className: "\r\n    rounded-2xl\r\n    border border-brand-light-gray\r\n    bg-white\r\n    p-6\r\n    shadow-sm\r\n    sm:p-8 lg:p-10\r\n  ",
+				className: "\r\n      rounded-2xl\r\n      border border-brand-light-gray\r\n      bg-white\r\n      p-6\r\n      shadow-sm\r\n      sm:p-8 lg:p-10\r\n    ",
 				children: [
 					/* @__PURE__ */ jsxs("div", { children: [
 						/* @__PURE__ */ jsx("h2", {
@@ -4530,13 +4660,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-BX85UFmM.js",
+			"module": "/assets/root-DR_bUfIS.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-G00gnKNJ.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
-			"css": ["/assets/root-yGgx7k8g.css"],
+			"css": ["/assets/root-C3fKjTQr.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -4779,7 +4909,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/request-quote-BKGX_n7-.js",
+			"module": "/assets/request-quote-CLjCwr_m.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/useTranslation-CPZWpSOI.js",
@@ -4843,8 +4973,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-050a75ca.js",
-	"version": "050a75ca",
+	"url": "/assets/manifest-c2131eb5.js",
+	"version": "c2131eb5",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build

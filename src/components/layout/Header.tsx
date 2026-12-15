@@ -20,6 +20,7 @@ export default function Header() {
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const isHeaderCompact = isScrolled && !isMobileMenuOpen;
   useEffect(() => {
     setIsMobileMenuOpen(false);
   }, [pathname]);
@@ -65,7 +66,7 @@ export default function Header() {
     fixed inset-x-0 top-0 z-50
     flex justify-center
     transition-[padding] duration-400 ease-in-out
-    ${isScrolled ? "px-3 pt-3 sm:px-6 sm:pt-4" : "px-0 pt-0"}
+   ${isHeaderCompact ? "px-3 pt-3 sm:px-6 sm:pt-4" : "px-0 pt-0"}
   `}
     >
       <div
@@ -74,23 +75,23 @@ export default function Header() {
    transition-[max-width,border-radius,box-shadow,background-color]
 duration-400 ease-in-out
     ${
-      isScrolled
+      isHeaderCompact
         ? `
-          max-w-6xl
-          overflow-hidden
-          rounded-2xl
-          border border-brand-light-gray
-          bg-brand-off-white/95
-          shadow-xl
-          backdrop-blur-xl
-        `
+  max-w-6xl
+  overflow-hidden
+  rounded-2xl
+  border border-brand-light-gray
+  bg-brand-off-white/95
+  shadow-xl
+  backdrop-blur-xl
+`
         : `
-          max-w-full
-          rounded-none
-          border-b border-brand-light-gray
-          bg-brand-off-white/95
-          backdrop-blur
-        `
+  max-w-full
+  rounded-none
+  border-b border-brand-light-gray
+  bg-brand-off-white/95
+  backdrop-blur
+`
     }
   `}
       >
@@ -101,7 +102,7 @@ duration-400 ease-in-out
     items-center justify-between gap-4
     px-4 sm:px-6 lg:px-8
     transition-all duration-400 ease-in-out
-    ${isScrolled ? "py-3 sm:px-5 lg:px-6" : "py-4"}
+    ${isHeaderCompact ? "py-3 sm:px-5 lg:px-6" : "py-4"}
   `}
         >
           {/* Brand Logo */}
@@ -177,26 +178,52 @@ duration-400 ease-in-out
         {/* Mobile Navigation */}
         <div
           id="mobile-navigation"
-          className={
-            isMobileMenuOpen
-              ? "border-t border-brand-light-gray bg-brand-off-white xl:hidden"
-              : "hidden"
-          }
+          aria-hidden={!isMobileMenuOpen}
+          inert={!isMobileMenuOpen}
+          className={`
+    grid overflow-hidden
+    bg-brand-off-white
+    transition-[grid-template-rows,opacity]
+    duration-500
+    ease-[cubic-bezier(0.22,1,0.36,1)]
+    motion-reduce:transition-none
+    xl:hidden
+    ${
+      isMobileMenuOpen
+        ? "grid-rows-[1fr] opacity-100"
+        : "grid-rows-[0fr] opacity-0 pointer-events-none"
+    }
+  `}
         >
-          <nav
-            aria-label={t("navigation.primary")}
-            className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6"
-          >
-            {navigationLinks(true)}
-
-            <Link
-              to={`/${currentLocale}/request-quote`}
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="mt-3 inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-copper px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-navy"
+          <div className="min-h-0 overflow-hidden border-t border-brand-light-gray">
+            <nav
+              aria-label={t("navigation.primary")}
+              className="
+        mx-auto flex max-w-7xl
+        flex-col gap-1
+        px-4 py-4 sm:px-6
+      "
             >
-              {t("navigation.requestQuote")}
-            </Link>
-          </nav>
+              {navigationLinks(true)}
+
+              <Link
+                to={`/${currentLocale}/request-quote`}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="
+          mt-3 inline-flex min-h-11
+          items-center justify-center
+          rounded-lg bg-brand-copper
+          px-4 py-3
+          text-sm font-semibold
+          text-white
+          transition-colors
+          hover:bg-brand-navy
+        "
+              >
+                {t("navigation.requestQuote")}
+              </Link>
+            </nav>
+          </div>
         </div>
       </div>
     </header>
