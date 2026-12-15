@@ -58,7 +58,15 @@ export default function Footer() {
               <li key={item.path}>
                 <Link
                   to={`/${currentLocale}/${item.path}`}
-                  className="text-sm text-slate-300 transition-colors hover:text-brand-copper"
+                  className="
+  rounded-sm
+  text-sm text-slate-300
+  transition-colors
+  hover:text-brand-copper
+  focus-visible:outline-2
+  focus-visible:outline-offset-4
+  focus-visible:outline-brand-copper
+"
                 >
                   {t(item.labelKey)}
                 </Link>
@@ -78,7 +86,15 @@ export default function Footer() {
               <li key={key}>
                 <Link
                   to={`/${currentLocale}/services`}
-                  className="text-sm text-slate-300 transition-colors hover:text-brand-copper"
+                  className="
+  rounded-sm
+  text-sm text-slate-300
+  transition-colors
+  hover:text-brand-copper
+  focus-visible:outline-2
+  focus-visible:outline-offset-4
+  focus-visible:outline-brand-copper
+"
                 >
                   {t(`servicesList.${key}`)}
                 </Link>
@@ -102,7 +118,15 @@ export default function Footer() {
               <a
                 href="mailto:info@arta-engineering.example"
                 dir="ltr"
-                className="text-slate-300 transition-colors hover:text-white"
+                className="
+  rounded-sm
+  text-slate-300
+  transition-colors
+  hover:text-white
+  focus-visible:outline-2
+  focus-visible:outline-offset-4
+  focus-visible:outline-brand-copper
+"
               >
                 info@arta-engineering.example
               </a>
@@ -116,7 +140,15 @@ export default function Footer() {
               <a
                 href="tel:+982100000000"
                 dir="ltr"
-                className="text-slate-300 transition-colors hover:text-white"
+                className="
+  rounded-sm
+  text-slate-300
+  transition-colors
+  hover:text-white
+  focus-visible:outline-2
+  focus-visible:outline-offset-4
+  focus-visible:outline-brand-copper
+"
               >
                 +98 21 0000 0000
               </a>

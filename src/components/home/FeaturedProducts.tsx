@@ -14,7 +14,7 @@ export default function FeaturedProducts() {
   const { t } = useTranslation("common", {
     lng: currentLocale,
   });
-const { products } = useProducts(featuredProducts);
+  const { products } = useProducts(featuredProducts);
   const DirectionArrow = currentLocale === "fa" ? ArrowLeft : ArrowRight;
 
   return (
@@ -135,14 +135,13 @@ const { products } = useProducts(featuredProducts);
               {/* Product Image */}
               <Link
                 to={`/${currentLocale}/products/${product.slug}`}
-                tabIndex={-1}
-                aria-hidden="true"
+                aria-label={`${t("featuredProducts.viewDetails")}: ${t(product.titleKey)}`}
                 className="
-                  relative block
-                  aspect-[4/3]
-                  overflow-hidden
-                  bg-brand-light-gray
-                "
+    relative block
+    aspect-[4/3]
+    overflow-hidden
+    bg-brand-light-gray
+  "
               >
                 <img
                   src={product.image}

@@ -1,47 +1,44 @@
-import { Link, useParams } from 'react-router'
+import { Link, useParams } from "react-router";
 
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
-import { useTranslation } from 'react-i18next'
+import { useTranslation } from "react-i18next";
 
 export default function CompanyIntroduction() {
-  const { locale } = useParams()
+  const { locale } = useParams();
 
-  const currentLocale = locale === 'en' ? 'en' : 'fa'
+  const currentLocale = locale === "en" ? "en" : "fa";
 
-  const { t } = useTranslation('common', {
+  const { t } = useTranslation("common", {
     lng: currentLocale,
-  })
+  });
 
-  const DirectionArrow =
-    currentLocale === 'fa' ? ArrowLeft : ArrowRight
+  const DirectionArrow = currentLocale === "fa" ? ArrowLeft : ArrowRight;
 
   return (
     <section
       aria-labelledby="company-introduction-title"
       className="
         bg-brand-off-white
-        py-20
-        sm:py-24
-        lg:py-28
+       pt-20 pb-14
+sm:py-20
+lg:py-28
       "
     >
       <div
         className="
           mx-auto grid
           max-w-7xl grid-cols-1
-          items-center gap-12
+          items-center gap-8
           px-6 sm:px-8
+          sm:gap-12
           lg:grid-cols-2 lg:gap-16
         "
       >
-
         {/* Company Introduction Content */}
         <div className="max-w-2xl">
-
           {/* Eyebrow */}
           <div className="flex items-center gap-3">
-
             <span
               aria-hidden="true"
               className="h-px w-10 shrink-0 bg-brand-copper"
@@ -55,54 +52,54 @@ export default function CompanyIntroduction() {
                 sm:text-sm
               "
             >
-              {t('companyIntroduction.eyebrow')}
+              {t("companyIntroduction.eyebrow")}
             </p>
-
           </div>
 
           {/* Section Heading */}
           <h2
             id="company-introduction-title"
             className="
-              mt-6
+             mt-5 sm:mt-6
               text-3xl font-bold leading-[1.5]
               text-brand-navy
               sm:text-4xl sm:leading-[1.4]
               lg:text-5xl lg:leading-[1.3]
             "
           >
-            {t('companyIntroduction.title')}
+            {t("companyIntroduction.title")}
           </h2>
 
           {/* Main Description */}
           <p
             className="
-              mt-7
-              text-base leading-8
+             mt-5
+text-base leading-7
+sm:mt-7 sm:leading-9
               text-brand-graphite
               sm:text-lg sm:leading-9
             "
           >
-            {t('companyIntroduction.description')}
+            {t("companyIntroduction.description")}
           </p>
 
           {/* Supporting Text */}
           <p
             className="
-              mt-5
-              text-sm leading-8
-              text-brand-graphite/80
-              sm:text-base
+             mt-4
+text-sm leading-7
+text-brand-graphite/80
+sm:mt-5 sm:text-base sm:leading-8
             "
           >
-            {t('companyIntroduction.supportingText')}
+            {t("companyIntroduction.supportingText")}
           </p>
 
           {/* Learn More Link */}
           <Link
             to={`/${currentLocale}/about`}
             className="
-              group mt-8
+              group mt-6 sm:mt-8
               inline-flex items-center gap-3
               text-sm font-semibold
               text-brand-navy
@@ -113,9 +110,7 @@ export default function CompanyIntroduction() {
               focus-visible:outline-brand-copper
             "
           >
-            <span>
-              {t('companyIntroduction.cta')}
-            </span>
+            <span>{t("companyIntroduction.cta")}</span>
 
             <DirectionArrow
               size={18}
@@ -127,12 +122,10 @@ export default function CompanyIntroduction() {
               "
             />
           </Link>
-
         </div>
 
         {/* Company Image */}
-        <div className="relative mt-2 lg:mt-0">
-
+        <div className="relative">
           {/* Decorative Border */}
           <div
             aria-hidden="true"
@@ -147,7 +140,7 @@ export default function CompanyIntroduction() {
           {/* Main Image */}
           <img
             src="/images/company-introduction.webp"
-            alt={t('companyIntroduction.imageAlt')}
+            alt={t("companyIntroduction.imageAlt")}
             loading="lazy"
             decoding="async"
             className="
@@ -159,10 +152,8 @@ export default function CompanyIntroduction() {
               shadow-xl
             "
           />
-
         </div>
-
       </div>
     </section>
-  )
+  );
 }

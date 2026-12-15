@@ -92,126 +92,132 @@ export default function OurApproach() {
           </p>
         </div>
 
-        {/* Process Steps */}
-        <ol
-          aria-label={t("ourApproach.stepsLabel")}
+       {/* Process Steps */}
+<div className="relative">
+  {/* Mobile Connector */}
+  <div
+    aria-hidden="true"
+    className="
+      absolute start-[27px]
+      top-7 bottom-7
+      w-px
+      bg-brand-light-gray
+      md:hidden
+    "
+  />
+
+  {/* Desktop Connector */}
+  <div
+    aria-hidden="true"
+    className="
+      absolute start-[12.5%] end-[12.5%]
+      top-7
+      hidden h-px
+      bg-brand-light-gray
+      md:block
+    "
+  />
+
+  <ol
+    aria-label={t("ourApproach.stepsLabel")}
+    className="
+      relative grid grid-cols-1
+      gap-9
+      md:grid-cols-4 md:gap-6
+    "
+  >
+    {approachSteps.map((step) => {
+      const Icon = approachIcons[step.icon];
+
+      return (
+        <li
+          key={step.number}
           className="
-            relative grid grid-cols-1
-            gap-9
-            md:grid-cols-4 md:gap-6
+            relative z-10
+            min-w-0
           "
         >
-          {/* Mobile Connector */}
           <div
-            aria-hidden="true"
             className="
-              absolute start-[27px]
-              top-7 bottom-7
-              w-px
-              bg-brand-light-gray
-              md:hidden
+              flex items-start gap-4
+              md:flex-col
+              md:items-center
+              md:gap-5
+              md:text-center
             "
-          />
+          >
+            {/* Step Icon */}
+            <div
+              className="
+                relative z-10
+                grid size-14 shrink-0
+                place-items-center
+                rounded-full
+                border-4 border-white
+                bg-brand-navy
+                text-brand-copper
+                shadow-sm
+              "
+            >
+              <Icon
+                size={23}
+                strokeWidth={1.7}
+                aria-hidden="true"
+              />
+            </div>
 
-          {/* Desktop Connector */}
-          <div
-            aria-hidden="true"
-            className="
-              absolute start-[12.5%] end-[12.5%]
-              top-7
-              hidden h-px
-              bg-brand-light-gray
-              md:block
-            "
-          />
-
-          {approachSteps.map((step) => {
-            const Icon = approachIcons[step.icon];
-
-            return (
-              <li
-                key={step.number}
+            {/* Step Content */}
+            <div
+              className="
+                min-w-0 flex-1
+                pt-1
+                md:flex-none
+                md:pt-0
+              "
+            >
+              {/* Step Number */}
+              <p
+                dir="ltr"
                 className="
-                  relative z-10
-                  min-w-0
+                  text-xs font-bold
+                  tracking-widest
+                  text-brand-copper
                 "
               >
-                <div
-                  className="
-                  flex items-start gap-4
-                  md:flex-col
-                  md:items-center
-                  md:gap-5
-                  md:text-center
+                {step.number}
+              </p>
+
+              {/* Step Title */}
+              <h3
+                className="
+                  mt-2
+                  text-lg font-bold
+                  leading-8
+                  text-brand-navy
+                  sm:text-xl
                 "
-                >
-                  {/* Step Icon */}
-                  <div
-                    className="
-                    relative z-10
-                    grid size-14 shrink-0
-                    place-items-center
-                    rounded-full
-                    border-4 border-white
-                    bg-brand-navy
-                    text-brand-copper
-                    shadow-sm
-                  "
-                  >
-                    <Icon size={23} strokeWidth={1.7} aria-hidden="true" />
-                  </div>
+              >
+                {t(step.titleKey)}
+              </h3>
 
-                  {/* Step Content */}
-                  <div
-                    className="
-                    min-w-0 flex-1
-                    pt-1
-                    md:flex-none
-                    md:pt-0
-                  "
-                  >
-                    {/* Step Number */}
-                    <p
-                      dir="ltr"
-                      className="
-                        text-xs font-bold
-                        tracking-widest
-                        text-brand-copper
-                      "
-                    >
-                      {step.number}
-                    </p>
-
-                    {/* Step Title */}
-                    <h3
-                      className="
-                      mt-2
-                      text-lg font-bold
-                      leading-8
-                      text-brand-navy
-                      sm:text-xl
-                    "
-                    >
-                      {t(step.titleKey)}
-                    </h3>
-
-                    {/* Step Description */}
-                    <p
-                      className="
-                      mt-3
-                      text-sm leading-7
-                      text-brand-graphite
-                      md:mx-auto
-                    "
-                    >
-                      {t(step.descriptionKey)}
-                    </p>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+              {/* Step Description */}
+              <p
+                className="
+                  mt-3
+                  text-sm leading-7
+                  text-brand-graphite
+                  md:mx-auto
+                "
+              >
+                {t(step.descriptionKey)}
+              </p>
+            </div>
+          </div>
+        </li>
+      );
+    })}
+  </ol>
+</div>
       </div>
     </section>
   );

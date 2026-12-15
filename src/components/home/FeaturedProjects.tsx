@@ -156,14 +156,13 @@ export default function FeaturedProjects({
                 {/* Project Image */}
                 <Link
                   to={projectPath}
-                  tabIndex={-1}
-                  aria-hidden="true"
+                  aria-label={`${t("featuredProjects.exploreCaseStudy")}: ${t(project.titleKey)}`}
                   className="
-                    relative block
-                    aspect-[16/10]
-                    overflow-hidden
-                    bg-brand-navy
-                  "
+    relative block
+    aspect-[16/10]
+    overflow-hidden
+    bg-brand-navy
+  "
                 >
                   {/* Image Fallback */}
                   <div
@@ -222,8 +221,6 @@ export default function FeaturedProjects({
                   >
                     {t("featuredProjects.caseStudyLabel")}
                   </span>
-
-                 
                 </Link>
 
                 {/* Project Content */}

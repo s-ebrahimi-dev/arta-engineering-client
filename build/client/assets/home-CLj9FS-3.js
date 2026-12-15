@@ -1,4 +1,4 @@
-import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from"./lib-G00gnKNJ.js";import{n as i,t as a}from"./arrow-right-CjYOrw19.js";import{t as o}from"./createLucideIcon-B2-RatoQ.js";import{t as s}from"./package-search-CORANEx0.js";import{t as c}from"./useTranslation-CPZWpSOI.js";import{n as l,r as u,t as d}from"./FeaturedProjects-B6WNS1OX.js";import{n as f,t as p}from"./use-products-CDMDgxpz.js";var m={name:`clipboard-check`,size:24,node:[[`rect`,{width:`8`,height:`4`,x:`8`,y:`2`,rx:`1`,ry:`1`,key:`tgr4d6`}],[`path`,{d:`M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2`,key:`116196`}],[`path`,{d:`m9 14 2 2 4-4`,key:`df797q`}]]};m.node;var h=o(m),g={name:`clipboard-list`,size:24,node:[[`rect`,{width:`8`,height:`4`,x:`8`,y:`2`,rx:`1`,ry:`1`,key:`tgr4d6`}],[`path`,{d:`M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2`,key:`116196`}],[`path`,{d:`M12 11h4`,key:`1jrz19`}],[`path`,{d:`M12 16h4`,key:`n85exb`}],[`path`,{d:`M8 11h.01`,key:`1dfujw`}],[`path`,{d:`M8 16h.01`,key:`18s6g9`}]]};g.node;var _=o(g),v={name:`drafting-compass`,size:24,node:[[`path`,{d:`m12.99 6.74 1.93 3.44`,key:`iwagvd`}],[`path`,{d:`M19.136 12a10 10 0 0 1-14.271 0`,key:`ppmlo4`}],[`path`,{d:`m21 21-2.16-3.84`,key:`vylbct`}],[`path`,{d:`m3 21 8.02-14.26`,key:`1ssaw4`}],[`circle`,{cx:`12`,cy:`5`,r:`2`,key:`f1ur92`}]]};v.node;var y=o(v),b={name:`factory`,size:24,node:[[`path`,{d:`M12 16h.01`,key:`1drbdi`}],[`path`,{d:`M16 16h.01`,key:`1f9h7w`}],[`path`,{d:`M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z`,key:`1iv0i2`}],[`path`,{d:`M8 16h.01`,key:`18s6g9`}]]};b.node;var x=o(b),S={name:`flame`,size:24,node:[[`path`,{d:`M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4`,key:`1slcih`}]]};S.node;var C=o(S),w={name:`flask-conical`,size:24,node:[[`path`,{d:`M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2`,key:`18mbvz`}],[`path`,{d:`M6.453 15h11.094`,key:`3shlmq`}],[`path`,{d:`M8.5 2h7`,key:`csnxdl`}]]};w.node;var T=o(w),E={name:`settings-2`,size:24,node:[[`path`,{d:`M14 17H5`,key:`gfn3mx`}],[`path`,{d:`M19 7h-9`,key:`6i9tg`}],[`circle`,{cx:`17`,cy:`17`,r:`3`,key:`18b49y`}],[`circle`,{cx:`7`,cy:`7`,r:`3`,key:`dfmy0x`}]]};E.node;var D=o(E),O={name:`truck`,size:24,node:[[`path`,{d:`M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2`,key:`wrbu53`}],[`path`,{d:`M15 18H9`,key:`1lyqi6`}],[`path`,{d:`M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14`,key:`lysw3i`}],[`circle`,{cx:`17`,cy:`18`,r:`2`,key:`332jqn`}],[`circle`,{cx:`7`,cy:`18`,r:`2`,key:`19iecd`}]]};O.node;var k=o(O),A={name:`zap`,size:24,node:[[`path`,{d:`M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z`,key:`1ozidm`}]]};A.node;var j=o(A),M=n(),N=[{key:`home.highlights.engineeringSupport`,Icon:D},{key:`home.highlights.technicalEvaluation`,Icon:h},{key:`home.highlights.equipmentSourcing`,Icon:s}];function P(){let{locale:t}=e(),n=t===`en`?`en`:`fa`,{t:o}=c(`common`,{lng:n}),s=n===`fa`?i:a;return(0,M.jsxs)(`section`,{"aria-labelledby":`home-hero-title`,className:`\r
+import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from"./lib-G00gnKNJ.js";import{n as i,t as a}from"./arrow-right-CjYOrw19.js";import{t as o}from"./createLucideIcon-B2-RatoQ.js";import{t as s}from"./package-search-CORANEx0.js";import{t as c}from"./useTranslation-CPZWpSOI.js";import{n as l,r as u,t as d}from"./FeaturedProjects-BCHeIfAa.js";import{n as f,t as p}from"./use-products-CDMDgxpz.js";var m={name:`clipboard-check`,size:24,node:[[`rect`,{width:`8`,height:`4`,x:`8`,y:`2`,rx:`1`,ry:`1`,key:`tgr4d6`}],[`path`,{d:`M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2`,key:`116196`}],[`path`,{d:`m9 14 2 2 4-4`,key:`df797q`}]]};m.node;var h=o(m),g={name:`clipboard-list`,size:24,node:[[`rect`,{width:`8`,height:`4`,x:`8`,y:`2`,rx:`1`,ry:`1`,key:`tgr4d6`}],[`path`,{d:`M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2`,key:`116196`}],[`path`,{d:`M12 11h4`,key:`1jrz19`}],[`path`,{d:`M12 16h4`,key:`n85exb`}],[`path`,{d:`M8 11h.01`,key:`1dfujw`}],[`path`,{d:`M8 16h.01`,key:`18s6g9`}]]};g.node;var _=o(g),v={name:`drafting-compass`,size:24,node:[[`path`,{d:`m12.99 6.74 1.93 3.44`,key:`iwagvd`}],[`path`,{d:`M19.136 12a10 10 0 0 1-14.271 0`,key:`ppmlo4`}],[`path`,{d:`m21 21-2.16-3.84`,key:`vylbct`}],[`path`,{d:`m3 21 8.02-14.26`,key:`1ssaw4`}],[`circle`,{cx:`12`,cy:`5`,r:`2`,key:`f1ur92`}]]};v.node;var y=o(v),b={name:`factory`,size:24,node:[[`path`,{d:`M12 16h.01`,key:`1drbdi`}],[`path`,{d:`M16 16h.01`,key:`1f9h7w`}],[`path`,{d:`M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z`,key:`1iv0i2`}],[`path`,{d:`M8 16h.01`,key:`18s6g9`}]]};b.node;var x=o(b),S={name:`flame`,size:24,node:[[`path`,{d:`M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4`,key:`1slcih`}]]};S.node;var C=o(S),w={name:`flask-conical`,size:24,node:[[`path`,{d:`M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2`,key:`18mbvz`}],[`path`,{d:`M6.453 15h11.094`,key:`3shlmq`}],[`path`,{d:`M8.5 2h7`,key:`csnxdl`}]]};w.node;var T=o(w),E={name:`settings-2`,size:24,node:[[`path`,{d:`M14 17H5`,key:`gfn3mx`}],[`path`,{d:`M19 7h-9`,key:`6i9tg`}],[`circle`,{cx:`17`,cy:`17`,r:`3`,key:`18b49y`}],[`circle`,{cx:`7`,cy:`7`,r:`3`,key:`dfmy0x`}]]};E.node;var D=o(E),O={name:`truck`,size:24,node:[[`path`,{d:`M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2`,key:`wrbu53`}],[`path`,{d:`M15 18H9`,key:`1lyqi6`}],[`path`,{d:`M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14`,key:`lysw3i`}],[`circle`,{cx:`17`,cy:`18`,r:`2`,key:`332jqn`}],[`circle`,{cx:`7`,cy:`18`,r:`2`,key:`19iecd`}]]};O.node;var k=o(O),A={name:`zap`,size:24,node:[[`path`,{d:`M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z`,key:`1ozidm`}]]};A.node;var j=o(A),M=n(),N=[{key:`home.highlights.engineeringSupport`,Icon:D},{key:`home.highlights.technicalEvaluation`,Icon:h},{key:`home.highlights.equipmentSourcing`,Icon:s}];function P(){let{locale:t}=e(),n=t===`en`?`en`:`fa`,{t:o}=c(`common`,{lng:n}),s=n===`fa`?i:a;return(0,M.jsxs)(`section`,{"aria-labelledby":`home-hero-title`,className:`\r
         relative isolate flex\r
         min-h-[560px] items-center\r
         overflow-hidden\r
@@ -16,28 +16,31 @@ import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from".
         `}),(0,M.jsx)(`div`,{className:`\r
           relative z-20\r
           mx-auto w-full max-w-7xl\r
-          px-6 py-20\r
-          sm:px-8\r
-          lg:py-28\r
+         px-6 pt-28 pb-16\r
+sm:px-8 sm:py-20\r
+lg:py-28\r
         `,children:(0,M.jsxs)(`div`,{className:`max-w-4xl text-start`,children:[(0,M.jsxs)(`div`,{className:`flex items-center gap-3`,children:[(0,M.jsx)(`span`,{"aria-hidden":`true`,className:`h-px w-10 shrink-0 bg-brand-copper`}),(0,M.jsx)(`p`,{className:`\r
                 text-xs font-semibold\r
                 tracking-widest\r
                 text-brand-copper\r
                 sm:text-sm\r
               `,children:o(`home.eyebrow`)})]}),(0,M.jsx)(`h1`,{id:`home-hero-title`,className:`
-              mt-7 max-w-4xl
-              text-4xl font-bold leading-[1.5]
+             mt-5 max-w-4xl
+text-4xl font-bold leading-[1.4]
+sm:mt-7
               text-white
               sm:text-5xl sm:leading-[1.35]
               lg:text-6xl lg:leading-[1.25]
               ${n===`en`?`tracking-tight`:`tracking-normal`}
             `,children:o(`home.title`)}),(0,M.jsx)(`p`,{className:`\r
-              mt-7 max-w-2xl\r
-              text-base leading-8\r
+             mt-5 max-w-2xl\r
+text-base leading-8\r
+sm:mt-7\r
               text-slate-200\r
               sm:text-lg sm:leading-9\r
             `,children:o(`home.description`)}),(0,M.jsxs)(`div`,{className:`\r
-              mt-10 flex flex-col\r
+              mt-8 flex flex-col\r
+sm:mt-10\r
               items-stretch gap-4\r
               sm:flex-row sm:items-center\r
             `,children:[(0,M.jsxs)(r,{to:`/${n}/services`,className:`\r
@@ -73,21 +76,32 @@ import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from".
                 mb-5 text-xs font-semibold\r
                 tracking-wider text-slate-300\r
               `,children:o(`home.capabilitiesLabel`)}),(0,M.jsx)(`ul`,{className:`\r
-                flex flex-wrap items-center\r
-                gap-x-8 gap-y-5\r
-              `,children:N.map(({key:e,Icon:t})=>(0,M.jsxs)(`li`,{className:`flex items-center gap-3`,children:[(0,M.jsx)(t,{size:19,strokeWidth:1.7,"aria-hidden":`true`,className:`shrink-0 text-brand-copper`}),(0,M.jsx)(`span`,{className:`\r
-                      text-sm font-medium\r
-                      text-slate-200\r
-                    `,children:o(e)})]},e))})]})]})})]})}function F(){let{locale:t}=e(),n=t===`en`?`en`:`fa`,{t:o}=c(`common`,{lng:n}),s=n===`fa`?i:a;return(0,M.jsx)(`section`,{"aria-labelledby":`company-introduction-title`,className:`\r
+  grid grid-cols-2 items-center\r
+  justify-items-center\r
+  gap-x-4 gap-y-4\r
+  sm:flex sm:flex-wrap\r
+  sm:gap-x-8 sm:gap-y-5\r
+`,children:N.map(({key:e,Icon:t})=>(0,M.jsxs)(`li`,{className:`\r
+  flex w-full min-w-0\r
+  items-center justify-center gap-2\r
+  last:col-span-2\r
+  last:w-auto\r
+  last:justify-self-center\r
+  sm:w-auto sm:gap-3\r
+`,children:[(0,M.jsx)(t,{size:19,strokeWidth:1.7,"aria-hidden":`true`,className:`shrink-0 text-brand-copper`}),(0,M.jsx)(`span`,{className:`\r
+          min-w-0 text-sm font-medium\r
+          text-slate-200\r
+        `,children:o(e)})]},e))})]})]})})]})}function F(){let{locale:t}=e(),n=t===`en`?`en`:`fa`,{t:o}=c(`common`,{lng:n}),s=n===`fa`?i:a;return(0,M.jsx)(`section`,{"aria-labelledby":`company-introduction-title`,className:`\r
         bg-brand-off-white\r
-        py-20\r
-        sm:py-24\r
-        lg:py-28\r
+       pt-20 pb-14\r
+sm:py-20\r
+lg:py-28\r
       `,children:(0,M.jsxs)(`div`,{className:`\r
           mx-auto grid\r
           max-w-7xl grid-cols-1\r
-          items-center gap-12\r
+          items-center gap-8\r
           px-6 sm:px-8\r
+          sm:gap-12\r
           lg:grid-cols-2 lg:gap-16\r
         `,children:[(0,M.jsxs)(`div`,{className:`max-w-2xl`,children:[(0,M.jsxs)(`div`,{className:`flex items-center gap-3`,children:[(0,M.jsx)(`span`,{"aria-hidden":`true`,className:`h-px w-10 shrink-0 bg-brand-copper`}),(0,M.jsx)(`p`,{className:`\r
                 text-xs font-semibold\r
@@ -95,23 +109,24 @@ import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from".
                 text-brand-copper\r
                 sm:text-sm\r
               `,children:o(`companyIntroduction.eyebrow`)})]}),(0,M.jsx)(`h2`,{id:`company-introduction-title`,className:`\r
-              mt-6\r
+             mt-5 sm:mt-6\r
               text-3xl font-bold leading-[1.5]\r
               text-brand-navy\r
               sm:text-4xl sm:leading-[1.4]\r
               lg:text-5xl lg:leading-[1.3]\r
             `,children:o(`companyIntroduction.title`)}),(0,M.jsx)(`p`,{className:`\r
-              mt-7\r
-              text-base leading-8\r
+             mt-5\r
+text-base leading-7\r
+sm:mt-7 sm:leading-9\r
               text-brand-graphite\r
               sm:text-lg sm:leading-9\r
             `,children:o(`companyIntroduction.description`)}),(0,M.jsx)(`p`,{className:`\r
-              mt-5\r
-              text-sm leading-8\r
-              text-brand-graphite/80\r
-              sm:text-base\r
+             mt-4\r
+text-sm leading-7\r
+text-brand-graphite/80\r
+sm:mt-5 sm:text-base sm:leading-8\r
             `,children:o(`companyIntroduction.supportingText`)}),(0,M.jsxs)(r,{to:`/${n}/about`,className:`\r
-              group mt-8\r
+              group mt-6 sm:mt-8\r
               inline-flex items-center gap-3\r
               text-sm font-semibold\r
               text-brand-navy\r
@@ -124,7 +139,7 @@ import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from".
                 transition-transform duration-300\r
                 group-hover:translate-x-1\r
                 motion-reduce:transition-none\r
-              `})]})]}),(0,M.jsxs)(`div`,{className:`relative mt-2 lg:mt-0`,children:[(0,M.jsx)(`div`,{"aria-hidden":`true`,className:`\r
+              `})]})]}),(0,M.jsxs)(`div`,{className:`relative`,children:[(0,M.jsx)(`div`,{"aria-hidden":`true`,className:`\r
               absolute -bottom-3 -end-3\r
               h-full w-full\r
               rounded-2xl\r
@@ -371,12 +386,12 @@ import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from".
                 hover:-translate-y-1\r
                 hover:shadow-xl\r
                 motion-reduce:transform-none\r
-              `,children:[(0,M.jsxs)(r,{to:`/${n}/products/${e.slug}`,tabIndex:-1,"aria-hidden":`true`,className:`\r
-                  relative block\r
-                  aspect-[4/3]\r
-                  overflow-hidden\r
-                  bg-brand-light-gray\r
-                `,children:[(0,M.jsx)(`img`,{src:e.image,alt:``,loading:`lazy`,decoding:`async`,onError:e=>{e.currentTarget.style.display=`none`},className:`\r
+              `,children:[(0,M.jsxs)(r,{to:`/${n}/products/${e.slug}`,"aria-label":`${o(`featuredProducts.viewDetails`)}: ${o(e.titleKey)}`,className:`\r
+    relative block\r
+    aspect-[4/3]\r
+    overflow-hidden\r
+    bg-brand-light-gray\r
+  `,children:[(0,M.jsx)(`img`,{src:e.image,alt:``,loading:`lazy`,decoding:`async`,onError:e=>{e.currentTarget.style.display=`none`},className:`\r
                     h-full w-full\r
                     object-cover\r
                     transition-transform duration-700\r
@@ -442,61 +457,61 @@ import{R as e,s as t,t as n}from"./jsx-runtime-Bh5mhta-.js";import{t as r}from".
             text-base leading-8\r
             text-brand-graphite\r
             sm:text-lg sm:leading-9\r
-          `,children:r(`ourApproach.description`)})]}),(0,M.jsxs)(`ol`,{"aria-label":r(`ourApproach.stepsLabel`),className:`\r
-            relative grid grid-cols-1\r
-            gap-9\r
-            md:grid-cols-4 md:gap-6\r
-          `,children:[(0,M.jsx)(`div`,{"aria-hidden":`true`,className:`\r
-              absolute start-[27px]\r
-              top-7 bottom-7\r
-              w-px\r
-              bg-brand-light-gray\r
-              md:hidden\r
-            `}),(0,M.jsx)(`div`,{"aria-hidden":`true`,className:`\r
-              absolute start-[12.5%] end-[12.5%]\r
-              top-7\r
-              hidden h-px\r
-              bg-brand-light-gray\r
-              md:block\r
-            `}),V.map(e=>{let t=H[e.icon];return(0,M.jsx)(`li`,{className:`\r
-                  relative z-10\r
-                  min-w-0\r
-                `,children:(0,M.jsxs)(`div`,{className:`\r
-                  flex items-start gap-4\r
-                  md:flex-col\r
-                  md:items-center\r
-                  md:gap-5\r
-                  md:text-center\r
-                `,children:[(0,M.jsx)(`div`,{className:`\r
-                    relative z-10\r
-                    grid size-14 shrink-0\r
-                    place-items-center\r
-                    rounded-full\r
-                    border-4 border-white\r
-                    bg-brand-navy\r
-                    text-brand-copper\r
-                    shadow-sm\r
-                  `,children:(0,M.jsx)(t,{size:23,strokeWidth:1.7,"aria-hidden":`true`})}),(0,M.jsxs)(`div`,{className:`\r
-                    min-w-0 flex-1\r
-                    pt-1\r
-                    md:flex-none\r
-                    md:pt-0\r
-                  `,children:[(0,M.jsx)(`p`,{dir:`ltr`,className:`\r
-                        text-xs font-bold\r
-                        tracking-widest\r
-                        text-brand-copper\r
-                      `,children:e.number}),(0,M.jsx)(`h3`,{className:`\r
-                      mt-2\r
-                      text-lg font-bold\r
-                      leading-8\r
-                      text-brand-navy\r
-                      sm:text-xl\r
-                    `,children:r(e.titleKey)}),(0,M.jsx)(`p`,{className:`\r
-                      mt-3\r
-                      text-sm leading-7\r
-                      text-brand-graphite\r
-                      md:mx-auto\r
-                    `,children:r(e.descriptionKey)})]})]})},e.number)})]})]})})}function W(){let{locale:t}=e(),n=t===`en`?`en`:`fa`,{t:o}=c(`common`,{lng:n}),s=n===`fa`?i:a;return(0,M.jsxs)(`section`,{dir:n===`fa`?`rtl`:`ltr`,"aria-labelledby":`final-cta-title`,className:`\r
+          `,children:r(`ourApproach.description`)})]}),(0,M.jsxs)(`div`,{className:`relative`,children:[(0,M.jsx)(`div`,{"aria-hidden":`true`,className:`\r
+      absolute start-[27px]\r
+      top-7 bottom-7\r
+      w-px\r
+      bg-brand-light-gray\r
+      md:hidden\r
+    `}),(0,M.jsx)(`div`,{"aria-hidden":`true`,className:`\r
+      absolute start-[12.5%] end-[12.5%]\r
+      top-7\r
+      hidden h-px\r
+      bg-brand-light-gray\r
+      md:block\r
+    `}),(0,M.jsx)(`ol`,{"aria-label":r(`ourApproach.stepsLabel`),className:`\r
+      relative grid grid-cols-1\r
+      gap-9\r
+      md:grid-cols-4 md:gap-6\r
+    `,children:V.map(e=>{let t=H[e.icon];return(0,M.jsx)(`li`,{className:`\r
+            relative z-10\r
+            min-w-0\r
+          `,children:(0,M.jsxs)(`div`,{className:`\r
+              flex items-start gap-4\r
+              md:flex-col\r
+              md:items-center\r
+              md:gap-5\r
+              md:text-center\r
+            `,children:[(0,M.jsx)(`div`,{className:`\r
+                relative z-10\r
+                grid size-14 shrink-0\r
+                place-items-center\r
+                rounded-full\r
+                border-4 border-white\r
+                bg-brand-navy\r
+                text-brand-copper\r
+                shadow-sm\r
+              `,children:(0,M.jsx)(t,{size:23,strokeWidth:1.7,"aria-hidden":`true`})}),(0,M.jsxs)(`div`,{className:`\r
+                min-w-0 flex-1\r
+                pt-1\r
+                md:flex-none\r
+                md:pt-0\r
+              `,children:[(0,M.jsx)(`p`,{dir:`ltr`,className:`\r
+                  text-xs font-bold\r
+                  tracking-widest\r
+                  text-brand-copper\r
+                `,children:e.number}),(0,M.jsx)(`h3`,{className:`\r
+                  mt-2\r
+                  text-lg font-bold\r
+                  leading-8\r
+                  text-brand-navy\r
+                  sm:text-xl\r
+                `,children:r(e.titleKey)}),(0,M.jsx)(`p`,{className:`\r
+                  mt-3\r
+                  text-sm leading-7\r
+                  text-brand-graphite\r
+                  md:mx-auto\r
+                `,children:r(e.descriptionKey)})]})]})},e.number)})})]})]})})}function W(){let{locale:t}=e(),n=t===`en`?`en`:`fa`,{t:o}=c(`common`,{lng:n}),s=n===`fa`?i:a;return(0,M.jsxs)(`section`,{dir:n===`fa`?`rtl`:`ltr`,"aria-labelledby":`final-cta-title`,className:`\r
   relative isolate\r
   overflow-hidden\r
   bg-brand-navy\r

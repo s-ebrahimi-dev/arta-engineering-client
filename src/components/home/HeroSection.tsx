@@ -77,9 +77,9 @@ export default function HeroSection() {
         className="
           relative z-20
           mx-auto w-full max-w-7xl
-          px-6 py-20
-          sm:px-8
-          lg:py-28
+         px-6 pt-28 pb-16
+sm:px-8 sm:py-20
+lg:py-28
         "
       >
         <div className="max-w-4xl text-start">
@@ -106,8 +106,9 @@ export default function HeroSection() {
           <h1
             id="home-hero-title"
             className={`
-              mt-7 max-w-4xl
-              text-4xl font-bold leading-[1.5]
+             mt-5 max-w-4xl
+text-4xl font-bold leading-[1.4]
+sm:mt-7
               text-white
               sm:text-5xl sm:leading-[1.35]
               lg:text-6xl lg:leading-[1.25]
@@ -120,8 +121,9 @@ export default function HeroSection() {
           {/* Description */}
           <p
             className="
-              mt-7 max-w-2xl
-              text-base leading-8
+             mt-5 max-w-2xl
+text-base leading-8
+sm:mt-7
               text-slate-200
               sm:text-lg sm:leading-9
             "
@@ -132,7 +134,8 @@ export default function HeroSection() {
           {/* Call To Action */}
           <div
             className="
-              mt-10 flex flex-col
+              mt-8 flex flex-col
+sm:mt-10
               items-stretch gap-4
               sm:flex-row sm:items-center
             "
@@ -210,12 +213,25 @@ export default function HeroSection() {
             {/* Capabilities List */}
             <ul
               className="
-                flex flex-wrap items-center
-                gap-x-8 gap-y-5
-              "
+  grid grid-cols-2 items-center
+  justify-items-center
+  gap-x-4 gap-y-4
+  sm:flex sm:flex-wrap
+  sm:gap-x-8 sm:gap-y-5
+"
             >
               {capabilityItems.map(({ key, Icon }) => (
-                <li key={key} className="flex items-center gap-3">
+                <li
+                  key={key}
+                  className="
+  flex w-full min-w-0
+  items-center justify-center gap-2
+  last:col-span-2
+  last:w-auto
+  last:justify-self-center
+  sm:w-auto sm:gap-3
+"
+                >
                   <Icon
                     size={19}
                     strokeWidth={1.7}
@@ -225,9 +241,9 @@ export default function HeroSection() {
 
                   <span
                     className="
-                      text-sm font-medium
-                      text-slate-200
-                    "
+          min-w-0 text-sm font-medium
+          text-slate-200
+        "
                   >
                     {t(key)}
                   </span>

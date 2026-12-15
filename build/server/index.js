@@ -1189,6 +1189,7 @@ function Header() {
 	const { t } = useTranslation("common", { lng: currentLocale });
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 	const [isScrolled, setIsScrolled] = useState(false);
+	const isHeaderCompact = isScrolled && !isMobileMenuOpen;
 	useEffect(() => {
 		setIsMobileMenuOpen(false);
 	}, [pathname]);
@@ -1217,28 +1218,28 @@ function Header() {
     fixed inset-x-0 top-0 z-50
     flex justify-center
     transition-[padding] duration-400 ease-in-out
-    ${isScrolled ? "px-3 pt-3 sm:px-6 sm:pt-4" : "px-0 pt-0"}
+   ${isHeaderCompact ? "px-3 pt-3 sm:px-6 sm:pt-4" : "px-0 pt-0"}
   `,
 		children: /* @__PURE__ */ jsxs("div", {
 			className: `
     w-full
    transition-[max-width,border-radius,box-shadow,background-color]
 duration-400 ease-in-out
-    ${isScrolled ? `
-          max-w-6xl
-          overflow-hidden
-          rounded-2xl
-          border border-brand-light-gray
-          bg-brand-off-white/95
-          shadow-xl
-          backdrop-blur-xl
-        ` : `
-          max-w-full
-          rounded-none
-          border-b border-brand-light-gray
-          bg-brand-off-white/95
-          backdrop-blur
-        `}
+    ${isHeaderCompact ? `
+  max-w-6xl
+  overflow-hidden
+  rounded-2xl
+  border border-brand-light-gray
+  bg-brand-off-white/95
+  shadow-xl
+  backdrop-blur-xl
+` : `
+  max-w-full
+  rounded-none
+  border-b border-brand-light-gray
+  bg-brand-off-white/95
+  backdrop-blur
+`}
   `,
 			children: [/* @__PURE__ */ jsxs("div", {
 				className: `
@@ -1246,7 +1247,7 @@ duration-400 ease-in-out
     items-center justify-between gap-4
     px-4 sm:px-6 lg:px-8
     transition-all duration-400 ease-in-out
-    ${isScrolled ? "py-3 sm:px-5 lg:px-6" : "py-4"}
+    ${isHeaderCompact ? "py-3 sm:px-5 lg:px-6" : "py-4"}
   `,
 				children: [
 					/* @__PURE__ */ jsxs(Link, {
@@ -1306,16 +1307,30 @@ duration-400 ease-in-out
 				]
 			}), /* @__PURE__ */ jsx("div", {
 				id: "mobile-navigation",
-				className: isMobileMenuOpen ? "border-t border-brand-light-gray bg-brand-off-white xl:hidden" : "hidden",
-				children: /* @__PURE__ */ jsxs("nav", {
-					"aria-label": t("navigation.primary"),
-					className: "mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6",
-					children: [navigationLinks(true), /* @__PURE__ */ jsx(Link, {
-						to: `/${currentLocale}/request-quote`,
-						onClick: () => setIsMobileMenuOpen(false),
-						className: "mt-3 inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-copper px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-navy",
-						children: t("navigation.requestQuote")
-					})]
+				"aria-hidden": !isMobileMenuOpen,
+				inert: !isMobileMenuOpen,
+				className: `
+    grid overflow-hidden
+    bg-brand-off-white
+    transition-[grid-template-rows,opacity]
+    duration-500
+    ease-[cubic-bezier(0.22,1,0.36,1)]
+    motion-reduce:transition-none
+    xl:hidden
+    ${isMobileMenuOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"}
+  `,
+				children: /* @__PURE__ */ jsx("div", {
+					className: "min-h-0 overflow-hidden border-t border-brand-light-gray",
+					children: /* @__PURE__ */ jsxs("nav", {
+						"aria-label": t("navigation.primary"),
+						className: "\r\n        mx-auto flex max-w-7xl\r\n        flex-col gap-1\r\n        px-4 py-4 sm:px-6\r\n      ",
+						children: [navigationLinks(true), /* @__PURE__ */ jsx(Link, {
+							to: `/${currentLocale}/request-quote`,
+							onClick: () => setIsMobileMenuOpen(false),
+							className: "\r\n          mt-3 inline-flex min-h-11\r\n          items-center justify-center\r\n          rounded-lg bg-brand-copper\r\n          px-4 py-3\r\n          text-sm font-semibold\r\n          text-white\r\n          transition-colors\r\n          hover:bg-brand-navy\r\n        ",
+							children: t("navigation.requestQuote")
+						})]
+					})
 				})
 			})]
 		})
@@ -1361,7 +1376,7 @@ function Footer() {
 					className: "space-y-3",
 					children: mainNavigation.map((item) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, {
 						to: `/${currentLocale}/${item.path}`,
-						className: "text-sm text-slate-300 transition-colors hover:text-brand-copper",
+						className: "\r\n  rounded-sm\r\n  text-sm text-slate-300\r\n  transition-colors\r\n  hover:text-brand-copper\r\n  focus-visible:outline-2\r\n  focus-visible:outline-offset-4\r\n  focus-visible:outline-brand-copper\r\n",
 						children: t(item.labelKey)
 					}) }, item.path))
 				})] }),
@@ -1372,7 +1387,7 @@ function Footer() {
 					className: "space-y-3",
 					children: serviceKeys.map((key) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Link, {
 						to: `/${currentLocale}/services`,
-						className: "text-sm text-slate-300 transition-colors hover:text-brand-copper",
+						className: "\r\n  rounded-sm\r\n  text-sm text-slate-300\r\n  transition-colors\r\n  hover:text-brand-copper\r\n  focus-visible:outline-2\r\n  focus-visible:outline-offset-4\r\n  focus-visible:outline-brand-copper\r\n",
 						children: t(`servicesList.${key}`)
 					}) }, key))
 				})] }),
@@ -1388,7 +1403,7 @@ function Footer() {
 						}), /* @__PURE__ */ jsx("a", {
 							href: "mailto:info@arta-engineering.example",
 							dir: "ltr",
-							className: "text-slate-300 transition-colors hover:text-white",
+							className: "\r\n  rounded-sm\r\n  text-slate-300\r\n  transition-colors\r\n  hover:text-white\r\n  focus-visible:outline-2\r\n  focus-visible:outline-offset-4\r\n  focus-visible:outline-brand-copper\r\n",
 							children: "info@arta-engineering.example"
 						})] }),
 						/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("p", {
@@ -1397,7 +1412,7 @@ function Footer() {
 						}), /* @__PURE__ */ jsx("a", {
 							href: "tel:+982100000000",
 							dir: "ltr",
-							className: "text-slate-300 transition-colors hover:text-white",
+							className: "\r\n  rounded-sm\r\n  text-slate-300\r\n  transition-colors\r\n  hover:text-white\r\n  focus-visible:outline-2\r\n  focus-visible:outline-offset-4\r\n  focus-visible:outline-brand-copper\r\n",
 							children: "+98 21 0000 0000"
 						})] }),
 						/* @__PURE__ */ jsx("p", {
@@ -1489,7 +1504,7 @@ function HeroSection() {
 				className: "\r\n          pointer-events-none\r\n          absolute inset-0 z-10\r\n          bg-brand-navy/60\r\n        "
 			}),
 			/* @__PURE__ */ jsx("div", {
-				className: "\r\n          relative z-20\r\n          mx-auto w-full max-w-7xl\r\n          px-6 py-20\r\n          sm:px-8\r\n          lg:py-28\r\n        ",
+				className: "\r\n          relative z-20\r\n          mx-auto w-full max-w-7xl\r\n         px-6 pt-28 pb-16\r\nsm:px-8 sm:py-20\r\nlg:py-28\r\n        ",
 				children: /* @__PURE__ */ jsxs("div", {
 					className: "max-w-4xl text-start",
 					children: [
@@ -1506,8 +1521,9 @@ function HeroSection() {
 						/* @__PURE__ */ jsx("h1", {
 							id: "home-hero-title",
 							className: `
-              mt-7 max-w-4xl
-              text-4xl font-bold leading-[1.5]
+             mt-5 max-w-4xl
+text-4xl font-bold leading-[1.4]
+sm:mt-7
               text-white
               sm:text-5xl sm:leading-[1.35]
               lg:text-6xl lg:leading-[1.25]
@@ -1516,11 +1532,11 @@ function HeroSection() {
 							children: t("home.title")
 						}),
 						/* @__PURE__ */ jsx("p", {
-							className: "\r\n              mt-7 max-w-2xl\r\n              text-base leading-8\r\n              text-slate-200\r\n              sm:text-lg sm:leading-9\r\n            ",
+							className: "\r\n             mt-5 max-w-2xl\r\ntext-base leading-8\r\nsm:mt-7\r\n              text-slate-200\r\n              sm:text-lg sm:leading-9\r\n            ",
 							children: t("home.description")
 						}),
 						/* @__PURE__ */ jsxs("div", {
-							className: "\r\n              mt-10 flex flex-col\r\n              items-stretch gap-4\r\n              sm:flex-row sm:items-center\r\n            ",
+							className: "\r\n              mt-8 flex flex-col\r\nsm:mt-10\r\n              items-stretch gap-4\r\n              sm:flex-row sm:items-center\r\n            ",
 							children: [/* @__PURE__ */ jsxs(Link, {
 								to: `/${currentLocale}/services`,
 								className: "\r\n                group inline-flex min-h-12\r\n                w-full sm:w-auto\r\n                items-center justify-center gap-3\r\n                rounded-lg\r\n                bg-brand-copper\r\n                px-7 py-3\r\n                text-sm font-semibold text-white\r\n                transition-colors duration-300\r\n                hover:bg-white hover:text-brand-navy\r\n                focus-visible:outline-2\r\n                focus-visible:outline-offset-4\r\n                focus-visible:outline-brand-copper\r\n                motion-reduce:transition-none\r\n              ",
@@ -1545,16 +1561,16 @@ function HeroSection() {
 								className: "\r\n                mb-5 text-xs font-semibold\r\n                tracking-wider text-slate-300\r\n              ",
 								children: t("home.capabilitiesLabel")
 							}), /* @__PURE__ */ jsx("ul", {
-								className: "\r\n                flex flex-wrap items-center\r\n                gap-x-8 gap-y-5\r\n              ",
+								className: "\r\n  grid grid-cols-2 items-center\r\n  justify-items-center\r\n  gap-x-4 gap-y-4\r\n  sm:flex sm:flex-wrap\r\n  sm:gap-x-8 sm:gap-y-5\r\n",
 								children: capabilityItems.map(({ key, Icon }) => /* @__PURE__ */ jsxs("li", {
-									className: "flex items-center gap-3",
+									className: "\r\n  flex w-full min-w-0\r\n  items-center justify-center gap-2\r\n  last:col-span-2\r\n  last:w-auto\r\n  last:justify-self-center\r\n  sm:w-auto sm:gap-3\r\n",
 									children: [/* @__PURE__ */ jsx(Icon, {
 										size: 19,
 										strokeWidth: 1.7,
 										"aria-hidden": "true",
 										className: "shrink-0 text-brand-copper"
 									}), /* @__PURE__ */ jsx("span", {
-										className: "\r\n                      text-sm font-medium\r\n                      text-slate-200\r\n                    ",
+										className: "\r\n          min-w-0 text-sm font-medium\r\n          text-slate-200\r\n        ",
 										children: t(key)
 									})]
 								}, key))
@@ -1574,9 +1590,9 @@ function CompanyIntroduction() {
 	const DirectionArrow = currentLocale === "fa" ? ArrowLeft : ArrowRight;
 	return /* @__PURE__ */ jsx("section", {
 		"aria-labelledby": "company-introduction-title",
-		className: "\r\n        bg-brand-off-white\r\n        py-20\r\n        sm:py-24\r\n        lg:py-28\r\n      ",
+		className: "\r\n        bg-brand-off-white\r\n       pt-20 pb-14\r\nsm:py-20\r\nlg:py-28\r\n      ",
 		children: /* @__PURE__ */ jsxs("div", {
-			className: "\r\n          mx-auto grid\r\n          max-w-7xl grid-cols-1\r\n          items-center gap-12\r\n          px-6 sm:px-8\r\n          lg:grid-cols-2 lg:gap-16\r\n        ",
+			className: "\r\n          mx-auto grid\r\n          max-w-7xl grid-cols-1\r\n          items-center gap-8\r\n          px-6 sm:px-8\r\n          sm:gap-12\r\n          lg:grid-cols-2 lg:gap-16\r\n        ",
 			children: [/* @__PURE__ */ jsxs("div", {
 				className: "max-w-2xl",
 				children: [
@@ -1592,20 +1608,20 @@ function CompanyIntroduction() {
 					}),
 					/* @__PURE__ */ jsx("h2", {
 						id: "company-introduction-title",
-						className: "\r\n              mt-6\r\n              text-3xl font-bold leading-[1.5]\r\n              text-brand-navy\r\n              sm:text-4xl sm:leading-[1.4]\r\n              lg:text-5xl lg:leading-[1.3]\r\n            ",
+						className: "\r\n             mt-5 sm:mt-6\r\n              text-3xl font-bold leading-[1.5]\r\n              text-brand-navy\r\n              sm:text-4xl sm:leading-[1.4]\r\n              lg:text-5xl lg:leading-[1.3]\r\n            ",
 						children: t("companyIntroduction.title")
 					}),
 					/* @__PURE__ */ jsx("p", {
-						className: "\r\n              mt-7\r\n              text-base leading-8\r\n              text-brand-graphite\r\n              sm:text-lg sm:leading-9\r\n            ",
+						className: "\r\n             mt-5\r\ntext-base leading-7\r\nsm:mt-7 sm:leading-9\r\n              text-brand-graphite\r\n              sm:text-lg sm:leading-9\r\n            ",
 						children: t("companyIntroduction.description")
 					}),
 					/* @__PURE__ */ jsx("p", {
-						className: "\r\n              mt-5\r\n              text-sm leading-8\r\n              text-brand-graphite/80\r\n              sm:text-base\r\n            ",
+						className: "\r\n             mt-4\r\ntext-sm leading-7\r\ntext-brand-graphite/80\r\nsm:mt-5 sm:text-base sm:leading-8\r\n            ",
 						children: t("companyIntroduction.supportingText")
 					}),
 					/* @__PURE__ */ jsxs(Link, {
 						to: `/${currentLocale}/about`,
-						className: "\r\n              group mt-8\r\n              inline-flex items-center gap-3\r\n              text-sm font-semibold\r\n              text-brand-navy\r\n              transition-colors duration-300\r\n              hover:text-brand-copper\r\n              focus-visible:outline-2\r\n              focus-visible:outline-offset-4\r\n              focus-visible:outline-brand-copper\r\n            ",
+						className: "\r\n              group mt-6 sm:mt-8\r\n              inline-flex items-center gap-3\r\n              text-sm font-semibold\r\n              text-brand-navy\r\n              transition-colors duration-300\r\n              hover:text-brand-copper\r\n              focus-visible:outline-2\r\n              focus-visible:outline-offset-4\r\n              focus-visible:outline-brand-copper\r\n            ",
 						children: [/* @__PURE__ */ jsx("span", { children: t("companyIntroduction.cta") }), /* @__PURE__ */ jsx(DirectionArrow, {
 							size: 18,
 							"aria-hidden": "true",
@@ -1614,7 +1630,7 @@ function CompanyIntroduction() {
 					})
 				]
 			}), /* @__PURE__ */ jsxs("div", {
-				className: "relative mt-2 lg:mt-0",
+				className: "relative",
 				children: [/* @__PURE__ */ jsx("div", {
 					"aria-hidden": "true",
 					className: "\r\n              absolute -bottom-3 -end-3\r\n              h-full w-full\r\n              rounded-2xl\r\n              border border-brand-copper/40\r\n            "
@@ -2421,9 +2437,8 @@ function FeaturedProducts() {
 					className: "\r\n                group flex h-full flex-col\r\n                overflow-hidden\r\n                rounded-2xl\r\n                border border-brand-light-gray\r\n                bg-brand-off-white\r\n                shadow-sm\r\n                transition-all duration-300\r\n                hover:-translate-y-1\r\n                hover:shadow-xl\r\n                motion-reduce:transform-none\r\n              ",
 					children: [/* @__PURE__ */ jsxs(Link, {
 						to: `/${currentLocale}/products/${product.slug}`,
-						tabIndex: -1,
-						"aria-hidden": "true",
-						className: "\r\n                  relative block\r\n                  aspect-[4/3]\r\n                  overflow-hidden\r\n                  bg-brand-light-gray\r\n                ",
+						"aria-label": `${t("featuredProducts.viewDetails")}: ${t(product.titleKey)}`,
+						className: "\r\n    relative block\r\n    aspect-[4/3]\r\n    overflow-hidden\r\n    bg-brand-light-gray\r\n  ",
 						children: [/* @__PURE__ */ jsx("img", {
 							src: product.image,
 							alt: "",
@@ -2626,9 +2641,8 @@ function FeaturedProjects({ showViewAll = true }) {
 						className: "\r\n                  group flex h-full flex-col\r\n                  overflow-hidden\r\n                  rounded-2xl\r\n                  border border-brand-light-gray\r\n                  bg-white\r\n                  shadow-sm\r\n                  transition-all duration-300\r\n                  hover:-translate-y-1\r\n                  hover:shadow-xl\r\n                  motion-reduce:transform-none\r\n                ",
 						children: [/* @__PURE__ */ jsxs(Link, {
 							to: projectPath,
-							tabIndex: -1,
-							"aria-hidden": "true",
-							className: "\r\n                    relative block\r\n                    aspect-[16/10]\r\n                    overflow-hidden\r\n                    bg-brand-navy\r\n                  ",
+							"aria-label": `${t("featuredProjects.exploreCaseStudy")}: ${t(project.titleKey)}`,
+							className: "\r\n    relative block\r\n    aspect-[16/10]\r\n    overflow-hidden\r\n    bg-brand-navy\r\n  ",
 							children: [
 								/* @__PURE__ */ jsx("div", {
 									className: "\r\n                    absolute inset-0\r\n                    grid place-items-center\r\n                    text-brand-copper\r\n                  ",
@@ -2763,51 +2777,54 @@ function OurApproach() {
 						children: t("ourApproach.description")
 					})
 				]
-			}), /* @__PURE__ */ jsxs("ol", {
-				"aria-label": t("ourApproach.stepsLabel"),
-				className: "\r\n            relative grid grid-cols-1\r\n            gap-9\r\n            md:grid-cols-4 md:gap-6\r\n          ",
+			}), /* @__PURE__ */ jsxs("div", {
+				className: "relative",
 				children: [
 					/* @__PURE__ */ jsx("div", {
 						"aria-hidden": "true",
-						className: "\r\n              absolute start-[27px]\r\n              top-7 bottom-7\r\n              w-px\r\n              bg-brand-light-gray\r\n              md:hidden\r\n            "
+						className: "\r\n      absolute start-[27px]\r\n      top-7 bottom-7\r\n      w-px\r\n      bg-brand-light-gray\r\n      md:hidden\r\n    "
 					}),
 					/* @__PURE__ */ jsx("div", {
 						"aria-hidden": "true",
-						className: "\r\n              absolute start-[12.5%] end-[12.5%]\r\n              top-7\r\n              hidden h-px\r\n              bg-brand-light-gray\r\n              md:block\r\n            "
+						className: "\r\n      absolute start-[12.5%] end-[12.5%]\r\n      top-7\r\n      hidden h-px\r\n      bg-brand-light-gray\r\n      md:block\r\n    "
 					}),
-					approachSteps.map((step) => {
-						const Icon = approachIcons[step.icon];
-						return /* @__PURE__ */ jsx("li", {
-							className: "\r\n                  relative z-10\r\n                  min-w-0\r\n                ",
-							children: /* @__PURE__ */ jsxs("div", {
-								className: "\r\n                  flex items-start gap-4\r\n                  md:flex-col\r\n                  md:items-center\r\n                  md:gap-5\r\n                  md:text-center\r\n                ",
-								children: [/* @__PURE__ */ jsx("div", {
-									className: "\r\n                    relative z-10\r\n                    grid size-14 shrink-0\r\n                    place-items-center\r\n                    rounded-full\r\n                    border-4 border-white\r\n                    bg-brand-navy\r\n                    text-brand-copper\r\n                    shadow-sm\r\n                  ",
-									children: /* @__PURE__ */ jsx(Icon, {
-										size: 23,
-										strokeWidth: 1.7,
-										"aria-hidden": "true"
-									})
-								}), /* @__PURE__ */ jsxs("div", {
-									className: "\r\n                    min-w-0 flex-1\r\n                    pt-1\r\n                    md:flex-none\r\n                    md:pt-0\r\n                  ",
-									children: [
-										/* @__PURE__ */ jsx("p", {
-											dir: "ltr",
-											className: "\r\n                        text-xs font-bold\r\n                        tracking-widest\r\n                        text-brand-copper\r\n                      ",
-											children: step.number
-										}),
-										/* @__PURE__ */ jsx("h3", {
-											className: "\r\n                      mt-2\r\n                      text-lg font-bold\r\n                      leading-8\r\n                      text-brand-navy\r\n                      sm:text-xl\r\n                    ",
-											children: t(step.titleKey)
-										}),
-										/* @__PURE__ */ jsx("p", {
-											className: "\r\n                      mt-3\r\n                      text-sm leading-7\r\n                      text-brand-graphite\r\n                      md:mx-auto\r\n                    ",
-											children: t(step.descriptionKey)
+					/* @__PURE__ */ jsx("ol", {
+						"aria-label": t("ourApproach.stepsLabel"),
+						className: "\r\n      relative grid grid-cols-1\r\n      gap-9\r\n      md:grid-cols-4 md:gap-6\r\n    ",
+						children: approachSteps.map((step) => {
+							const Icon = approachIcons[step.icon];
+							return /* @__PURE__ */ jsx("li", {
+								className: "\r\n            relative z-10\r\n            min-w-0\r\n          ",
+								children: /* @__PURE__ */ jsxs("div", {
+									className: "\r\n              flex items-start gap-4\r\n              md:flex-col\r\n              md:items-center\r\n              md:gap-5\r\n              md:text-center\r\n            ",
+									children: [/* @__PURE__ */ jsx("div", {
+										className: "\r\n                relative z-10\r\n                grid size-14 shrink-0\r\n                place-items-center\r\n                rounded-full\r\n                border-4 border-white\r\n                bg-brand-navy\r\n                text-brand-copper\r\n                shadow-sm\r\n              ",
+										children: /* @__PURE__ */ jsx(Icon, {
+											size: 23,
+											strokeWidth: 1.7,
+											"aria-hidden": "true"
 										})
-									]
-								})]
-							})
-						}, step.number);
+									}), /* @__PURE__ */ jsxs("div", {
+										className: "\r\n                min-w-0 flex-1\r\n                pt-1\r\n                md:flex-none\r\n                md:pt-0\r\n              ",
+										children: [
+											/* @__PURE__ */ jsx("p", {
+												dir: "ltr",
+												className: "\r\n                  text-xs font-bold\r\n                  tracking-widest\r\n                  text-brand-copper\r\n                ",
+												children: step.number
+											}),
+											/* @__PURE__ */ jsx("h3", {
+												className: "\r\n                  mt-2\r\n                  text-lg font-bold\r\n                  leading-8\r\n                  text-brand-navy\r\n                  sm:text-xl\r\n                ",
+												children: t(step.titleKey)
+											}),
+											/* @__PURE__ */ jsx("p", {
+												className: "\r\n                  mt-3\r\n                  text-sm leading-7\r\n                  text-brand-graphite\r\n                  md:mx-auto\r\n                ",
+												children: t(step.descriptionKey)
+											})
+										]
+									})]
+								})
+							}, step.number);
+						})
 					})
 				]
 			})]
@@ -4660,13 +4677,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-DR_bUfIS.js",
+			"module": "/assets/root-Cbe3dOfK.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-G00gnKNJ.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
-			"css": ["/assets/root-C3fKjTQr.css"],
+			"css": ["/assets/root-BnY795_Y.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -4706,7 +4723,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/locale-layout-C4Bolwq9.js",
+			"module": "/assets/locale-layout-CJVXMIxr.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-G00gnKNJ.js",
@@ -4734,7 +4751,7 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-Cmsc0U5U.js",
+			"module": "/assets/home-CLj9FS-3.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
 				"/assets/lib-G00gnKNJ.js",
@@ -4742,7 +4759,7 @@ var server_manifest_default = {
 				"/assets/createLucideIcon-B2-RatoQ.js",
 				"/assets/package-search-CORANEx0.js",
 				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/FeaturedProjects-B6WNS1OX.js",
+				"/assets/FeaturedProjects-BCHeIfAa.js",
 				"/assets/use-products-CDMDgxpz.js",
 				"/assets/i18nInstance-xwDAy2u7.js",
 				"/assets/featured-projects-DdQ4oTlS.js"
@@ -4791,10 +4808,10 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/projects-Bok0flKm.js",
+			"module": "/assets/projects-X0LqFdVF.js",
 			"imports": [
 				"/assets/jsx-runtime-Bh5mhta-.js",
-				"/assets/FeaturedProjects-B6WNS1OX.js",
+				"/assets/FeaturedProjects-BCHeIfAa.js",
 				"/assets/lib-G00gnKNJ.js",
 				"/assets/arrow-right-CjYOrw19.js",
 				"/assets/createLucideIcon-B2-RatoQ.js",
@@ -4973,8 +4990,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-c2131eb5.js",
-	"version": "c2131eb5",
+	"url": "/assets/manifest-05b504cf.js",
+	"version": "05b504cf",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build

@@ -52,12 +52,12 @@ import{t as e}from"./lib-G00gnKNJ.js";import{R as t,t as n}from"./jsx-runtime-Bh
                   hover:-translate-y-1\r
                   hover:shadow-xl\r
                   motion-reduce:transform-none\r
-                `,children:[(0,m.jsxs)(e,{to:i,tabIndex:-1,"aria-hidden":`true`,className:`\r
-                    relative block\r
-                    aspect-[16/10]\r
-                    overflow-hidden\r
-                    bg-brand-navy\r
-                  `,children:[(0,m.jsx)(`div`,{className:`\r
+                `,children:[(0,m.jsxs)(e,{to:i,"aria-label":`${l(`featuredProjects.exploreCaseStudy`)}: ${l(t.titleKey)}`,className:`\r
+    relative block\r
+    aspect-[16/10]\r
+    overflow-hidden\r
+    bg-brand-navy\r
+  `,children:[(0,m.jsx)(`div`,{className:`\r
                     absolute inset-0\r
                     grid place-items-center\r
                     text-brand-copper\r
