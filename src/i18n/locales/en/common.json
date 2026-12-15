@@ -480,9 +480,58 @@
       "newRequestButton": "Submit another request"
     }
   },
-  "about": {
-    "title": "About Us"
+"about": {
+  "title": "About Us",
+
+  "hero": {
+    "eyebrow": "ABOUT ARTA ENGINEERING",
+    "title": "Practical Engineering Support for Industrial Needs",
+    "description": "We bring together industrial equipment supply, instrumentation, procurement, and project support to address technical and operational requirements.",
+    "exploreServices": "Explore Our Services",
+    "requestQuote": "Request a Quote"
   },
+
+  "profile": {
+    "eyebrow": "WHO WE ARE",
+    "title": "Connecting Industrial Requirements with Practical Solutions",
+    "description": "Arta Engineering focuses on industrial equipment supply, engineering support, and procurement coordination.",
+    "supportingText": "Our areas of focus include industrial equipment, instrumentation and control, engineering solutions, procurement services, and industrial project support.",
+    "imageAlt": "Engineer reviewing technical documents in an industrial facility"
+  },
+
+  "missionVision": {
+    "eyebrow": "OUR PURPOSE",
+    "missionTitle": "Our Mission",
+    "missionDescription": "To make the process of identifying, evaluating, and sourcing industrial equipment more structured, transparent, and aligned with project requirements.",
+    "visionTitle": "Our Vision",
+    "visionDescription": "To provide a dependable connection between industrial requirements and suitable equipment, procurement, and engineering support."
+  },
+
+  "values": {
+    "eyebrow": "WHAT GUIDES US",
+    "title": "The Principles Behind Our Work",
+    "description": "Our approach is guided by principles that support clear communication, informed decisions, and practical industrial solutions.",
+
+    "items": {
+      "technicalClarity": {
+        "title": "Technical Clarity",
+        "description": "Understanding technical requirements and communicating relevant information clearly."
+      },
+      "qualityFocus": {
+        "title": "Quality Focus",
+        "description": "Giving careful attention to product specifications, standards, and project requirements."
+      },
+      "reliability": {
+        "title": "Reliability",
+        "description": "Building trust through consistent communication and responsible coordination."
+      },
+      "collaboration": {
+        "title": "Collaboration",
+        "description": "Working closely with clients to understand their needs and identify suitable solutions."
+      }
+    }
+  }
+},
   "language": {
     "label": "Change language",
     "english": "English",
