@@ -21,7 +21,6 @@ export default function RequestQuotePage() {
         description={t("quotePage.description")}
       />
       <QuoteForm locale={currentLocale} />
-      {/* Quote Form will be added in the next step */}
     </main>
   );
 }

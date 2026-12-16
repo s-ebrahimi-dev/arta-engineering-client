@@ -193,6 +193,11 @@
       }
     }
   },
+  "projectsPage": {
+  "eyebrow": "PROJECT PORTFOLIO",
+  "title": "Explore Our Industrial Engineering Case Studies",
+  "description": "Review illustrative case studies covering industrial equipment supply, flow control solutions, and instrumentation packages."
+},
   "projectDetail": {
     "eyebrow": "CONCEPT CASE STUDY",
     "conceptNotice": "This is an illustrative concept prepared for portfolio demonstration. It does not represent an executed project or an actual company's project history.",

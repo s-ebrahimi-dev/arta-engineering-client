@@ -81,9 +81,9 @@ export default function IndustriesWeServe({
       aria-labelledby="industries-title"
       className="
         bg-brand-off-white
-        py-20
-        sm:py-24
-        lg:py-28
+pt-24 pb-16
+sm:py-20
+lg:py-24
       "
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-8">

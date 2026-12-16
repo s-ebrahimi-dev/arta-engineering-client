@@ -51,7 +51,7 @@ export default function ProductCatalog() {
   const { t } = useTranslation("common", {
     lng: currentLocale,
   });
-const { products } = useProducts(featuredProducts);
+  const { products } = useProducts(featuredProducts);
   // Search State
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -69,7 +69,7 @@ const { products } = useProducts(featuredProducts);
       .normalize("NFC")
       .toLocaleLowerCase(currentLocale);
 
-   let result = products.filter((product) => {
+    let result = products.filter((product) => {
       // Category Filter
       const matchesCategory =
         selectedCategory === "all" || product.category === selectedCategory;
@@ -122,9 +122,9 @@ const { products } = useProducts(featuredProducts);
       aria-labelledby="products-page-title"
       className="
         bg-brand-off-white
-        py-16
-        sm:py-20
-        lg:py-24
+pt-24 pb-16
+sm:py-20
+lg:py-24
       "
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
@@ -394,14 +394,13 @@ const { products } = useProducts(featuredProducts);
                 {/* Product Image */}
                 <Link
                   to={`/${currentLocale}/products/${product.slug}`}
-                  tabIndex={-1}
-                  aria-hidden="true"
+                  aria-label={`${t("featuredProducts.viewDetails")}: ${t(product.titleKey)}`}
                   className="
-                    relative block
-                    aspect-[4/3]
-                    overflow-hidden
-                    bg-white
-                  "
+    relative block
+    aspect-[4/3]
+    overflow-hidden
+    bg-white
+  "
                 >
                   <img
                     src={product.image}

@@ -13,10 +13,11 @@ export default function ProductCatalogDownload({
 }: ProductCatalogDownloadProps) {
   return (
     <section
+      aria-labelledby="product-catalog-title"
       className="
-        border-t border-brand-light-gray
-        pt-10 sm:pt-12
-      "
+    border-t border-brand-light-gray
+    pt-10 sm:pt-12
+  "
     >
       <div
         className="
@@ -43,8 +44,9 @@ export default function ProductCatalogDownload({
             <FileDown size={23} aria-hidden="true" />
           </span>
 
-          <div>
+          <div className="min-w-0">
             <h2
+              id="product-catalog-title"
               className="
               text-lg font-bold
               text-brand-navy
@@ -54,10 +56,12 @@ export default function ProductCatalogDownload({
             </h2>
 
             <p
+              dir="ltr"
               className="
-              mt-1 text-xs
-              text-brand-graphite
-            "
+    mt-1 text-xs
+    text-brand-graphite
+    [overflow-wrap:anywhere]
+  "
             >
               {fileName}
             </p>

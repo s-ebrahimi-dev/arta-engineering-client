@@ -66,19 +66,21 @@ export default function ProductSpecifications({
             <thead>
               <tr className="bg-brand-navy text-white">
                 <th
+                  scope="col"
                   className="
-                px-5 py-4
-                text-start text-sm font-semibold
-              "
+    px-5 py-4
+    text-start text-sm font-semibold
+  "
                 >
                   {parameterLabel}
                 </th>
 
                 <th
+                  scope="col"
                   className="
-                px-5 py-4
-                text-start text-sm font-semibold
-              "
+    px-5 py-4
+    text-start text-sm font-semibold
+  "
                 >
                   {valueLabel}
                 </th>

@@ -16,10 +16,11 @@ const projectIcons = [Droplets, GitBranch, Gauge] as const;
 
 interface FeaturedProjectsProps {
   showViewAll?: boolean;
+  isProjectsPage?: boolean;
 }
-
 export default function FeaturedProjects({
   showViewAll = true,
+  isProjectsPage = false,
 }: FeaturedProjectsProps) {
   const { locale } = useParams();
 
@@ -28,7 +29,9 @@ export default function FeaturedProjects({
   const { t } = useTranslation("common", {
     lng: currentLocale,
   });
-
+const headingKey = isProjectsPage
+  ? "projectsPage"
+  : "featuredProjects";
   const DirectionArrow = currentLocale === "fa" ? ArrowLeft : ArrowRight;
 
   return (
@@ -36,9 +39,9 @@ export default function FeaturedProjects({
       aria-labelledby="featured-projects-title"
       className="
         bg-brand-off-white
-        py-20
-        sm:py-24
-        lg:py-28
+pt-24 pb-16
+sm:py-20
+lg:py-24
       "
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
@@ -70,7 +73,7 @@ export default function FeaturedProjects({
                 sm:text-sm
               "
               >
-                {t("featuredProjects.eyebrow")}
+                {t(`${headingKey}.eyebrow`)}
               </p>
             </div>
 
@@ -85,7 +88,7 @@ export default function FeaturedProjects({
                 lg:text-5xl lg:leading-[1.3]
               "
             >
-              {t("featuredProjects.title")}
+              {t(`${headingKey}.title`)}
             </h2>
 
             {/* Description */}
@@ -97,7 +100,7 @@ export default function FeaturedProjects({
               sm:text-lg sm:leading-9
             "
             >
-              {t("featuredProjects.description")}
+             {t(`${headingKey}.description`)}
             </p>
           </div>
 

@@ -17,14 +17,15 @@ export default function ProductQuoteCTA({
 
   return (
     <section
+      aria-labelledby="product-quote-cta-title"
       className="
-        relative isolate
-        overflow-hidden
-        rounded-2xl
-        bg-brand-navy
-        px-6 py-10
-        sm:px-10 sm:py-12
-      "
+    relative isolate
+    overflow-hidden
+    rounded-2xl
+    bg-brand-navy
+    px-6 py-10
+    sm:px-10 sm:py-12
+  "
     >
       <div
         className="
@@ -37,6 +38,7 @@ export default function ProductQuoteCTA({
       "
       >
         <h2
+          id="product-quote-cta-title"
           className="
           max-w-2xl
           text-xl font-bold
