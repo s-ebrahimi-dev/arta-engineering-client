@@ -7,7 +7,7 @@ export default [
     index("./pages/home.tsx"),
 
     route("about", "./pages/about.tsx"),
-
+    route("industries", "./pages/industries.tsx"),
     route("projects", "./pages/projects.tsx"),
 
     route("projects/:slug", "./pages/project-detail.tsx"),

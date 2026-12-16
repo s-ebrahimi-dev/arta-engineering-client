@@ -59,8 +59,13 @@ const industryItems = [
     gridClass: "lg:col-span-3",
   },
 ] as const;
+interface IndustriesWeServeProps {
+  showExploreLinks?: boolean;
+}
 
-export default function IndustriesWeServe() {
+export default function IndustriesWeServe({
+  showExploreLinks = true,
+}: IndustriesWeServeProps) {
   const { locale } = useParams();
 
   const currentLocale = locale === "en" ? "en" : "fa";
@@ -223,7 +228,6 @@ export default function IndustriesWeServe() {
                     <Icon size={21} strokeWidth={1.7} />
                   </div>
 
-
                   {/* Industry Title */}
                   <h3
                     className="
@@ -255,38 +259,40 @@ export default function IndustriesWeServe() {
                   </p>
 
                   {/* Explore Link */}
-                  <div className="mt-auto pt-7">
-                    <Link
-                      to={`/${currentLocale}/industries`}
-                      aria-label={`${t("industries.explore")}: ${t(item.titleKey)}`}
-                      className="
-                        group/link
-                        inline-flex items-center gap-2
-                        text-sm font-semibold
-                        text-brand-blue
-                        transition-colors
-                        hover:text-brand-copper
-                        focus-visible:outline-2
-                        focus-visible:outline-offset-4
-                        focus-visible:outline-brand-copper
-                      "
-                    >
-                      <span>{t("industries.explore")}</span>
+                  {showExploreLinks && (
+                    <div className="mt-auto pt-7">
+                      <Link
+                        to={`/${currentLocale}/industries`}
+                        aria-label={`${t("industries.explore")}: ${t(item.titleKey)}`}
+                        className="
+        group/link
+        inline-flex items-center gap-2
+        text-sm font-semibold
+        text-brand-blue
+        transition-colors
+        hover:text-brand-copper
+        focus-visible:outline-2
+        focus-visible:outline-offset-4
+        focus-visible:outline-brand-copper
+      "
+                      >
+                        <span>{t("industries.explore")}</span>
 
-                      <DirectionArrow
-                        size={17}
-                        aria-hidden="true"
-                        className={`
-                          transition-transform duration-300
-                          ${
-                            currentLocale === "fa"
-                              ? "group-hover/link:-translate-x-1"
-                              : "group-hover/link:translate-x-1"
-                          }
-                        `}
-                      />
-                    </Link>
-                  </div>
+                        <DirectionArrow
+                          size={17}
+                          aria-hidden="true"
+                          className={`
+          transition-transform duration-300
+          ${
+            currentLocale === "fa"
+              ? "group-hover/link:-translate-x-1"
+              : "group-hover/link:translate-x-1"
+          }
+        `}
+                        />
+                      </Link>
+                    </div>
+                  )}
                 </div>
               </article>
             );
