@@ -439,6 +439,7 @@
     "attachmentSizeLimit": "حداکثر حجم فایل: ۵ مگابایت. فرمت مجاز: PDF.",
     "invalidFileType": "فقط فایل‌های PDF مجاز هستند.",
     "fileTooLarge": "حجم فایل نباید بیشتر از ۵ مگابایت باشد.",
+    "continueWithoutAttachment": "ادامه بدون فایل پیوست",
 
     "validationErrorToast": "فرم کامل نیست. لطفاً خطاهای نمایش‌داده‌شده را اصلاح کنید.",
     "dismissNotification": "بستن اعلان",

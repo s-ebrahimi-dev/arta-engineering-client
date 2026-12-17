@@ -89,7 +89,8 @@ export default function QuoteForm({ locale }: QuoteFormProps) {
     QuoteValidationErrorCode[]
   >([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
+  const [hasAttachmentValidationError, setHasAttachmentValidationError] =
+    useState(false);
   // Toast Auto Dismiss
   useEffect(() => {
     if (!toast) return;
@@ -161,7 +162,7 @@ export default function QuoteForm({ locale }: QuoteFormProps) {
       ...initialFormData,
       productSlug: validProductSlug,
     });
-
+    setHasAttachmentValidationError(false);
     setValidationErrors([]);
     setToast(null);
   };
@@ -185,7 +186,10 @@ export default function QuoteForm({ locale }: QuoteFormProps) {
     }
 
     if (!formData.requestType) return;
-
+    if (hasAttachmentValidationError) {
+      document.getElementById("quote-attachment")?.focus();
+      return;
+    }
     setIsSubmitting(true);
 
     try {
@@ -533,6 +537,7 @@ export default function QuoteForm({ locale }: QuoteFormProps) {
 
               <ProductRequirements
                 locale={currentLocale}
+                products={products}
                 values={{
                   productSlug: formData.productSlug,
                   quantity: formData.quantity,
@@ -550,6 +555,9 @@ export default function QuoteForm({ locale }: QuoteFormProps) {
                 attachment={formData.attachment}
                 onFieldChange={handleFieldChange}
                 onAttachmentChange={handleAttachmentChange}
+                onAttachmentValidationErrorChange={
+                  setHasAttachmentValidationError
+                }
               />
             </div>
             {/* Submit Button */}

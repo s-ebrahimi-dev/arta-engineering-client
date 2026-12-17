@@ -448,6 +448,7 @@
     "attachmentSizeLimit": "Maximum file size: 5 MB. Accepted format: PDF.",
     "invalidFileType": "Only PDF files are allowed.",
     "fileTooLarge": "File size must not exceed 5 MB.",
+    "continueWithoutAttachment": "Continue without attachment",
 
     "validationErrorToast": "The form is incomplete. Please review and correct the highlighted errors.",
     "dismissNotification": "Dismiss notification",

@@ -10,15 +10,16 @@ export default function QuoteHero({
   description,
 }: QuoteHeroProps) {
   return (
-    <section
-      className="
-  border-b border-brand-light-gray
-  bg-brand-navy
-  pt-24 pb-16
-  sm:pt-28 sm:pb-20
-  lg:pt-34 lg:pb-24
-"
-    >
+   <section
+  aria-labelledby="quote-hero-title"
+  className="
+    border-b border-brand-light-gray
+    bg-brand-navy
+    pt-24 pb-16
+    sm:pt-28 sm:pb-20
+    lg:pt-34 lg:pb-24
+  "
+>
       <div
         className="
           mx-auto max-w-7xl
@@ -38,6 +39,7 @@ export default function QuoteHero({
           </p>
 
           <h1
+            id="quote-hero-title"
             className="
               mt-5
               text-3xl font-bold

@@ -13,7 +13,7 @@ import type {
 
 interface TechnicalRequirementsProps {
   locale: string;
-
+  onAttachmentValidationErrorChange: (hasError: boolean) => void;
   values: Pick<QuoteFormData, "technicalRequirements">;
 
   attachment: File | null;
@@ -33,6 +33,7 @@ export default function TechnicalRequirements({
   attachment,
   onFieldChange,
   onAttachmentChange,
+  onAttachmentValidationErrorChange,
 }: TechnicalRequirementsProps) {
   const currentLocale = locale === "en" ? "en" : "fa";
 
@@ -53,31 +54,41 @@ export default function TechnicalRequirements({
 
     if (!allowedExtensions.includes(extension)) {
       setFileError(t("quotePage.invalidFileType"));
-      onAttachmentChange(null);
+      onAttachmentValidationErrorChange(true);
       event.currentTarget.value = "";
       return;
     }
 
     if (selectedFile.size > MAX_FILE_SIZE) {
       setFileError(t("quotePage.fileTooLarge"));
-      onAttachmentChange(null);
+      onAttachmentValidationErrorChange(true);
       event.currentTarget.value = "";
       return;
     }
 
     setFileError("");
+    onAttachmentValidationErrorChange(false);
     onAttachmentChange(selectedFile);
   }
 
   function handleRemoveFile() {
     onAttachmentChange(null);
+    onAttachmentValidationErrorChange(false);
     setFileError("");
 
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
   }
+  function handleContinueWithoutAttachment() {
+    onAttachmentChange(null);
+    onAttachmentValidationErrorChange(false);
+    setFileError("");
 
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  }
   return (
     <fieldset>
       <legend
@@ -246,9 +257,31 @@ peer-focus-visible:outline-brand-copper
 
           {/* File Validation Error */}
           {fileError && (
-            <p role="alert" className="mt-3 text-sm text-red-600">
-              {fileError}
-            </p>
+            <div role="alert" className="mt-3 space-y-3">
+              <p className="text-sm text-red-600">{fileError}</p>
+
+              <button
+                type="button"
+                onClick={handleContinueWithoutAttachment}
+                className="
+        inline-flex min-h-10
+        items-center
+        rounded-lg
+        border border-brand-copper
+        px-4 py-2
+        text-xs font-semibold
+        text-brand-copper
+        transition-colors
+        hover:bg-brand-copper
+        hover:text-white
+        focus-visible:outline-2
+        focus-visible:outline-offset-2
+        focus-visible:outline-brand-copper
+      "
+              >
+                {t("quotePage.continueWithoutAttachment")}
+              </button>
+            </div>
           )}
 
           <p
