@@ -1,11 +1,11 @@
 import { Link, Links, Meta, NavLink, Navigate, Outlet, Scripts, ScrollRestoration, ServerRouter, UNSAFE_withComponentProps, UNSAFE_withHydrateFallbackProps, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import { isbot } from "isbot";
 import { renderToReadableStream } from "react-dom/server";
-import { jsx, jsxs } from "react/jsx-runtime";
+import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import i18n from "i18next";
 import { initReactI18next, useTranslation } from "react-i18next";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AlertCircle, ArrowLeft, ArrowRight, Check, CheckCircle2, ClipboardCheck, ClipboardList, DraftingCompass, Droplets, Factory, FileDown, Flame, FlaskConical, Gauge, GitBranch, Menu, PackageSearch, Paperclip, Search, Settings2, Truck, X, Zap } from "lucide-react";
+import { AlertCircle, ArrowLeft, ArrowRight, Award, CalendarDays, Check, CheckCircle2, ClipboardCheck, ClipboardList, Clock3, Copy, DraftingCompass, Droplets, Eye, Factory, FileCheck2, FileDown, Flame, FlaskConical, Gauge, GitBranch, Info, LoaderCircle, Menu, PackageSearch, Paperclip, Search, Send, Settings2, ShieldCheck, Target, Truck, UsersRound, X, Zap } from "lucide-react";
 // \0rolldown/runtime.js
 var __defProp = Object.defineProperty;
 var __exportAll = (all, flags) => {
@@ -236,6 +236,11 @@ i18n.use(initReactI18next).init({
 					}
 				}
 			},
+			projectsPage: {
+				"eyebrow": "PROJECT PORTFOLIO",
+				"title": "Explore Our Industrial Engineering Case Studies",
+				"description": "Review illustrative case studies covering industrial equipment supply, flow control solutions, and instrumentation packages."
+			},
 			projectDetail: {
 				"eyebrow": "CONCEPT CASE STUDY",
 				"conceptNotice": "This is an illustrative concept prepared for portfolio demonstration. It does not represent an executed project or an actual company's project history.",
@@ -413,6 +418,20 @@ i18n.use(initReactI18next).init({
 					}
 				}
 			},
+			servicesPage: {
+				"hero": {
+					"eyebrow": "OUR SERVICES",
+					"title": "Industrial Engineering Services & Solutions",
+					"description": "Explore our engineering, equipment supply, instrumentation, procurement, and industrial project support capabilities.",
+					"primaryCta": "Request a Quote",
+					"secondaryCta": "Explore Our Services"
+				},
+				"catalog": {
+					"eyebrow": "OUR CAPABILITIES",
+					"title": "Services Supporting Industrial Operations",
+					"description": "Explore our five service areas, from industrial equipment supply and instrumentation to engineering solutions, procurement, and project support."
+				}
+			},
 			quotePage: {
 				"eyebrow": "REQUEST A QUOTE",
 				"title": "Let's Discuss Your Industrial Requirements",
@@ -469,6 +488,7 @@ i18n.use(initReactI18next).init({
 				"attachmentSizeLimit": "Maximum file size: 5 MB. Accepted format: PDF.",
 				"invalidFileType": "Only PDF files are allowed.",
 				"fileTooLarge": "File size must not exceed 5 MB.",
+				"continueWithoutAttachment": "Continue without attachment",
 				"validationErrorToast": "The form is incomplete. Please review and correct the highlighted errors.",
 				"dismissNotification": "Dismiss notification",
 				"validationErrorToastTitle": "Please Review Your Inquiry",
@@ -503,7 +523,221 @@ i18n.use(initReactI18next).init({
 					"newRequestButton": "Submit another request"
 				}
 			},
-			about: { "title": "About Us" },
+			about: {
+				"title": "About Us",
+				"hero": {
+					"eyebrow": "ABOUT ARTA ENGINEERING",
+					"title": "Practical Engineering Support for Industrial Needs",
+					"description": "We bring together industrial equipment supply, instrumentation, procurement, and project support to address technical and operational requirements.",
+					"exploreServices": "Explore Our Services",
+					"requestQuote": "Request a Quote"
+				},
+				"profile": {
+					"eyebrow": "WHO WE ARE",
+					"title": "Connecting Industrial Requirements with Practical Solutions",
+					"description": "Arta Engineering focuses on industrial equipment supply, engineering support, and procurement coordination.",
+					"supportingText": "Our areas of focus include industrial equipment, instrumentation and control, engineering solutions, procurement services, and industrial project support.",
+					"imageAlt": "Engineer reviewing technical documents in an industrial facility"
+				},
+				"missionVision": {
+					"eyebrow": "OUR PURPOSE",
+					"title": "Our Mission & Vision",
+					"missionTitle": "Our Mission",
+					"missionDescription": "To make the process of identifying, evaluating, and sourcing industrial equipment more structured, transparent, and aligned with project requirements.",
+					"visionTitle": "Our Vision",
+					"visionDescription": "To provide a dependable connection between industrial requirements and suitable equipment, procurement, and engineering support."
+				},
+				"values": {
+					"eyebrow": "WHAT GUIDES US",
+					"title": "The Principles Behind Our Work",
+					"description": "Our approach is guided by principles that support clear communication, informed decisions, and practical industrial solutions.",
+					"items": {
+						"technicalClarity": {
+							"title": "Technical Clarity",
+							"description": "Understanding technical requirements and communicating relevant information clearly."
+						},
+						"qualityFocus": {
+							"title": "Quality Focus",
+							"description": "Giving careful attention to product specifications, standards, and project requirements."
+						},
+						"reliability": {
+							"title": "Reliability",
+							"description": "Building trust through consistent communication and responsible coordination."
+						},
+						"collaboration": {
+							"title": "Collaboration",
+							"description": "Working closely with clients to understand their needs and identify suitable solutions."
+						}
+					}
+				}
+			},
+			contactPage: {
+				"hero": {
+					"eyebrow": "GET IN TOUCH",
+					"title": "Let's Discuss Your Industrial Requirements",
+					"description": "Whether you need equipment supply, technical guidance, or engineering support, explore how Arta Engineering can support your industrial requirements.",
+					"primaryCta": "Request a Quote",
+					"secondaryCta": "Explore Our Services"
+				},
+				"inquiryOptions": {
+					"eyebrow": "HOW CAN WE HELP?",
+					"title": "Choose the Best Way to Get Started",
+					"description": "Explore our services and products or submit a request to discuss your specific industrial requirements.",
+					"items": {
+						"quote": {
+							"title": "Request a Quote",
+							"description": "Submit your equipment requirements and request technical or commercial information.",
+							"action": "Start Your Request"
+						},
+						"products": {
+							"title": "Explore Products",
+							"description": "Browse our industrial equipment categories and explore available product information.",
+							"action": "View Products"
+						},
+						"services": {
+							"title": "Explore Our Services",
+							"description": "Learn more about our engineering, procurement, instrumentation, and project support capabilities.",
+							"action": "View Services"
+						}
+					}
+				},
+				"tracking": {
+					"eyebrow": "ALREADY SUBMITTED AN INQUIRY?",
+					"title": "Check Your Inquiry Status",
+					"description": "Use your tracking code and email address to view the latest status of your request.",
+					"action": "Track Your Inquiry"
+				},
+				"form": {
+					"eyebrow": "SEND US A MESSAGE",
+					"title": "How Can We Help You?",
+					"description": "Have a question or need technical consultation? Send us a message and our team will review your inquiry.",
+					"fields": {
+						"fullName": "Full Name",
+						"email": "Email Address",
+						"companyName": "Company Name",
+						"subject": "Subject",
+						"message": "Your Message"
+					},
+					"placeholders": {
+						"fullName": "Enter your full name",
+						"email": "name@company.com",
+						"companyName": "Enter your company name",
+						"subject": "What is your inquiry about?",
+						"message": "Describe your inquiry..."
+					},
+					"submit": "Send Message",
+					"submitting": "Sending...",
+					"toast": {
+						"demoTitle": "Demo Version",
+						"demoMessage": "Request submission is unavailable in the Demo version.",
+						"successTitle": "Message Received",
+						"successMessage": "Your inquiry was received successfully. Your tracking code is {{trackingCode}}.",
+						"errorTitle": "Submission Failed",
+						"errorMessage": "We couldn't submit your message. Please try again.",
+						"rateLimited": "Too many requests. Please try again later.",
+						"close": "Dismiss notification"
+					},
+					"confirmation": {
+						"title": "Your Inquiry Has Been Received",
+						"description": "Keep your tracking code safe. You will need it and your email address to check your inquiry status.",
+						"trackingCode": "Your Tracking Code",
+						"copy": "Copy Tracking Code",
+						"copied": "Copied",
+						"copyError": "Unable to copy the tracking code.",
+						"trackInquiry": "Track Your Inquiry"
+					}
+				}
+			},
+			trackingPage: {
+				"hero": {
+					"eyebrow": "INQUIRY TRACKING",
+					"title": "Track Your Inquiry",
+					"description": "Enter your tracking code and email address to view the latest status of your inquiry."
+				},
+				"form": {
+					"title": "Find Your Inquiry",
+					"description": "Please provide the tracking code and the email address used when submitting your inquiry.",
+					"trackingCode": "Tracking Code",
+					"trackingCodePlaceholder": "ART-CI-2026-...",
+					"email": "Email Address",
+					"emailPlaceholder": "name@example.com",
+					"submit": "Track Inquiry",
+					"submitting": "Checking..."
+				},
+				"errors": {
+					"notFound": "We couldn't find an inquiry matching the provided tracking code and email address. Please check your information and try again.",
+					"rateLimited": "Too many attempts. Please try again later.",
+					"generic": "Something went wrong while retrieving your inquiry. Please try again."
+				},
+				"result": {
+					"title": "Inquiry Details",
+					"trackingCode": "Tracking Reference",
+					"currentStatus": "Current Status",
+					"createdAt": "Submitted On",
+					"updatedAt": "Last Updated",
+					"history": "Status History"
+				},
+				"statuses": {
+					"RECEIVED": "Request Received",
+					"UNDER_REVIEW": "Under Review",
+					"REPLIED": "Response Sent",
+					"CLOSED": "Inquiry Closed"
+				},
+				"demo": {
+					"title": "Demo Version",
+					"message": "Inquiry tracking is unavailable in the Demo version.",
+					"close": "Dismiss notification"
+				}
+			},
+			adminActionPage: {
+				"title": "Manage Contact Inquiry",
+				"description": "Review the inquiry details and choose an appropriate status.",
+				"loading": "Verifying the secure action link...",
+				"inquiry": {
+					"title": "Inquiry Details",
+					"trackingCode": "Tracking Reference",
+					"customer": "Customer",
+					"subject": "Subject",
+					"currentStatus": "Current Status"
+				},
+				"status": {
+					"label": "Select New Status",
+					"RECEIVED": "Request Received",
+					"UNDER_REVIEW": "Under Review",
+					"REPLIED": "Response Sent",
+					"CLOSED": "Inquiry Closed"
+				},
+				"confirmation": {
+					"title": "Confirm Status Update",
+					"description": "Are you sure you want to change the inquiry status?",
+					"confirm": "Confirm Update",
+					"cancel": "Cancel",
+					"updating": "Updating Status..."
+				},
+				"success": {
+					"title": "Status Updated",
+					"message": "The inquiry status has been successfully updated.",
+					"nextEmail": "A new management email with an updated action link will be sent for the next step.",
+					"closed": "This inquiry has been closed. No further actions are available."
+				},
+				"errors": {
+					"invalidLink": "This management link is invalid or has expired.",
+					"alreadyUsed": "This management link has already been used. Please use the latest link from your email.",
+					"invalidTransition": "The requested status change is not allowed.",
+					"rateLimited": "Too many attempts. Please try again later.",
+					"generic": "Something went wrong. Please try again."
+				},
+				"demo": {
+					"title": "Demo Version",
+					"message": "Inquiry management is unavailable in the Demo version. No changes have been made.",
+					"close": "Dismiss notification"
+				},
+				"actions": {
+					"submit": "Continue",
+					"retry": "Try Again",
+					"backToHome": "Back to Home"
+				}
+			},
 			language: {
 				"label": "Change language",
 				"english": "English",
@@ -733,6 +967,11 @@ i18n.use(initReactI18next).init({
 					}
 				}
 			},
+			projectsPage: {
+				"eyebrow": "مجموعه مطالعات مهندسی",
+				"title": "مروری بر مطالعات موردی مهندسی صنعتی",
+				"description": "در این بخش، سناریوهای مفهومی در زمینه تأمین تجهیزات صنعتی، راهکارهای کنترل جریان و بسته‌های ابزار دقیق را بررسی می‌کنیم."
+			},
 			projectDetail: {
 				"eyebrow": "مطالعه موردی مفهومی",
 				"conceptNotice": "این محتوا یک سناریوی مفهومی برای نمایش در پورتفولیو است و به معنای اجرای واقعی پروژه یا سابقه کاری یک شرکت نیست.",
@@ -910,6 +1149,20 @@ i18n.use(initReactI18next).init({
 					}
 				}
 			},
+			servicesPage: {
+				"hero": {
+					"eyebrow": "خدمات مهندسی ما",
+					"title": "خدمات و راهکارهای مهندسی برای صنایع",
+					"description": "با خدمات مهندسی، تأمین تجهیزات، ابزار دقیق و کنترل، تدارکات صنعتی و پشتیبانی پروژه‌های صنعتی آشنا شوید.",
+					"primaryCta": "درخواست استعلام قیمت",
+					"secondaryCta": "مشاهده خدمات"
+				},
+				"catalog": {
+					"eyebrow": "حوزه‌های خدماتی ما",
+					"title": "خدمات تخصصی برای پشتیبانی از عملیات صنعتی",
+					"description": "با پنج حوزه خدماتی ما، از تأمین تجهیزات صنعتی و ابزار دقیق تا راهکارهای مهندسی، تدارکات و پشتیبانی پروژه آشنا شوید."
+				}
+			},
 			quotePage: {
 				"eyebrow": "درخواست استعلام قیمت",
 				"title": "بیایید درباره نیاز صنعتی شما صحبت کنیم",
@@ -966,6 +1219,7 @@ i18n.use(initReactI18next).init({
 				"attachmentSizeLimit": "حداکثر حجم فایل: ۵ مگابایت. فرمت مجاز: PDF.",
 				"invalidFileType": "فقط فایل‌های PDF مجاز هستند.",
 				"fileTooLarge": "حجم فایل نباید بیشتر از ۵ مگابایت باشد.",
+				"continueWithoutAttachment": "ادامه بدون فایل پیوست",
 				"validationErrorToast": "فرم کامل نیست. لطفاً خطاهای نمایش‌داده‌شده را اصلاح کنید.",
 				"dismissNotification": "بستن اعلان",
 				"validationErrorToastTitle": "فرم نیاز به اصلاح دارد",
@@ -1000,7 +1254,221 @@ i18n.use(initReactI18next).init({
 					"newRequestButton": "ثبت درخواست جدید"
 				}
 			},
-			about: { "title": "درباره ما" },
+			about: {
+				"title": "درباره ما",
+				"hero": {
+					"eyebrow": "درباره آرتا مهندسی",
+					"title": "پشتیبانی مهندسی کاربردی برای نیازهای صنعتی",
+					"description": "ما تأمین تجهیزات صنعتی، ابزار دقیق، خدمات تدارکات و پشتیبانی پروژه را در کنار یکدیگر ارائه می‌کنیم تا به نیازهای فنی و عملیاتی پاسخ دهیم.",
+					"exploreServices": "مشاهده خدمات ما",
+					"requestQuote": "درخواست استعلام"
+				},
+				"profile": {
+					"eyebrow": "ما چه کسانی هستیم؟",
+					"title": "پیوند نیازهای صنعتی با راهکارهای کاربردی",
+					"description": "تمرکز آرتا مهندسی بر تأمین تجهیزات صنعتی، پشتیبانی مهندسی و هماهنگی خدمات تدارکاتی است.",
+					"supportingText": "حوزه‌های تمرکز ما شامل تجهیزات صنعتی، ابزار دقیق و کنترل، راهکارهای مهندسی، خدمات تدارکات و پشتیبانی پروژه‌های صنعتی است.",
+					"imageAlt": "مهندس در حال بررسی اسناد فنی در یک محیط صنعتی"
+				},
+				"missionVision": {
+					"eyebrow": "هدف و مسیر ما",
+					"title": "مأموریت و چشم‌انداز ما",
+					"missionTitle": "مأموریت ما",
+					"missionDescription": "ایجاد فرایندی ساختارمند، شفاف و متناسب با نیازهای پروژه برای شناسایی، ارزیابی و تأمین تجهیزات صنعتی.",
+					"visionTitle": "چشم‌انداز ما",
+					"visionDescription": "ایجاد ارتباطی قابل اتکا میان نیازهای صنعتی و راهکارهای مناسب در حوزه تجهیزات، تدارکات و پشتیبانی مهندسی."
+				},
+				"values": {
+					"eyebrow": "اصول راهنمای ما",
+					"title": "اصولی که مسیر فعالیت ما را شکل می‌دهند",
+					"description": "رویکرد ما بر پایه اصولی است که به ارتباط شفاف، تصمیم‌گیری آگاهانه و ارائه راهکارهای کاربردی صنعتی کمک می‌کنند.",
+					"items": {
+						"technicalClarity": {
+							"title": "شفافیت فنی",
+							"description": "درک دقیق نیازهای فنی و انتقال روشن و مؤثر اطلاعات مرتبط."
+						},
+						"qualityFocus": {
+							"title": "تمرکز بر کیفیت",
+							"description": "توجه دقیق به مشخصات محصولات، استانداردها و الزامات پروژه."
+						},
+						"reliability": {
+							"title": "قابل اتکا بودن",
+							"description": "ایجاد اعتماد از طریق ارتباط مستمر و هماهنگی مسئولانه."
+						},
+						"collaboration": {
+							"title": "همکاری مؤثر",
+							"description": "تعامل نزدیک با مشتریان برای شناخت نیازها و شناسایی راهکارهای مناسب."
+						}
+					}
+				}
+			},
+			contactPage: {
+				"hero": {
+					"eyebrow": "ارتباط با آرتا مهندسی",
+					"title": "بیایید درباره نیازهای صنعتی شما گفتگو کنیم",
+					"description": "اگر به تأمین تجهیزات، راهنمایی فنی یا پشتیبانی مهندسی نیاز دارید، راهکارهای آرتا مهندسی را برای پاسخ‌گویی به نیازهای صنعتی خود بررسی کنید.",
+					"primaryCta": "درخواست استعلام قیمت",
+					"secondaryCta": "مشاهده خدمات مهندسی"
+				},
+				"inquiryOptions": {
+					"eyebrow": "چگونه می‌توانیم کمک کنیم؟",
+					"title": "مسیر مناسب برای شروع ارتباط را انتخاب کنید",
+					"description": "خدمات و محصولات ما را بررسی کنید یا برای طرح نیازهای مشخص صنعتی خود درخواست ارسال کنید.",
+					"items": {
+						"quote": {
+							"title": "درخواست استعلام قیمت",
+							"description": "نیازهای تجهیزاتی خود را ثبت کنید و اطلاعات فنی یا تجاری موردنیاز را درخواست دهید.",
+							"action": "ثبت درخواست"
+						},
+						"products": {
+							"title": "بررسی محصولات",
+							"description": "دسته‌بندی تجهیزات صنعتی و اطلاعات محصولات موجود در وب‌سایت را بررسی کنید.",
+							"action": "مشاهده محصولات"
+						},
+						"services": {
+							"title": "آشنایی با خدمات",
+							"description": "با توانمندی‌های مهندسی، تدارکات، ابزار دقیق و پشتیبانی پروژه آشنا شوید.",
+							"action": "مشاهده خدمات"
+						}
+					}
+				},
+				"tracking": {
+					"eyebrow": "پیگیری درخواست ثبت‌شده",
+					"title": "از آخرین وضعیت درخواست خود مطلع شوید",
+					"description": "با استفاده از کد پیگیری و آدرس ایمیل خود، آخرین وضعیت درخواستتان را مشاهده کنید.",
+					"action": "پیگیری درخواست"
+				},
+				"form": {
+					"eyebrow": "ارسال پیام به ما",
+					"title": "چگونه می‌توانیم به شما کمک کنیم؟",
+					"description": "پرسشی دارید یا به مشاوره فنی نیازمندید؟ پیام خود را ارسال کنید تا تیم ما آن را بررسی کند.",
+					"fields": {
+						"fullName": "نام و نام خانوادگی",
+						"email": "آدرس ایمیل",
+						"companyName": "نام شرکت",
+						"subject": "موضوع پیام",
+						"message": "متن پیام"
+					},
+					"placeholders": {
+						"fullName": "نام و نام خانوادگی خود را وارد کنید",
+						"email": "name@company.com",
+						"companyName": "نام شرکت خود را وارد کنید",
+						"subject": "موضوع درخواست خود را مشخص کنید",
+						"message": "پیام خود را اینجا بنویسید..."
+					},
+					"submit": "ارسال پیام",
+					"submitting": "در حال ارسال...",
+					"toast": {
+						"demoTitle": "نسخه نمایشی",
+						"demoMessage": "در نسخه Demo امکان ارسال درخواست وجود ندارد.",
+						"successTitle": "پیام دریافت شد",
+						"successMessage": "پیام شما با موفقیت دریافت شد. کد پیگیری شما {{trackingCode}} است.",
+						"errorTitle": "ارسال ناموفق",
+						"errorMessage": "در ارسال پیام مشکلی رخ داد. لطفاً دوباره تلاش کنید.",
+						"rateLimited": "تعداد درخواست‌ها بیش از حد مجاز است. لطفاً کمی بعد دوباره تلاش کنید.",
+						"close": "بستن اعلان"
+					},
+					"confirmation": {
+						"title": "درخواست شما دریافت شد",
+						"description": "کد پیگیری خود را نزد خود نگه دارید. برای مشاهده وضعیت درخواست، به این کد و آدرس ایمیل خود نیاز خواهید داشت.",
+						"trackingCode": "کد پیگیری شما",
+						"copy": "کپی کد پیگیری",
+						"copied": "کپی شد",
+						"copyError": "کپی کردن کد پیگیری امکان‌پذیر نبود.",
+						"trackInquiry": "پیگیری درخواست"
+					}
+				}
+			},
+			trackingPage: {
+				"hero": {
+					"eyebrow": "پیگیری درخواست",
+					"title": "وضعیت درخواست خود را پیگیری کنید",
+					"description": "برای مشاهده آخرین وضعیت درخواست خود، کد پیگیری و آدرس ایمیل ثبت‌شده را وارد کنید."
+				},
+				"form": {
+					"title": "جستجوی درخواست",
+					"description": "لطفاً کد پیگیری و آدرس ایمیلی را که هنگام ثبت درخواست استفاده کرده‌اید وارد کنید.",
+					"trackingCode": "کد پیگیری",
+					"trackingCodePlaceholder": "ART-CI-2026-...",
+					"email": "آدرس ایمیل",
+					"emailPlaceholder": "name@example.com",
+					"submit": "پیگیری درخواست",
+					"submitting": "در حال بررسی..."
+				},
+				"errors": {
+					"notFound": "درخواستی با کد پیگیری و آدرس ایمیل واردشده پیدا نشد. لطفاً اطلاعات خود را بررسی کنید.",
+					"rateLimited": "تعداد تلاش‌ها بیش از حد مجاز است. لطفاً کمی بعد دوباره تلاش کنید.",
+					"generic": "در دریافت اطلاعات درخواست مشکلی رخ داد. لطفاً دوباره تلاش کنید."
+				},
+				"result": {
+					"title": "جزئیات درخواست",
+					"trackingCode": "کد پیگیری",
+					"currentStatus": "وضعیت فعلی",
+					"createdAt": "تاریخ ثبت درخواست",
+					"updatedAt": "آخرین به‌روزرسانی",
+					"history": "تاریخچه وضعیت درخواست"
+				},
+				"statuses": {
+					"RECEIVED": "درخواست دریافت شد",
+					"UNDER_REVIEW": "در حال بررسی",
+					"REPLIED": "پاسخ ارسال شد",
+					"CLOSED": "درخواست بسته شد"
+				},
+				"demo": {
+					"title": "نسخه نمایشی",
+					"message": "امکان پیگیری درخواست‌ها در نسخه Demo وجود ندارد.",
+					"close": "بستن اعلان"
+				}
+			},
+			adminActionPage: {
+				"title": "مدیریت درخواست تماس",
+				"description": "جزئیات درخواست را بررسی کنید و وضعیت مناسب را انتخاب کنید.",
+				"loading": "در حال بررسی اعتبار لینک مدیریتی...",
+				"inquiry": {
+					"title": "جزئیات درخواست",
+					"trackingCode": "کد پیگیری",
+					"customer": "نام مشتری",
+					"subject": "موضوع",
+					"currentStatus": "وضعیت فعلی"
+				},
+				"status": {
+					"label": "وضعیت جدید را انتخاب کنید",
+					"RECEIVED": "درخواست دریافت شد",
+					"UNDER_REVIEW": "در حال بررسی",
+					"REPLIED": "پاسخ ارسال شد",
+					"CLOSED": "درخواست بسته شد"
+				},
+				"confirmation": {
+					"title": "تأیید تغییر وضعیت",
+					"description": "آیا از تغییر وضعیت این درخواست اطمینان دارید؟",
+					"confirm": "تأیید و ثبت تغییر",
+					"cancel": "انصراف",
+					"updating": "در حال تغییر وضعیت..."
+				},
+				"success": {
+					"title": "وضعیت با موفقیت تغییر کرد",
+					"message": "وضعیت درخواست با موفقیت به‌روزرسانی شد.",
+					"nextEmail": "برای مرحله بعد، یک ایمیل مدیریتی جدید حاوی لینک معتبر ارسال خواهد شد.",
+					"closed": "این درخواست بسته شده است و امکان انجام عملیات دیگری وجود ندارد."
+				},
+				"errors": {
+					"invalidLink": "این لینک مدیریتی نامعتبر است یا اعتبار آن به پایان رسیده است.",
+					"alreadyUsed": "این لینک مدیریتی قبلاً استفاده شده است. لطفاً از آخرین لینک ارسال‌شده در ایمیل خود استفاده کنید.",
+					"invalidTransition": "تغییر وضعیت درخواستی مجاز نیست.",
+					"rateLimited": "تعداد تلاش‌ها بیش از حد مجاز است. لطفاً کمی بعد دوباره تلاش کنید.",
+					"generic": "مشکلی رخ داده است. لطفاً دوباره تلاش کنید."
+				},
+				"demo": {
+					"title": "نسخه نمایشی",
+					"message": "مدیریت درخواست‌ها در نسخه Demo در دسترس نیست. هیچ تغییری در اطلاعات ایجاد نشده است.",
+					"close": "بستن اعلان"
+				},
+				"actions": {
+					"submit": "ادامه",
+					"retry": "تلاش مجدد",
+					"backToHome": "بازگشت به صفحه اصلی"
+				}
+			},
 			language: {
 				"label": "تغییر زبان",
 				"english": "English",
@@ -1645,10 +2113,10 @@ function CompanyIntroduction() {
 		})
 	});
 }
-// src/components/home/CoreServices.tsx
-var serviceItems = [
+// src/features/services/data/services.ts
+var services = [
 	{
-		number: "01",
+		id: "equipment-supply",
 		titleKey: "servicesList.equipmentSupply",
 		descriptionKey: "coreServices.items.equipmentSupply.description",
 		image: "/images/services/industrial-equipment-supply.jpeg",
@@ -1656,7 +2124,7 @@ var serviceItems = [
 		gridClass: "lg:col-span-2"
 	},
 	{
-		number: "02",
+		id: "instrumentation",
 		titleKey: "servicesList.instrumentation",
 		descriptionKey: "coreServices.items.instrumentation.description",
 		image: "/images/services/instrumentation-control.jpg",
@@ -1664,7 +2132,7 @@ var serviceItems = [
 		gridClass: "lg:col-span-2"
 	},
 	{
-		number: "03",
+		id: "engineering",
 		titleKey: "servicesList.engineering",
 		descriptionKey: "coreServices.items.engineering.description",
 		image: "/images/services/engineering-solutions.jpg",
@@ -1672,7 +2140,7 @@ var serviceItems = [
 		gridClass: "lg:col-span-2"
 	},
 	{
-		number: "04",
+		id: "procurement",
 		titleKey: "servicesList.procurement",
 		descriptionKey: "coreServices.items.procurement.description",
 		image: "/images/services/procurement-services.jpg",
@@ -1680,7 +2148,7 @@ var serviceItems = [
 		gridClass: "lg:col-span-3"
 	},
 	{
-		number: "05",
+		id: "project-support",
 		titleKey: "servicesList.projectSupport",
 		descriptionKey: "coreServices.items.projectSupport.description",
 		image: "/images/services/industrial-project-support.jpg",
@@ -1688,6 +2156,7 @@ var serviceItems = [
 		gridClass: "lg:col-span-3"
 	}
 ];
+// src/components/home/CoreServices.tsx
 function CoreServices() {
 	const { locale } = useParams();
 	const currentLocale = locale === "en" ? "en" : "fa";
@@ -1723,7 +2192,7 @@ function CoreServices() {
 				]
 			}), /* @__PURE__ */ jsx("div", {
 				className: "\r\n          grid grid-cols-1 gap-6\r\n          sm:grid-cols-2\r\n          lg:grid-cols-6\r\n        ",
-				children: serviceItems.map((item) => {
+				children: services.map((item) => {
 					const Icon = item.Icon;
 					const imagePath = item.image;
 					return /* @__PURE__ */ jsxs("article", {
@@ -1812,7 +2281,7 @@ function CoreServices() {
 								})
 							]
 						})]
-					}, item.number);
+					}, item.id);
 				})
 			})]
 		})
@@ -1866,14 +2335,14 @@ var industryItems = [
 		gridClass: "lg:col-span-3"
 	}
 ];
-function IndustriesWeServe() {
+function IndustriesWeServe({ showExploreLinks = true }) {
 	const { locale } = useParams();
 	const currentLocale = locale === "en" ? "en" : "fa";
 	const { t } = useTranslation("common", { lng: currentLocale });
 	const DirectionArrow = currentLocale === "fa" ? ArrowLeft : ArrowRight;
 	return /* @__PURE__ */ jsx("section", {
 		"aria-labelledby": "industries-title",
-		className: "\r\n        bg-brand-off-white\r\n        py-20\r\n        sm:py-24\r\n        lg:py-28\r\n      ",
+		className: "\r\n        bg-brand-off-white\r\npt-24 pb-16\r\nsm:py-20\r\nlg:py-24\r\n      ",
 		children: /* @__PURE__ */ jsxs("div", {
 			className: "mx-auto max-w-7xl px-6 sm:px-8",
 			children: [/* @__PURE__ */ jsxs("div", {
@@ -1958,19 +2427,19 @@ function IndustriesWeServe() {
 							children: [/* @__PURE__ */ jsx("p", {
 								className: "\r\n                    text-sm leading-7\r\n                    text-brand-graphite\r\n                  ",
 								children: t(item.descriptionKey)
-							}), /* @__PURE__ */ jsx("div", {
+							}), showExploreLinks && /* @__PURE__ */ jsx("div", {
 								className: "mt-auto pt-7",
 								children: /* @__PURE__ */ jsxs(Link, {
 									to: `/${currentLocale}/industries`,
 									"aria-label": `${t("industries.explore")}: ${t(item.titleKey)}`,
-									className: "\r\n                        group/link\r\n                        inline-flex items-center gap-2\r\n                        text-sm font-semibold\r\n                        text-brand-blue\r\n                        transition-colors\r\n                        hover:text-brand-copper\r\n                        focus-visible:outline-2\r\n                        focus-visible:outline-offset-4\r\n                        focus-visible:outline-brand-copper\r\n                      ",
+									className: "\r\n        group/link\r\n        inline-flex items-center gap-2\r\n        text-sm font-semibold\r\n        text-brand-blue\r\n        transition-colors\r\n        hover:text-brand-copper\r\n        focus-visible:outline-2\r\n        focus-visible:outline-offset-4\r\n        focus-visible:outline-brand-copper\r\n      ",
 									children: [/* @__PURE__ */ jsx("span", { children: t("industries.explore") }), /* @__PURE__ */ jsx(DirectionArrow, {
 										size: 17,
 										"aria-hidden": "true",
 										className: `
-                          transition-transform duration-300
-                          ${currentLocale === "fa" ? "group-hover/link:-translate-x-1" : "group-hover/link:translate-x-1"}
-                        `
+          transition-transform duration-300
+          ${currentLocale === "fa" ? "group-hover/link:-translate-x-1" : "group-hover/link:translate-x-1"}
+        `
 									})]
 								})
 							})]
@@ -2342,9 +2811,9 @@ var ApiProductRepository = class {
 	}
 };
 // src/features/products/repositories/product-repository.factory.ts
-var dataMode$1 = "api";
+var dataMode$2 = "api";
 function createProductRepository() {
-	switch (dataMode$1) {
+	switch (dataMode$2) {
 		case "api": return new ApiProductRepository();
 	}
 }
@@ -2589,14 +3058,15 @@ var projectIcons = [
 	GitBranch,
 	Gauge
 ];
-function FeaturedProjects({ showViewAll = true }) {
+function FeaturedProjects({ showViewAll = true, isProjectsPage = false }) {
 	const { locale } = useParams();
 	const currentLocale = locale === "en" ? "en" : "fa";
 	const { t } = useTranslation("common", { lng: currentLocale });
+	const headingKey = isProjectsPage ? "projectsPage" : "featuredProjects";
 	const DirectionArrow = currentLocale === "fa" ? ArrowLeft : ArrowRight;
 	return /* @__PURE__ */ jsx("section", {
 		"aria-labelledby": "featured-projects-title",
-		className: "\r\n        bg-brand-off-white\r\n        py-20\r\n        sm:py-24\r\n        lg:py-28\r\n      ",
+		className: "\r\n        bg-brand-off-white\r\npt-24 pb-16\r\nsm:py-20\r\nlg:py-24\r\n      ",
 		children: /* @__PURE__ */ jsxs("div", {
 			className: "mx-auto max-w-7xl px-6 sm:px-8",
 			children: [/* @__PURE__ */ jsxs("div", {
@@ -2611,17 +3081,17 @@ function FeaturedProjects({ showViewAll = true }) {
 								className: "h-px w-10 shrink-0 bg-brand-copper"
 							}), /* @__PURE__ */ jsx("p", {
 								className: "\r\n                text-xs font-semibold\r\n                tracking-widest\r\n                text-brand-copper\r\n                sm:text-sm\r\n              ",
-								children: t("featuredProjects.eyebrow")
+								children: t(`${headingKey}.eyebrow`)
 							})]
 						}),
 						/* @__PURE__ */ jsx("h2", {
 							id: "featured-projects-title",
 							className: "\r\n                mt-6\r\n                text-3xl font-bold leading-[1.5]\r\n                text-brand-navy\r\n                sm:text-4xl sm:leading-[1.4]\r\n                lg:text-5xl lg:leading-[1.3]\r\n              ",
-							children: t("featuredProjects.title")
+							children: t(`${headingKey}.title`)
 						}),
 						/* @__PURE__ */ jsx("p", {
 							className: "\r\n              mt-5 max-w-2xl\r\n              text-base leading-8\r\n              text-brand-graphite\r\n              sm:text-lg sm:leading-9\r\n            ",
-							children: t("featuredProjects.description")
+							children: t(`${headingKey}.description`)
 						})
 					]
 				}), showViewAll && /* @__PURE__ */ jsxs(Link, {
@@ -2744,14 +3214,19 @@ var approachIcons = {
 	sourcing: PackageSearch,
 	delivery: Truck
 };
-function OurApproach() {
+function OurApproach({ variant = "timeline" }) {
 	const { locale } = useParams();
 	const currentLocale = locale === "en" ? "en" : "fa";
 	const { t } = useTranslation("common", { lng: currentLocale });
 	return /* @__PURE__ */ jsx("section", {
 		dir: currentLocale === "fa" ? "rtl" : "ltr",
 		"aria-labelledby": "our-approach-title",
-		className: "\r\n        bg-white\r\n        py-20\r\n        sm:py-24\r\n        lg:py-28\r\n      ",
+		className: `
+  py-20
+  sm:py-24
+  lg:py-28
+  ${variant === "cards" ? "bg-brand-off-white" : "bg-white"}
+`,
 		children: /* @__PURE__ */ jsxs("div", {
 			className: "mx-auto max-w-7xl px-6 sm:px-8",
 			children: [/* @__PURE__ */ jsxs("div", {
@@ -2779,54 +3254,97 @@ function OurApproach() {
 				]
 			}), /* @__PURE__ */ jsxs("div", {
 				className: "relative",
-				children: [
-					/* @__PURE__ */ jsx("div", {
-						"aria-hidden": "true",
-						className: "\r\n      absolute start-[27px]\r\n      top-7 bottom-7\r\n      w-px\r\n      bg-brand-light-gray\r\n      md:hidden\r\n    "
-					}),
-					/* @__PURE__ */ jsx("div", {
-						"aria-hidden": "true",
-						className: "\r\n      absolute start-[12.5%] end-[12.5%]\r\n      top-7\r\n      hidden h-px\r\n      bg-brand-light-gray\r\n      md:block\r\n    "
-					}),
-					/* @__PURE__ */ jsx("ol", {
-						"aria-label": t("ourApproach.stepsLabel"),
-						className: "\r\n      relative grid grid-cols-1\r\n      gap-9\r\n      md:grid-cols-4 md:gap-6\r\n    ",
-						children: approachSteps.map((step) => {
-							const Icon = approachIcons[step.icon];
-							return /* @__PURE__ */ jsx("li", {
-								className: "\r\n            relative z-10\r\n            min-w-0\r\n          ",
-								children: /* @__PURE__ */ jsxs("div", {
-									className: "\r\n              flex items-start gap-4\r\n              md:flex-col\r\n              md:items-center\r\n              md:gap-5\r\n              md:text-center\r\n            ",
+				children: [variant === "timeline" && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("div", {
+					"aria-hidden": "true",
+					className: "\r\n          absolute start-[27px]\r\n          top-7 bottom-7\r\n          w-px\r\n          bg-brand-light-gray\r\n          md:hidden\r\n        "
+				}), /* @__PURE__ */ jsx("div", {
+					"aria-hidden": "true",
+					className: "\r\n          absolute start-[12.5%] end-[12.5%]\r\n          top-7\r\n          hidden h-px\r\n          bg-brand-light-gray\r\n          md:block\r\n        "
+				})] }), /* @__PURE__ */ jsx("ol", {
+					"aria-label": t("ourApproach.stepsLabel"),
+					className: variant === "cards" ? `
+          grid grid-cols-1
+          gap-5
+          sm:grid-cols-2
+          lg:grid-cols-4
+        ` : `
+          relative grid grid-cols-1
+          gap-9
+          md:grid-cols-4 md:gap-6
+        `,
+					children: approachSteps.map((step) => {
+						const Icon = approachIcons[step.icon];
+						return /* @__PURE__ */ jsx("li", {
+							className: variant === "cards" ? `
+                flex h-full flex-col
+                min-w-0
+                rounded-2xl
+                border border-brand-light-gray
+                bg-white
+                p-5
+                shadow-sm
+                transition-all duration-300
+                hover:-translate-y-1
+                hover:shadow-lg
+                motion-reduce:transform-none
+                sm:p-6
+              ` : "relative z-10 min-w-0",
+							children: /* @__PURE__ */ jsxs("div", {
+								className: variant === "cards" ? "flex h-full flex-col gap-5" : `
+                  flex items-start gap-4
+                  md:flex-col
+                  md:items-center
+                  md:gap-5
+                  md:text-center
+                `,
+								children: [variant === "cards" ? /* @__PURE__ */ jsxs("div", {
+									className: "flex items-center justify-between",
 									children: [/* @__PURE__ */ jsx("div", {
-										className: "\r\n                relative z-10\r\n                grid size-14 shrink-0\r\n                place-items-center\r\n                rounded-full\r\n                border-4 border-white\r\n                bg-brand-navy\r\n                text-brand-copper\r\n                shadow-sm\r\n              ",
+										className: "\r\n                    grid size-12 shrink-0\r\n                    place-items-center\r\n                    rounded-xl\r\n                    bg-brand-navy\r\n                    text-brand-copper\r\n                  ",
 										children: /* @__PURE__ */ jsx(Icon, {
-											size: 23,
+											size: 22,
 											strokeWidth: 1.7,
 											"aria-hidden": "true"
 										})
-									}), /* @__PURE__ */ jsxs("div", {
-										className: "\r\n                min-w-0 flex-1\r\n                pt-1\r\n                md:flex-none\r\n                md:pt-0\r\n              ",
-										children: [
-											/* @__PURE__ */ jsx("p", {
-												dir: "ltr",
-												className: "\r\n                  text-xs font-bold\r\n                  tracking-widest\r\n                  text-brand-copper\r\n                ",
-												children: step.number
-											}),
-											/* @__PURE__ */ jsx("h3", {
-												className: "\r\n                  mt-2\r\n                  text-lg font-bold\r\n                  leading-8\r\n                  text-brand-navy\r\n                  sm:text-xl\r\n                ",
-												children: t(step.titleKey)
-											}),
-											/* @__PURE__ */ jsx("p", {
-												className: "\r\n                  mt-3\r\n                  text-sm leading-7\r\n                  text-brand-graphite\r\n                  md:mx-auto\r\n                ",
-												children: t(step.descriptionKey)
-											})
-										]
+									}), /* @__PURE__ */ jsx("p", {
+										dir: "ltr",
+										className: "\r\n                    text-sm font-bold\r\n                    tracking-widest\r\n                    text-brand-copper\r\n                  ",
+										children: step.number
 									})]
-								})
-							}, step.number);
-						})
+								}) : /* @__PURE__ */ jsx("div", {
+									className: "\r\n                  relative z-10\r\n                  grid size-14 shrink-0\r\n                  place-items-center\r\n                  rounded-full\r\n                  border-4 border-white\r\n                  bg-brand-navy\r\n                  text-brand-copper\r\n                  shadow-sm\r\n                ",
+									children: /* @__PURE__ */ jsx(Icon, {
+										size: 23,
+										strokeWidth: 1.7,
+										"aria-hidden": "true"
+									})
+								}), /* @__PURE__ */ jsxs("div", {
+									className: variant === "cards" ? "min-w-0 flex-1" : `
+                    min-w-0 flex-1
+                    pt-1
+                    md:flex-none
+                    md:pt-0
+                  `,
+									children: [
+										variant === "timeline" && /* @__PURE__ */ jsx("p", {
+											dir: "ltr",
+											className: "\r\n                    text-xs font-bold\r\n                    tracking-widest\r\n                    text-brand-copper\r\n                  ",
+											children: step.number
+										}),
+										/* @__PURE__ */ jsx("h3", {
+											className: "\r\n                  mt-2\r\n                  text-lg font-bold\r\n                  leading-8\r\n                  text-brand-navy\r\n                  sm:text-xl\r\n                ",
+											children: t(step.titleKey)
+										}),
+										/* @__PURE__ */ jsx("p", {
+											className: "\r\n                  mt-3\r\n                  text-sm leading-7\r\n                  text-brand-graphite\r\n                  md:mx-auto\r\n                ",
+											children: t(step.descriptionKey)
+										})
+									]
+								})]
+							})
+						}, step.number);
 					})
-				]
+				})]
 			})]
 		})
 	});
@@ -2910,23 +3428,503 @@ var home_default = UNSAFE_withComponentProps(function HomePage() {
 		/* @__PURE__ */ jsx(FinalCTA, {})
 	] });
 });
+// src/components/about/AboutHero.tsx
+function AboutHero() {
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	const DirectionArrow = currentLocale === "fa" ? ArrowLeft : ArrowRight;
+	return /* @__PURE__ */ jsxs("section", {
+		dir: currentLocale === "fa" ? "rtl" : "ltr",
+		"aria-labelledby": "about-hero-title",
+		className: "\r\n        relative isolate\r\n        overflow-hidden\r\n        bg-brand-navy\r\n        pt-32 pb-16\r\n        text-white\r\n        sm:pt-36 sm:pb-20\r\n        lg:pt-40 lg:pb-24\r\n      ",
+		children: [
+			/* @__PURE__ */ jsx("div", {
+				"aria-hidden": "true",
+				className: "\r\n          pointer-events-none\r\n          absolute -end-24 -top-32\r\n          size-80\r\n          rounded-full\r\n          border border-white/10\r\n          sm:size-96\r\n        "
+			}),
+			/* @__PURE__ */ jsx("div", {
+				"aria-hidden": "true",
+				className: "\r\n          pointer-events-none\r\n          absolute -end-12 -top-20\r\n          size-56\r\n          rounded-full\r\n          border border-brand-copper/20\r\n          sm:size-72\r\n        "
+			}),
+			/* @__PURE__ */ jsx("div", {
+				className: "\r\n          relative z-10\r\n          mx-auto w-full max-w-7xl\r\n          px-6 sm:px-8\r\n        ",
+				children: /* @__PURE__ */ jsxs("div", {
+					className: "max-w-4xl text-start",
+					children: [
+						/* @__PURE__ */ jsxs("div", {
+							className: "flex items-center gap-3",
+							children: [/* @__PURE__ */ jsx("span", {
+								"aria-hidden": "true",
+								className: "h-px w-10 shrink-0 bg-brand-copper"
+							}), /* @__PURE__ */ jsx("p", {
+								className: "\r\n                text-xs font-semibold\r\n                tracking-widest\r\n                text-brand-copper\r\n                sm:text-sm\r\n              ",
+								children: t("about.hero.eyebrow")
+							})]
+						}),
+						/* @__PURE__ */ jsx("h1", {
+							id: "about-hero-title",
+							className: "\r\n              mt-6 max-w-4xl\r\n              text-3xl font-bold\r\n              leading-[1.5]\r\n              text-white\r\n              sm:text-4xl sm:leading-[1.4]\r\n              lg:text-5xl lg:leading-[1.3]\r\n            ",
+							children: t("about.hero.title")
+						}),
+						/* @__PURE__ */ jsx("p", {
+							className: "\r\n              mt-5 max-w-3xl\r\n              text-base leading-8\r\n              text-slate-300\r\n              sm:text-lg sm:leading-9\r\n            ",
+							children: t("about.hero.description")
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "\r\n              mt-8 flex flex-col\r\n              items-stretch gap-4\r\n              sm:flex-row sm:items-center\r\n            ",
+							children: [/* @__PURE__ */ jsxs(Link, {
+								to: `/${currentLocale}/services`,
+								className: "\r\n                group inline-flex min-h-12\r\n                w-full sm:w-auto\r\n                items-center justify-center gap-3\r\n                rounded-lg\r\n                bg-brand-copper\r\n                px-7 py-3\r\n                text-sm font-semibold\r\n                text-white\r\n                transition-colors duration-300\r\n                hover:bg-white hover:text-brand-navy\r\n                focus-visible:outline-2\r\n                focus-visible:outline-offset-4\r\n                focus-visible:outline-brand-copper\r\n                motion-reduce:transition-none\r\n              ",
+								children: [/* @__PURE__ */ jsx("span", { children: t("about.hero.exploreServices") }), /* @__PURE__ */ jsx(DirectionArrow, {
+									size: 17,
+									"aria-hidden": "true",
+									className: "\r\n                  transition-transform duration-300\r\n                  group-hover:translate-x-1\r\n                  motion-reduce:transition-none\r\n                "
+								})]
+							}), /* @__PURE__ */ jsxs(Link, {
+								to: `/${currentLocale}/request-quote`,
+								className: "\r\n                group inline-flex min-h-12\r\n                w-full sm:w-auto\r\n                items-center justify-center gap-3\r\n                rounded-lg\r\n                border border-white/50\r\n                px-7 py-3\r\n                text-sm font-semibold\r\n                text-white\r\n                transition-colors duration-300\r\n                hover:border-brand-copper\r\n                hover:bg-brand-copper\r\n                focus-visible:outline-2\r\n                focus-visible:outline-offset-4\r\n                focus-visible:outline-brand-copper\r\n                motion-reduce:transition-none\r\n              ",
+								children: [/* @__PURE__ */ jsx("span", { children: t("about.hero.requestQuote") }), /* @__PURE__ */ jsx(DirectionArrow, {
+									size: 17,
+									"aria-hidden": "true",
+									className: "\r\n                  transition-transform duration-300\r\n                  group-hover:translate-x-1\r\n                  motion-reduce:transition-none\r\n                "
+								})]
+							})]
+						})
+					]
+				})
+			})
+		]
+	});
+}
+// src/components/about/AboutProfile.tsx
+function AboutProfile() {
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	return /* @__PURE__ */ jsx("section", {
+		dir: currentLocale === "fa" ? "rtl" : "ltr",
+		"aria-labelledby": "about-profile-title",
+		className: "\r\n        bg-brand-off-white\r\n        py-14\r\n        sm:py-20\r\n        lg:py-28\r\n      ",
+		children: /* @__PURE__ */ jsxs("div", {
+			className: "\r\n          mx-auto grid\r\n          max-w-7xl grid-cols-1\r\n          items-center gap-8\r\n          px-6 sm:px-8 sm:gap-12\r\n          lg:grid-cols-2 lg:gap-16\r\n        ",
+			children: [/* @__PURE__ */ jsxs("div", {
+				className: "max-w-2xl",
+				children: [
+					/* @__PURE__ */ jsxs("div", {
+						className: "flex items-center gap-3",
+						children: [/* @__PURE__ */ jsx("span", {
+							"aria-hidden": "true",
+							className: "h-px w-10 shrink-0 bg-brand-copper"
+						}), /* @__PURE__ */ jsx("p", {
+							className: "\r\n                text-xs font-semibold\r\n                tracking-widest\r\n                text-brand-copper\r\n                sm:text-sm\r\n              ",
+							children: t("about.profile.eyebrow")
+						})]
+					}),
+					/* @__PURE__ */ jsx("h2", {
+						id: "about-profile-title",
+						className: "\r\n              mt-5\r\n              text-3xl font-bold\r\n              leading-[1.5]\r\n              text-brand-navy\r\n              sm:mt-6 sm:text-4xl sm:leading-[1.4]\r\n              lg:text-5xl lg:leading-[1.3]\r\n            ",
+						children: t("about.profile.title")
+					}),
+					/* @__PURE__ */ jsx("p", {
+						className: "\r\n              mt-5\r\n              text-base leading-7\r\n              text-brand-graphite\r\n              sm:mt-7 sm:text-lg sm:leading-9\r\n            ",
+						children: t("about.profile.description")
+					}),
+					/* @__PURE__ */ jsx("p", {
+						className: "\r\n              mt-4\r\n              text-sm leading-7\r\n              text-brand-graphite/80\r\n              sm:mt-5 sm:text-base sm:leading-8\r\n            ",
+						children: t("about.profile.supportingText")
+					})
+				]
+			}), /* @__PURE__ */ jsxs("div", {
+				className: "relative",
+				children: [/* @__PURE__ */ jsx("div", {
+					"aria-hidden": "true",
+					className: "\r\n              absolute -bottom-3 -end-3\r\n              h-full w-full\r\n              rounded-2xl\r\n              border border-brand-copper/40\r\n            "
+				}), /* @__PURE__ */ jsx("img", {
+					src: "/images/company-introduction.webp",
+					alt: t("about.profile.imageAlt"),
+					loading: "lazy",
+					decoding: "async",
+					className: "\r\n              relative z-10\r\n              aspect-[4/3]\r\n              w-full\r\n              rounded-2xl\r\n              object-cover\r\n              shadow-xl\r\n            "
+				})]
+			})]
+		})
+	});
+}
+// src/components/about/AboutMissionVision.tsx
+function AboutMissionVision() {
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	return /* @__PURE__ */ jsx("section", {
+		dir: currentLocale === "fa" ? "rtl" : "ltr",
+		"aria-labelledby": "about-mission-vision-title",
+		className: "\r\n        bg-white\r\n        py-16\r\n        sm:py-20\r\n        lg:py-24\r\n      ",
+		children: /* @__PURE__ */ jsxs("div", {
+			className: "mx-auto max-w-7xl px-6 sm:px-8",
+			children: [/* @__PURE__ */ jsxs("div", {
+				className: "mb-10 max-w-3xl sm:mb-14",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "flex items-center gap-3",
+					children: [/* @__PURE__ */ jsx("span", {
+						"aria-hidden": "true",
+						className: "h-px w-10 shrink-0 bg-brand-copper"
+					}), /* @__PURE__ */ jsx("p", {
+						className: "\r\n                text-xs font-semibold\r\n                tracking-widest\r\n                text-brand-copper\r\n                sm:text-sm\r\n              ",
+						children: t("about.missionVision.eyebrow")
+					})]
+				}), /* @__PURE__ */ jsx("h2", {
+					id: "about-mission-vision-title",
+					className: "\r\n              mt-5\r\n              text-3xl font-bold\r\n              leading-[1.5]\r\n              text-brand-navy\r\n              sm:mt-6 sm:text-4xl sm:leading-[1.4]\r\n              lg:text-5xl lg:leading-[1.3]\r\n            ",
+					children: t("about.missionVision.title")
+				})]
+			}), /* @__PURE__ */ jsxs("div", {
+				className: "grid grid-cols-1 gap-6 lg:grid-cols-2",
+				children: [/* @__PURE__ */ jsxs("article", {
+					"aria-labelledby": "about-mission-title",
+					className: "\r\n              relative isolate overflow-hidden\r\n              rounded-2xl\r\n              bg-brand-navy\r\n              p-6\r\n              text-white\r\n              sm:p-8 lg:p-10\r\n            ",
+					children: [/* @__PURE__ */ jsx("div", {
+						"aria-hidden": "true",
+						className: "\r\n                pointer-events-none\r\n                absolute -end-16 -top-20\r\n                size-56\r\n                rounded-full\r\n                border border-white/10\r\n              "
+					}), /* @__PURE__ */ jsxs("div", {
+						className: "relative z-10",
+						children: [
+							/* @__PURE__ */ jsx("div", {
+								className: "\r\n                  grid size-14 place-items-center\r\n                  rounded-xl\r\n                  border border-brand-copper/30\r\n                  bg-brand-copper/10\r\n                  text-brand-copper\r\n                ",
+								children: /* @__PURE__ */ jsx(Target, {
+									size: 27,
+									strokeWidth: 1.6,
+									"aria-hidden": "true"
+								})
+							}),
+							/* @__PURE__ */ jsx("h3", {
+								id: "about-mission-title",
+								className: "\r\n                  mt-7\r\n                  text-2xl font-bold\r\n                  leading-9\r\n                  text-white\r\n                  sm:text-3xl\r\n                ",
+								children: t("about.missionVision.missionTitle")
+							}),
+							/* @__PURE__ */ jsx("p", {
+								className: "\r\n                  mt-4\r\n                  max-w-xl\r\n                  text-sm leading-8\r\n                  text-slate-300\r\n                  sm:text-base sm:leading-9\r\n                ",
+								children: t("about.missionVision.missionDescription")
+							})
+						]
+					})]
+				}), /* @__PURE__ */ jsxs("article", {
+					"aria-labelledby": "about-vision-title",
+					className: "\r\n              relative isolate overflow-hidden\r\n              rounded-2xl\r\n              border border-brand-light-gray\r\n              bg-brand-off-white\r\n              p-6\r\n              text-brand-graphite\r\n              sm:p-8 lg:p-10\r\n            ",
+					children: [/* @__PURE__ */ jsx("div", {
+						"aria-hidden": "true",
+						className: "\r\n                pointer-events-none\r\n                absolute -end-16 -top-20\r\n                size-56\r\n                rounded-full\r\n                border border-brand-copper/15\r\n              "
+					}), /* @__PURE__ */ jsxs("div", {
+						className: "relative z-10",
+						children: [
+							/* @__PURE__ */ jsx("div", {
+								className: "\r\n                  grid size-14 place-items-center\r\n                  rounded-xl\r\n                  border border-brand-copper/20\r\n                  bg-brand-copper/10\r\n                  text-brand-copper\r\n                ",
+								children: /* @__PURE__ */ jsx(Eye, {
+									size: 27,
+									strokeWidth: 1.6,
+									"aria-hidden": "true"
+								})
+							}),
+							/* @__PURE__ */ jsx("h3", {
+								id: "about-vision-title",
+								className: "\r\n                  mt-7\r\n                  text-2xl font-bold\r\n                  leading-9\r\n                  text-brand-navy\r\n                  sm:text-3xl\r\n                ",
+								children: t("about.missionVision.visionTitle")
+							}),
+							/* @__PURE__ */ jsx("p", {
+								className: "\r\n                  mt-4\r\n                  max-w-xl\r\n                  text-sm leading-8\r\n                  text-brand-graphite\r\n                  sm:text-base sm:leading-9\r\n                ",
+								children: t("about.missionVision.visionDescription")
+							})
+						]
+					})]
+				})]
+			})]
+		})
+	});
+}
+// src/components/about/AboutCoreValues.tsx
+var valueItems = [
+	{
+		key: "technicalClarity",
+		Icon: ClipboardCheck
+	},
+	{
+		key: "qualityFocus",
+		Icon: Award
+	},
+	{
+		key: "reliability",
+		Icon: ShieldCheck
+	},
+	{
+		key: "collaboration",
+		Icon: UsersRound
+	}
+];
+function AboutCoreValues() {
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	return /* @__PURE__ */ jsx("section", {
+		dir: currentLocale === "fa" ? "rtl" : "ltr",
+		"aria-labelledby": "about-core-values-title",
+		className: "\r\n        bg-brand-off-white\r\n        py-16\r\n        sm:py-20\r\n        lg:py-24\r\n      ",
+		children: /* @__PURE__ */ jsxs("div", {
+			className: "mx-auto max-w-7xl px-6 sm:px-8",
+			children: [/* @__PURE__ */ jsxs("div", {
+				className: "mb-10 max-w-3xl sm:mb-14",
+				children: [
+					/* @__PURE__ */ jsxs("div", {
+						className: "flex items-center gap-3",
+						children: [/* @__PURE__ */ jsx("span", {
+							"aria-hidden": "true",
+							className: "h-px w-10 shrink-0 bg-brand-copper"
+						}), /* @__PURE__ */ jsx("p", {
+							className: "\r\n                text-xs font-semibold\r\n                tracking-widest\r\n                text-brand-copper\r\n                sm:text-sm\r\n              ",
+							children: t("about.values.eyebrow")
+						})]
+					}),
+					/* @__PURE__ */ jsx("h2", {
+						id: "about-core-values-title",
+						className: "\r\n              mt-5\r\n              text-3xl font-bold\r\n              leading-[1.5]\r\n              text-brand-navy\r\n              sm:mt-6 sm:text-4xl sm:leading-[1.4]\r\n              lg:text-5xl lg:leading-[1.3]\r\n            ",
+						children: t("about.values.title")
+					}),
+					/* @__PURE__ */ jsx("p", {
+						className: "\r\n              mt-5 max-w-2xl\r\n              text-base leading-8\r\n              text-brand-graphite\r\n              sm:text-lg sm:leading-9\r\n            ",
+						children: t("about.values.description")
+					})
+				]
+			}), /* @__PURE__ */ jsx("div", {
+				className: "\r\n            grid grid-cols-1 gap-5\r\n            sm:grid-cols-2\r\n            lg:grid-cols-4\r\n          ",
+				children: valueItems.map(({ key, Icon }) => /* @__PURE__ */ jsxs("article", {
+					className: "\r\n                flex h-full flex-col\r\n                rounded-2xl\r\n                border border-brand-light-gray\r\n                bg-white\r\n                p-6\r\n                shadow-sm\r\n                transition-all duration-300\r\n                hover:-translate-y-1\r\n                hover:shadow-lg\r\n                motion-reduce:transform-none\r\n                motion-reduce:transition-none\r\n              ",
+					children: [
+						/* @__PURE__ */ jsx("div", {
+							"aria-hidden": "true",
+							className: "\r\n                  grid size-12 place-items-center\r\n                  rounded-xl\r\n                  border border-brand-copper/20\r\n                  bg-brand-copper/10\r\n                  text-brand-copper\r\n                ",
+							children: /* @__PURE__ */ jsx(Icon, {
+								size: 24,
+								strokeWidth: 1.7
+							})
+						}),
+						/* @__PURE__ */ jsx("h3", {
+							className: "\r\n                  mt-6\r\n                  text-lg font-bold\r\n                  leading-8\r\n                  text-brand-navy\r\n                  sm:text-xl\r\n                ",
+							children: t(`about.values.items.${key}.title`)
+						}),
+						/* @__PURE__ */ jsx("p", {
+							className: "\r\n                  mt-3\r\n                  text-sm leading-7\r\n                  text-brand-graphite\r\n                ",
+							children: t(`about.values.items.${key}.description`)
+						})
+					]
+				}, key))
+			})]
+		})
+	});
+}
 // src/pages/about.tsx
 var about_exports = /* @__PURE__ */ __exportAll({ default: () => about_default });
 var about_default = UNSAFE_withComponentProps(function AboutPage() {
-	const { locale } = useParams();
-	const { t } = useTranslation("common", { lng: locale === "fa" ? "fa" : "en" });
-	return /* @__PURE__ */ jsx("main", {
-		className: "flex min-h-screen items-center justify-center bg-brand-off-white",
-		children: /* @__PURE__ */ jsx("h1", {
-			className: "text-4xl font-bold text-brand-navy",
-			children: t("about.title")
-		})
-	});
+	return /* @__PURE__ */ jsxs("main", { children: [
+		/* @__PURE__ */ jsx(AboutHero, {}),
+		/* @__PURE__ */ jsx(AboutProfile, {}),
+		/* @__PURE__ */ jsx(AboutMissionVision, {}),
+		/* @__PURE__ */ jsx(AboutCoreValues, {}),
+		/* @__PURE__ */ jsx(FinalCTA, {})
+	] });
+});
+// src/pages/industries.tsx
+var industries_exports = /* @__PURE__ */ __exportAll({ default: () => industries_default });
+var industries_default = UNSAFE_withComponentProps(function IndustriesPage() {
+	return /* @__PURE__ */ jsxs("main", { children: [/* @__PURE__ */ jsx(IndustriesWeServe, { showExploreLinks: false }), /* @__PURE__ */ jsx(FinalCTA, {})] });
 });
 // src/pages/projects.tsx
 var projects_exports = /* @__PURE__ */ __exportAll({ default: () => projects_default });
 var projects_default = UNSAFE_withComponentProps(function ProjectsPage() {
-	return /* @__PURE__ */ jsx("main", { children: /* @__PURE__ */ jsx(FeaturedProjects, { showViewAll: false }) });
+	return /* @__PURE__ */ jsx("main", { children: /* @__PURE__ */ jsx(FeaturedProjects, {
+		showViewAll: false,
+		isProjectsPage: true
+	}) });
+});
+// src/components/services/ServicesHero.tsx
+function ServicesHero() {
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	const DirectionArrow = currentLocale === "fa" ? ArrowLeft : ArrowRight;
+	return /* @__PURE__ */ jsxs("section", {
+		dir: currentLocale === "fa" ? "rtl" : "ltr",
+		"aria-labelledby": "services-hero-title",
+		className: "\r\n        relative isolate\r\n        overflow-hidden\r\n        bg-brand-navy\r\n        pt-32 pb-16\r\n        text-white\r\n        sm:pt-36 sm:pb-20\r\n        lg:pt-40 lg:pb-24\r\n      ",
+		children: [
+			/* @__PURE__ */ jsx("div", {
+				"aria-hidden": "true",
+				className: "\r\n          pointer-events-none\r\n          absolute -end-24 -top-32\r\n          size-80\r\n          rounded-full\r\n          border border-white/10\r\n          sm:size-96\r\n        "
+			}),
+			/* @__PURE__ */ jsx("div", {
+				"aria-hidden": "true",
+				className: "\r\n          pointer-events-none\r\n          absolute -end-12 -top-20\r\n          size-56\r\n          rounded-full\r\n          border border-brand-copper/20\r\n          sm:size-72\r\n        "
+			}),
+			/* @__PURE__ */ jsx("div", {
+				className: "\r\n          relative z-10\r\n          mx-auto w-full max-w-7xl\r\n          px-6 sm:px-8\r\n        ",
+				children: /* @__PURE__ */ jsxs("div", {
+					className: "max-w-4xl text-start",
+					children: [
+						/* @__PURE__ */ jsxs("div", {
+							className: "flex items-center gap-3",
+							children: [/* @__PURE__ */ jsx("span", {
+								"aria-hidden": "true",
+								className: "h-px w-10 shrink-0 bg-brand-copper"
+							}), /* @__PURE__ */ jsx("p", {
+								className: "\r\n                text-xs font-semibold\r\n                tracking-widest\r\n                text-brand-copper\r\n                sm:text-sm\r\n              ",
+								children: t("servicesPage.hero.eyebrow")
+							})]
+						}),
+						/* @__PURE__ */ jsx("h1", {
+							id: "services-hero-title",
+							className: "\r\n              mt-6 max-w-4xl\r\n              text-3xl font-bold\r\n              leading-[1.5]\r\n              text-white\r\n              sm:text-4xl sm:leading-[1.4]\r\n              lg:text-5xl lg:leading-[1.3]\r\n            ",
+							children: t("servicesPage.hero.title")
+						}),
+						/* @__PURE__ */ jsx("p", {
+							className: "\r\n              mt-5 max-w-3xl\r\n              text-base leading-8\r\n              text-slate-300\r\n              sm:text-lg sm:leading-9\r\n            ",
+							children: t("servicesPage.hero.description")
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "\r\n              mt-8 flex flex-col\r\n              items-stretch gap-4\r\n              sm:flex-row sm:items-center\r\n            ",
+							children: [/* @__PURE__ */ jsxs(Link, {
+								to: `/${currentLocale}/request-quote`,
+								className: "\r\n                group inline-flex min-h-12\r\n                w-full sm:w-auto\r\n                items-center justify-center gap-3\r\n                rounded-lg\r\n                bg-brand-copper\r\n                px-7 py-3\r\n                text-sm font-semibold\r\n                text-white\r\n                transition-colors duration-300\r\n                hover:bg-white hover:text-brand-navy\r\n                focus-visible:outline-2\r\n                focus-visible:outline-offset-4\r\n                focus-visible:outline-brand-copper\r\n                motion-reduce:transition-none\r\n              ",
+								children: [/* @__PURE__ */ jsx("span", { children: t("servicesPage.hero.primaryCta") }), /* @__PURE__ */ jsx(DirectionArrow, {
+									size: 17,
+									"aria-hidden": "true",
+									className: "\r\n                  transition-transform duration-300\r\n                  group-hover:translate-x-1\r\n                  motion-reduce:transition-none\r\n                "
+								})]
+							}), /* @__PURE__ */ jsxs(Link, {
+								to: "#services-catalog",
+								className: "\r\n                group inline-flex min-h-12\r\n                w-full sm:w-auto\r\n                items-center justify-center gap-3\r\n                rounded-lg\r\n                border border-white/50\r\n                px-7 py-3\r\n                text-sm font-semibold\r\n                text-white\r\n                transition-colors duration-300\r\n                hover:border-brand-copper\r\n                hover:bg-brand-copper\r\n                focus-visible:outline-2\r\n                focus-visible:outline-offset-4\r\n                focus-visible:outline-brand-copper\r\n                motion-reduce:transition-none\r\n              ",
+								children: [/* @__PURE__ */ jsx("span", { children: t("servicesPage.hero.secondaryCta") }), /* @__PURE__ */ jsx(DirectionArrow, {
+									size: 17,
+									"aria-hidden": "true",
+									className: "\r\n                  transition-transform duration-300\r\n                  group-hover:translate-x-1\r\n                  motion-reduce:transition-none\r\n                "
+								})]
+							})]
+						})
+					]
+				})
+			})
+		]
+	});
+}
+// src/components/services/ServicesCatalog.tsx
+function ServicesCatalog() {
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	return /* @__PURE__ */ jsx("section", {
+		id: "services-catalog",
+		dir: currentLocale === "fa" ? "rtl" : "ltr",
+		"aria-labelledby": "services-catalog-title",
+		className: "\r\n        scroll-mt-24\r\n        bg-white\r\n        py-20\r\n        sm:py-24\r\n        lg:py-28\r\n      ",
+		children: /* @__PURE__ */ jsxs("div", {
+			className: "mx-auto max-w-7xl px-6 sm:px-8",
+			children: [/* @__PURE__ */ jsxs("div", {
+				className: "mb-12 max-w-3xl sm:mb-14",
+				children: [
+					/* @__PURE__ */ jsxs("div", {
+						className: "flex items-center gap-3",
+						children: [/* @__PURE__ */ jsx("span", {
+							"aria-hidden": "true",
+							className: "h-px w-10 shrink-0 bg-brand-copper"
+						}), /* @__PURE__ */ jsx("p", {
+							className: "\r\n                text-xs font-semibold\r\n                tracking-widest\r\n                text-brand-copper\r\n                sm:text-sm\r\n              ",
+							children: t("servicesPage.catalog.eyebrow")
+						})]
+					}),
+					/* @__PURE__ */ jsx("h2", {
+						id: "services-catalog-title",
+						className: "\r\n              mt-6\r\n              text-3xl font-bold leading-[1.5]\r\n              text-brand-navy\r\n              sm:text-4xl sm:leading-[1.4]\r\n              lg:text-5xl lg:leading-[1.3]\r\n            ",
+						children: t("servicesPage.catalog.title")
+					}),
+					/* @__PURE__ */ jsx("p", {
+						className: "\r\n              mt-5 max-w-2xl\r\n              text-base leading-8\r\n              text-brand-graphite\r\n              sm:text-lg sm:leading-9\r\n            ",
+						children: t("servicesPage.catalog.description")
+					})
+				]
+			}), /* @__PURE__ */ jsx("div", {
+				className: "\r\n            grid grid-cols-1 gap-6\r\n            sm:grid-cols-2\r\n            lg:grid-cols-6\r\n          ",
+				children: services.map((service) => {
+					const Icon = service.Icon;
+					return /* @__PURE__ */ jsxs("article", {
+						className: `
+                  group flex h-full flex-col
+                  overflow-hidden
+                  rounded-2xl
+                  border border-brand-light-gray
+                  bg-brand-off-white
+                  shadow-sm
+                  transition-all duration-300
+                  hover:-translate-y-1
+                  hover:shadow-xl
+                  motion-reduce:transform-none
+                  ${service.gridClass}
+                `,
+						children: [/* @__PURE__ */ jsxs("div", {
+							className: "\r\n                    relative aspect-[16/10]\r\n                    overflow-hidden\r\n                    bg-brand-light-gray\r\n                  ",
+							children: [
+								/* @__PURE__ */ jsx("div", {
+									"aria-hidden": "true",
+									className: "\r\n                      absolute inset-0\r\n                      grid place-items-center\r\n                      text-brand-navy/20\r\n                    ",
+									children: /* @__PURE__ */ jsx(Icon, {
+										size: 56,
+										strokeWidth: 1.2
+									})
+								}),
+								/* @__PURE__ */ jsx("img", {
+									src: service.image,
+									alt: "",
+									"aria-hidden": "true",
+									loading: "lazy",
+									decoding: "async",
+									onError: (event) => {
+										event.currentTarget.style.display = "none";
+									},
+									className: "\r\n                      absolute inset-0\r\n                      h-full w-full\r\n                      object-cover\r\n                      transition-transform duration-700\r\n                      group-hover:scale-105\r\n                      motion-reduce:transition-none\r\n                    "
+								}),
+								/* @__PURE__ */ jsx("div", {
+									"aria-hidden": "true",
+									className: "\r\n                      pointer-events-none\r\n                      absolute inset-0\r\n                      bg-gradient-to-t\r\n                      from-brand-navy/40\r\n                      via-transparent\r\n                      to-transparent\r\n                    "
+								}),
+								/* @__PURE__ */ jsx("div", {
+									className: "\r\n                      absolute top-4 start-4\r\n                      grid size-11 place-items-center\r\n                      rounded-lg\r\n                      bg-brand-navy/90\r\n                      text-brand-copper\r\n                      backdrop-blur-sm\r\n                    ",
+									children: /* @__PURE__ */ jsx(Icon, {
+										size: 21,
+										strokeWidth: 1.7
+									})
+								})
+							]
+						}), /* @__PURE__ */ jsxs("div", {
+							className: "\r\n                    flex flex-1 flex-col\r\n                    p-5 sm:p-6\r\n                  ",
+							children: [/* @__PURE__ */ jsx("h3", {
+								className: "\r\n                      text-xl font-bold\r\n                      leading-8\r\n                      text-brand-navy\r\n                    ",
+								children: t(service.titleKey)
+							}), /* @__PURE__ */ jsx("p", {
+								className: "\r\n                      mt-4\r\n                      text-sm leading-7\r\n                      text-brand-graphite\r\n                    ",
+								children: t(service.descriptionKey)
+							})]
+						})]
+					}, service.id);
+				})
+			})]
+		})
+	});
+}
+// src/pages/services.tsx
+var services_exports = /* @__PURE__ */ __exportAll({ default: () => services_default });
+var services_default = UNSAFE_withComponentProps(function ServicesPage() {
+	return /* @__PURE__ */ jsxs("main", { children: [
+		/* @__PURE__ */ jsx(ServicesHero, {}),
+		/* @__PURE__ */ jsx(ServicesCatalog, {}),
+		/* @__PURE__ */ jsx(OurApproach, { variant: "cards" }),
+		/* @__PURE__ */ jsx(FinalCTA, {})
+	] });
 });
 // src/pages/project-detail.tsx
 var project_detail_exports = /* @__PURE__ */ __exportAll({ default: () => project_detail_default });
@@ -3104,6 +4102,757 @@ var project_detail_default = UNSAFE_withComponentProps(function ProjectDetailPag
 		})
 	});
 });
+// src/components/contact/ContactHero.tsx
+function ContactHero() {
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	const DirectionArrow = currentLocale === "fa" ? ArrowLeft : ArrowRight;
+	return /* @__PURE__ */ jsxs("section", {
+		dir: currentLocale === "fa" ? "rtl" : "ltr",
+		"aria-labelledby": "contact-hero-title",
+		className: "\r\n        relative isolate\r\n        overflow-hidden\r\n        bg-brand-navy\r\n        pt-32 pb-16\r\n        text-white\r\n        sm:pt-36 sm:pb-20\r\n        lg:pt-40 lg:pb-24\r\n      ",
+		children: [
+			/* @__PURE__ */ jsx("div", {
+				"aria-hidden": "true",
+				className: "\r\n          pointer-events-none\r\n          absolute -end-24 -top-32\r\n          size-80\r\n          rounded-full\r\n          border border-white/10\r\n          sm:size-96\r\n        "
+			}),
+			/* @__PURE__ */ jsx("div", {
+				"aria-hidden": "true",
+				className: "\r\n          pointer-events-none\r\n          absolute -end-12 -top-20\r\n          size-56\r\n          rounded-full\r\n          border border-brand-copper/20\r\n          sm:size-72\r\n        "
+			}),
+			/* @__PURE__ */ jsx("div", {
+				className: "\r\n          relative z-10\r\n          mx-auto w-full max-w-7xl\r\n          px-6 sm:px-8\r\n        ",
+				children: /* @__PURE__ */ jsxs("div", {
+					className: "max-w-4xl text-start",
+					children: [
+						/* @__PURE__ */ jsxs("div", {
+							className: "flex items-center gap-3",
+							children: [/* @__PURE__ */ jsx("span", {
+								"aria-hidden": "true",
+								className: "h-px w-10 shrink-0 bg-brand-copper"
+							}), /* @__PURE__ */ jsx("p", {
+								className: "\r\n                text-xs font-semibold\r\n                tracking-widest\r\n                text-brand-copper\r\n                sm:text-sm\r\n              ",
+								children: t("contactPage.hero.eyebrow")
+							})]
+						}),
+						/* @__PURE__ */ jsx("h1", {
+							id: "contact-hero-title",
+							className: "\r\n              mt-6 max-w-4xl\r\n              text-3xl font-bold\r\n              leading-[1.5]\r\n              text-white\r\n              sm:text-4xl sm:leading-[1.4]\r\n              lg:text-5xl lg:leading-[1.3]\r\n            ",
+							children: t("contactPage.hero.title")
+						}),
+						/* @__PURE__ */ jsx("p", {
+							className: "\r\n              mt-5 max-w-3xl\r\n              text-base leading-8\r\n              text-slate-300\r\n              sm:text-lg sm:leading-9\r\n            ",
+							children: t("contactPage.hero.description")
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "\r\n              mt-8 flex flex-col\r\n              items-stretch gap-4\r\n              sm:flex-row sm:items-center\r\n            ",
+							children: [/* @__PURE__ */ jsxs(Link, {
+								to: `/${currentLocale}/request-quote`,
+								className: "\r\n                group inline-flex min-h-12\r\n                w-full sm:w-auto\r\n                items-center justify-center gap-3\r\n                rounded-lg\r\n                bg-brand-copper\r\n                px-7 py-3\r\n                text-sm font-semibold\r\n                text-white\r\n                transition-colors duration-300\r\n                hover:bg-white hover:text-brand-navy\r\n                focus-visible:outline-2\r\n                focus-visible:outline-offset-4\r\n                focus-visible:outline-brand-copper\r\n                motion-reduce:transition-none\r\n              ",
+								children: [/* @__PURE__ */ jsx("span", { children: t("contactPage.hero.primaryCta") }), /* @__PURE__ */ jsx(DirectionArrow, {
+									size: 17,
+									"aria-hidden": "true",
+									className: "\r\n                  transition-transform duration-300\r\n                  group-hover:translate-x-1\r\n                  motion-reduce:transition-none\r\n                "
+								})]
+							}), /* @__PURE__ */ jsxs(Link, {
+								to: `/${currentLocale}/services`,
+								className: "\r\n                group inline-flex min-h-12\r\n                w-full sm:w-auto\r\n                items-center justify-center gap-3\r\n                rounded-lg\r\n                border border-white/50\r\n                px-7 py-3\r\n                text-sm font-semibold\r\n                text-white\r\n                transition-colors duration-300\r\n                hover:border-brand-copper\r\n                hover:bg-brand-copper\r\n                focus-visible:outline-2\r\n                focus-visible:outline-offset-4\r\n                focus-visible:outline-brand-copper\r\n                motion-reduce:transition-none\r\n              ",
+								children: [/* @__PURE__ */ jsx("span", { children: t("contactPage.hero.secondaryCta") }), /* @__PURE__ */ jsx(DirectionArrow, {
+									size: 17,
+									"aria-hidden": "true",
+									className: "\r\n                  transition-transform duration-300\r\n                  group-hover:translate-x-1\r\n                  motion-reduce:transition-none\r\n                "
+								})]
+							})]
+						})
+					]
+				})
+			})
+		]
+	});
+}
+// src/components/contact/InquiryOptions.tsx
+var inquiryOptions = [
+	{
+		id: "quote",
+		titleKey: "contactPage.inquiryOptions.items.quote.title",
+		descriptionKey: "contactPage.inquiryOptions.items.quote.description",
+		actionKey: "contactPage.inquiryOptions.items.quote.action",
+		path: "request-quote",
+		Icon: ClipboardList
+	},
+	{
+		id: "products",
+		titleKey: "contactPage.inquiryOptions.items.products.title",
+		descriptionKey: "contactPage.inquiryOptions.items.products.description",
+		actionKey: "contactPage.inquiryOptions.items.products.action",
+		path: "products",
+		Icon: PackageSearch
+	},
+	{
+		id: "services",
+		titleKey: "contactPage.inquiryOptions.items.services.title",
+		descriptionKey: "contactPage.inquiryOptions.items.services.description",
+		actionKey: "contactPage.inquiryOptions.items.services.action",
+		path: "services",
+		Icon: DraftingCompass
+	}
+];
+function InquiryOptions() {
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	const DirectionArrow = currentLocale === "fa" ? ArrowLeft : ArrowRight;
+	return /* @__PURE__ */ jsx("section", {
+		dir: currentLocale === "fa" ? "rtl" : "ltr",
+		"aria-labelledby": "inquiry-options-title",
+		className: "\r\n        bg-brand-off-white\r\n        py-20\r\n        sm:py-24\r\n        lg:py-28\r\n      ",
+		children: /* @__PURE__ */ jsxs("div", {
+			className: "mx-auto max-w-7xl px-6 sm:px-8",
+			children: [
+				/* @__PURE__ */ jsxs("div", {
+					className: "mb-12 max-w-3xl sm:mb-14",
+					children: [
+						/* @__PURE__ */ jsxs("div", {
+							className: "flex items-center gap-3",
+							children: [/* @__PURE__ */ jsx("span", {
+								"aria-hidden": "true",
+								className: "h-px w-10 shrink-0 bg-brand-copper"
+							}), /* @__PURE__ */ jsx("p", {
+								className: "\r\n                text-xs font-semibold\r\n                tracking-widest\r\n                text-brand-copper\r\n                sm:text-sm\r\n              ",
+								children: t("contactPage.inquiryOptions.eyebrow")
+							})]
+						}),
+						/* @__PURE__ */ jsx("h2", {
+							id: "inquiry-options-title",
+							className: "\r\n              mt-6\r\n              text-3xl font-bold leading-[1.5]\r\n              text-brand-navy\r\n              sm:text-4xl sm:leading-[1.4]\r\n              lg:text-5xl lg:leading-[1.3]\r\n            ",
+							children: t("contactPage.inquiryOptions.title")
+						}),
+						/* @__PURE__ */ jsx("p", {
+							className: "\r\n              mt-5 max-w-2xl\r\n              text-base leading-8\r\n              text-brand-graphite\r\n              sm:text-lg sm:leading-9\r\n            ",
+							children: t("contactPage.inquiryOptions.description")
+						})
+					]
+				}),
+				/* @__PURE__ */ jsx("div", {
+					className: "\r\n            grid grid-cols-1 gap-6\r\n            md:grid-cols-2\r\n            xl:grid-cols-3\r\n          ",
+					children: inquiryOptions.map((option) => {
+						const Icon = option.Icon;
+						return /* @__PURE__ */ jsxs("article", {
+							className: "\r\n                  group flex h-full flex-col\r\n                  rounded-2xl\r\n                  border border-brand-light-gray\r\n                  bg-white\r\n                  p-6\r\n                  shadow-sm\r\n                  transition-all duration-300\r\n                  hover:-translate-y-1\r\n                  hover:shadow-xl\r\n                  motion-reduce:transform-none\r\n                  sm:p-8\r\n                ",
+							children: [
+								/* @__PURE__ */ jsx("div", {
+									className: "\r\n                    grid size-14\r\n                    place-items-center\r\n                    rounded-xl\r\n                    bg-brand-navy\r\n                    text-brand-copper\r\n                    transition-colors duration-300\r\n                    group-hover:bg-brand-copper\r\n                    group-hover:text-white\r\n                    motion-reduce:transition-none\r\n                  ",
+									children: /* @__PURE__ */ jsx(Icon, {
+										size: 25,
+										strokeWidth: 1.7,
+										"aria-hidden": "true"
+									})
+								}),
+								/* @__PURE__ */ jsx("h3", {
+									className: "\r\n                    mt-7\r\n                    text-xl font-bold\r\n                    leading-8\r\n                    text-brand-navy\r\n                  ",
+									children: t(option.titleKey)
+								}),
+								/* @__PURE__ */ jsx("p", {
+									className: "\r\n                    mt-4\r\n                    text-sm leading-7\r\n                    text-brand-graphite\r\n                  ",
+									children: t(option.descriptionKey)
+								}),
+								/* @__PURE__ */ jsx("div", {
+									className: "mt-auto pt-7",
+									children: /* @__PURE__ */ jsxs(Link, {
+										to: `/${currentLocale}/${option.path}`,
+										className: "\r\n                      group/link\r\n                      inline-flex min-h-10\r\n                      items-center gap-2\r\n                      rounded-sm\r\n                      text-sm font-semibold\r\n                      text-brand-blue\r\n                      transition-colors\r\n                      hover:text-brand-copper\r\n                      focus-visible:outline-2\r\n                      focus-visible:outline-offset-4\r\n                      focus-visible:outline-brand-copper\r\n                    ",
+										children: [/* @__PURE__ */ jsx("span", { children: t(option.actionKey) }), /* @__PURE__ */ jsx(DirectionArrow, {
+											size: 17,
+											"aria-hidden": "true",
+											className: `
+                        transition-transform duration-300
+                        ${currentLocale === "fa" ? "group-hover/link:-translate-x-1" : "group-hover/link:translate-x-1"}
+                        motion-reduce:transition-none
+                      `
+										})]
+									})
+								})
+							]
+						}, option.id);
+					})
+				}),
+				/* @__PURE__ */ jsxs("div", {
+					className: "\r\n    mt-10\r\n    flex flex-col\r\n    items-start\r\n    justify-between\r\n    gap-6\r\n    rounded-2xl\r\n    bg-brand-navy\r\n    p-6\r\n    sm:p-8\r\n    lg:flex-row\r\n    lg:items-center\r\n  ",
+					children: [/* @__PURE__ */ jsxs("div", {
+						className: "max-w-2xl",
+						children: [
+							/* @__PURE__ */ jsx("p", {
+								className: "\r\n        text-xs font-semibold\r\n        tracking-widest\r\n        text-brand-copper\r\n        sm:text-sm\r\n      ",
+								children: t("contactPage.tracking.eyebrow")
+							}),
+							/* @__PURE__ */ jsx("h3", {
+								className: "\r\n        mt-3\r\n        text-xl font-bold\r\n        leading-8\r\n        text-white\r\n        sm:text-2xl\r\n      ",
+								children: t("contactPage.tracking.title")
+							}),
+							/* @__PURE__ */ jsx("p", {
+								className: "\r\n        mt-3\r\n        text-sm leading-7\r\n        text-slate-300\r\n      ",
+								children: t("contactPage.tracking.description")
+							})
+						]
+					}), /* @__PURE__ */ jsxs(Link, {
+						to: `/${currentLocale}/track-inquiry`,
+						className: "\r\n      group inline-flex min-h-12\r\n      w-full shrink-0\r\n      items-center justify-center gap-3\r\n      rounded-lg\r\n      bg-brand-copper\r\n      px-6 py-3\r\n      text-sm font-semibold\r\n      text-white\r\n      transition-colors duration-300\r\n      hover:bg-white\r\n      hover:text-brand-navy\r\n      focus-visible:outline-2\r\n      focus-visible:outline-offset-4\r\n      focus-visible:outline-brand-copper\r\n      motion-reduce:transition-none\r\n      sm:w-auto\r\n    ",
+						children: [/* @__PURE__ */ jsx("span", { children: t("contactPage.tracking.action") }), /* @__PURE__ */ jsx(DirectionArrow, {
+							size: 17,
+							"aria-hidden": "true",
+							className: "\r\n        transition-transform duration-300\r\n        group-hover:translate-x-1\r\n        motion-reduce:transition-none\r\n      "
+						})]
+					})]
+				})
+			]
+		})
+	});
+}
+// src/components/shared/StatusToast.tsx
+var toastStyles = {
+	error: {
+		container: "bg-red-50 text-red-600",
+		title: "text-red-700",
+		progress: "bg-red-500",
+		role: "alert"
+	},
+	success: {
+		container: "bg-emerald-50 text-emerald-600",
+		title: "text-emerald-700",
+		progress: "bg-emerald-500",
+		role: "status"
+	},
+	info: {
+		container: "bg-blue-50 text-blue-600",
+		title: "text-blue-700",
+		progress: "bg-blue-500",
+		role: "status"
+	}
+};
+var toastIcons = {
+	error: AlertCircle,
+	success: CheckCircle2,
+	info: Info
+};
+function StatusToast({ type, title, message, closeLabel, onClose }) {
+	const styles = toastStyles[type];
+	const Icon = toastIcons[type];
+	const isError = type === "error";
+	return /* @__PURE__ */ jsxs("div", {
+		role: styles.role,
+		"aria-live": isError ? "assertive" : "polite",
+		className: "\r\n        arta-status-toast\r\n        fixed end-4 top-24 sm:top-28\r\n        z-[100]\r\n        w-[calc(100%-2rem)]\r\n        max-w-md\r\n        overflow-hidden\r\n        rounded-2xl\r\n        border border-brand-light-gray\r\n        bg-white\r\n        shadow-[0_12px_40px_rgba(18,43,67,0.16)]\r\n      ",
+		children: [/* @__PURE__ */ jsxs("div", {
+			className: "flex items-start gap-3 p-4 sm:p-5",
+			children: [
+				/* @__PURE__ */ jsx("span", {
+					className: `
+            flex size-11 shrink-0
+            items-center justify-center
+            rounded-xl
+            ${styles.container}
+          `,
+					children: /* @__PURE__ */ jsx(Icon, {
+						size: 23,
+						"aria-hidden": "true"
+					})
+				}),
+				/* @__PURE__ */ jsxs("div", {
+					className: "min-w-0 flex-1",
+					children: [/* @__PURE__ */ jsx("h3", {
+						className: `
+              text-sm font-bold
+              ${styles.title}
+            `,
+						children: title
+					}), /* @__PURE__ */ jsx("p", {
+						className: "\r\n              mt-1.5\r\n              text-sm leading-7\r\n              text-brand-graphite\r\n            ",
+						children: message
+					})]
+				}),
+				/* @__PURE__ */ jsx("button", {
+					type: "button",
+					onClick: onClose,
+					"aria-label": closeLabel,
+					className: "\r\n            inline-flex size-8 shrink-0\r\n            items-center justify-center\r\n            rounded-lg\r\n            text-brand-graphite/50\r\n            transition-colors\r\n            hover:bg-brand-light-gray\r\n            hover:text-brand-navy\r\n            focus-visible:outline-2\r\n            focus-visible:outline-offset-2\r\n            focus-visible:outline-brand-copper\r\n          ",
+					children: /* @__PURE__ */ jsx(X, {
+						size: 18,
+						"aria-hidden": "true"
+					})
+				})
+			]
+		}), /* @__PURE__ */ jsx("div", {
+			className: "h-1 w-full bg-brand-light-gray/50",
+			children: /* @__PURE__ */ jsx("div", { className: `
+            arta-status-toast-progress
+            h-full w-full
+            ${styles.progress}
+          ` })
+		})]
+	});
+}
+// src/features/contact-inquiries/api/contact-inquiry.api.ts
+var API_BASE_URL$2 = "http://localhost:4000";
+var ContactInquiryApiError = class extends Error {
+	status;
+	code;
+	constructor(status, code) {
+		super(code);
+		this.name = "ContactInquiryApiError";
+		this.status = status;
+		this.code = code;
+	}
+};
+async function trackContactInquiry(input) {
+	const response = await fetch(`${API_BASE_URL$2}/api/contact-inquiries/track`, {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({
+			trackingCode: input.trackingCode.trim().toUpperCase(),
+			email: input.email.trim().toLowerCase()
+		})
+	});
+	const result = await response.json().catch(() => null);
+	if (!response.ok) {
+		const errorCode = result && "error" in result ? result.error?.code ?? "UNKNOWN_ERROR" : "UNKNOWN_ERROR";
+		throw new ContactInquiryApiError(response.status, errorCode);
+	}
+	if (!result || !("data" in result) || !result.data) throw new ContactInquiryApiError(response.status, "INVALID_RESPONSE");
+	return result.data;
+}
+async function previewContactInquiryAdminAction(input) {
+	const response = await fetch(`${API_BASE_URL$2}/api/contact-inquiries/admin-action/preview`, {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({
+			trackingCode: input.trackingCode.trim().toUpperCase(),
+			token: input.token
+		})
+	});
+	const result = await response.json().catch(() => null);
+	if (!response.ok) {
+		const errorCode = result && "error" in result ? result.error?.code ?? "UNKNOWN_ERROR" : "UNKNOWN_ERROR";
+		throw new ContactInquiryApiError(response.status, errorCode);
+	}
+	if (!result || !("data" in result) || !result.data) throw new ContactInquiryApiError(response.status, "INVALID_RESPONSE");
+	return result.data;
+}
+async function updateContactInquiryStatusFromAdminAction(input) {
+	const response = await fetch(`${API_BASE_URL$2}/api/contact-inquiries/admin-action`, {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({
+			trackingCode: input.trackingCode.trim().toUpperCase(),
+			token: input.token,
+			status: input.status
+		})
+	});
+	const result = await response.json().catch(() => null);
+	if (!response.ok) {
+		const errorCode = result && "error" in result ? result.error?.code ?? "UNKNOWN_ERROR" : "UNKNOWN_ERROR";
+		throw new ContactInquiryApiError(response.status, errorCode);
+	}
+	if (!result || !("data" in result) || !result.data) throw new ContactInquiryApiError(response.status, "INVALID_RESPONSE");
+	return result.data;
+}
+// src/features/contact-inquiries/repositories/api-contact-inquiry.repository.ts
+var API_BASE_URL$1 = "http://localhost:4000";
+var ApiContactInquiryRepository = class {
+	async create(input) {
+		const response = await fetch(`${API_BASE_URL$1}/api/contact-inquiries`, {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify(input)
+		});
+		const result = await response.json().catch(() => null);
+		if (!response.ok) {
+			const errorCode = result && "error" in result ? result.error?.code ?? "UNKNOWN_ERROR" : "UNKNOWN_ERROR";
+			throw new ContactInquiryApiError(response.status, errorCode);
+		}
+		if (!result || !("data" in result) || !result.data) throw new ContactInquiryApiError(response.status, "INVALID_RESPONSE");
+		return {
+			mode: "api",
+			data: result.data
+		};
+	}
+	async track(input) {
+		return {
+			mode: "api",
+			data: await trackContactInquiry(input)
+		};
+	}
+	async previewAdminAction(input) {
+		return {
+			mode: "api",
+			data: await previewContactInquiryAdminAction(input)
+		};
+	}
+	async updateStatusFromAdminAction(input) {
+		return {
+			mode: "api",
+			data: await updateContactInquiryStatusFromAdminAction(input)
+		};
+	}
+};
+// src/features/contact-inquiries/repositories/contact-inquiry-repository.factory.ts
+var dataMode$1 = "api";
+function createContactInquiryRepository() {
+	switch (dataMode$1) {
+		case "api": return new ApiContactInquiryRepository();
+	}
+}
+var contactInquiryRepository = createContactInquiryRepository();
+function getContactInquiryRepository() {
+	return contactInquiryRepository;
+}
+function isDemoContactInquiryMode() {
+	return false;
+}
+// src/components/contact-inquiries/ContactInquiryForm.tsx
+var PENDING_IDEMPOTENCY_STORAGE_KEY = "arta:contact-inquiry:pending";
+async function createSubmissionFingerprint(input) {
+	const normalizedInput = JSON.stringify(input);
+	const encodedInput = new TextEncoder().encode(normalizedInput);
+	const digest = await crypto.subtle.digest("SHA-256", encodedInput);
+	return Array.from(new Uint8Array(digest)).map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+function getStoredIdempotencyKey(fingerprint) {
+	try {
+		const storedValue = sessionStorage.getItem(PENDING_IDEMPOTENCY_STORAGE_KEY);
+		if (!storedValue) return null;
+		const stored = JSON.parse(storedValue);
+		const isValidKey = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(stored.idempotencyKey);
+		if (stored.fingerprint === fingerprint && isValidKey) return stored.idempotencyKey;
+	} catch {
+		return null;
+	}
+	return null;
+}
+function saveIdempotencyKey(fingerprint, idempotencyKey) {
+	try {
+		const storedData = {
+			fingerprint,
+			idempotencyKey
+		};
+		sessionStorage.setItem(PENDING_IDEMPOTENCY_STORAGE_KEY, JSON.stringify(storedData));
+	} catch {}
+}
+function clearStoredIdempotencyKey(idempotencyKey) {
+	try {
+		const storedValue = sessionStorage.getItem(PENDING_IDEMPOTENCY_STORAGE_KEY);
+		if (!storedValue) return;
+		if (JSON.parse(storedValue).idempotencyKey === idempotencyKey) sessionStorage.removeItem(PENDING_IDEMPOTENCY_STORAGE_KEY);
+	} catch {}
+}
+function ContactInquiryForm() {
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	const [fullName, setFullName] = useState("");
+	const [email, setEmail] = useState("");
+	const [companyName, setCompanyName] = useState("");
+	const [subject, setSubject] = useState("");
+	const [message, setMessage] = useState("");
+	const [isSubmitting, setIsSubmitting] = useState(false);
+	const [submissionResult, setSubmissionResult] = useState(null);
+	const [toast, setToast] = useState(null);
+	const [copyStatus, setCopyStatus] = useState(null);
+	useEffect(() => {
+		if (!toast) return;
+		const timeoutId = window.setTimeout(() => {
+			setToast(null);
+		}, 5500);
+		return () => {
+			window.clearTimeout(timeoutId);
+		};
+	}, [toast]);
+	useEffect(() => {
+		if (!copyStatus) return;
+		const timeoutId = window.setTimeout(() => {
+			setCopyStatus(null);
+		}, 3e3);
+		return () => {
+			window.clearTimeout(timeoutId);
+		};
+	}, [copyStatus]);
+	const handleSubmit = async (event) => {
+		event.preventDefault();
+		if (isSubmitting) return;
+		setToast(null);
+		setIsSubmitting(true);
+		try {
+			const repository = getContactInquiryRepository();
+			const submissionInput = {
+				fullName: fullName.trim(),
+				email: email.trim().toLowerCase(),
+				companyName: companyName.trim() || null,
+				subject: subject.trim(),
+				message: message.trim(),
+				locale: currentLocale
+			};
+			let idempotencyKey;
+			if (isDemoContactInquiryMode()) idempotencyKey = crypto.randomUUID();
+			else {
+				const fingerprint = await createSubmissionFingerprint(submissionInput);
+				const existingKey = getStoredIdempotencyKey(fingerprint);
+				idempotencyKey = existingKey ?? crypto.randomUUID();
+				if (!existingKey) saveIdempotencyKey(fingerprint, idempotencyKey);
+			}
+			const result = await repository.create({
+				...submissionInput,
+				idempotencyKey
+			});
+			if (result.mode === "demo") {
+				setToast({
+					type: "info",
+					title: t("contactPage.form.toast.demoTitle"),
+					message: t("contactPage.form.toast.demoMessage")
+				});
+				return;
+			}
+			setSubmissionResult(result.data);
+			clearStoredIdempotencyKey(idempotencyKey);
+			setToast({
+				type: "success",
+				title: t("contactPage.form.toast.successTitle"),
+				message: t("contactPage.form.toast.successMessage", { trackingCode: result.data.trackingCode })
+			});
+		} catch (error) {
+			const isRateLimited = error instanceof ContactInquiryApiError && error.status === 429;
+			setToast({
+				type: "error",
+				title: t("contactPage.form.toast.errorTitle"),
+				message: isRateLimited ? t("contactPage.form.toast.rateLimited") : t("contactPage.form.toast.errorMessage")
+			});
+		} finally {
+			setIsSubmitting(false);
+		}
+	};
+	const handleCopyTrackingCode = async () => {
+		if (!submissionResult) return;
+		try {
+			await navigator.clipboard.writeText(submissionResult.trackingCode);
+			setCopyStatus("copied");
+		} catch {
+			setCopyStatus("error");
+		}
+	};
+	return /* @__PURE__ */ jsxs("section", {
+		dir: currentLocale === "fa" ? "rtl" : "ltr",
+		"aria-labelledby": "contact-inquiry-form-title",
+		className: "\r\n        bg-white\r\n        py-20\r\n        sm:py-24\r\n        lg:py-28\r\n      ",
+		children: [toast && /* @__PURE__ */ jsx(StatusToast, {
+			type: toast.type,
+			title: toast.title,
+			message: toast.message,
+			closeLabel: t("contactPage.form.toast.close"),
+			onClose: () => setToast(null)
+		}), /* @__PURE__ */ jsx("div", {
+			className: "mx-auto max-w-3xl px-6 sm:px-8",
+			children: submissionResult ? /* @__PURE__ */ jsxs("section", {
+				role: "status",
+				"aria-live": "polite",
+				"aria-labelledby": "contact-inquiry-confirmation-title",
+				className: "\r\n              rounded-2xl\r\n              border border-brand-light-gray\r\n              bg-brand-off-white\r\n              p-6\r\n              shadow-sm\r\n              sm:p-8 lg:p-10\r\n            ",
+				children: [
+					/* @__PURE__ */ jsx("div", {
+						className: "\r\n                grid size-14\r\n                place-items-center\r\n                rounded-xl\r\n                bg-emerald-50\r\n                text-emerald-600\r\n              ",
+						children: /* @__PURE__ */ jsx(Check, {
+							size: 28,
+							"aria-hidden": "true"
+						})
+					}),
+					/* @__PURE__ */ jsx("h2", {
+						id: "contact-inquiry-confirmation-title",
+						className: "\r\n                mt-6\r\n                text-2xl font-bold\r\n                leading-[1.5]\r\n                text-brand-navy\r\n                sm:text-3xl\r\n              ",
+						children: t("contactPage.form.confirmation.title")
+					}),
+					/* @__PURE__ */ jsx("p", {
+						className: "\r\n                mt-4\r\n                text-sm leading-7\r\n                text-brand-graphite\r\n              ",
+						children: t("contactPage.form.confirmation.description")
+					}),
+					/* @__PURE__ */ jsxs("div", {
+						className: "\r\n                mt-8 rounded-xl\r\n                border border-brand-light-gray\r\n                bg-white\r\n                p-5\r\n              ",
+						children: [
+							/* @__PURE__ */ jsx("p", {
+								className: "text-xs font-medium text-brand-graphite",
+								children: t("contactPage.form.confirmation.trackingCode")
+							}),
+							/* @__PURE__ */ jsx("code", {
+								dir: "ltr",
+								className: "\r\n                  mt-3 block\r\n                  break-all\r\n                  text-base font-bold\r\n                  tracking-wide\r\n                  text-brand-navy\r\n                  sm:text-lg\r\n                ",
+								children: submissionResult.trackingCode
+							}),
+							/* @__PURE__ */ jsx("button", {
+								type: "button",
+								onClick: handleCopyTrackingCode,
+								className: "\r\n                  mt-5 inline-flex min-h-10\r\n                  items-center justify-center gap-2\r\n                  rounded-lg\r\n                  border border-brand-light-gray\r\n                  px-4 py-2\r\n                  text-sm font-semibold\r\n                  text-brand-navy\r\n                  transition-colors\r\n                  hover:border-brand-copper\r\n                  hover:text-brand-copper\r\n                  focus-visible:outline-2\r\n                  focus-visible:outline-offset-2\r\n                  focus-visible:outline-brand-copper\r\n                ",
+								children: copyStatus === "copied" ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(Check, {
+									size: 16,
+									"aria-hidden": "true"
+								}), t("contactPage.form.confirmation.copied")] }) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(Copy, {
+									size: 16,
+									"aria-hidden": "true"
+								}), t("contactPage.form.confirmation.copy")] })
+							}),
+							copyStatus === "error" && /* @__PURE__ */ jsx("p", {
+								role: "alert",
+								className: "mt-3 text-xs text-red-600",
+								children: t("contactPage.form.confirmation.copyError")
+							})
+						]
+					}),
+					/* @__PURE__ */ jsx(Link, {
+						to: `/${currentLocale}/track-inquiry`,
+						className: "\r\n                mt-7 inline-flex min-h-12\r\n                w-full\r\n                items-center justify-center gap-3\r\n                rounded-lg\r\n                bg-brand-copper\r\n                px-7 py-3\r\n                text-sm font-semibold\r\n                text-white\r\n                transition-colors duration-300\r\n                hover:bg-brand-navy\r\n                focus-visible:outline-2\r\n                focus-visible:outline-offset-4\r\n                focus-visible:outline-brand-copper\r\n                sm:w-auto\r\n                motion-reduce:transition-none\r\n              ",
+						children: t("contactPage.form.confirmation.trackInquiry")
+					})
+				]
+			}) : /* @__PURE__ */ jsxs("form", {
+				onSubmit: handleSubmit,
+				className: "\r\n              rounded-2xl\r\n              border border-brand-light-gray\r\n              bg-brand-off-white\r\n              p-6\r\n              shadow-sm\r\n              sm:p-8 lg:p-10\r\n            ",
+				children: [
+					/* @__PURE__ */ jsxs("div", { children: [
+						/* @__PURE__ */ jsxs("div", {
+							className: "flex items-center gap-3",
+							children: [/* @__PURE__ */ jsx("span", {
+								"aria-hidden": "true",
+								className: "h-px w-10 shrink-0 bg-brand-copper"
+							}), /* @__PURE__ */ jsx("p", {
+								className: "\r\n                    text-xs font-semibold\r\n                    tracking-widest\r\n                    text-brand-copper\r\n                    sm:text-sm\r\n                  ",
+								children: t("contactPage.form.eyebrow")
+							})]
+						}),
+						/* @__PURE__ */ jsx("h2", {
+							id: "contact-inquiry-form-title",
+							className: "\r\n                  mt-5\r\n                  text-2xl font-bold\r\n                  leading-[1.5]\r\n                  text-brand-navy\r\n                  sm:text-3xl\r\n                ",
+							children: t("contactPage.form.title")
+						}),
+						/* @__PURE__ */ jsx("p", {
+							className: "\r\n                  mt-4\r\n                  text-sm leading-7\r\n                  text-brand-graphite\r\n                ",
+							children: t("contactPage.form.description")
+						})
+					] }),
+					/* @__PURE__ */ jsxs("div", {
+						className: "mt-8 space-y-6",
+						children: [
+							/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+								htmlFor: "contact-full-name",
+								className: "\r\n                    text-sm font-semibold\r\n                    text-brand-navy\r\n                  ",
+								children: t("contactPage.form.fields.fullName")
+							}), /* @__PURE__ */ jsx("input", {
+								id: "contact-full-name",
+								name: "fullName",
+								type: "text",
+								autoComplete: "name",
+								required: true,
+								minLength: 2,
+								maxLength: 150,
+								value: fullName,
+								onChange: (event) => setFullName(event.target.value),
+								placeholder: t("contactPage.form.placeholders.fullName"),
+								className: "\r\n                    mt-2 min-h-12 w-full\r\n                    rounded-lg\r\n                    border border-brand-light-gray\r\n                    bg-white\r\n                    px-4 py-3\r\n                    text-sm text-brand-graphite\r\n                    outline-none\r\n                    transition-colors\r\n                    placeholder:text-brand-graphite/50\r\n                    focus:border-brand-copper\r\n                    focus:ring-2\r\n                    focus:ring-brand-copper/10\r\n                  "
+							})] }),
+							/* @__PURE__ */ jsxs("div", {
+								className: "grid grid-cols-1 gap-6 sm:grid-cols-2",
+								children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+									htmlFor: "contact-email",
+									className: "\r\n                      text-sm font-semibold\r\n                      text-brand-navy\r\n                    ",
+									children: t("contactPage.form.fields.email")
+								}), /* @__PURE__ */ jsx("input", {
+									id: "contact-email",
+									name: "email",
+									type: "email",
+									dir: "ltr",
+									autoComplete: "email",
+									required: true,
+									maxLength: 254,
+									value: email,
+									onChange: (event) => setEmail(event.target.value),
+									placeholder: t("contactPage.form.placeholders.email"),
+									className: "\r\n                      mt-2 min-h-12 w-full\r\n                      rounded-lg\r\n                      border border-brand-light-gray\r\n                      bg-white\r\n                      px-4 py-3\r\n                      text-sm text-brand-graphite\r\n                      outline-none\r\n                      transition-colors\r\n                      placeholder:text-brand-graphite/50\r\n                      focus:border-brand-copper\r\n                      focus:ring-2\r\n                      focus:ring-brand-copper/10\r\n                    "
+								})] }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+									htmlFor: "contact-company-name",
+									className: "\r\n                      text-sm font-semibold\r\n                      text-brand-navy\r\n                    ",
+									children: t("contactPage.form.fields.companyName")
+								}), /* @__PURE__ */ jsx("input", {
+									id: "contact-company-name",
+									name: "companyName",
+									type: "text",
+									autoComplete: "organization",
+									maxLength: 150,
+									value: companyName,
+									onChange: (event) => setCompanyName(event.target.value),
+									placeholder: t("contactPage.form.placeholders.companyName"),
+									className: "\r\n                      mt-2 min-h-12 w-full\r\n                      rounded-lg\r\n                      border border-brand-light-gray\r\n                      bg-white\r\n                      px-4 py-3\r\n                      text-sm text-brand-graphite\r\n                      outline-none\r\n                      transition-colors\r\n                      placeholder:text-brand-graphite/50\r\n                      focus:border-brand-copper\r\n                      focus:ring-2\r\n                      focus:ring-brand-copper/10\r\n                    "
+								})] })]
+							}),
+							/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+								htmlFor: "contact-subject",
+								className: "\r\n                    text-sm font-semibold\r\n                    text-brand-navy\r\n                  ",
+								children: t("contactPage.form.fields.subject")
+							}), /* @__PURE__ */ jsx("input", {
+								id: "contact-subject",
+								name: "subject",
+								type: "text",
+								required: true,
+								minLength: 2,
+								maxLength: 180,
+								value: subject,
+								onChange: (event) => setSubject(event.target.value),
+								placeholder: t("contactPage.form.placeholders.subject"),
+								className: "\r\n                    mt-2 min-h-12 w-full\r\n                    rounded-lg\r\n                    border border-brand-light-gray\r\n                    bg-white\r\n                    px-4 py-3\r\n                    text-sm text-brand-graphite\r\n                    outline-none\r\n                    transition-colors\r\n                    placeholder:text-brand-graphite/50\r\n                    focus:border-brand-copper\r\n                    focus:ring-2\r\n                    focus:ring-brand-copper/10\r\n                  "
+							})] }),
+							/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+								htmlFor: "contact-message",
+								className: "\r\n                    text-sm font-semibold\r\n                    text-brand-navy\r\n                  ",
+								children: t("contactPage.form.fields.message")
+							}), /* @__PURE__ */ jsx("textarea", {
+								id: "contact-message",
+								name: "message",
+								required: true,
+								minLength: 10,
+								maxLength: 1e4,
+								rows: 6,
+								value: message,
+								onChange: (event) => setMessage(event.target.value),
+								placeholder: t("contactPage.form.placeholders.message"),
+								className: "\r\n                    mt-2 w-full\r\n                    resize-y\r\n                    rounded-lg\r\n                    border border-brand-light-gray\r\n                    bg-white\r\n                    px-4 py-3\r\n                    text-sm leading-7\r\n                    text-brand-graphite\r\n                    outline-none\r\n                    transition-colors\r\n                    placeholder:text-brand-graphite/50\r\n                    focus:border-brand-copper\r\n                    focus:ring-2\r\n                    focus:ring-brand-copper/10\r\n                  "
+							})] })
+						]
+					}),
+					/* @__PURE__ */ jsx("div", {
+						className: "mt-8",
+						children: /* @__PURE__ */ jsx("button", {
+							type: "submit",
+							disabled: isSubmitting,
+							className: "\r\n                  inline-flex min-h-12\r\n                  w-full sm:w-auto\r\n                  items-center justify-center gap-3\r\n                  rounded-lg\r\n                  bg-brand-copper\r\n                  px-7 py-3\r\n                  text-sm font-semibold\r\n                  text-white\r\n                  transition-colors duration-300\r\n                  hover:bg-brand-navy\r\n                  disabled:cursor-not-allowed\r\n                  disabled:opacity-60\r\n                  focus-visible:outline-2\r\n                  focus-visible:outline-offset-4\r\n                  focus-visible:outline-brand-copper\r\n                  motion-reduce:transition-none\r\n                ",
+							children: isSubmitting ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(LoaderCircle, {
+								size: 18,
+								className: "animate-spin",
+								"aria-hidden": "true"
+							}), t("contactPage.form.submitting")] }) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(Send, {
+								size: 17,
+								"aria-hidden": "true"
+							}), t("contactPage.form.submit")] })
+						})
+					})
+				]
+			})
+		})]
+	});
+}
+// src/pages/contact.tsx
+var contact_exports = /* @__PURE__ */ __exportAll({ default: () => contact_default });
+var contact_default = UNSAFE_withComponentProps(function ContactPage() {
+	return /* @__PURE__ */ jsxs("main", { children: [
+		/* @__PURE__ */ jsx(ContactHero, {}),
+		/* @__PURE__ */ jsx(InquiryOptions, {}),
+		/* @__PURE__ */ jsx(ContactInquiryForm, {}),
+		/* @__PURE__ */ jsx(FinalCTA, {})
+	] });
+});
 // src/components/products/ProductCatalog.tsx
 var categoryFilters = [
 	{
@@ -3168,7 +4917,7 @@ function ProductCatalog() {
 	return /* @__PURE__ */ jsx("section", {
 		dir: currentLocale === "fa" ? "rtl" : "ltr",
 		"aria-labelledby": "products-page-title",
-		className: "\r\n        bg-brand-off-white\r\n        py-16\r\n        sm:py-20\r\n        lg:py-24\r\n      ",
+		className: "\r\n        bg-brand-off-white\r\npt-24 pb-16\r\nsm:py-20\r\nlg:py-24\r\n      ",
 		children: /* @__PURE__ */ jsxs("div", {
 			className: "mx-auto max-w-7xl px-6 sm:px-8",
 			children: [
@@ -3289,9 +5038,8 @@ function ProductCatalog() {
 						className: "\r\n                  group flex h-full flex-col\r\n                  overflow-hidden\r\n                  rounded-2xl\r\n                  border border-brand-light-gray\r\n                  bg-white\r\n                  shadow-sm\r\n                  transition-all duration-300\r\n                  hover:-translate-y-1\r\n                  hover:shadow-xl\r\n                  motion-reduce:transform-none\r\n                ",
 						children: [/* @__PURE__ */ jsx(Link, {
 							to: `/${currentLocale}/products/${product.slug}`,
-							tabIndex: -1,
-							"aria-hidden": "true",
-							className: "\r\n                    relative block\r\n                    aspect-[4/3]\r\n                    overflow-hidden\r\n                    bg-white\r\n                  ",
+							"aria-label": `${t("featuredProducts.viewDetails")}: ${t(product.titleKey)}`,
+							className: "\r\n    relative block\r\n    aspect-[4/3]\r\n    overflow-hidden\r\n    bg-white\r\n  ",
 							children: /* @__PURE__ */ jsx("img", {
 								src: product.image,
 								alt: "",
@@ -3461,10 +5209,12 @@ function ProductSpecifications({ title, parameterLabel, valueLabel, specificatio
 					children: [/* @__PURE__ */ jsx("thead", { children: /* @__PURE__ */ jsxs("tr", {
 						className: "bg-brand-navy text-white",
 						children: [/* @__PURE__ */ jsx("th", {
-							className: "\r\n                px-5 py-4\r\n                text-start text-sm font-semibold\r\n              ",
+							scope: "col",
+							className: "\r\n    px-5 py-4\r\n    text-start text-sm font-semibold\r\n  ",
 							children: parameterLabel
 						}), /* @__PURE__ */ jsx("th", {
-							className: "\r\n                px-5 py-4\r\n                text-start text-sm font-semibold\r\n              ",
+							scope: "col",
+							className: "\r\n    px-5 py-4\r\n    text-start text-sm font-semibold\r\n  ",
 							children: valueLabel
 						})]
 					}) }), /* @__PURE__ */ jsx("tbody", { children: specifications.map((specification, index) => /* @__PURE__ */ jsxs("tr", {
@@ -3490,7 +5240,8 @@ function ProductSpecifications({ title, parameterLabel, valueLabel, specificatio
 // src/components/products/ProductCatalogDownload.tsx
 function ProductCatalogDownload({ title, fileName, href }) {
 	return /* @__PURE__ */ jsx("section", {
-		className: "\r\n        border-t border-brand-light-gray\r\n        pt-10 sm:pt-12\r\n      ",
+		"aria-labelledby": "product-catalog-title",
+		className: "\r\n    border-t border-brand-light-gray\r\n    pt-10 sm:pt-12\r\n  ",
 		children: /* @__PURE__ */ jsxs("div", {
 			className: "\r\n        flex flex-col gap-5\r\n        rounded-2xl\r\n        border border-brand-light-gray\r\n        bg-white\r\n        p-6\r\n        sm:flex-row\r\n        sm:items-center\r\n        sm:justify-between\r\n      ",
 			children: [/* @__PURE__ */ jsxs("div", {
@@ -3501,13 +5252,18 @@ function ProductCatalogDownload({ title, fileName, href }) {
 						size: 23,
 						"aria-hidden": "true"
 					})
-				}), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("h2", {
-					className: "\r\n              text-lg font-bold\r\n              text-brand-navy\r\n            ",
-					children: title
-				}), /* @__PURE__ */ jsx("p", {
-					className: "\r\n              mt-1 text-xs\r\n              text-brand-graphite\r\n            ",
-					children: fileName
-				})] })]
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "min-w-0",
+					children: [/* @__PURE__ */ jsx("h2", {
+						id: "product-catalog-title",
+						className: "\r\n              text-lg font-bold\r\n              text-brand-navy\r\n            ",
+						children: title
+					}), /* @__PURE__ */ jsx("p", {
+						dir: "ltr",
+						className: "\r\n    mt-1 text-xs\r\n    text-brand-graphite\r\n    [overflow-wrap:anywhere]\r\n  ",
+						children: fileName
+					})]
+				})]
 			}), /* @__PURE__ */ jsxs("a", {
 				href,
 				download: fileName,
@@ -3523,10 +5279,12 @@ function ProductCatalogDownload({ title, fileName, href }) {
 // src/components/products/ProductQuoteCTA.tsx
 function ProductQuoteCTA({ title, href, locale }) {
 	return /* @__PURE__ */ jsx("section", {
-		className: "\r\n        relative isolate\r\n        overflow-hidden\r\n        rounded-2xl\r\n        bg-brand-navy\r\n        px-6 py-10\r\n        sm:px-10 sm:py-12\r\n      ",
+		"aria-labelledby": "product-quote-cta-title",
+		className: "\r\n    relative isolate\r\n    overflow-hidden\r\n    rounded-2xl\r\n    bg-brand-navy\r\n    px-6 py-10\r\n    sm:px-10 sm:py-12\r\n  ",
 		children: /* @__PURE__ */ jsxs("div", {
 			className: "\r\n        relative z-10\r\n        flex flex-col\r\n        gap-6\r\n        sm:flex-row\r\n        sm:items-center\r\n        sm:justify-between\r\n      ",
 			children: [/* @__PURE__ */ jsx("h2", {
+				id: "product-quote-cta-title",
 				className: "\r\n          max-w-2xl\r\n          text-xl font-bold\r\n          leading-9 text-white\r\n          sm:text-2xl\r\n        ",
 				children: title
 			}), /* @__PURE__ */ jsxs(Link, {
@@ -3645,7 +5403,8 @@ var product_detail_default = UNSAFE_withComponentProps(function ProductDetailPag
 // src/components/request-quote/QuoteHero.tsx
 function QuoteHero({ eyebrow, title, description }) {
 	return /* @__PURE__ */ jsx("section", {
-		className: "\r\n  border-b border-brand-light-gray\r\n  bg-brand-navy\r\n  pt-24 pb-16\r\n  sm:pt-28 sm:pb-20\r\n  lg:pt-34 lg:pb-24\r\n",
+		"aria-labelledby": "quote-hero-title",
+		className: "\r\n    border-b border-brand-light-gray\r\n    bg-brand-navy\r\n    pt-24 pb-16\r\n    sm:pt-28 sm:pb-20\r\n    lg:pt-34 lg:pb-24\r\n  ",
 		children: /* @__PURE__ */ jsx("div", {
 			className: "\r\n          mx-auto max-w-7xl\r\n          px-6 sm:px-8\r\n        ",
 			children: /* @__PURE__ */ jsxs("div", {
@@ -3656,6 +5415,7 @@ function QuoteHero({ eyebrow, title, description }) {
 						children: eyebrow
 					}),
 					/* @__PURE__ */ jsx("h1", {
+						id: "quote-hero-title",
 						className: "\r\n              mt-5\r\n              text-3xl font-bold\r\n              leading-[1.5]\r\n              text-white\r\n              sm:text-4xl sm:leading-[1.4]\r\n              lg:text-5xl lg:leading-[1.3]\r\n            ",
 						children: title
 					}),
@@ -3868,69 +5628,9 @@ function CompanyInformation({ locale, values, onFieldChange }) {
 		})
 	] });
 }
-// src/components/request-quote/QuoteToast.tsx
-function QuoteToast({ type, title, message, closeLabel, onClose }) {
-	const isError = type === "error";
-	return /* @__PURE__ */ jsxs("div", {
-		role: isError ? "alert" : "status",
-		"aria-live": isError ? "assertive" : "polite",
-		className: "\r\n        arta-quote-toast\r\n        fixed end-4 top-24 sm:top-28\r\n        z-[100]\r\n        w-[calc(100%-2rem)]\r\n        max-w-md\r\n        overflow-hidden\r\n        rounded-2xl\r\n        border border-brand-light-gray\r\n        bg-white\r\n        shadow-[0_12px_40px_rgba(18,43,67,0.16)]\r\n      ",
-		children: [/* @__PURE__ */ jsxs("div", {
-			className: "flex items-start gap-3 p-4 sm:p-5",
-			children: [
-				/* @__PURE__ */ jsx("span", {
-					className: `
-            flex size-11 shrink-0
-            items-center justify-center
-            rounded-xl
-            ${isError ? "bg-red-50 text-red-600" : "bg-emerald-50 text-emerald-600"}
-          `,
-					children: isError ? /* @__PURE__ */ jsx(AlertCircle, {
-						size: 23,
-						"aria-hidden": "true"
-					}) : /* @__PURE__ */ jsx(CheckCircle2, {
-						size: 23,
-						"aria-hidden": "true"
-					})
-				}),
-				/* @__PURE__ */ jsxs("div", {
-					className: "min-w-0 flex-1",
-					children: [/* @__PURE__ */ jsx("h3", {
-						className: `
-              text-sm font-bold
-              ${isError ? "text-red-700" : "text-emerald-700"}
-            `,
-						children: title
-					}), /* @__PURE__ */ jsx("p", {
-						className: "\r\n              mt-1.5\r\n              text-sm leading-7\r\n              text-brand-graphite\r\n            ",
-						children: message
-					})]
-				}),
-				/* @__PURE__ */ jsx("button", {
-					type: "button",
-					onClick: onClose,
-					"aria-label": closeLabel,
-					className: "\r\n            inline-flex size-8 shrink-0\r\n            items-center justify-center\r\n            rounded-lg\r\n            text-brand-graphite/50\r\n            transition-colors\r\n            hover:bg-brand-light-gray\r\n            hover:text-brand-navy\r\n            focus-visible:outline-2\r\n            focus-visible:outline-offset-2\r\n            focus-visible:outline-brand-copper\r\n          ",
-					children: /* @__PURE__ */ jsx(X, {
-						size: 18,
-						"aria-hidden": "true"
-					})
-				})
-			]
-		}), /* @__PURE__ */ jsx("div", {
-			className: "h-1 w-full bg-brand-light-gray/50",
-			children: /* @__PURE__ */ jsx("div", { className: `
-            arta-quote-toast-progress
-            h-full w-full
-            ${isError ? "bg-red-500" : "bg-emerald-500"}
-          ` })
-		})]
-	});
-}
 // src/components/request-quote/ProductRequirements.tsx
-function ProductRequirements({ locale, values, onFieldChange }) {
+function ProductRequirements({ locale, products, values, onFieldChange }) {
 	const { t } = useTranslation("common", { lng: locale === "en" ? "en" : "fa" });
-	const { products } = useProducts(featuredProducts);
 	const inputClassName = `
     mt-2 min-h-12 w-full
     rounded-lg border border-brand-light-gray
@@ -4040,7 +5740,7 @@ function ProductRequirements({ locale, values, onFieldChange }) {
 // src/components/request-quote/TechnicalRequirements.tsx
 var allowedExtensions = ["pdf"];
 var MAX_FILE_SIZE = 5242880;
-function TechnicalRequirements({ locale, values, attachment, onFieldChange, onAttachmentChange }) {
+function TechnicalRequirements({ locale, values, attachment, onFieldChange, onAttachmentChange, onAttachmentValidationErrorChange }) {
 	const { t } = useTranslation("common", { lng: locale === "en" ? "en" : "fa" });
 	const fileInputRef = useRef(null);
 	const [fileError, setFileError] = useState("");
@@ -4050,21 +5750,29 @@ function TechnicalRequirements({ locale, values, attachment, onFieldChange, onAt
 		const extension = selectedFile.name.split(".").pop()?.toLowerCase() ?? "";
 		if (!allowedExtensions.includes(extension)) {
 			setFileError(t("quotePage.invalidFileType"));
-			onAttachmentChange(null);
+			onAttachmentValidationErrorChange(true);
 			event.currentTarget.value = "";
 			return;
 		}
 		if (selectedFile.size > MAX_FILE_SIZE) {
 			setFileError(t("quotePage.fileTooLarge"));
-			onAttachmentChange(null);
+			onAttachmentValidationErrorChange(true);
 			event.currentTarget.value = "";
 			return;
 		}
 		setFileError("");
+		onAttachmentValidationErrorChange(false);
 		onAttachmentChange(selectedFile);
 	}
 	function handleRemoveFile() {
 		onAttachmentChange(null);
+		onAttachmentValidationErrorChange(false);
+		setFileError("");
+		if (fileInputRef.current) fileInputRef.current.value = "";
+	}
+	function handleContinueWithoutAttachment() {
+		onAttachmentChange(null);
+		onAttachmentValidationErrorChange(false);
 		setFileError("");
 		if (fileInputRef.current) fileInputRef.current.value = "";
 	}
@@ -4163,10 +5871,18 @@ function TechnicalRequirements({ locale, values, attachment, onFieldChange, onAt
 						}), t("quotePage.removeAttachment")]
 					})]
 				}),
-				fileError && /* @__PURE__ */ jsx("p", {
+				fileError && /* @__PURE__ */ jsxs("div", {
 					role: "alert",
-					className: "mt-3 text-sm text-red-600",
-					children: fileError
+					className: "mt-3 space-y-3",
+					children: [/* @__PURE__ */ jsx("p", {
+						className: "text-sm text-red-600",
+						children: fileError
+					}), /* @__PURE__ */ jsx("button", {
+						type: "button",
+						onClick: handleContinueWithoutAttachment,
+						className: "\r\n        inline-flex min-h-10\r\n        items-center\r\n        rounded-lg\r\n        border border-brand-copper\r\n        px-4 py-2\r\n        text-xs font-semibold\r\n        text-brand-copper\r\n        transition-colors\r\n        hover:bg-brand-copper\r\n        hover:text-white\r\n        focus-visible:outline-2\r\n        focus-visible:outline-offset-2\r\n        focus-visible:outline-brand-copper\r\n      ",
+						children: t("quotePage.continueWithoutAttachment")
+					})]
 				}),
 				/* @__PURE__ */ jsx("p", {
 					className: "\r\n              mt-3 text-xs\r\n              leading-6 text-brand-graphite/70\r\n            ",
@@ -4272,6 +5988,7 @@ function QuoteForm({ locale }) {
 	}));
 	const [validationErrors, setValidationErrors] = useState([]);
 	const [isSubmitting, setIsSubmitting] = useState(false);
+	const [hasAttachmentValidationError, setHasAttachmentValidationError] = useState(false);
 	useEffect(() => {
 		if (!toast) return;
 		const timeoutId = window.setTimeout(() => {
@@ -4331,6 +6048,7 @@ function QuoteForm({ locale }) {
 			...initialFormData,
 			productSlug: validProductSlug
 		});
+		setHasAttachmentValidationError(false);
 		setValidationErrors([]);
 		setToast(null);
 	};
@@ -4348,6 +6066,10 @@ function QuoteForm({ locale }) {
 			return;
 		}
 		if (!formData.requestType) return;
+		if (hasAttachmentValidationError) {
+			document.getElementById("quote-attachment")?.focus();
+			return;
+		}
 		setIsSubmitting(true);
 		try {
 			const input = {
@@ -4390,7 +6112,7 @@ function QuoteForm({ locale }) {
 	return /* @__PURE__ */ jsxs("section", {
 		"aria-labelledby": submissionResult ? "quote-confirmation-title" : "quote-form-title",
 		className: "\r\n        bg-brand-off-white\r\n        py-12 sm:py-16 lg:py-20\r\n      ",
-		children: [toast && /* @__PURE__ */ jsx(QuoteToast, {
+		children: [toast && /* @__PURE__ */ jsx(StatusToast, {
 			type: toast.type,
 			title: toast.title,
 			message: toast.message,
@@ -4537,6 +6259,7 @@ function QuoteForm({ locale }) {
 							/* @__PURE__ */ jsx("div", { className: "border-t border-brand-light-gray" }),
 							/* @__PURE__ */ jsx(ProductRequirements, {
 								locale: currentLocale,
+								products,
 								values: {
 									productSlug: formData.productSlug,
 									quantity: formData.quantity,
@@ -4550,7 +6273,8 @@ function QuoteForm({ locale }) {
 								values: { technicalRequirements: formData.technicalRequirements },
 								attachment: formData.attachment,
 								onFieldChange: handleFieldChange,
-								onAttachmentChange: handleAttachmentChange
+								onAttachmentChange: handleAttachmentChange,
+								onAttachmentValidationErrorChange: setHasAttachmentValidationError
 							})
 						]
 					}),
@@ -4582,6 +6306,710 @@ var request_quote_default = UNSAFE_withComponentProps(function RequestQuotePage(
 			description: t("quotePage.description")
 		}), /* @__PURE__ */ jsx(QuoteForm, { locale: currentLocale })]
 	});
+});
+// src/components/contact-inquiries/TrackInquiryHero.tsx
+function TrackInquiryHero() {
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	return /* @__PURE__ */ jsxs("section", {
+		dir: currentLocale === "fa" ? "rtl" : "ltr",
+		"aria-labelledby": "tracking-hero-title",
+		className: "\r\n        relative isolate\r\n        overflow-hidden\r\n        bg-brand-navy\r\n        pt-32 pb-16\r\n        text-white\r\n        sm:pt-36 sm:pb-20\r\n        lg:pt-40 lg:pb-24\r\n      ",
+		children: [
+			/* @__PURE__ */ jsx("div", {
+				"aria-hidden": "true",
+				className: "\r\n          pointer-events-none\r\n          absolute -end-24 -top-32\r\n          size-80\r\n          rounded-full\r\n          border border-white/10\r\n          sm:size-96\r\n        "
+			}),
+			/* @__PURE__ */ jsx("div", {
+				"aria-hidden": "true",
+				className: "\r\n          pointer-events-none\r\n          absolute -end-12 -top-20\r\n          size-56\r\n          rounded-full\r\n          border border-brand-copper/20\r\n          sm:size-72\r\n        "
+			}),
+			/* @__PURE__ */ jsx("div", {
+				className: "\r\n          relative z-10\r\n          mx-auto w-full max-w-7xl\r\n          px-6 sm:px-8\r\n        ",
+				children: /* @__PURE__ */ jsxs("div", {
+					className: "max-w-4xl text-start",
+					children: [
+						/* @__PURE__ */ jsxs("div", {
+							className: "flex items-center gap-3",
+							children: [/* @__PURE__ */ jsx("span", {
+								"aria-hidden": "true",
+								className: "h-px w-10 shrink-0 bg-brand-copper"
+							}), /* @__PURE__ */ jsx("p", {
+								className: "\r\n                text-xs font-semibold\r\n                tracking-widest\r\n                text-brand-copper\r\n                sm:text-sm\r\n              ",
+								children: t("trackingPage.hero.eyebrow")
+							})]
+						}),
+						/* @__PURE__ */ jsx("h1", {
+							id: "tracking-hero-title",
+							className: "\r\n              mt-6 max-w-4xl\r\n              text-3xl font-bold\r\n              leading-[1.5]\r\n              text-white\r\n              sm:text-4xl sm:leading-[1.4]\r\n              lg:text-5xl lg:leading-[1.3]\r\n            ",
+							children: t("trackingPage.hero.title")
+						}),
+						/* @__PURE__ */ jsx("p", {
+							className: "\r\n              mt-5 max-w-3xl\r\n              text-base leading-8\r\n              text-slate-300\r\n              sm:text-lg sm:leading-9\r\n            ",
+							children: t("trackingPage.hero.description")
+						})
+					]
+				})
+			})
+		]
+	});
+}
+// src/components/contact-inquiries/InquiryTrackingResult.tsx
+var statusStyles = {
+	RECEIVED: "bg-blue-50 text-blue-700",
+	UNDER_REVIEW: "bg-amber-50 text-amber-700",
+	REPLIED: "bg-green-50 text-green-700",
+	CLOSED: "bg-slate-100 text-slate-700"
+};
+function InquiryTrackingResult({ locale, result }) {
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	const dateFormatter = new Intl.DateTimeFormat(currentLocale === "fa" ? "fa-IR" : "en-US", {
+		dateStyle: "medium",
+		timeStyle: "short"
+	});
+	const formatDate = (date) => dateFormatter.format(new Date(date));
+	return /* @__PURE__ */ jsxs("section", {
+		dir: currentLocale === "fa" ? "rtl" : "ltr",
+		"aria-labelledby": "inquiry-result-title",
+		className: "\r\n        rounded-2xl\r\n        border border-brand-light-gray\r\n        bg-white\r\n        p-6\r\n        shadow-sm\r\n        sm:p-8\r\n      ",
+		children: [
+			/* @__PURE__ */ jsxs("div", {
+				className: "flex items-center gap-3",
+				children: [/* @__PURE__ */ jsx("div", {
+					className: "\r\n            grid size-12 shrink-0\r\n            place-items-center\r\n            rounded-xl\r\n            bg-brand-navy\r\n            text-brand-copper\r\n          ",
+					children: /* @__PURE__ */ jsx(FileCheck2, {
+						size: 23,
+						"aria-hidden": "true"
+					})
+				}), /* @__PURE__ */ jsx("div", { children: /* @__PURE__ */ jsx("h2", {
+					id: "inquiry-result-title",
+					className: "\r\n              text-xl font-bold\r\n              text-brand-navy\r\n              sm:text-2xl\r\n            ",
+					children: t("trackingPage.result.title")
+				}) })]
+			}),
+			/* @__PURE__ */ jsxs("div", {
+				className: "\r\n          mt-7 rounded-xl\r\n          border border-brand-light-gray\r\n          bg-brand-off-white\r\n          p-5\r\n        ",
+				children: [/* @__PURE__ */ jsx("p", {
+					className: "text-xs font-medium text-brand-graphite",
+					children: t("trackingPage.result.trackingCode")
+				}), /* @__PURE__ */ jsx("code", {
+					dir: "ltr",
+					className: "\r\n            mt-2 block\r\n            break-all\r\n            text-base font-bold\r\n            tracking-wide\r\n            text-brand-navy\r\n            sm:text-lg\r\n          ",
+					children: result.trackingCode
+				})]
+			}),
+			/* @__PURE__ */ jsxs("div", {
+				className: "mt-7",
+				children: [/* @__PURE__ */ jsx("p", {
+					className: "text-sm font-medium text-brand-graphite",
+					children: t("trackingPage.result.currentStatus")
+				}), /* @__PURE__ */ jsx("div", {
+					className: "mt-3",
+					children: /* @__PURE__ */ jsx("span", {
+						className: `
+              inline-flex items-center
+              rounded-full
+              px-4 py-2
+              text-sm font-semibold
+              ${statusStyles[result.status]}
+            `,
+						children: t(`trackingPage.statuses.${result.status}`)
+					})
+				})]
+			}),
+			/* @__PURE__ */ jsxs("div", {
+				className: "\r\n          mt-7 grid grid-cols-1\r\n          gap-4\r\n          sm:grid-cols-2\r\n        ",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "\r\n            flex items-start gap-3\r\n            rounded-xl\r\n            border border-brand-light-gray\r\n            p-4\r\n          ",
+					children: [/* @__PURE__ */ jsx(CalendarDays, {
+						size: 20,
+						className: "mt-0.5 shrink-0 text-brand-copper",
+						"aria-hidden": "true"
+					}), /* @__PURE__ */ jsxs("div", {
+						className: "min-w-0",
+						children: [/* @__PURE__ */ jsx("p", {
+							className: "text-xs text-brand-graphite",
+							children: t("trackingPage.result.createdAt")
+						}), /* @__PURE__ */ jsx("time", {
+							dateTime: result.createdAt,
+							className: "mt-2 block text-sm font-semibold text-brand-navy",
+							children: formatDate(result.createdAt)
+						})]
+					})]
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "\r\n            flex items-start gap-3\r\n            rounded-xl\r\n            border border-brand-light-gray\r\n            p-4\r\n          ",
+					children: [/* @__PURE__ */ jsx(Clock3, {
+						size: 20,
+						className: "mt-0.5 shrink-0 text-brand-copper",
+						"aria-hidden": "true"
+					}), /* @__PURE__ */ jsxs("div", {
+						className: "min-w-0",
+						children: [/* @__PURE__ */ jsx("p", {
+							className: "text-xs text-brand-graphite",
+							children: t("trackingPage.result.updatedAt")
+						}), /* @__PURE__ */ jsx("time", {
+							dateTime: result.updatedAt,
+							className: "mt-2 block text-sm font-semibold text-brand-navy",
+							children: formatDate(result.updatedAt)
+						})]
+					})]
+				})]
+			}),
+			/* @__PURE__ */ jsxs("div", {
+				className: "mt-9",
+				children: [/* @__PURE__ */ jsx("h3", {
+					className: "text-lg font-bold text-brand-navy",
+					children: t("trackingPage.result.history")
+				}), /* @__PURE__ */ jsx("ol", {
+					className: "\r\n            mt-5 space-y-6\r\n            border-s-2 border-brand-light-gray\r\n            ps-6\r\n          ",
+					children: result.statusHistory.map((event, index) => {
+						const isCurrentStatus = index === result.statusHistory.length - 1;
+						return /* @__PURE__ */ jsxs("li", {
+							className: "relative",
+							children: [/* @__PURE__ */ jsx("span", {
+								"aria-hidden": "true",
+								className: `
+                    absolute -start-[31px]
+                    top-1.5
+                    size-3 rounded-full
+                    border-2 border-white
+                    ring-2
+                    ${isCurrentStatus ? "bg-brand-copper ring-brand-copper/20" : "bg-brand-light-gray ring-brand-light-gray/30"}
+                  `
+							}), /* @__PURE__ */ jsxs("div", {
+								className: "flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between",
+								children: [/* @__PURE__ */ jsx("p", {
+									className: `
+                      text-sm font-semibold
+                      ${isCurrentStatus ? "text-brand-navy" : "text-brand-graphite"}
+                    `,
+									children: t(`trackingPage.statuses.${event.status}`)
+								}), /* @__PURE__ */ jsx("time", {
+									dateTime: event.createdAt,
+									className: "text-xs text-brand-graphite/70",
+									children: formatDate(event.createdAt)
+								})]
+							})]
+						}, `${event.status}-${event.createdAt}`);
+					})
+				})]
+			})
+		]
+	});
+}
+// src/components/contact-inquiries/TrackInquiryForm.tsx
+function TrackInquiryForm() {
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	const [trackingCode, setTrackingCode] = useState("");
+	const [email, setEmail] = useState("");
+	const [result, setResult] = useState(null);
+	const [error, setError] = useState(null);
+	const [isSubmitting, setIsSubmitting] = useState(false);
+	const [toast, setToast] = useState(null);
+	useEffect(() => {
+		if (!toast) return;
+		const timeoutId = window.setTimeout(() => {
+			setToast(null);
+		}, 5500);
+		return () => {
+			window.clearTimeout(timeoutId);
+		};
+	}, [toast]);
+	const handleSubmit = async (event) => {
+		event.preventDefault();
+		if (isSubmitting) return;
+		setError(null);
+		setResult(null);
+		setToast(null);
+		setIsSubmitting(true);
+		try {
+			const operation = await getContactInquiryRepository().track({
+				trackingCode,
+				email
+			});
+			if (operation.mode === "demo") {
+				setToast({
+					type: "info",
+					title: t("trackingPage.demo.title"),
+					message: t("trackingPage.demo.message")
+				});
+				return;
+			}
+			setResult(operation.data);
+		} catch (error) {
+			if (error instanceof ContactInquiryApiError) {
+				if (error.status === 404 && error.code === "CONTACT_INQUIRY_NOT_FOUND") setError("notFound");
+				else if (error.status === 429) setError("rateLimited");
+				else setError("generic");
+			} else setError("generic");
+		} finally {
+			setIsSubmitting(false);
+		}
+	};
+	const handleTrackingCodeChange = (value) => {
+		setTrackingCode(value.toUpperCase());
+		setError(null);
+		setResult(null);
+	};
+	const handleEmailChange = (value) => {
+		setEmail(value);
+		setError(null);
+		setResult(null);
+	};
+	return /* @__PURE__ */ jsxs("section", {
+		dir: currentLocale === "fa" ? "rtl" : "ltr",
+		"aria-labelledby": "tracking-form-title",
+		className: "\r\n      bg-brand-off-white\r\n      py-20\r\n      sm:py-24\r\n      lg:py-28\r\n    ",
+		children: [toast && /* @__PURE__ */ jsx(StatusToast, {
+			type: toast.type,
+			title: toast.title,
+			message: toast.message,
+			closeLabel: t("trackingPage.demo.close"),
+			onClose: () => setToast(null)
+		}), /* @__PURE__ */ jsxs("div", {
+			className: "mx-auto max-w-3xl px-6 sm:px-8",
+			children: [/* @__PURE__ */ jsxs("form", {
+				onSubmit: handleSubmit,
+				className: "\r\n            rounded-2xl\r\n            border border-brand-light-gray\r\n            bg-white\r\n            p-6\r\n            shadow-sm\r\n            sm:p-8 lg:p-10\r\n          ",
+				children: [
+					/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("h2", {
+						id: "tracking-form-title",
+						className: "\r\n                text-2xl font-bold\r\n                text-brand-navy\r\n                sm:text-3xl\r\n              ",
+						children: t("trackingPage.form.title")
+					}), /* @__PURE__ */ jsx("p", {
+						className: "\r\n              mt-3\r\n              text-sm leading-7\r\n              text-brand-graphite\r\n            ",
+						children: t("trackingPage.form.description")
+					})] }),
+					/* @__PURE__ */ jsxs("div", {
+						className: "mt-8 space-y-6",
+						children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+							htmlFor: "inquiry-tracking-code",
+							className: "\r\n                  text-sm font-semibold\r\n                  text-brand-navy\r\n                ",
+							children: t("trackingPage.form.trackingCode")
+						}), /* @__PURE__ */ jsx("input", {
+							id: "inquiry-tracking-code",
+							name: "trackingCode",
+							type: "text",
+							dir: "ltr",
+							required: true,
+							maxLength: 32,
+							pattern: "ART-CI-[0-9]{4}-[A-Fa-f0-9]{20}",
+							autoComplete: "off",
+							spellCheck: false,
+							value: trackingCode,
+							onChange: (event) => handleTrackingCodeChange(event.target.value),
+							placeholder: t("trackingPage.form.trackingCodePlaceholder"),
+							className: "\r\n                  mt-2 min-h-12 w-full\r\n                  rounded-lg\r\n                  border border-brand-light-gray\r\n                  bg-brand-off-white\r\n                  px-4 py-3\r\n                  text-sm\r\n                  text-brand-graphite\r\n                  outline-none\r\n                  transition-colors\r\n                  placeholder:text-brand-graphite/50\r\n                  focus:border-brand-copper\r\n                  focus:ring-2\r\n                  focus:ring-brand-copper/10\r\n                "
+						})] }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+							htmlFor: "inquiry-tracking-email",
+							className: "\r\n                  text-sm font-semibold\r\n                  text-brand-navy\r\n                ",
+							children: t("trackingPage.form.email")
+						}), /* @__PURE__ */ jsx("input", {
+							id: "inquiry-tracking-email",
+							name: "email",
+							type: "email",
+							dir: "ltr",
+							required: true,
+							maxLength: 254,
+							autoComplete: "email",
+							value: email,
+							onChange: (event) => handleEmailChange(event.target.value),
+							placeholder: t("trackingPage.form.emailPlaceholder"),
+							className: "\r\n                  mt-2 min-h-12 w-full\r\n                  rounded-lg\r\n                  border border-brand-light-gray\r\n                  bg-brand-off-white\r\n                  px-4 py-3\r\n                  text-sm\r\n                  text-brand-graphite\r\n                  outline-none\r\n                  transition-colors\r\n                  placeholder:text-brand-graphite/50\r\n                  focus:border-brand-copper\r\n                  focus:ring-2\r\n                  focus:ring-brand-copper/10\r\n                "
+						})] })]
+					}),
+					error && /* @__PURE__ */ jsx("p", {
+						role: "alert",
+						className: "\r\n                mt-6 rounded-lg\r\n                border border-red-200\r\n                bg-red-50\r\n                p-4\r\n                text-sm leading-7\r\n                text-red-700\r\n              ",
+						children: t(`trackingPage.errors.${error}`)
+					}),
+					/* @__PURE__ */ jsx("div", {
+						className: "mt-8",
+						children: /* @__PURE__ */ jsx("button", {
+							type: "submit",
+							disabled: isSubmitting,
+							className: "\r\n                inline-flex min-h-12\r\n                w-full\r\n                items-center justify-center\r\n                gap-3\r\n                rounded-lg\r\n                bg-brand-copper\r\n                px-7 py-3\r\n                text-sm font-semibold\r\n                text-white\r\n                transition-colors duration-300\r\n                hover:bg-brand-navy\r\n                disabled:cursor-not-allowed\r\n                disabled:opacity-60\r\n                focus-visible:outline-2\r\n                focus-visible:outline-offset-4\r\n                focus-visible:outline-brand-copper\r\n                motion-reduce:transition-none\r\n              ",
+							children: isSubmitting ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(LoaderCircle, {
+								size: 18,
+								className: "animate-spin",
+								"aria-hidden": "true"
+							}), t("trackingPage.form.submitting")] }) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(Search, {
+								size: 18,
+								"aria-hidden": "true"
+							}), t("trackingPage.form.submit")] })
+						})
+					})
+				]
+			}), result && /* @__PURE__ */ jsx("div", {
+				className: "mt-8",
+				children: /* @__PURE__ */ jsx(InquiryTrackingResult, {
+					locale: currentLocale,
+					result
+				})
+			})]
+		})]
+	});
+}
+// src/pages/track-inquiry.tsx
+var track_inquiry_exports = /* @__PURE__ */ __exportAll({ default: () => track_inquiry_default });
+var track_inquiry_default = UNSAFE_withComponentProps(function TrackInquiryPage() {
+	return /* @__PURE__ */ jsxs("main", { children: [/* @__PURE__ */ jsx(TrackInquiryHero, {}), /* @__PURE__ */ jsx(TrackInquiryForm, {})] });
+});
+// src/components/contact-inquiries/AdminContactInquiryAction.tsx
+function getAdminActionErrorKey(error) {
+	if (error instanceof ContactInquiryApiError) {
+		if (error.status === 429 || error.code === "RATE_LIMIT_EXCEEDED") return "rateLimited";
+		if (error.code === "ADMIN_ACTION_ALREADY_USED") return "alreadyUsed";
+		if (error.code === "INVALID_STATUS_TRANSITION") return "invalidTransition";
+		if (error.status === 404 || error.code === "ADMIN_ACTION_INVALID") return "invalidLink";
+	}
+	return "generic";
+}
+function AdminContactInquiryAction() {
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	const { t } = useTranslation("common", { lng: currentLocale });
+	const [searchParams] = useSearchParams();
+	const trackingCode = searchParams.get("trackingCode") ?? "";
+	const token = searchParams.get("token") ?? "";
+	const [preview, setPreview] = useState(null);
+	const [selectedStatus, setSelectedStatus] = useState("");
+	const [updatedStatus, setUpdatedStatus] = useState(null);
+	const [error, setError] = useState(null);
+	const [isLoading, setIsLoading] = useState(true);
+	const [isUpdating, setIsUpdating] = useState(false);
+	const [isConfirming, setIsConfirming] = useState(false);
+	const [isDemoUnavailable, setIsDemoUnavailable] = useState(false);
+	const [toast, setToast] = useState(null);
+	useEffect(() => {
+		let isActive = true;
+		setIsLoading(true);
+		setError(null);
+		setPreview(null);
+		setUpdatedStatus(null);
+		setIsConfirming(false);
+		setIsDemoUnavailable(false);
+		if (!trackingCode || !token) {
+			setError("invalidLink");
+			setIsLoading(false);
+			return () => {
+				isActive = false;
+			};
+		}
+		const loadPreview = async () => {
+			try {
+				const operation = await getContactInquiryRepository().previewAdminAction({
+					trackingCode,
+					token
+				});
+				if (!isActive) return;
+				if (operation.mode === "demo") {
+					setIsDemoUnavailable(true);
+					setToast({
+						type: "info",
+						title: t("adminActionPage.demo.title"),
+						message: t("adminActionPage.demo.message")
+					});
+					return;
+				}
+				setPreview(operation.data);
+				setSelectedStatus(operation.data.allowedStatuses[0] ?? "");
+			} catch (error) {
+				if (!isActive) return;
+				setError(getAdminActionErrorKey(error));
+			} finally {
+				if (isActive) setIsLoading(false);
+			}
+		};
+		loadPreview();
+		return () => {
+			isActive = false;
+		};
+	}, [
+		trackingCode,
+		token,
+		t
+	]);
+	useEffect(() => {
+		if (!toast) return;
+		const timeoutId = window.setTimeout(() => {
+			setToast(null);
+		}, 5500);
+		return () => {
+			window.clearTimeout(timeoutId);
+		};
+	}, [toast]);
+	const handleSubmit = (event) => {
+		event.preventDefault();
+		if (!selectedStatus || isUpdating) return;
+		setError(null);
+		setIsConfirming(true);
+	};
+	const handleConfirmUpdate = async () => {
+		if (!selectedStatus || isUpdating) return;
+		setError(null);
+		setIsUpdating(true);
+		try {
+			const operation = await getContactInquiryRepository().updateStatusFromAdminAction({
+				trackingCode,
+				token,
+				status: selectedStatus
+			});
+			if (operation.mode === "demo") {
+				setIsDemoUnavailable(true);
+				setIsConfirming(false);
+				setToast({
+					type: "info",
+					title: t("adminActionPage.demo.title"),
+					message: t("adminActionPage.demo.message")
+				});
+				return;
+			}
+			setUpdatedStatus(operation.data.status);
+			setIsConfirming(false);
+		} catch (error) {
+			const errorKey = getAdminActionErrorKey(error);
+			setError(errorKey);
+			setIsConfirming(false);
+			if (errorKey === "invalidLink" || errorKey === "alreadyUsed") setPreview(null);
+		} finally {
+			setIsUpdating(false);
+		}
+	};
+	const handleStatusChange = (value) => {
+		setSelectedStatus(value);
+		setError(null);
+		setIsConfirming(false);
+	};
+	const handleCancelConfirmation = () => {
+		setIsConfirming(false);
+	};
+	return /* @__PURE__ */ jsxs("section", {
+		dir: currentLocale === "fa" ? "rtl" : "ltr",
+		"aria-labelledby": "admin-action-title",
+		className: "\r\n        bg-brand-off-white\r\n        py-20\r\n        sm:py-24\r\n        lg:py-28\r\n      ",
+		children: [toast && /* @__PURE__ */ jsx(StatusToast, {
+			type: toast.type,
+			title: toast.title,
+			message: toast.message,
+			closeLabel: t("adminActionPage.demo.close"),
+			onClose: () => setToast(null)
+		}), /* @__PURE__ */ jsx("div", {
+			className: "mx-auto max-w-3xl px-6 sm:px-8",
+			children: /* @__PURE__ */ jsxs("div", {
+				className: "\r\n            rounded-2xl\r\n            border border-brand-light-gray\r\n            bg-white\r\n            p-6\r\n            shadow-sm\r\n            sm:p-8\r\n            lg:p-10\r\n          ",
+				children: [
+					/* @__PURE__ */ jsxs("div", {
+						className: "flex items-start gap-4",
+						children: [/* @__PURE__ */ jsx("div", {
+							className: "\r\n                flex size-12 shrink-0 items-center justify-center\r\n                rounded-xl\r\n                bg-brand-copper/10\r\n                text-brand-copper\r\n              ",
+							children: /* @__PURE__ */ jsx(ShieldCheck, {
+								size: 25,
+								"aria-hidden": "true"
+							})
+						}), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("h1", {
+							id: "admin-action-title",
+							className: "\r\n                  text-2xl font-bold\r\n                  text-brand-navy\r\n                  sm:text-3xl\r\n                ",
+							children: t("adminActionPage.title")
+						}), /* @__PURE__ */ jsx("p", {
+							className: "\r\n                  mt-3\r\n                  text-sm leading-7\r\n                  text-brand-graphite\r\n                ",
+							children: t("adminActionPage.description")
+						})] })]
+					}),
+					isLoading && /* @__PURE__ */ jsxs("div", {
+						className: "\r\n                flex min-h-48\r\n                flex-col items-center justify-center\r\n                gap-4\r\n              ",
+						role: "status",
+						"aria-live": "polite",
+						children: [/* @__PURE__ */ jsx(LoaderCircle, {
+							size: 32,
+							className: "animate-spin text-brand-copper",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ jsx("p", {
+							className: "text-sm text-brand-graphite",
+							children: t("adminActionPage.loading")
+						})]
+					}),
+					!isLoading && error && /* @__PURE__ */ jsx("div", {
+						role: "alert",
+						className: "\r\n                mt-8 rounded-xl\r\n                border border-red-200\r\n                bg-red-50\r\n                p-5\r\n                text-sm leading-7\r\n                text-red-700\r\n              ",
+						children: t(`adminActionPage.errors.${error}`)
+					}),
+					!isLoading && isDemoUnavailable && /* @__PURE__ */ jsx("div", {
+						className: "\r\n                mt-8 rounded-xl\r\n                border border-brand-light-gray\r\n                bg-brand-off-white\r\n                p-5\r\n              ",
+						children: /* @__PURE__ */ jsx("p", {
+							className: "text-sm leading-7 text-brand-graphite",
+							children: t("adminActionPage.demo.message")
+						})
+					}),
+					!isLoading && preview && /* @__PURE__ */ jsxs("div", {
+						className: "mt-8 space-y-8",
+						children: [
+							/* @__PURE__ */ jsxs("div", {
+								className: "\r\n                  rounded-xl\r\n                  border border-brand-light-gray\r\n                  p-5\r\n                  sm:p-6\r\n                ",
+								children: [/* @__PURE__ */ jsx("h2", {
+									className: "\r\n                    text-lg font-bold\r\n                    text-brand-navy\r\n                  ",
+									children: t("adminActionPage.inquiry.title")
+								}), /* @__PURE__ */ jsxs("div", {
+									className: "mt-5 space-y-5",
+									children: [
+										/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("p", {
+											className: "text-xs font-medium text-brand-graphite/70",
+											children: t("adminActionPage.inquiry.trackingCode")
+										}), /* @__PURE__ */ jsx("p", {
+											dir: "ltr",
+											className: "\r\n                        mt-1 break-all\r\n                        text-sm font-semibold\r\n                        text-brand-navy\r\n                      ",
+											children: preview.trackingCode
+										})] }),
+										/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("p", {
+											className: "text-xs font-medium text-brand-graphite/70",
+											children: t("adminActionPage.inquiry.customer")
+										}), /* @__PURE__ */ jsx("p", {
+											className: "mt-1 text-sm font-semibold text-brand-navy",
+											children: preview.customerName
+										})] }),
+										/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("p", {
+											className: "text-xs font-medium text-brand-graphite/70",
+											children: t("adminActionPage.inquiry.subject")
+										}), /* @__PURE__ */ jsx("p", {
+											className: "mt-1 text-sm font-semibold text-brand-navy",
+											children: preview.subject
+										})] }),
+										/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("p", {
+											className: "text-xs font-medium text-brand-graphite/70",
+											children: t("adminActionPage.inquiry.currentStatus")
+										}), /* @__PURE__ */ jsx("p", {
+											className: "mt-1 text-sm font-semibold text-brand-copper",
+											children: t(`adminActionPage.status.${preview.currentStatus}`)
+										})] })
+									]
+								})]
+							}),
+							updatedStatus && /* @__PURE__ */ jsxs("div", {
+								role: "status",
+								className: "\r\n                    rounded-xl\r\n                    border border-green-200\r\n                    bg-green-50\r\n                    p-5\r\n                    sm:p-6\r\n                  ",
+								children: [
+									/* @__PURE__ */ jsxs("div", {
+										className: "flex items-center gap-3",
+										children: [/* @__PURE__ */ jsx(CheckCircle2, {
+											size: 22,
+											className: "shrink-0 text-green-700",
+											"aria-hidden": "true"
+										}), /* @__PURE__ */ jsx("h2", {
+											className: "font-bold text-green-800",
+											children: t("adminActionPage.success.title")
+										})]
+									}),
+									/* @__PURE__ */ jsx("p", {
+										className: "mt-4 text-sm leading-7 text-green-800",
+										children: t("adminActionPage.success.message")
+									}),
+									/* @__PURE__ */ jsx("p", {
+										className: "mt-2 text-sm font-semibold text-green-800",
+										children: t(`adminActionPage.status.${updatedStatus}`)
+									}),
+									/* @__PURE__ */ jsx("p", {
+										className: "mt-4 text-sm leading-7 text-green-800",
+										children: updatedStatus === "CLOSED" ? t("adminActionPage.success.closed") : t("adminActionPage.success.nextEmail")
+									})
+								]
+							}),
+							!updatedStatus && preview.allowedStatuses.length > 0 && !isDemoUnavailable && /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("form", {
+								onSubmit: handleSubmit,
+								children: [
+									/* @__PURE__ */ jsx("label", {
+										htmlFor: "admin-inquiry-status",
+										className: "\r\n                          text-sm font-semibold\r\n                          text-brand-navy\r\n                        ",
+										children: t("adminActionPage.status.label")
+									}),
+									/* @__PURE__ */ jsx("select", {
+										id: "admin-inquiry-status",
+										name: "status",
+										required: true,
+										value: selectedStatus,
+										disabled: isConfirming || isUpdating,
+										onChange: (event) => handleStatusChange(event.target.value),
+										className: "\r\n                          mt-2 min-h-12 w-full\r\n                          rounded-lg\r\n                          border border-brand-light-gray\r\n                          bg-brand-off-white\r\n                          px-4 py-3\r\n                          text-sm\r\n                          text-brand-graphite\r\n                          outline-none\r\n                          transition-colors\r\n                          focus:border-brand-copper\r\n                          focus:ring-2\r\n                          focus:ring-brand-copper/10\r\n                          disabled:cursor-not-allowed\r\n                          disabled:opacity-60\r\n                        ",
+										children: preview.allowedStatuses.map((status) => /* @__PURE__ */ jsx("option", {
+											value: status,
+											children: t(`adminActionPage.status.${status}`)
+										}, status))
+									}),
+									!isConfirming && /* @__PURE__ */ jsx("button", {
+										type: "submit",
+										disabled: !selectedStatus || isUpdating,
+										className: "\r\n                            mt-6 inline-flex min-h-12\r\n                            w-full items-center justify-center\r\n                            rounded-lg\r\n                            bg-brand-copper\r\n                            px-7 py-3\r\n                            text-sm font-semibold\r\n                            text-white\r\n                            transition-colors duration-300\r\n                            hover:bg-brand-navy\r\n                            disabled:cursor-not-allowed\r\n                            disabled:opacity-60\r\n                            focus-visible:outline-2\r\n                            focus-visible:outline-offset-4\r\n                            focus-visible:outline-brand-copper\r\n                            motion-reduce:transition-none\r\n                          ",
+										children: t("adminActionPage.actions.submit")
+									})
+								]
+							}), isConfirming && /* @__PURE__ */ jsxs("div", {
+								role: "alertdialog",
+								"aria-labelledby": "admin-confirmation-title",
+								"aria-describedby": "admin-confirmation-description",
+								className: "\r\n                          mt-6 rounded-xl\r\n                          border border-brand-copper/30\r\n                          bg-brand-off-white\r\n                          p-5\r\n                          sm:p-6\r\n                        ",
+								children: [
+									/* @__PURE__ */ jsx("h3", {
+										id: "admin-confirmation-title",
+										className: "font-bold text-brand-navy",
+										children: t("adminActionPage.confirmation.title")
+									}),
+									/* @__PURE__ */ jsx("p", {
+										id: "admin-confirmation-description",
+										className: "\r\n                            mt-3 text-sm leading-7\r\n                            text-brand-graphite\r\n                          ",
+										children: t("adminActionPage.confirmation.description")
+									}),
+									/* @__PURE__ */ jsx("p", {
+										className: "mt-3 text-sm font-semibold text-brand-copper",
+										children: t(`adminActionPage.status.${selectedStatus}`)
+									}),
+									/* @__PURE__ */ jsxs("div", {
+										className: "mt-6 flex flex-col gap-3 sm:flex-row",
+										children: [/* @__PURE__ */ jsx("button", {
+											type: "button",
+											onClick: handleConfirmUpdate,
+											disabled: isUpdating,
+											className: "\r\n                              inline-flex min-h-12 flex-1\r\n                              items-center justify-center gap-2\r\n                              rounded-lg\r\n                              bg-brand-copper\r\n                              px-5 py-3\r\n                              text-sm font-semibold\r\n                              text-white\r\n                              transition-colors duration-300\r\n                              hover:bg-brand-navy\r\n                              disabled:cursor-not-allowed\r\n                              disabled:opacity-60\r\n                              focus-visible:outline-2\r\n                              focus-visible:outline-offset-4\r\n                              focus-visible:outline-brand-copper\r\n                              motion-reduce:transition-none\r\n                            ",
+											children: isUpdating ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(LoaderCircle, {
+												size: 18,
+												className: "animate-spin",
+												"aria-hidden": "true"
+											}), t("adminActionPage.confirmation.updating")] }) : t("adminActionPage.confirmation.confirm")
+										}), /* @__PURE__ */ jsx("button", {
+											type: "button",
+											onClick: handleCancelConfirmation,
+											disabled: isUpdating,
+											className: "\r\n                              min-h-12 flex-1\r\n                              rounded-lg\r\n                              border border-brand-light-gray\r\n                              px-5 py-3\r\n                              text-sm font-semibold\r\n                              text-brand-graphite\r\n                              transition-colors duration-300\r\n                              hover:bg-brand-light-gray/40\r\n                              disabled:cursor-not-allowed\r\n                              disabled:opacity-60\r\n                            ",
+											children: t("adminActionPage.confirmation.cancel")
+										})]
+									})
+								]
+							})] }),
+							!updatedStatus && preview.allowedStatuses.length === 0 && /* @__PURE__ */ jsx("p", {
+								className: "\r\n                      rounded-xl\r\n                      bg-brand-off-white\r\n                      p-5\r\n                      text-sm leading-7\r\n                      text-brand-graphite\r\n                    ",
+								children: t("adminActionPage.success.closed")
+							})
+						]
+					}),
+					!isLoading && /* @__PURE__ */ jsx("div", {
+						className: "mt-8 border-t border-brand-light-gray pt-6",
+						children: /* @__PURE__ */ jsx("a", {
+							href: `/${currentLocale}`,
+							className: "\r\n                  text-sm font-semibold\r\n                  text-brand-copper\r\n                  transition-colors\r\n                  hover:text-brand-navy\r\n                ",
+							children: t("adminActionPage.actions.backToHome")
+						})
+					})
+				]
+			})
+		})]
+	});
+}
+// src/pages/admin-contact-inquiry-action.tsx
+var admin_contact_inquiry_action_exports = /* @__PURE__ */ __exportAll({ default: () => admin_contact_inquiry_action_default });
+var admin_contact_inquiry_action_default = UNSAFE_withComponentProps(function AdminContactInquiryActionPage() {
+	return /* @__PURE__ */ jsx("main", { children: /* @__PURE__ */ jsx(AdminContactInquiryAction, {}) });
 });
 // src/components/shared/SectionPlaceholder.tsx
 var SectionPlaceholder_exports = /* @__PURE__ */ __exportAll({ default: () => SectionPlaceholder_default });
@@ -4659,8 +7087,8 @@ var not_found_default = UNSAFE_withComponentProps(function NotFoundPage() {
 // \0virtual:react-router/server-manifest
 var server_manifest_default = {
 	"entry": {
-		"module": "/assets/entry.client-xoLE0GWg.js",
-		"imports": ["/assets/jsx-runtime-Bh5mhta-.js"],
+		"module": "/assets/entry.client-CCheRfZH.js",
+		"imports": ["/assets/jsx-runtime-CjZotKrE.js"],
 		"css": []
 	},
 	"routes": {
@@ -4677,13 +7105,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-Cbe3dOfK.js",
+			"module": "/assets/root-DTiTmnoG.js",
 			"imports": [
-				"/assets/jsx-runtime-Bh5mhta-.js",
-				"/assets/lib-G00gnKNJ.js",
+				"/assets/jsx-runtime-CjZotKrE.js",
+				"/assets/lib-3zkG5ir4.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
-			"css": ["/assets/root-BnY795_Y.css"],
+			"css": ["/assets/root-BkiiOBo_.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -4702,8 +7130,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-redirect-OVVRFo_l.js",
-			"imports": ["/assets/jsx-runtime-Bh5mhta-.js"],
+			"module": "/assets/root-redirect-C6nz-oyn.js",
+			"imports": ["/assets/jsx-runtime-CjZotKrE.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -4723,13 +7151,13 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/locale-layout-CJVXMIxr.js",
+			"module": "/assets/locale-layout-Da3McsRm.js",
 			"imports": [
-				"/assets/jsx-runtime-Bh5mhta-.js",
-				"/assets/lib-G00gnKNJ.js",
-				"/assets/createLucideIcon-B2-RatoQ.js",
-				"/assets/x-Tsp8e8AK.js",
-				"/assets/useTranslation-CPZWpSOI.js",
+				"/assets/jsx-runtime-CjZotKrE.js",
+				"/assets/lib-3zkG5ir4.js",
+				"/assets/createLucideIcon-DQsYfgtR.js",
+				"/assets/x-fxxKQX66.js",
+				"/assets/useTranslation-BVf4bpDd.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -4751,17 +7179,25 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-CLj9FS-3.js",
+			"module": "/assets/home-OaYDH8v7.js",
 			"imports": [
-				"/assets/jsx-runtime-Bh5mhta-.js",
-				"/assets/lib-G00gnKNJ.js",
-				"/assets/arrow-right-CjYOrw19.js",
-				"/assets/createLucideIcon-B2-RatoQ.js",
-				"/assets/package-search-CORANEx0.js",
-				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/FeaturedProjects-BCHeIfAa.js",
-				"/assets/use-products-CDMDgxpz.js",
+				"/assets/jsx-runtime-CjZotKrE.js",
+				"/assets/lib-3zkG5ir4.js",
+				"/assets/arrow-right-BWacQP4M.js",
+				"/assets/clipboard-check-C6oOHcEc.js",
+				"/assets/package-search-DDjhYu8x.js",
+				"/assets/OurApproach-DIAfJk5p.js",
+				"/assets/useTranslation-BVf4bpDd.js",
+				"/assets/IndustriesWeServe-DaKsO7pQ.js",
+				"/assets/use-products-ByWQCzhi.js",
+				"/assets/FeaturedProjects-2lccvTLh.js",
+				"/assets/FinalCTA-B558TiNL.js",
+				"/assets/createLucideIcon-DQsYfgtR.js",
+				"/assets/drafting-compass-C7L_uvIf.js",
+				"/assets/factory-B4jIs813.js",
+				"/assets/gauge-C0tTvkI5.js",
 				"/assets/i18nInstance-xwDAy2u7.js",
+				"/assets/droplets-izkMuDRL.js",
 				"/assets/featured-projects-DdQ4oTlS.js"
 			],
 			"css": [],
@@ -4783,10 +7219,48 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/about-CrpsvaSQ.js",
+			"module": "/assets/about-DaeLew3z.js",
 			"imports": [
-				"/assets/jsx-runtime-Bh5mhta-.js",
-				"/assets/useTranslation-CPZWpSOI.js",
+				"/assets/jsx-runtime-CjZotKrE.js",
+				"/assets/lib-3zkG5ir4.js",
+				"/assets/arrow-right-BWacQP4M.js",
+				"/assets/useTranslation-BVf4bpDd.js",
+				"/assets/createLucideIcon-DQsYfgtR.js",
+				"/assets/clipboard-check-C6oOHcEc.js",
+				"/assets/shield-check-B75vRkbd.js",
+				"/assets/FinalCTA-B558TiNL.js",
+				"/assets/i18nInstance-xwDAy2u7.js"
+			],
+			"css": [],
+			"clientActionModule": void 0,
+			"clientLoaderModule": void 0,
+			"clientMiddlewareModule": void 0,
+			"hydrateFallbackModule": void 0
+		},
+		"pages/industries": {
+			"id": "pages/industries",
+			"parentId": "routes/locale-layout",
+			"path": "industries",
+			"index": void 0,
+			"caseSensitive": void 0,
+			"hasAction": false,
+			"hasLoader": false,
+			"hasClientAction": false,
+			"hasClientLoader": false,
+			"hasClientMiddleware": false,
+			"hasDefaultExport": true,
+			"hasErrorBoundary": false,
+			"module": "/assets/industries-DDWU4_2E.js",
+			"imports": [
+				"/assets/jsx-runtime-CjZotKrE.js",
+				"/assets/IndustriesWeServe-DaKsO7pQ.js",
+				"/assets/FinalCTA-B558TiNL.js",
+				"/assets/lib-3zkG5ir4.js",
+				"/assets/arrow-right-BWacQP4M.js",
+				"/assets/createLucideIcon-DQsYfgtR.js",
+				"/assets/droplets-izkMuDRL.js",
+				"/assets/factory-B4jIs813.js",
+				"/assets/useTranslation-BVf4bpDd.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -4808,16 +7282,53 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/projects-X0LqFdVF.js",
+			"module": "/assets/projects-DU7wcJPI.js",
 			"imports": [
-				"/assets/jsx-runtime-Bh5mhta-.js",
-				"/assets/FeaturedProjects-BCHeIfAa.js",
-				"/assets/lib-G00gnKNJ.js",
-				"/assets/arrow-right-CjYOrw19.js",
-				"/assets/createLucideIcon-B2-RatoQ.js",
-				"/assets/useTranslation-CPZWpSOI.js",
+				"/assets/jsx-runtime-CjZotKrE.js",
+				"/assets/FeaturedProjects-2lccvTLh.js",
+				"/assets/lib-3zkG5ir4.js",
+				"/assets/arrow-right-BWacQP4M.js",
+				"/assets/droplets-izkMuDRL.js",
+				"/assets/gauge-C0tTvkI5.js",
+				"/assets/createLucideIcon-DQsYfgtR.js",
+				"/assets/useTranslation-BVf4bpDd.js",
 				"/assets/featured-projects-DdQ4oTlS.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
+			],
+			"css": [],
+			"clientActionModule": void 0,
+			"clientLoaderModule": void 0,
+			"clientMiddlewareModule": void 0,
+			"hydrateFallbackModule": void 0
+		},
+		"pages/services": {
+			"id": "pages/services",
+			"parentId": "routes/locale-layout",
+			"path": "services",
+			"index": void 0,
+			"caseSensitive": void 0,
+			"hasAction": false,
+			"hasLoader": false,
+			"hasClientAction": false,
+			"hasClientLoader": false,
+			"hasClientMiddleware": false,
+			"hasDefaultExport": true,
+			"hasErrorBoundary": false,
+			"module": "/assets/services-DZApNRme.js",
+			"imports": [
+				"/assets/jsx-runtime-CjZotKrE.js",
+				"/assets/lib-3zkG5ir4.js",
+				"/assets/arrow-right-BWacQP4M.js",
+				"/assets/useTranslation-BVf4bpDd.js",
+				"/assets/OurApproach-DIAfJk5p.js",
+				"/assets/FinalCTA-B558TiNL.js",
+				"/assets/createLucideIcon-DQsYfgtR.js",
+				"/assets/i18nInstance-xwDAy2u7.js",
+				"/assets/clipboard-check-C6oOHcEc.js",
+				"/assets/drafting-compass-C7L_uvIf.js",
+				"/assets/factory-B4jIs813.js",
+				"/assets/gauge-C0tTvkI5.js",
+				"/assets/package-search-DDjhYu8x.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -4838,15 +7349,50 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/project-detail-CHepd1mh.js",
+			"module": "/assets/project-detail-Bvo2n9Ea.js",
 			"imports": [
-				"/assets/jsx-runtime-Bh5mhta-.js",
-				"/assets/lib-G00gnKNJ.js",
-				"/assets/arrow-right-CjYOrw19.js",
-				"/assets/useTranslation-CPZWpSOI.js",
+				"/assets/jsx-runtime-CjZotKrE.js",
+				"/assets/lib-3zkG5ir4.js",
+				"/assets/arrow-right-BWacQP4M.js",
+				"/assets/useTranslation-BVf4bpDd.js",
 				"/assets/featured-projects-DdQ4oTlS.js",
-				"/assets/createLucideIcon-B2-RatoQ.js",
+				"/assets/createLucideIcon-DQsYfgtR.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
+			],
+			"css": [],
+			"clientActionModule": void 0,
+			"clientLoaderModule": void 0,
+			"clientMiddlewareModule": void 0,
+			"hydrateFallbackModule": void 0
+		},
+		"pages/contact": {
+			"id": "pages/contact",
+			"parentId": "routes/locale-layout",
+			"path": "contact",
+			"index": void 0,
+			"caseSensitive": void 0,
+			"hasAction": false,
+			"hasLoader": false,
+			"hasClientAction": false,
+			"hasClientLoader": false,
+			"hasClientMiddleware": false,
+			"hasDefaultExport": true,
+			"hasErrorBoundary": false,
+			"module": "/assets/contact-BIQKnV3k.js",
+			"imports": [
+				"/assets/jsx-runtime-CjZotKrE.js",
+				"/assets/lib-3zkG5ir4.js",
+				"/assets/arrow-right-BWacQP4M.js",
+				"/assets/useTranslation-BVf4bpDd.js",
+				"/assets/drafting-compass-C7L_uvIf.js",
+				"/assets/package-search-DDjhYu8x.js",
+				"/assets/FinalCTA-B558TiNL.js",
+				"/assets/check-B20YmsZa.js",
+				"/assets/createLucideIcon-DQsYfgtR.js",
+				"/assets/contact-inquiry-repository.factory-_kweY5Rr.js",
+				"/assets/StatusToast-CSRJjkrA.js",
+				"/assets/i18nInstance-xwDAy2u7.js",
+				"/assets/x-fxxKQX66.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -4867,15 +7413,16 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/products-BIozj20b.js",
+			"module": "/assets/products-C3v4Tsc1.js",
 			"imports": [
-				"/assets/jsx-runtime-Bh5mhta-.js",
-				"/assets/lib-G00gnKNJ.js",
-				"/assets/createLucideIcon-B2-RatoQ.js",
-				"/assets/package-search-CORANEx0.js",
-				"/assets/arrow-right-CjYOrw19.js",
-				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/use-products-CDMDgxpz.js",
+				"/assets/jsx-runtime-CjZotKrE.js",
+				"/assets/lib-3zkG5ir4.js",
+				"/assets/search-x2ZETovn.js",
+				"/assets/package-search-DDjhYu8x.js",
+				"/assets/arrow-right-BWacQP4M.js",
+				"/assets/useTranslation-BVf4bpDd.js",
+				"/assets/use-products-ByWQCzhi.js",
+				"/assets/createLucideIcon-DQsYfgtR.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -4897,14 +7444,15 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/product-detail-ChPcwaO9.js",
+			"module": "/assets/product-detail-KoPv2OVF.js",
 			"imports": [
-				"/assets/jsx-runtime-Bh5mhta-.js",
-				"/assets/lib-G00gnKNJ.js",
-				"/assets/arrow-right-CjYOrw19.js",
-				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/use-products-CDMDgxpz.js",
-				"/assets/createLucideIcon-B2-RatoQ.js",
+				"/assets/jsx-runtime-CjZotKrE.js",
+				"/assets/lib-3zkG5ir4.js",
+				"/assets/arrow-right-BWacQP4M.js",
+				"/assets/useTranslation-BVf4bpDd.js",
+				"/assets/use-products-ByWQCzhi.js",
+				"/assets/check-B20YmsZa.js",
+				"/assets/createLucideIcon-DQsYfgtR.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -4926,15 +7474,77 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/request-quote-CLjCwr_m.js",
+			"module": "/assets/request-quote-B9QrT4PZ.js",
 			"imports": [
-				"/assets/jsx-runtime-Bh5mhta-.js",
-				"/assets/useTranslation-CPZWpSOI.js",
-				"/assets/createLucideIcon-B2-RatoQ.js",
-				"/assets/x-Tsp8e8AK.js",
-				"/assets/lib-G00gnKNJ.js",
-				"/assets/use-products-CDMDgxpz.js",
+				"/assets/jsx-runtime-CjZotKrE.js",
+				"/assets/useTranslation-BVf4bpDd.js",
+				"/assets/StatusToast-CSRJjkrA.js",
+				"/assets/lib-3zkG5ir4.js",
+				"/assets/use-products-ByWQCzhi.js",
+				"/assets/createLucideIcon-DQsYfgtR.js",
+				"/assets/x-fxxKQX66.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
+			],
+			"css": [],
+			"clientActionModule": void 0,
+			"clientLoaderModule": void 0,
+			"clientMiddlewareModule": void 0,
+			"hydrateFallbackModule": void 0
+		},
+		"pages/track-inquiry": {
+			"id": "pages/track-inquiry",
+			"parentId": "routes/locale-layout",
+			"path": "track-inquiry",
+			"index": void 0,
+			"caseSensitive": void 0,
+			"hasAction": false,
+			"hasLoader": false,
+			"hasClientAction": false,
+			"hasClientLoader": false,
+			"hasClientMiddleware": false,
+			"hasDefaultExport": true,
+			"hasErrorBoundary": false,
+			"module": "/assets/track-inquiry-CBQ923dD.js",
+			"imports": [
+				"/assets/jsx-runtime-CjZotKrE.js",
+				"/assets/useTranslation-BVf4bpDd.js",
+				"/assets/search-x2ZETovn.js",
+				"/assets/contact-inquiry-repository.factory-_kweY5Rr.js",
+				"/assets/StatusToast-CSRJjkrA.js",
+				"/assets/createLucideIcon-DQsYfgtR.js",
+				"/assets/i18nInstance-xwDAy2u7.js",
+				"/assets/x-fxxKQX66.js"
+			],
+			"css": [],
+			"clientActionModule": void 0,
+			"clientLoaderModule": void 0,
+			"clientMiddlewareModule": void 0,
+			"hydrateFallbackModule": void 0
+		},
+		"pages/admin-contact-inquiry-action": {
+			"id": "pages/admin-contact-inquiry-action",
+			"parentId": "routes/locale-layout",
+			"path": "admin/contact-inquiry-action",
+			"index": void 0,
+			"caseSensitive": void 0,
+			"hasAction": false,
+			"hasLoader": false,
+			"hasClientAction": false,
+			"hasClientLoader": false,
+			"hasClientMiddleware": false,
+			"hasDefaultExport": true,
+			"hasErrorBoundary": false,
+			"module": "/assets/admin-contact-inquiry-action-COh4mxUr.js",
+			"imports": [
+				"/assets/jsx-runtime-CjZotKrE.js",
+				"/assets/lib-3zkG5ir4.js",
+				"/assets/useTranslation-BVf4bpDd.js",
+				"/assets/StatusToast-CSRJjkrA.js",
+				"/assets/contact-inquiry-repository.factory-_kweY5Rr.js",
+				"/assets/shield-check-B75vRkbd.js",
+				"/assets/i18nInstance-xwDAy2u7.js",
+				"/assets/createLucideIcon-DQsYfgtR.js",
+				"/assets/x-fxxKQX66.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -4955,11 +7565,11 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/SectionPlaceholder-eQSSHVOd.js",
+			"module": "/assets/SectionPlaceholder-CHGxGCI2.js",
 			"imports": [
-				"/assets/jsx-runtime-Bh5mhta-.js",
-				"/assets/lib-G00gnKNJ.js",
-				"/assets/useTranslation-CPZWpSOI.js",
+				"/assets/jsx-runtime-CjZotKrE.js",
+				"/assets/lib-3zkG5ir4.js",
+				"/assets/useTranslation-BVf4bpDd.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -4981,8 +7591,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/not-found-9h1S2UBJ.js",
-			"imports": ["/assets/jsx-runtime-Bh5mhta-.js", "/assets/lib-G00gnKNJ.js"],
+			"module": "/assets/not-found-Bjppv1P1.js",
+			"imports": ["/assets/jsx-runtime-CjZotKrE.js", "/assets/lib-3zkG5ir4.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -4990,8 +7600,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-05b504cf.js",
-	"version": "05b504cf",
+	"url": "/assets/manifest-91e4f011.js",
+	"version": "91e4f011",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build
@@ -5083,6 +7693,14 @@ var routes = {
 		caseSensitive: void 0,
 		module: about_exports
 	},
+	"pages/industries": {
+		id: "pages/industries",
+		parentId: "routes/locale-layout",
+		path: "industries",
+		index: void 0,
+		caseSensitive: void 0,
+		module: industries_exports
+	},
 	"pages/projects": {
 		id: "pages/projects",
 		parentId: "routes/locale-layout",
@@ -5091,6 +7709,14 @@ var routes = {
 		caseSensitive: void 0,
 		module: projects_exports
 	},
+	"pages/services": {
+		id: "pages/services",
+		parentId: "routes/locale-layout",
+		path: "services",
+		index: void 0,
+		caseSensitive: void 0,
+		module: services_exports
+	},
 	"pages/project-detail": {
 		id: "pages/project-detail",
 		parentId: "routes/locale-layout",
@@ -5098,6 +7724,14 @@ var routes = {
 		index: void 0,
 		caseSensitive: void 0,
 		module: project_detail_exports
+	},
+	"pages/contact": {
+		id: "pages/contact",
+		parentId: "routes/locale-layout",
+		path: "contact",
+		index: void 0,
+		caseSensitive: void 0,
+		module: contact_exports
 	},
 	"pages/products": {
 		id: "pages/products",
@@ -5122,6 +7756,22 @@ var routes = {
 		index: void 0,
 		caseSensitive: void 0,
 		module: request_quote_exports
+	},
+	"pages/track-inquiry": {
+		id: "pages/track-inquiry",
+		parentId: "routes/locale-layout",
+		path: "track-inquiry",
+		index: void 0,
+		caseSensitive: void 0,
+		module: track_inquiry_exports
+	},
+	"pages/admin-contact-inquiry-action": {
+		id: "pages/admin-contact-inquiry-action",
+		parentId: "routes/locale-layout",
+		path: "admin/contact-inquiry-action",
+		index: void 0,
+		caseSensitive: void 0,
+		module: admin_contact_inquiry_action_exports
 	},
 	"components/shared/SectionPlaceholder": {
 		id: "components/shared/SectionPlaceholder",

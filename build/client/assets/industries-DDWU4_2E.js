@@ -1,0 +1,1 @@
+import{s as e,t}from"./jsx-runtime-CjZotKrE.js";import{t as n}from"./IndustriesWeServe-DaKsO7pQ.js";import{t as r}from"./FinalCTA-B558TiNL.js";var i=t(),a=e(function(){return(0,i.jsxs)(`main`,{children:[(0,i.jsx)(n,{showExploreLinks:!1}),(0,i.jsx)(r,{})]})});export{a as default};
