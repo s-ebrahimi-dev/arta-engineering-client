@@ -1,30 +1,60 @@
-import { AlertCircle, CheckCircle2, X } from "lucide-react";
+import { AlertCircle, CheckCircle2, Info, X } from "lucide-react";
 
-export type QuoteToastType = "error" | "success";
+export type StatusToastType = "error" | "success" | "info";
 
-interface QuoteToastProps {
-  type: QuoteToastType;
+interface StatusToastProps {
+  type: StatusToastType;
   title: string;
   message: string;
   closeLabel: string;
   onClose: () => void;
 }
 
-export default function QuoteToast({
+const toastStyles = {
+  error: {
+    container: "bg-red-50 text-red-600",
+    title: "text-red-700",
+    progress: "bg-red-500",
+    role: "alert",
+  },
+  success: {
+    container: "bg-emerald-50 text-emerald-600",
+    title: "text-emerald-700",
+    progress: "bg-emerald-500",
+    role: "status",
+  },
+  info: {
+    container: "bg-blue-50 text-blue-600",
+    title: "text-blue-700",
+    progress: "bg-blue-500",
+    role: "status",
+  },
+} as const;
+
+const toastIcons = {
+  error: AlertCircle,
+  success: CheckCircle2,
+  info: Info,
+};
+
+export default function StatusToast({
   type,
   title,
   message,
   closeLabel,
   onClose,
-}: QuoteToastProps) {
+}: StatusToastProps) {
+  const styles = toastStyles[type];
+  const Icon = toastIcons[type];
+
   const isError = type === "error";
 
   return (
     <div
-      role={isError ? "alert" : "status"}
+      role={styles.role}
       aria-live={isError ? "assertive" : "polite"}
       className="
-        arta-quote-toast
+        arta-status-toast
         fixed end-4 top-24 sm:top-28
         z-[100]
         w-[calc(100%-2rem)]
@@ -43,18 +73,10 @@ export default function QuoteToast({
             flex size-11 shrink-0
             items-center justify-center
             rounded-xl
-            ${
-              isError
-                ? "bg-red-50 text-red-600"
-                : "bg-emerald-50 text-emerald-600"
-            }
+            ${styles.container}
           `}
         >
-          {isError ? (
-            <AlertCircle size={23} aria-hidden="true" />
-          ) : (
-            <CheckCircle2 size={23} aria-hidden="true" />
-          )}
+          <Icon size={23} aria-hidden="true" />
         </span>
 
         {/* Toast Content */}
@@ -62,7 +84,7 @@ export default function QuoteToast({
           <h3
             className={`
               text-sm font-bold
-              ${isError ? "text-red-700" : "text-emerald-700"}
+              ${styles.title}
             `}
           >
             {title}
@@ -105,9 +127,9 @@ export default function QuoteToast({
       <div className="h-1 w-full bg-brand-light-gray/50">
         <div
           className={`
-            arta-quote-toast-progress
+            arta-status-toast-progress
             h-full w-full
-            ${isError ? "bg-red-500" : "bg-emerald-500"}
+            ${styles.progress}
           `}
         />
       </div>

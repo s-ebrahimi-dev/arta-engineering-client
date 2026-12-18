@@ -194,10 +194,10 @@
     }
   },
   "projectsPage": {
-  "eyebrow": "PROJECT PORTFOLIO",
-  "title": "Explore Our Industrial Engineering Case Studies",
-  "description": "Review illustrative case studies covering industrial equipment supply, flow control solutions, and instrumentation packages."
-},
+    "eyebrow": "PROJECT PORTFOLIO",
+    "title": "Explore Our Industrial Engineering Case Studies",
+    "description": "Review illustrative case studies covering industrial equipment supply, flow control solutions, and instrumentation packages."
+  },
   "projectDetail": {
     "eyebrow": "CONCEPT CASE STUDY",
     "conceptNotice": "This is an illustrative concept prepared for portfolio demonstration. It does not represent an executed project or an actual company's project history.",
@@ -379,6 +379,20 @@
       }
     }
   },
+  "servicesPage": {
+    "hero": {
+      "eyebrow": "OUR SERVICES",
+      "title": "Industrial Engineering Services & Solutions",
+      "description": "Explore our engineering, equipment supply, instrumentation, procurement, and industrial project support capabilities.",
+      "primaryCta": "Request a Quote",
+      "secondaryCta": "Explore Our Services"
+    },
+    "catalog": {
+      "eyebrow": "OUR CAPABILITIES",
+      "title": "Services Supporting Industrial Operations",
+      "description": "Explore our five service areas, from industrial equipment supply and instrumentation to engineering solutions, procurement, and project support."
+    }
+  },
   "quotePage": {
     "eyebrow": "REQUEST A QUOTE",
     "title": "Let's Discuss Your Industrial Requirements",
@@ -486,59 +500,226 @@
       "newRequestButton": "Submit another request"
     }
   },
-"about": {
-  "title": "About Us",
+  "about": {
+    "title": "About Us",
 
-  "hero": {
-    "eyebrow": "ABOUT ARTA ENGINEERING",
-    "title": "Practical Engineering Support for Industrial Needs",
-    "description": "We bring together industrial equipment supply, instrumentation, procurement, and project support to address technical and operational requirements.",
-    "exploreServices": "Explore Our Services",
-    "requestQuote": "Request a Quote"
-  },
+    "hero": {
+      "eyebrow": "ABOUT ARTA ENGINEERING",
+      "title": "Practical Engineering Support for Industrial Needs",
+      "description": "We bring together industrial equipment supply, instrumentation, procurement, and project support to address technical and operational requirements.",
+      "exploreServices": "Explore Our Services",
+      "requestQuote": "Request a Quote"
+    },
 
-  "profile": {
-    "eyebrow": "WHO WE ARE",
-    "title": "Connecting Industrial Requirements with Practical Solutions",
-    "description": "Arta Engineering focuses on industrial equipment supply, engineering support, and procurement coordination.",
-    "supportingText": "Our areas of focus include industrial equipment, instrumentation and control, engineering solutions, procurement services, and industrial project support.",
-    "imageAlt": "Engineer reviewing technical documents in an industrial facility"
-  },
+    "profile": {
+      "eyebrow": "WHO WE ARE",
+      "title": "Connecting Industrial Requirements with Practical Solutions",
+      "description": "Arta Engineering focuses on industrial equipment supply, engineering support, and procurement coordination.",
+      "supportingText": "Our areas of focus include industrial equipment, instrumentation and control, engineering solutions, procurement services, and industrial project support.",
+      "imageAlt": "Engineer reviewing technical documents in an industrial facility"
+    },
 
-  "missionVision": {
-    "eyebrow": "OUR PURPOSE",
-    "title": "Our Mission & Vision",
-    "missionTitle": "Our Mission",
-    "missionDescription": "To make the process of identifying, evaluating, and sourcing industrial equipment more structured, transparent, and aligned with project requirements.",
-    "visionTitle": "Our Vision",
-    "visionDescription": "To provide a dependable connection between industrial requirements and suitable equipment, procurement, and engineering support."
-  },
+    "missionVision": {
+      "eyebrow": "OUR PURPOSE",
+      "title": "Our Mission & Vision",
+      "missionTitle": "Our Mission",
+      "missionDescription": "To make the process of identifying, evaluating, and sourcing industrial equipment more structured, transparent, and aligned with project requirements.",
+      "visionTitle": "Our Vision",
+      "visionDescription": "To provide a dependable connection between industrial requirements and suitable equipment, procurement, and engineering support."
+    },
 
-  "values": {
-    "eyebrow": "WHAT GUIDES US",
-    "title": "The Principles Behind Our Work",
-    "description": "Our approach is guided by principles that support clear communication, informed decisions, and practical industrial solutions.",
+    "values": {
+      "eyebrow": "WHAT GUIDES US",
+      "title": "The Principles Behind Our Work",
+      "description": "Our approach is guided by principles that support clear communication, informed decisions, and practical industrial solutions.",
 
-    "items": {
-      "technicalClarity": {
-        "title": "Technical Clarity",
-        "description": "Understanding technical requirements and communicating relevant information clearly."
-      },
-      "qualityFocus": {
-        "title": "Quality Focus",
-        "description": "Giving careful attention to product specifications, standards, and project requirements."
-      },
-      "reliability": {
-        "title": "Reliability",
-        "description": "Building trust through consistent communication and responsible coordination."
-      },
-      "collaboration": {
-        "title": "Collaboration",
-        "description": "Working closely with clients to understand their needs and identify suitable solutions."
+      "items": {
+        "technicalClarity": {
+          "title": "Technical Clarity",
+          "description": "Understanding technical requirements and communicating relevant information clearly."
+        },
+        "qualityFocus": {
+          "title": "Quality Focus",
+          "description": "Giving careful attention to product specifications, standards, and project requirements."
+        },
+        "reliability": {
+          "title": "Reliability",
+          "description": "Building trust through consistent communication and responsible coordination."
+        },
+        "collaboration": {
+          "title": "Collaboration",
+          "description": "Working closely with clients to understand their needs and identify suitable solutions."
+        }
       }
     }
-  }
-},
+  },
+  "contactPage": {
+    "hero": {
+      "eyebrow": "GET IN TOUCH",
+      "title": "Let's Discuss Your Industrial Requirements",
+      "description": "Whether you need equipment supply, technical guidance, or engineering support, explore how Arta Engineering can support your industrial requirements.",
+      "primaryCta": "Request a Quote",
+      "secondaryCta": "Explore Our Services"
+    },
+    "inquiryOptions": {
+      "eyebrow": "HOW CAN WE HELP?",
+      "title": "Choose the Best Way to Get Started",
+      "description": "Explore our services and products or submit a request to discuss your specific industrial requirements.",
+      "items": {
+        "quote": {
+          "title": "Request a Quote",
+          "description": "Submit your equipment requirements and request technical or commercial information.",
+          "action": "Start Your Request"
+        },
+        "products": {
+          "title": "Explore Products",
+          "description": "Browse our industrial equipment categories and explore available product information.",
+          "action": "View Products"
+        },
+        "services": {
+          "title": "Explore Our Services",
+          "description": "Learn more about our engineering, procurement, instrumentation, and project support capabilities.",
+          "action": "View Services"
+        }
+      }
+    },
+    "tracking": {
+      "eyebrow": "ALREADY SUBMITTED AN INQUIRY?",
+      "title": "Check Your Inquiry Status",
+      "description": "Use your tracking code and email address to view the latest status of your request.",
+      "action": "Track Your Inquiry"
+    },
+    "form": {
+      "eyebrow": "SEND US A MESSAGE",
+      "title": "How Can We Help You?",
+      "description": "Have a question or need technical consultation? Send us a message and our team will review your inquiry.",
+      "fields": {
+        "fullName": "Full Name",
+        "email": "Email Address",
+        "companyName": "Company Name",
+        "subject": "Subject",
+        "message": "Your Message"
+      },
+      "placeholders": {
+        "fullName": "Enter your full name",
+        "email": "name@company.com",
+        "companyName": "Enter your company name",
+        "subject": "What is your inquiry about?",
+        "message": "Describe your inquiry..."
+      },
+      "submit": "Send Message",
+      "submitting": "Sending...",
+      "toast": {
+        "demoTitle": "Demo Version",
+        "demoMessage": "Request submission is unavailable in the Demo version.",
+        "successTitle": "Message Received",
+        "successMessage": "Your inquiry was received successfully. Your tracking code is {{trackingCode}}.",
+        "errorTitle": "Submission Failed",
+        "errorMessage": "We couldn't submit your message. Please try again.",
+        "rateLimited": "Too many requests. Please try again later.",
+        "close": "Dismiss notification"
+      },
+      "confirmation": {
+        "title": "Your Inquiry Has Been Received",
+        "description": "Keep your tracking code safe. You will need it and your email address to check your inquiry status.",
+        "trackingCode": "Your Tracking Code",
+        "copy": "Copy Tracking Code",
+        "copied": "Copied",
+        "copyError": "Unable to copy the tracking code.",
+        "trackInquiry": "Track Your Inquiry"
+      }
+    }
+  },
+  "trackingPage": {
+    "hero": {
+      "eyebrow": "INQUIRY TRACKING",
+      "title": "Track Your Inquiry",
+      "description": "Enter your tracking code and email address to view the latest status of your inquiry."
+    },
+    "form": {
+      "title": "Find Your Inquiry",
+      "description": "Please provide the tracking code and the email address used when submitting your inquiry.",
+      "trackingCode": "Tracking Code",
+      "trackingCodePlaceholder": "ART-CI-2026-...",
+      "email": "Email Address",
+      "emailPlaceholder": "name@example.com",
+      "submit": "Track Inquiry",
+      "submitting": "Checking..."
+    },
+    "errors": {
+      "notFound": "We couldn't find an inquiry matching the provided tracking code and email address. Please check your information and try again.",
+      "rateLimited": "Too many attempts. Please try again later.",
+      "generic": "Something went wrong while retrieving your inquiry. Please try again."
+    },
+    "result": {
+      "title": "Inquiry Details",
+      "trackingCode": "Tracking Reference",
+      "currentStatus": "Current Status",
+      "createdAt": "Submitted On",
+      "updatedAt": "Last Updated",
+      "history": "Status History"
+    },
+    "statuses": {
+      "RECEIVED": "Request Received",
+      "UNDER_REVIEW": "Under Review",
+      "REPLIED": "Response Sent",
+      "CLOSED": "Inquiry Closed"
+    },
+    "demo": {
+      "title": "Demo Version",
+      "message": "Inquiry tracking is unavailable in the Demo version.",
+      "close": "Dismiss notification"
+    }
+  },
+  "adminActionPage": {
+    "title": "Manage Contact Inquiry",
+    "description": "Review the inquiry details and choose an appropriate status.",
+    "loading": "Verifying the secure action link...",
+    "inquiry": {
+      "title": "Inquiry Details",
+      "trackingCode": "Tracking Reference",
+      "customer": "Customer",
+      "subject": "Subject",
+      "currentStatus": "Current Status"
+    },
+    "status": {
+      "label": "Select New Status",
+      "RECEIVED": "Request Received",
+      "UNDER_REVIEW": "Under Review",
+      "REPLIED": "Response Sent",
+      "CLOSED": "Inquiry Closed"
+    },
+    "confirmation": {
+      "title": "Confirm Status Update",
+      "description": "Are you sure you want to change the inquiry status?",
+      "confirm": "Confirm Update",
+      "cancel": "Cancel",
+      "updating": "Updating Status..."
+    },
+    "success": {
+      "title": "Status Updated",
+      "message": "The inquiry status has been successfully updated.",
+      "nextEmail": "A new management email with an updated action link will be sent for the next step.",
+      "closed": "This inquiry has been closed. No further actions are available."
+    },
+    "errors": {
+      "invalidLink": "This management link is invalid or has expired.",
+      "alreadyUsed": "This management link has already been used. Please use the latest link from your email.",
+      "invalidTransition": "The requested status change is not allowed.",
+      "rateLimited": "Too many attempts. Please try again later.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "demo": {
+      "title": "Demo Version",
+      "message": "Inquiry management is unavailable in the Demo version. No changes have been made.",
+      "close": "Dismiss notification"
+    },
+    "actions": {
+      "submit": "Continue",
+      "retry": "Try Again",
+      "backToHome": "Back to Home"
+    }
+  },
   "language": {
     "label": "Change language",
     "english": "English",

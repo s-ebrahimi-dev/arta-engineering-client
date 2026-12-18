@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import ContactInformation from "./ContactInformation";
 import CompanyInformation from "./CompanyInformation";
-import QuoteToast from "./QuoteToast";
+import StatusToast from "../shared/StatusToast";
 import type {
   QuoteFormData,
   QuoteFieldChangeHandler,
@@ -252,7 +252,7 @@ export default function QuoteForm({ locale }: QuoteFormProps) {
       "
     >
       {toast && (
-        <QuoteToast
+        <StatusToast
           type={toast.type}
           title={toast.title}
           message={toast.message}

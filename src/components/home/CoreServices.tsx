@@ -3,57 +3,10 @@ import { Link, useParams } from 'react-router'
 import {
   ArrowLeft,
   ArrowRight,
-  Settings2,
-  Gauge,
-  DraftingCompass,
-  PackageSearch,
-  Factory,
 } from 'lucide-react'
+import { services } from '../../features/services/data/services'
 
 import { useTranslation } from 'react-i18next'
-
-const serviceItems = [
-  {
-    number: '01',
-    titleKey: 'servicesList.equipmentSupply',
-    descriptionKey: 'coreServices.items.equipmentSupply.description',
-    image: '/images/services/industrial-equipment-supply.jpeg',
-    Icon: Settings2,
-    gridClass: 'lg:col-span-2',
-  },
-  {
-    number: '02',
-    titleKey: 'servicesList.instrumentation',
-    descriptionKey: 'coreServices.items.instrumentation.description',
-    image: '/images/services/instrumentation-control.jpg',
-    Icon: Gauge,
-    gridClass: 'lg:col-span-2',
-  },
-  {
-    number: '03',
-    titleKey: 'servicesList.engineering',
-    descriptionKey: 'coreServices.items.engineering.description',
-    image: '/images/services/engineering-solutions.jpg',
-    Icon: DraftingCompass,
-    gridClass: 'lg:col-span-2',
-  },
-  {
-    number: '04',
-    titleKey: 'servicesList.procurement',
-    descriptionKey: 'coreServices.items.procurement.description',
-    image: '/images/services/procurement-services.jpg',
-    Icon: PackageSearch,
-    gridClass: 'lg:col-span-3',
-  },
-  {
-    number: '05',
-    titleKey: 'servicesList.projectSupport',
-    descriptionKey: 'coreServices.items.projectSupport.description',
-    image: '/images/services/industrial-project-support.jpg',
-    Icon: Factory,
-    gridClass: 'lg:col-span-3',
-  },
-] as const
 
 export default function CoreServices() {
   const { locale } = useParams()
@@ -134,14 +87,14 @@ export default function CoreServices() {
           lg:grid-cols-6
         ">
 
-          {serviceItems.map((item) => {
+          {services.map((item) => {
             const Icon = item.Icon
 
             const imagePath = item.image
 
             return (
               <article
-                key={item.number}
+              key={item.id}
                 className={`
                   group flex h-full flex-col
                   overflow-hidden

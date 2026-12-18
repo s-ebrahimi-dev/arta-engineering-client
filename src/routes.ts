@@ -9,12 +9,19 @@ export default [
     route("about", "./pages/about.tsx"),
     route("industries", "./pages/industries.tsx"),
     route("projects", "./pages/projects.tsx"),
-
+    route("services", "./pages/services.tsx"),
     route("projects/:slug", "./pages/project-detail.tsx"),
+    route("contact", "./pages/contact.tsx"),
 
     route("products", "./pages/products.tsx"),
     route("products/:slug", "./pages/product-detail.tsx"),
-    route('request-quote', './pages/request-quote.tsx'),
+    route("request-quote", "./pages/request-quote.tsx"),
+    route("track-inquiry", "./pages/track-inquiry.tsx"),
+    route(
+      "admin/contact-inquiry-action",
+      "./pages/admin-contact-inquiry-action.tsx",
+    ),
+
     route(":section", "./components/shared/SectionPlaceholder.tsx"),
   ]),
 

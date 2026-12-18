@@ -88,22 +88,22 @@
   }
 }
 
-.arta-quote-toast {
+.arta-status-toast {
   animation: arta-toast-lifecycle 5500ms ease both;
 }
 
-.arta-quote-toast-progress {
+.arta-status-toast-progress {
   animation: arta-toast-progress 5500ms linear forwards;
   transform-origin: right;
 }
 
-:dir(ltr) .arta-quote-toast-progress {
+:dir(ltr) .arta-status-toast-progress {
   transform-origin: left;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arta-quote-toast,
-  .arta-quote-toast-progress {
+  .arta-status-toast,
+  .arta-status-toast-progress {
     animation: none;
   }
 }
