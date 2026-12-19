@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -395,7 +395,12 @@ export default function AdminQuoteRequestsPage() {
                       className="whitespace-nowrap px-5 py-4 font-semibold text-brand-navy"
                       dir="ltr"
                     >
-                      {request.referenceCode}
+                      <Link
+                        to={`/admin/quote-requests/${request.id}`}
+                        className="transition hover:text-brand-copper hover:underline"
+                      >
+                        {request.referenceCode}
+                      </Link>
                     </td>
 
                     {/* Customer */}

@@ -1,11 +1,12 @@
-import { adminApiRequest } from "../api/admin-api.client";
+import { adminApiDownload, adminApiRequest } from "../api/admin-api.client";
 
 import type {
   AdminQuoteRequestListApiResponse,
   AdminQuoteRequestListParams,
-    AdminQuoteRequestListResult,
+  AdminQuoteRequestListResult,
   AdminQuoteRequestDetail,
   AdminQuoteRequestDetailApiResponse,
+  AdminQuoteRequestStatus,
 } from "./admin-quote-request.types";
 
 export async function getAdminQuoteRequests(
@@ -47,13 +48,40 @@ export async function getAdminQuoteRequests(
 export async function getAdminQuoteRequestById(
   id: string,
 ): Promise<AdminQuoteRequestDetail> {
-  const response =
-    await adminApiRequest<AdminQuoteRequestDetailApiResponse>(
-      `/api/admin/quote-requests/${encodeURIComponent(id)}`,
-      {
-        method: "GET",
-      },
-    );
+  const response = await adminApiRequest<AdminQuoteRequestDetailApiResponse>(
+    `/api/admin/quote-requests/${encodeURIComponent(id)}`,
+    {
+      method: "GET",
+    },
+  );
 
   return response.data;
+}
+export async function downloadAdminQuoteRequestAttachment(
+  requestId: string,
+  attachmentId: string,
+): Promise<{ blob: Blob; filename: string | null }> {
+  return adminApiDownload(
+    `/api/admin/quote-requests/${encodeURIComponent(requestId)}/attachments/${encodeURIComponent(attachmentId)}/download`,
+    {
+      method: "GET",
+    },
+  );
+}
+export async function updateAdminQuoteRequestStatus(
+  requestId: string,
+  toStatus: AdminQuoteRequestStatus,
+): Promise<void> {
+  await adminApiRequest<{ data: unknown }>(
+    `/api/admin/quote-requests/${encodeURIComponent(requestId)}/status`,
+    {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        toStatus,
+      }),
+    },
+  );
 }

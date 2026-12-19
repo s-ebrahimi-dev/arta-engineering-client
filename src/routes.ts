@@ -28,6 +28,7 @@ export default [
   route("admin", "./layouts/admin-layout.tsx", [
     route("overview", "./pages/admin-overview.tsx"),
     route("quote-requests", "./pages/admin-quote-requests.tsx"),
+    route("quote-requests/:id", "./pages/admin-quote-request-detail.tsx"),
   ]),
   route("*", "./pages/not-found.tsx"),
 ] satisfies RouteConfig;
