@@ -8,6 +8,8 @@ import {
   LoaderCircle,
   LogOut,
   ShieldCheck,
+  Menu,
+  X,
 } from "lucide-react";
 
 import {
@@ -24,7 +26,7 @@ export default function AdminLayout() {
 
   const language = i18n.resolvedLanguage ?? i18n.language;
   const isPersian = language.startsWith("fa");
-
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [admin, setAdmin] = useState<AdminUser | null>(null);
   const [isCheckingSession, setIsCheckingSession] = useState(true);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
@@ -127,24 +129,56 @@ export default function AdminLayout() {
       dir={isPersian ? "rtl" : "ltr"}
       className="min-h-screen bg-brand-off-white"
     >
+      {/* Mobile sidebar overlay */}
+      {isMobileSidebarOpen && (
+        <button
+          type="button"
+          aria-label={isPersian ? "بستن منو" : "Close navigation"}
+          onClick={() => setIsMobileSidebarOpen(false)}
+          className="fixed inset-0 z-30 bg-brand-navy/40 lg:hidden"
+        />
+      )}
       {/* Sidebar */}
-      <aside className="fixed inset-y-0 start-0 z-30 hidden w-64 flex-col border-e border-brand-light-gray bg-white px-5 py-6 lg:flex">
+      <aside
+        className={`fixed inset-y-0 start-0 z-40 flex w-64 flex-col border-e border-brand-light-gray bg-white px-5 py-6 shadow-xl transition-transform duration-300 lg:translate-x-0 lg:shadow-none ${
+          isMobileSidebarOpen
+            ? "translate-x-0"
+            : isPersian
+              ? "translate-x-full"
+              : "-translate-x-full"
+        }`}
+      >
         {/* Brand */}
-        <Link to="/admin/overview" className="mb-12 flex items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-navy text-brand-copper">
-            <ShieldCheck size={24} />
-          </div>
+        <div className="mb-12 flex items-center justify-between gap-2">
+          <Link
+            to="/admin/overview"
+            onClick={() => setIsMobileSidebarOpen(false)}
+            className="flex min-w-0 items-center gap-3"
+          >
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-navy text-brand-copper">
+              <ShieldCheck size={24} />
+            </div>
 
-          <div className="min-w-0">
-            <p className="truncate text-sm font-bold tracking-wider text-brand-navy">
-              ARTA ENGINEERING
-            </p>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-bold tracking-wider text-brand-navy">
+                ARTA ENGINEERING
+              </p>
 
-            <p className="mt-1 text-xs text-brand-graphite/50">
-              {t("adminDashboard.brandSubtitle")}
-            </p>
-          </div>
-        </Link>
+              <p className="mt-1 text-xs text-brand-graphite/50">
+                {t("adminDashboard.brandSubtitle")}
+              </p>
+            </div>
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setIsMobileSidebarOpen(false)}
+            aria-label={isPersian ? "بستن منو" : "Close navigation"}
+            className="rounded-lg p-2 text-brand-graphite transition hover:bg-brand-light-gray lg:hidden"
+          >
+            <X size={20} />
+          </button>
+        </div>
 
         {/* Navigation */}
         <nav className="flex-1 space-y-2">
@@ -153,6 +187,7 @@ export default function AdminLayout() {
           </p>
 
           <NavLink
+            onClick={() => setIsMobileSidebarOpen(false)}
             to="/admin/overview"
             className={({ isActive }) =>
               `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${
@@ -167,6 +202,7 @@ export default function AdminLayout() {
             <span>{t("adminDashboard.navigation.overview")}</span>
           </NavLink>
           <NavLink
+            onClick={() => setIsMobileSidebarOpen(false)}
             to="/admin/quote-requests"
             className={({ isActive }) =>
               `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${
@@ -202,6 +238,16 @@ export default function AdminLayout() {
         {/* Header */}
         <header className="sticky top-0 z-20 flex h-20 items-center justify-between border-b border-brand-light-gray bg-white/95 px-5 backdrop-blur sm:px-8">
           <div className="flex items-center gap-3 lg:hidden">
+            <button
+              type="button"
+              onClick={() => setIsMobileSidebarOpen(true)}
+              aria-label={isPersian ? "باز کردن منو" : "Open navigation"}
+              aria-expanded={isMobileSidebarOpen}
+              className="rounded-lg p-2 text-brand-navy transition hover:bg-brand-light-gray"
+            >
+              <Menu size={22} />
+            </button>
+
             <ShieldCheck size={24} className="text-brand-copper" />
 
             <span className="text-sm font-bold tracking-wider text-brand-navy">

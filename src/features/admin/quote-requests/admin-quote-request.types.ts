@@ -61,9 +61,7 @@ export interface AdminQuoteRequestListParams {
 export interface AdminQuoteRequestListApiResponse {
   data: AdminQuoteRequestListResult;
 }
-export type AdminQuoteRequestStatusChangeSource =
-  | "SYSTEM"
-  | "ADMIN_DASHBOARD";
+export type AdminQuoteRequestStatusChangeSource = "SYSTEM" | "ADMIN_DASHBOARD";
 
 export interface AdminQuoteRequestAttachment {
   id: string;
@@ -82,8 +80,7 @@ export interface AdminQuoteRequestStatusHistoryItem {
   adminEmail: string | null;
 }
 
-export interface AdminQuoteRequestDetail
-  extends AdminQuoteRequestListItem {
+export interface AdminQuoteRequestDetail extends AdminQuoteRequestListItem {
   phone: string;
   country: string | null;
   jobTitle: string | null;
@@ -95,4 +92,11 @@ export interface AdminQuoteRequestDetail
 
 export interface AdminQuoteRequestDetailApiResponse {
   data: AdminQuoteRequestDetail;
+}
+export interface AdminQuoteRequestStats {
+  total: number;
+  new: number;
+  underReview: number;
+  quoted: number;
+  closed: number;
 }

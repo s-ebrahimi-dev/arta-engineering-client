@@ -7,6 +7,7 @@ import type {
   AdminQuoteRequestDetail,
   AdminQuoteRequestDetailApiResponse,
   AdminQuoteRequestStatus,
+  AdminQuoteRequestStats,
 } from "./admin-quote-request.types";
 
 export async function getAdminQuoteRequests(
@@ -84,4 +85,13 @@ export async function updateAdminQuoteRequestStatus(
       }),
     },
   );
+}
+export async function getAdminQuoteRequestStats(): Promise<AdminQuoteRequestStats> {
+  const response = await adminApiRequest<{
+    data: AdminQuoteRequestStats;
+  }>("/api/admin/quote-requests/stats", {
+    method: "GET",
+  });
+
+  return response.data;
 }
