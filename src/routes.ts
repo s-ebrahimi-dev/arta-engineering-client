@@ -24,6 +24,10 @@ export default [
 
     route(":section", "./components/shared/SectionPlaceholder.tsx"),
   ]),
-
+  route("admin/login", "./pages/admin-login.tsx"),
+  route("admin", "./layouts/admin-layout.tsx", [
+    route("overview", "./pages/admin-overview.tsx"),
+    route("quote-requests", "./pages/admin-quote-requests.tsx"),
+  ]),
   route("*", "./pages/not-found.tsx"),
 ] satisfies RouteConfig;

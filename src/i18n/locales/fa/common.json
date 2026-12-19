@@ -711,6 +711,164 @@
       "backToHome": "بازگشت به صفحه اصلی"
     }
   },
+
+  "adminDashboard": {
+    "brand": "ARTA ENGINEERING",
+    "brandSubtitle": "پنل مدیریت",
+
+    "login": {
+      "title": "ورود مدیر",
+      "description": "برای دسترسی به داشبورد مدیریت آرتا انجینیرینگ وارد حساب خود شوید.",
+      "email": "آدرس ایمیل",
+      "emailPlaceholder": "admin@example.com",
+      "password": "رمز عبور",
+      "passwordPlaceholder": "رمز عبور خود را وارد کنید",
+      "showPassword": "نمایش رمز عبور",
+      "hidePassword": "مخفی کردن رمز عبور",
+      "submit": "ورود به پنل مدیریت",
+      "submitting": "در حال ورود...",
+      "backToWebsite": "بازگشت به وب‌سایت",
+      "invalidCredentials": "آدرس ایمیل یا رمز عبور صحیح نیست.",
+      "rateLimited": "تعداد تلاش‌های ورود بیش از حد مجاز است. لطفاً کمی بعد دوباره تلاش کنید.",
+      "genericError": "مشکلی رخ داده است. لطفاً دوباره تلاش کنید."
+    },
+
+    "common": {
+      "loading": "در حال بارگذاری...",
+      "retry": "تلاش مجدد",
+      "cancel": "انصراف",
+      "close": "بستن",
+      "save": "ذخیره تغییرات",
+      "saving": "در حال ذخیره...",
+      "search": "جستجو",
+      "logout": "خروج از حساب",
+      "loggingOut": "در حال خروج...",
+      "language": "زبان",
+      "english": "انگلیسی",
+      "persian": "فارسی"
+    },
+
+    "navigation": {
+      "overview": "نمای کلی",
+      "quoteRequests": "درخواست‌های پیش‌فاکتور",
+      "contactInquiries": "درخواست‌های تماس",
+      "settings": "تنظیمات"
+    },
+
+    "overview": {
+      "title": "نمای کلی",
+      "welcome": "خوش آمدید",
+      "description": "در این بخش می‌توانید خلاصه‌ای از فعالیت‌های وب‌سایت را مشاهده کنید.",
+      "totalRequests": "کل درخواست‌های پیش‌فاکتور",
+      "newRequests": "درخواست‌های جدید",
+      "underReview": "در حال بررسی",
+      "quoted": "پیش‌فاکتور صادرشده",
+      "closed": "درخواست‌های بسته‌شده",
+      "recentRequests": "آخرین درخواست‌های پیش‌فاکتور",
+      "viewAll": "مشاهده همه",
+      "noRecentRequests": "درخواست جدیدی برای نمایش وجود ندارد.",
+      "loadError": "دریافت اطلاعات داشبورد با مشکل مواجه شد."
+    },
+
+    "quoteRequests": {
+      "title": "درخواست‌های پیش‌فاکتور",
+      "description": "درخواست‌های مشتریان را بررسی و مدیریت کنید.",
+      "searchPlaceholder": "جستجو بر اساس کد پیگیری، نام، ایمیل یا شرکت...",
+      "searchLabel": "جستجوی درخواست‌ها",
+      "statusFilter": "فیلتر بر اساس وضعیت",
+      "allStatuses": "همه وضعیت‌ها",
+      "columns": {
+        "reference": "کد مرجع",
+        "customer": "مشتری",
+        "email": "ایمیل",
+        "product": "محصول",
+        "requestType": "نوع درخواست",
+        "quantity": "تعداد",
+        "status": "وضعیت",
+        "date": "تاریخ ثبت",
+        "actions": "عملیات"
+      },
+      "emptyTitle": "درخواستی پیدا نشد",
+      "emptyDescription": "درخواستی مطابق عبارت جستجو یا فیلتر انتخاب‌شده وجود ندارد.",
+      "clearFilters": "حذف فیلترها",
+      "showing": "نمایش {{from}} تا {{to}} از {{total}} درخواست",
+      "previousPage": "صفحه قبل",
+      "nextPage": "صفحه بعد",
+      "page": "صفحه {{page}} از {{totalPages}}",
+      "loadError": "دریافت درخواست‌های پیش‌فاکتور با مشکل مواجه شد."
+    },
+
+    "requestDetails": {
+      "title": "جزئیات درخواست پیش‌فاکتور",
+      "customerInformation": "اطلاعات مشتری",
+      "productInformation": "اطلاعات محصول",
+      "technicalRequirements": "نیازمندی‌های فنی",
+      "attachments": "فایل‌های پیوست",
+      "statusHistory": "تاریخچه تغییر وضعیت",
+      "referenceCode": "کد مرجع درخواست",
+      "firstName": "نام",
+      "lastName": "نام خانوادگی",
+      "email": "آدرس ایمیل",
+      "phone": "شماره تماس",
+      "companyName": "نام شرکت",
+      "country": "کشور",
+      "jobTitle": "سمت شغلی",
+      "product": "محصول",
+      "category": "دسته‌بندی",
+      "quantity": "تعداد",
+      "requestType": "نوع درخواست",
+      "locale": "زبان ثبت درخواست",
+      "submittedAt": "تاریخ ثبت",
+      "updatedAt": "آخرین به‌روزرسانی",
+      "noValue": "ثبت نشده",
+      "noAttachments": "فایلی پیوست نشده است.",
+      "download": "دریافت فایل PDF",
+      "downloading": "در حال دریافت...",
+      "fromStatus": "وضعیت قبلی",
+      "toStatus": "وضعیت جدید",
+      "changedBy": "تغییردهنده",
+      "changeSource": "منبع تغییر",
+      "changeDate": "تاریخ تغییر",
+      "system": "سیستم",
+      "admin": "مدیر",
+      "notFound": "درخواست پیش‌فاکتور موردنظر پیدا نشد.",
+      "loadError": "دریافت جزئیات درخواست با مشکل مواجه شد.",
+      "downloadError": "دریافت فایل پیوست با مشکل مواجه شد."
+    },
+
+    "status": {
+      "NEW": "جدید",
+      "UNDER_REVIEW": "در حال بررسی",
+      "QUOTED": "پیش‌فاکتور صادر شده",
+      "CLOSED": "بسته شده"
+    },
+
+    "requestTypes": {
+      "QUOTATION": "درخواست پیش‌فاکتور",
+      "TECHNICAL_CONSULTATION": "مشاوره فنی",
+      "PRODUCT_AVAILABILITY": "بررسی موجودی محصول",
+      "OTHER": "سایر درخواست‌ها"
+    },
+
+    "actions": {
+      "viewDetails": "مشاهده جزئیات",
+      "updateStatus": "تغییر وضعیت",
+      "confirmUpdate": "تأیید تغییر",
+      "statusUpdated": "وضعیت درخواست با موفقیت تغییر کرد.",
+      "invalidTransition": "تغییر وضعیت انتخاب‌شده مجاز نیست.",
+      "statusConflict": "وضعیت این درخواست هم‌زمان توسط عملیات دیگری تغییر کرده است. صفحه را تازه‌سازی و دوباره تلاش کنید.",
+      "updateError": "تغییر وضعیت درخواست با مشکل مواجه شد."
+    },
+
+    "errors": {
+      "unauthorized": "نشست شما منقضی شده است. لطفاً دوباره وارد شوید.",
+      "forbidden": "شما مجوز دسترسی به این بخش را ندارید.",
+      "notFound": "اطلاعات موردنظر پیدا نشد.",
+      "rateLimited": "تعداد درخواست‌ها بیش از حد مجاز است. لطفاً کمی بعد دوباره تلاش کنید.",
+      "generic": "خطای غیرمنتظره‌ای رخ داده است. لطفاً دوباره تلاش کنید."
+    }
+  },
+
   "language": {
     "label": "تغییر زبان",
     "english": "English",

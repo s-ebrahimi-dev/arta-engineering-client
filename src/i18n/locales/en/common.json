@@ -720,6 +720,164 @@
       "backToHome": "Back to Home"
     }
   },
+
+  "adminDashboard": {
+    "brand": "ARTA ENGINEERING",
+    "brandSubtitle": "Administration Portal",
+
+    "login": {
+      "title": "Admin Sign In",
+      "description": "Sign in to access the Arta Engineering administration dashboard.",
+      "email": "Email Address",
+      "emailPlaceholder": "admin@example.com",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "submit": "Sign In",
+      "submitting": "Signing in...",
+      "backToWebsite": "Back to Website",
+      "invalidCredentials": "The email address or password is incorrect.",
+      "rateLimited": "Too many login attempts. Please try again later.",
+      "genericError": "Something went wrong. Please try again."
+    },
+
+    "common": {
+      "loading": "Loading...",
+      "retry": "Try Again",
+      "cancel": "Cancel",
+      "close": "Close",
+      "save": "Save Changes",
+      "saving": "Saving...",
+      "search": "Search",
+      "logout": "Sign Out",
+      "loggingOut": "Signing out...",
+      "language": "Language",
+      "english": "English",
+      "persian": "Persian"
+    },
+
+    "navigation": {
+      "overview": "Overview",
+      "quoteRequests": "Quote Requests",
+      "contactInquiries": "Contact Inquiries",
+      "settings": "Settings"
+    },
+
+    "overview": {
+      "title": "Overview",
+      "welcome": "Welcome back",
+      "description": "Here is an overview of your website activity.",
+      "totalRequests": "Total Quote Requests",
+      "newRequests": "New Requests",
+      "underReview": "Under Review",
+      "quoted": "Quoted",
+      "closed": "Closed",
+      "recentRequests": "Recent Quote Requests",
+      "viewAll": "View All",
+      "noRecentRequests": "There are no recent requests.",
+      "loadError": "Unable to load dashboard information."
+    },
+
+    "quoteRequests": {
+      "title": "Quote Requests",
+      "description": "Review and manage customer quotation requests.",
+      "searchPlaceholder": "Search by reference, customer, email or company...",
+      "searchLabel": "Search quote requests",
+      "statusFilter": "Filter by Status",
+      "allStatuses": "All Statuses",
+      "columns": {
+        "reference": "Reference",
+        "customer": "Customer",
+        "email": "Email",
+        "product": "Product",
+        "requestType": "Request Type",
+        "quantity": "Quantity",
+        "status": "Status",
+        "date": "Submitted",
+        "actions": "Actions"
+      },
+      "emptyTitle": "No Quote Requests Found",
+      "emptyDescription": "There are no requests matching your search or selected filters.",
+      "clearFilters": "Clear Filters",
+      "showing": "Showing {{from}}–{{to}} of {{total}} requests",
+      "previousPage": "Previous Page",
+      "nextPage": "Next Page",
+      "page": "Page {{page}} of {{totalPages}}",
+      "loadError": "Unable to load quote requests."
+    },
+
+    "requestDetails": {
+      "title": "Quote Request Details",
+      "customerInformation": "Customer Information",
+      "productInformation": "Product Information",
+      "technicalRequirements": "Technical Requirements",
+      "attachments": "File Attachments",
+      "statusHistory": "Status History",
+      "referenceCode": "Reference Code",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email Address",
+      "phone": "Phone Number",
+      "companyName": "Company Name",
+      "country": "Country",
+      "jobTitle": "Job Title",
+      "product": "Product",
+      "category": "Category",
+      "quantity": "Quantity",
+      "requestType": "Request Type",
+      "locale": "Submission Language",
+      "submittedAt": "Submitted At",
+      "updatedAt": "Last Updated",
+      "noValue": "Not provided",
+      "noAttachments": "No files attached.",
+      "download": "Download PDF",
+      "downloading": "Downloading...",
+      "fromStatus": "Previous Status",
+      "toStatus": "New Status",
+      "changedBy": "Changed By",
+      "changeSource": "Source",
+      "changeDate": "Date",
+      "system": "System",
+      "admin": "Administrator",
+      "notFound": "The requested quote request could not be found.",
+      "loadError": "Unable to load request details.",
+      "downloadError": "Unable to download the attachment."
+    },
+
+    "status": {
+      "NEW": "New",
+      "UNDER_REVIEW": "Under Review",
+      "QUOTED": "Quoted",
+      "CLOSED": "Closed"
+    },
+
+    "requestTypes": {
+      "QUOTATION": "Quotation",
+      "TECHNICAL_CONSULTATION": "Technical Consultation",
+      "PRODUCT_AVAILABILITY": "Product Availability",
+      "OTHER": "Other"
+    },
+
+    "actions": {
+      "viewDetails": "View Details",
+      "updateStatus": "Update Status",
+      "confirmUpdate": "Confirm Update",
+      "statusUpdated": "Request status updated successfully.",
+      "invalidTransition": "This status transition is not allowed.",
+      "statusConflict": "The request was updated by another operation. Please refresh and try again.",
+      "updateError": "Unable to update request status."
+    },
+
+    "errors": {
+      "unauthorized": "Your session has expired. Please sign in again.",
+      "forbidden": "You do not have permission to access this resource.",
+      "notFound": "The requested resource could not be found.",
+      "rateLimited": "Too many requests. Please try again later.",
+      "generic": "An unexpected error occurred. Please try again."
+    }
+  },
+
   "language": {
     "label": "Change language",
     "english": "English",
