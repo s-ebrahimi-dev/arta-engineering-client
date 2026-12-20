@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import {
   LayoutDashboard,
   ClipboardList,
+  MessageSquareText,
   LoaderCircle,
   LogOut,
   ShieldCheck,
@@ -215,6 +216,21 @@ export default function AdminLayout() {
             <ClipboardList size={19} />
 
             <span>{t("adminDashboard.navigation.quoteRequests")}</span>
+          </NavLink>
+          <NavLink
+            onClick={() => setIsMobileSidebarOpen(false)}
+            to="/admin/contact-inquiries"
+            className={({ isActive }) =>
+              `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${
+                isActive
+                  ? "bg-brand-navy text-white"
+                  : "text-brand-graphite/70 hover:bg-brand-light-gray/60 hover:text-brand-navy"
+              }`
+            }
+          >
+            <MessageSquareText size={19} />
+
+            <span>{t("adminDashboard.navigation.contactInquiries")}</span>
           </NavLink>
         </nav>
 

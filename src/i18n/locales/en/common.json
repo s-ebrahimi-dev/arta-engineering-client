@@ -776,7 +776,15 @@
       "recentRequests": "Recent Quote Requests",
       "viewAll": "View All",
       "noRecentRequests": "There are no recent requests.",
-      "loadError": "Unable to load dashboard information."
+      "loadError": "Unable to load dashboard information.",
+      "contactInquiryStatistics": "Contact Inquiry Statistics",
+      "totalContactInquiries": "Total Messages",
+      "receivedInquiries": "Received",
+      "underReviewInquiries": "Under Review",
+      "repliedInquiries": "Replied",
+      "closedInquiries": "Closed",
+      "recentContactInquiries": "Recent Contact Inquiries",
+      "noRecentContactInquiries": "No recent contact inquiries."
     },
 
     "quoteRequests": {
@@ -901,6 +909,29 @@
       "notFound": "The requested resource could not be found.",
       "rateLimited": "Too many requests. Please try again later.",
       "generic": "An unexpected error occurred. Please try again."
+    },
+    "contactInquiryDetails": {
+      "title": "Contact Inquiry Details",
+      "notFound": "The requested contact inquiry was not found.",
+      "loadError": "Unable to load contact inquiry details.",
+      "trackingCode": "Tracking Code",
+      "senderInformation": "Sender Information",
+      "fullName": "Full Name",
+      "email": "Email",
+      "companyName": "Company",
+      "locale": "Language",
+      "messageInformation": "Message Information",
+      "subject": "Subject",
+      "messageContent": "Message Content",
+      "statusHistory": "Status History",
+      "noValue": "Not provided",
+      "historyActors": {
+        "SYSTEM": "System",
+        "ADMIN_EMAIL_LINK": "Secure email action link",
+        "ADMIN_DASHBOARD": "Admin Dashboard"
+      },
+      "submittedAt": "Received At",
+      "updatedAt": "Last Updated"
     }
   },
 

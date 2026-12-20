@@ -767,7 +767,15 @@
       "recentRequests": "آخرین درخواست‌های پیش‌فاکتور",
       "viewAll": "مشاهده همه",
       "noRecentRequests": "درخواست جدیدی برای نمایش وجود ندارد.",
-      "loadError": "دریافت اطلاعات داشبورد با مشکل مواجه شد."
+      "loadError": "دریافت اطلاعات داشبورد با مشکل مواجه شد.",
+      "contactInquiryStatistics": "آمار پیام‌های تماس",
+      "totalContactInquiries": "مجموع پیام‌ها",
+      "receivedInquiries": "دریافت‌شده",
+      "underReviewInquiries": "در حال بررسی",
+      "repliedInquiries": "پاسخ داده‌شده",
+      "closedInquiries": "بسته‌شده",
+      "recentContactInquiries": "آخرین پیام‌های تماس",
+      "noRecentContactInquiries": "پیام تماسی برای نمایش وجود ندارد."
     },
 
     "quoteRequests": {
@@ -892,6 +900,29 @@
       "notFound": "اطلاعات موردنظر پیدا نشد.",
       "rateLimited": "تعداد درخواست‌ها بیش از حد مجاز است. لطفاً کمی بعد دوباره تلاش کنید.",
       "generic": "خطای غیرمنتظره‌ای رخ داده است. لطفاً دوباره تلاش کنید."
+    },
+    "contactInquiryDetails": {
+      "title": "جزئیات پیام تماس",
+      "notFound": "پیام تماس موردنظر پیدا نشد.",
+      "loadError": "دریافت جزئیات پیام با مشکل مواجه شد.",
+      "trackingCode": "کد رهگیری",
+      "senderInformation": "اطلاعات فرستنده",
+      "fullName": "نام و نام خانوادگی",
+      "email": "ایمیل",
+      "companyName": "نام شرکت",
+      "locale": "زبان پیام",
+      "messageInformation": "اطلاعات پیام",
+      "subject": "موضوع",
+      "messageContent": "متن پیام",
+      "statusHistory": "تاریخچه تغییر وضعیت",
+      "noValue": "ثبت نشده",
+      "historyActors": {
+        "SYSTEM": "سیستم",
+        "ADMIN_EMAIL_LINK": "لینک مدیریتی ایمیل",
+        "ADMIN_DASHBOARD": "پنل مدیریت"
+      },
+      "submittedAt": "تاریخ دریافت",
+      "updatedAt": "آخرین به‌روزرسانی"
     }
   },
 
