@@ -797,6 +797,30 @@
       "page": "صفحه {{page}} از {{totalPages}}",
       "loadError": "دریافت درخواست‌های پیش‌فاکتور با مشکل مواجه شد."
     },
+    "contactInquiries": {
+      "title": "پیام‌های تماس",
+      "description": "مشاهده و مدیریت پیام‌های ارسال‌شده از طریق فرم تماس وب‌سایت.",
+      "searchPlaceholder": "جست‌وجو بر اساس کد رهگیری، نام، ایمیل، شرکت یا موضوع...",
+      "searchLabel": "جست‌وجوی پیام‌ها",
+      "statusFilter": "فیلتر بر اساس وضعیت",
+      "allStatuses": "همه وضعیت‌ها",
+      "columns": {
+        "trackingCode": "کد رهگیری",
+        "sender": "فرستنده",
+        "email": "ایمیل",
+        "company": "شرکت",
+        "subject": "موضوع",
+        "status": "وضعیت",
+        "date": "تاریخ دریافت"
+      },
+      "emptyTitle": "پیامی یافت نشد",
+      "emptyDescription": "پیامی مطابق جست‌وجو یا فیلترهای انتخاب‌شده وجود ندارد.",
+      "clearFilters": "پاک کردن فیلترها",
+      "showing": "نمایش {{from}} تا {{to}} از {{total}} پیام",
+      "previousPage": "صفحه قبلی",
+      "nextPage": "صفحه بعدی",
+      "loadError": "بارگذاری پیام‌های تماس امکان‌پذیر نیست."
+    },
 
     "requestDetails": {
       "title": "جزئیات درخواست پیش‌فاکتور",
@@ -840,7 +864,9 @@
       "NEW": "جدید",
       "UNDER_REVIEW": "در حال بررسی",
       "QUOTED": "پیش‌فاکتور صادر شده",
-      "CLOSED": "بسته شده"
+      "CLOSED": "بسته شده",
+      "RECEIVED": "دریافت‌شده",
+      "REPLIED": "پاسخ داده‌شده"
     },
 
     "requestTypes": {

@@ -806,6 +806,30 @@
       "page": "Page {{page}} of {{totalPages}}",
       "loadError": "Unable to load quote requests."
     },
+    "contactInquiries": {
+      "title": "Contact Inquiries",
+      "description": "Review and manage messages submitted through the contact form.",
+      "searchPlaceholder": "Search by tracking code, name, email, company or subject...",
+      "searchLabel": "Search contact inquiries",
+      "statusFilter": "Filter by Status",
+      "allStatuses": "All Statuses",
+      "columns": {
+        "trackingCode": "Tracking Code",
+        "sender": "Sender",
+        "email": "Email",
+        "company": "Company",
+        "subject": "Subject",
+        "status": "Status",
+        "date": "Received"
+      },
+      "emptyTitle": "No Contact Inquiries Found",
+      "emptyDescription": "There are no messages matching your search or selected filters.",
+      "clearFilters": "Clear Filters",
+      "showing": "Showing {{from}}–{{to}} of {{total}} messages",
+      "previousPage": "Previous Page",
+      "nextPage": "Next Page",
+      "loadError": "Unable to load contact inquiries."
+    },
 
     "requestDetails": {
       "title": "Quote Request Details",
@@ -849,7 +873,9 @@
       "NEW": "New",
       "UNDER_REVIEW": "Under Review",
       "QUOTED": "Quoted",
-      "CLOSED": "Closed"
+      "CLOSED": "Closed",
+      "RECEIVED": "Received",
+      "REPLIED": "Replied"
     },
 
     "requestTypes": {
