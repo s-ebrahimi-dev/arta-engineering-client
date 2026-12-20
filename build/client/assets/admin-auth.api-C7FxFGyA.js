@@ -1,0 +1,1 @@
+import{r as e}from"./admin-api.client-D--5sSL0.js";async function t(t){return(await e(`/api/admin-auth/login`,{method:`POST`,headers:{"Content-Type":`application/json`},body:JSON.stringify(t)})).data.admin}async function n(){return(await e(`/api/admin-auth/me`,{method:`GET`})).data.admin}async function r(){await e(`/api/admin-auth/logout`,{method:`POST`})}export{t as n,r,n as t};

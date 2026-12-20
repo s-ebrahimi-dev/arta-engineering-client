@@ -6,18 +6,37 @@ import faCommon from "./locales/fa/common.json";
 
 const LANGUAGE_STORAGE_KEY = "arta-admin-language";
 
+// Get the current URL path.
+const currentPath =
+  typeof window !== "undefined" ? window.location.pathname : "/";
+
+// Detect the locale from public website routes.
+const routeLocale = currentPath.match(/^\/(fa|en)(?=\/|$)/)?.[1];
+
+// Detect admin dashboard routes.
+const isAdminRoute =
+  currentPath === "/admin" || currentPath.startsWith("/admin/");
+
+// Read the saved admin language only on admin routes.
 const savedLanguage =
-  typeof window !== "undefined"
+  isAdminRoute && typeof window !== "undefined"
     ? window.localStorage.getItem(LANGUAGE_STORAGE_KEY)
     : null;
 
+// Determine initial language.
 const initialLanguage =
-  savedLanguage === "en" || savedLanguage === "fa" ? savedLanguage : "fa";
+  routeLocale === "en" || routeLocale === "fa"
+    ? routeLocale
+    : savedLanguage === "en" || savedLanguage === "fa"
+      ? savedLanguage
+      : "fa";
 
-// Persist language changes.
+// Persist language changes only inside Admin Dashboard.
 i18n.on("languageChanged", (language) => {
   if (
     typeof window !== "undefined" &&
+    (window.location.pathname === "/admin" ||
+      window.location.pathname.startsWith("/admin/")) &&
     (language === "en" || language === "fa")
   ) {
     window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);

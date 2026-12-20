@@ -1,1 +1,0 @@
-import{s as e,t}from"./jsx-runtime-CjZotKrE.js";import{t as n}from"./FeaturedProjects-2lccvTLh.js";var r=t(),i=e(function(){return(0,r.jsx)(`main`,{children:(0,r.jsx)(n,{showViewAll:!1,isProjectsPage:!0})})});export{i as default};

@@ -37,6 +37,11 @@ export default {
     "/fa/projects",
     "/en/projects",
 
+    "/fa/services",
+    "/en/services",
+
+    "/fa/contact",
+    "/en/contact",
     // Project Details - Persian
     "/fa/projects/industrial-water-system",
     "/fa/projects/flow-control-equipment-supply",

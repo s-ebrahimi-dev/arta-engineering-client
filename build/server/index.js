@@ -1,11 +1,11 @@
-import { Link, Links, Meta, NavLink, Navigate, Outlet, Scripts, ScrollRestoration, ServerRouter, UNSAFE_withComponentProps, UNSAFE_withHydrateFallbackProps, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
+import { Link, Links, Meta, NavLink, Navigate, Outlet, Scripts, ScrollRestoration, ServerRouter, UNSAFE_withComponentProps, UNSAFE_withHydrateFallbackProps, useLocation, useNavigate, useParams, useRouteLoaderData, useSearchParams } from "react-router";
 import { isbot } from "isbot";
 import { renderToReadableStream } from "react-dom/server";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import i18n from "i18next";
 import { initReactI18next, useTranslation } from "react-i18next";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AlertCircle, ArrowLeft, ArrowRight, Award, CalendarDays, Check, CheckCircle2, ClipboardCheck, ClipboardList, Clock3, Copy, DraftingCompass, Droplets, Eye, Factory, FileCheck2, FileDown, Flame, FlaskConical, Gauge, GitBranch, Info, LoaderCircle, Menu, PackageSearch, Paperclip, Search, Send, Settings2, ShieldCheck, Target, Truck, UsersRound, X, Zap } from "lucide-react";
+import { AlertCircle, Archive, ArrowLeft, ArrowRight, Award, CalendarDays, Check, CheckCircle2, ChevronLeft, ChevronRight, ClipboardCheck, ClipboardList, Clock3, Copy, Download, DraftingCompass, Droplets, Eye, EyeOff, Factory, FileCheck2, FileDown, FilePlus2, FileText, Flame, FlaskConical, Gauge, GitBranch, Info, Languages, LayoutDashboard, LoaderCircle, LogOut, Mail, Menu, MessageSquareText, Package, PackageSearch, Paperclip, RefreshCw, RotateCcw, Save, Search, Send, Settings2, ShieldCheck, Target, Truck, UserRound, UsersRound, X, Zap } from "lucide-react";
 // \0rolldown/runtime.js
 var __defProp = Object.defineProperty;
 var __exportAll = (all, flags) => {
@@ -48,1488 +48,1911 @@ async function handleRequest(request, responseStatusCode, responseHeaders, route
 		status: responseStatusCode
 	});
 }
+var common_default$1 = {
+	brand: {
+		"name": "ARTA ENGINEERING",
+		"tagline": "Engineering Reliable Operations"
+	},
+	home: {
+		"eyebrow": "INDUSTRIAL ENGINEERING & EQUIPMENT SUPPLY",
+		"title": "Engineering Supply & Solutions for Critical Industries",
+		"description": "Providing industrial equipment, engineering support, and reliable procurement solutions for complex industrial operations.",
+		"exploreCapabilities": "Explore Our Capabilities",
+		"capabilitiesLabel": "Engineering Capabilities",
+		"highlights": {
+			"engineeringSupport": "Engineering Support",
+			"technicalEvaluation": "Technical Evaluation",
+			"equipmentSourcing": "Equipment Sourcing"
+		}
+	},
+	companyIntroduction: {
+		"eyebrow": "ABOUT ARTA ENGINEERING",
+		"title": "Engineering Beyond Equipment Supply",
+		"description": "Industrial operations require more than access to equipment. They need informed selection, technical evaluation, and dependable coordination throughout the procurement process.",
+		"supportingText": "Arta Engineering brings equipment supply and engineering support together to help organizations identify solutions aligned with their operational requirements.",
+		"cta": "Learn More About Us",
+		"imageAlt": "Industrial engineer reviewing mechanical equipment at an industrial facility"
+	},
+	coreServices: {
+		"eyebrow": "OUR CORE SERVICES",
+		"title": "Engineering Capabilities for Industrial Operations",
+		"description": "From specialized equipment supply to engineering support, we provide solutions tailored to the needs of industrial operations and infrastructure projects.",
+		"learnMore": "Explore Service",
+		"items": {
+			"equipmentSupply": { "description": "Supply of industrial pumps, valves, flow control, mechanical, and electrical equipment tailored to operational requirements." },
+			"instrumentation": { "description": "Pressure, temperature, flow, and level measurement instruments, along with industrial sensors and control solutions." },
+			"engineering": { "description": "Technical consultation, equipment selection, engineering support, and technical documentation for project requirements." },
+			"procurement": { "description": "Equipment sourcing, technical evaluation, supplier coordination, and procurement support." },
+			"projectSupport": { "description": "Technical coordination, equipment documentation, project supply support, and after-sales assistance." }
+		}
+	},
+	industries: {
+		"eyebrow": "INDUSTRIES WE SERVE",
+		"title": "Engineering Solutions Across Critical Industries",
+		"description": "From oil and gas to power generation and manufacturing, we provide solutions tailored to industrial and infrastructure requirements.",
+		"explore": "Explore Industry",
+		"items": {
+			"oilGas": {
+				"title": "Oil & Gas",
+				"description": "Supporting upstream, midstream, and downstream operations through equipment supply and engineering solutions.",
+				"imageAlt": "Oil and gas industrial facility with processing equipment"
+			},
+			"petrochemical": {
+				"title": "Petrochemical",
+				"description": "Process equipment supply, instrumentation, and engineering support for petrochemical facilities.",
+				"imageAlt": "Process towers and equipment at a petrochemical facility"
+			},
+			"powerGeneration": {
+				"title": "Power Generation",
+				"description": "Mechanical, electrical, and instrumentation equipment for power plants and energy generation facilities.",
+				"imageAlt": "Industrial turbine and power generation equipment"
+			},
+			"waterWastewater": {
+				"title": "Water & Wastewater",
+				"description": "Flow control, pumping, and instrumentation equipment for water treatment and wastewater facilities.",
+				"imageAlt": "Industrial water and wastewater treatment facility"
+			},
+			"manufacturing": {
+				"title": "Industrial Manufacturing",
+				"description": "Equipment supply and technical support for manufacturing lines and industrial production facilities.",
+				"imageAlt": "Industrial manufacturing factory and production machinery"
+			}
+		}
+	},
+	featuredProducts: {
+		"eyebrow": "FEATURED PRODUCTS",
+		"title": "Selected Industrial Equipment for Critical Operations",
+		"description": "Explore a selection of industrial equipment and instrumentation for specialized industrial and infrastructure requirements.",
+		"viewAll": "View All Products",
+		"viewDetails": "View Product Details",
+		"categories": {
+			"pumps": "Pumps",
+			"valves": "Valves",
+			"instrumentation": "Instrumentation",
+			"electricalEquipment": "Electrical Equipment"
+		},
+		"items": {
+			"centrifugalPump": {
+				"title": "Industrial Centrifugal Pump",
+				"description": "Centrifugal pumps designed for fluid transfer across industrial processes and facilities."
+			},
+			"gateValve": {
+				"title": "Industrial Gate Valve",
+				"description": "Industrial valves designed to isolate flow in fluid transportation systems."
+			},
+			"pressureTransmitter": {
+				"title": "Pressure Transmitter",
+				"description": "Instrumentation for measuring and transmitting pressure data in process systems."
+			},
+			"flowMeter": {
+				"title": "Electromagnetic Flow Meter",
+				"description": "Flow measurement equipment for conductive fluids in industrial pipelines and facilities."
+			},
+			"electricMotor": {
+				"title": "Industrial Electric Motor",
+				"description": "Electric motors for driving industrial equipment and machinery."
+			},
+			"temperatureSensor": {
+				"title": "Industrial Temperature Sensor",
+				"description": "Temperature measurement instruments for monitoring thermal conditions in industrial processes."
+			}
+		},
+		"detail": {
+			"eyebrow": "PRODUCT DETAILS",
+			"overview": "Product Overview",
+			"requestQuote": "Request a Quote for This Product",
+			"backToProducts": "Back to Products",
+			"notFound": "The requested product could not be found."
+		}
+	},
+	featuredProjects: {
+		"eyebrow": "FEATURED PROJECTS",
+		"title": "Industrial Engineering Case Studies",
+		"description": "Illustrative studies demonstrating engineering approaches, equipment selection, and procurement solutions for industrial requirements.",
+		"caseStudyLabel": "Concept Case Study",
+		"exploreCaseStudy": "Explore Case Study",
+		"viewAll": "View All Projects",
+		"items": {
+			"waterPumping": {
+				"title": "Industrial Water Pumping System",
+				"cardDescription": "A conceptual study of equipment selection and supply for an industrial water pumping system.",
+				"overview": "This conceptual scenario explores an equipment supply package for an industrial water pumping system. The main focus is on mechanical equipment selection, component coordination, and matching the proposed package to operational requirements.",
+				"scope": "Reviewing system requirements, selecting suitable pumps, identifying drive equipment, specifying required valves, and coordinating related instrumentation.",
+				"challenges": "Coordinating pump performance with operating conditions, selecting compatible equipment, and providing suitable flow monitoring and control within the system.",
+				"solution": "Proposing an integrated package consisting of pumps, electric motors, valves, and measurement instruments. Equipment selection is based on defined operational requirements and technical compatibility reviews.",
+				"coverAlt": "Industrial water pumping facility and fluid transfer equipment",
+				"gallery": {
+					"main": "Industrial centrifugal pump assembly",
+					"detail": "Water transfer and flow control equipment details"
+				},
+				"equipment": {
+					"centrifugalPumps": "Industrial centrifugal pumps",
+					"electricMotors": "Industrial electric motors",
+					"isolationValves": "Isolation valves",
+					"flowMeters": "Industrial flow meters",
+					"pressureTransmitters": "Pressure transmitters"
+				}
+			},
+			"flowControl": {
+				"title": "Flow Control Equipment Supply",
+				"cardDescription": "An illustrative scenario for selecting and supplying valves and flow control equipment for process pipelines.",
+				"overview": "This case study presents a hypothetical equipment supply scenario for flow control across industrial pipelines. Its purpose is to demonstrate requirement review, equipment selection, and technical coordination within a supply package.",
+				"scope": "Reviewing process line specifications, identifying valve types, selecting control equipment, and preparing technical information required for procurement.",
+				"challenges": "Matching valve types to process conditions, reviewing control equipment compatibility, and ensuring technical consistency across the proposed equipment package.",
+				"solution": "Developing a proposed package of industrial valves, actuators, and pressure monitoring instruments, supported by technical specification and procurement documentation reviews.",
+				"coverAlt": "Industrial valves and process pipeline equipment",
+				"gallery": {
+					"main": "Flow control valves installed in industrial pipelines",
+					"detail": "Industrial valve and process piping details"
+				},
+				"equipment": {
+					"controlValves": "Industrial control valves",
+					"gateValves": "Gate valves",
+					"actuators": "Industrial actuators",
+					"pressureInstruments": "Pressure measurement instruments"
+				}
+			},
+			"instrumentation": {
+				"title": "Industrial Instrumentation Package",
+				"cardDescription": "A conceptual study of measurement equipment selection and coordination for a process system.",
+				"overview": "This illustrative scenario focuses on a conceptual instrumentation package for monitoring operating conditions in a process facility. Selecting suitable measurement instruments and coordinating their technical information are the main themes of this study.",
+				"scope": "Identifying measurement points, selecting pressure and temperature instruments, reviewing flow measurement options, and preparing technical documentation.",
+				"challenges": "Selecting instruments appropriate for each measurement parameter, reviewing compatibility with process conditions, and coordinating the information required for installation and operation.",
+				"solution": "Proposing a coordinated package of pressure transmitters, temperature sensors, and flow measurement instruments, supported by an equipment schedule and relevant technical documentation.",
+				"coverAlt": "Industrial instrumentation equipment and process transmitters",
+				"gallery": {
+					"main": "Pressure measurement instruments in a process facility",
+					"detail": "Industrial temperature and flow measurement equipment"
+				},
+				"equipment": {
+					"pressureTransmitters": "Pressure transmitters",
+					"temperatureSensors": "Industrial temperature sensors",
+					"flowMeters": "Industrial flow meters",
+					"signalAccessories": "Instrumentation accessories and connections"
+				}
+			}
+		}
+	},
+	projectsPage: {
+		"eyebrow": "PROJECT PORTFOLIO",
+		"title": "Explore Our Industrial Engineering Case Studies",
+		"description": "Review illustrative case studies covering industrial equipment supply, flow control solutions, and instrumentation packages."
+	},
+	projectDetail: {
+		"eyebrow": "CONCEPT CASE STUDY",
+		"conceptNotice": "This is an illustrative concept prepared for portfolio demonstration. It does not represent an executed project or an actual company's project history.",
+		"industry": "Related Industry",
+		"overview": "Project Overview",
+		"scope": "Project Scope",
+		"challenges": "Challenges",
+		"proposedSolution": "Proposed Solution",
+		"equipmentInvolved": "Equipment Involved",
+		"gallery": "Project Gallery",
+		"relatedServices": "Related Services",
+		"backToProjects": "Back to Projects",
+		"notFound": "The requested case study could not be found."
+	},
+	ourApproach: {
+		"eyebrow": "OUR APPROACH",
+		"title": "A Structured Process for Industrial Solutions",
+		"description": "From understanding operational requirements to equipment sourcing and support, each step focuses on technical requirements and project needs.",
+		"stepsLabel": "Collaboration Process",
+		"steps": {
+			"requirements": {
+				"title": "Understanding Requirements",
+				"description": "Reviewing operational needs, process conditions, and project scope to define supply requirements."
+			},
+			"evaluation": {
+				"title": "Technical Evaluation",
+				"description": "Reviewing specifications and assessing equipment options against technical and operational requirements."
+			},
+			"sourcing": {
+				"title": "Equipment Sourcing",
+				"description": "Identifying supply options, coordinating with suppliers, and reviewing the required technical documentation."
+			},
+			"delivery": {
+				"title": "Delivery & Support",
+				"description": "Coordinating delivery activities and providing technical follow-up and support within the agreed scope."
+			}
+		}
+	},
+	finalCta: {
+		"eyebrow": "LET'S DISCUSS YOUR REQUIREMENTS",
+		"title": "Looking for the Right Industrial Solution?",
+		"description": "Share your project requirements and explore a suitable path for equipment selection and procurement.",
+		"button": "Request a Quote"
+	},
+	productsPage: {
+		"eyebrow": "PRODUCT CATALOG",
+		"title": "Industrial Equipment & Products",
+		"description": "Explore a selection of industrial equipment and instrumentation for specialized industrial and infrastructure requirements.",
+		"searchPlaceholder": "Search by product name or category...",
+		"searchLabel": "Search products",
+		"filters": {
+			"label": "Product Categories",
+			"all": "All Products"
+		},
+		"sort": {
+			"label": "Sort By",
+			"featured": "Featured Products",
+			"nameAsc": "Name: A to Z",
+			"nameDesc": "Name: Z to A"
+		},
+		"resultsCount": "{{count}} products found",
+		"emptyTitle": "No Products Found",
+		"emptyDescription": "We couldn't find any products matching your search or selected filters.",
+		"resetFilters": "Clear Filters"
+	},
+	productDetail: {
+		"eyebrow": "PRODUCT DETAILS",
+		"overview": "Product Overview",
+		"technicalDescription": "Technical Description",
+		"keyFeatures": "Key Features",
+		"specifications": "Technical Specifications",
+		"downloadCatalog": "Download Product Catalog",
+		"catalogFile": "Product Catalog PDF",
+		"requestQuote": "Request a Quote for This Product",
+		"backToProducts": "Back to Products",
+		"notFound": "The requested product could not be found.",
+		"specificationParameter": "Parameter",
+		"specificationValue": "Value",
+		"items": {
+			"centrifugalPump": {
+				"technicalDescription": "A centrifugal pump is a type of dynamic pump that transfers energy to a fluid through a rotating impeller. This operating principle is used for fluid transfer across many industrial processes and facilities.",
+				"features": {
+					"fluidTransfer": "Suitable for fluid transfer applications across industrial processes and facilities.",
+					"operatingPrinciple": "Operates through energy transfer from a rotating impeller to the fluid.",
+					"selectionFactors": "Pump selection requires consideration of flow rate, head, fluid properties, and operating conditions."
+				},
+				"specifications": {
+					"flowRate": "Flow Rate",
+					"head": "Head",
+					"operatingTemperature": "Operating Temperature",
+					"pressure": "Operating Pressure",
+					"connection": "Connection Size",
+					"material": "Casing Material"
+				}
+			},
+			"gateValve": {
+				"technicalDescription": "An industrial gate valve is an isolation valve that uses a vertically moving gate to open or close the flow passage. It is primarily designed for fully open or fully closed operation and is generally not intended for continuous flow regulation.",
+				"features": {
+					"flowIsolation": "Designed for full flow isolation in industrial pipelines",
+					"lowFlowResistance": "Relatively low pressure loss when fully open",
+					"industrialApplications": "Suitable for water, oil, gas, and industrial process systems, depending on valve design and materials"
+				},
+				"specifications": {
+					"sizeRange": "Size Range",
+					"pressureClass": "Pressure Class",
+					"operatingTemperature": "Operating Temperature",
+					"bodyMaterial": "Body Material",
+					"endConnection": "End Connection",
+					"operation": "Operation"
+				}
+			},
+			"pressureTransmitter": {
+				"technicalDescription": "An industrial pressure transmitter is an instrument designed to measure the pressure of fluids and convert the measured value into a standardized electrical signal. This signal can be used for process indication, monitoring, and control within industrial automation systems. The measurement technology, output type, and operating range depend on the selected model and configuration.",
+				"features": {
+					"pressureMeasurement": "Continuous measurement of fluid pressure within the instrument's specified operating range",
+					"signalTransmission": "Conversion of measured pressure into an electrical signal for transmission to control systems",
+					"processIntegration": "Integration with industrial monitoring, control, and automation equipment, depending on the output configuration"
+				},
+				"specifications": {
+					"measurementRange": "Pressure Measurement Range",
+					"outputSignal": "Output Signal",
+					"accuracy": "Measurement Accuracy",
+					"supplyVoltage": "Power Supply",
+					"processConnection": "Process Connection",
+					"wettedMaterial": "Wetted Parts Material"
+				}
+			},
+			"flowMeter": {
+				"technicalDescription": "An electromagnetic flow meter is an instrument designed to measure the volumetric flow rate of electrically conductive liquids. It uses a magnetic field and measuring electrodes to determine flow through the measuring tube based on Faraday's law of electromagnetic induction. Since there are no moving parts in the flow path, this technology is suitable for many industrial applications. Fluid conductivity and material compatibility must be considered when selecting the instrument.",
+				"features": {
+					"conductiveLiquidMeasurement": "Measurement of volumetric flow rates in liquids with sufficient electrical conductivity",
+					"noMovingParts": "No moving parts in the flow path, resulting in negligible pressure loss under suitable design conditions",
+					"automationIntegration": "Integration with industrial monitoring and control systems, depending on the instrument's output and configuration"
+				},
+				"specifications": {
+					"flowVelocityRange": "Flow Velocity Range",
+					"nominalSize": "Nominal Size",
+					"accuracy": "Measurement Accuracy",
+					"outputSignal": "Output Signal",
+					"powerSupply": "Power Supply",
+					"linerElectrodeMaterial": "Liner / Electrode Material"
+				}
+			},
+			"electricMotor": {
+				"technicalDescription": "An industrial electric motor is an electromechanical device that converts electrical energy into mechanical energy, typically as rotational motion at the output shaft. These motors are used to drive industrial machinery and systems such as pumps, fans, compressors, and conveyors. Motor type, power rating, speed, supply voltage, cooling method, and mounting arrangement must be selected according to the operating requirements and system specifications.",
+				"features": {
+					"energyConversion": "Conversion of electrical energy into mechanical motion for industrial equipment",
+					"industrialApplications": "Suitable for applications such as pumps, fans, compressors, and material handling systems",
+					"systemIntegration": "Integration with mechanical equipment and industrial control and drive systems, depending on motor type"
+				},
+				"specifications": {
+					"ratedPower": "Rated Power",
+					"ratedVoltage": "Rated Voltage",
+					"frequency": "Frequency",
+					"ratedSpeed": "Rated Speed",
+					"protectionClass": "Protection Rating",
+					"insulationClass": "Insulation Class"
+				}
+			},
+			"temperatureSensor": {
+				"technicalDescription": "An industrial temperature sensor is a primary instrument used for temperature measurement and monitoring in industrial processes. These sensors use technologies such as Resistance Temperature Detectors (RTDs) or thermocouples to convert temperature changes into measurable electrical quantities. In RTD technology, the electrical resistance of the sensing element changes with temperature, while thermocouples generate a voltage through the Seebeck effect in response to a temperature difference. The sensor type, protective sheath material, and process connection should be selected according to operating conditions.",
+				"features": {
+					"measurementPrinciples": "RTD and thermocouple measurement technologies to suit different process requirements",
+					"processMonitoring": "Temperature monitoring of industrial equipment and process fluids across various applications",
+					"systemIntegration": "Connection to measurement, control, and automation systems through compatible inputs or a temperature transmitter"
+				},
+				"specifications": {
+					"sensorType": "Sensor Type",
+					"measurementRange": "Measurement Range",
+					"accuracyClass": "Accuracy Class",
+					"wiringConfiguration": "Wiring Configuration",
+					"sheathMaterial": "Sheath Material",
+					"processConnection": "Process Connection"
+				}
+			}
+		}
+	},
+	servicesPage: {
+		"hero": {
+			"eyebrow": "OUR SERVICES",
+			"title": "Industrial Engineering Services & Solutions",
+			"description": "Explore our engineering, equipment supply, instrumentation, procurement, and industrial project support capabilities.",
+			"primaryCta": "Request a Quote",
+			"secondaryCta": "Explore Our Services"
+		},
+		"catalog": {
+			"eyebrow": "OUR CAPABILITIES",
+			"title": "Services Supporting Industrial Operations",
+			"description": "Explore our five service areas, from industrial equipment supply and instrumentation to engineering solutions, procurement, and project support."
+		}
+	},
+	quotePage: {
+		"eyebrow": "REQUEST A QUOTE",
+		"title": "Let's Discuss Your Industrial Requirements",
+		"description": "Share your technical and operational requirements with us. Our team will review your inquiry and get in touch to discuss a suitable solution.",
+		"formTitle": "Inquiry Information",
+		"formDescription": "Please complete the following information so we can better understand your requirements.",
+		"requiredNote": "Fields marked with an asterisk are required.",
+		"contactTitle": "Let's Stay in Touch",
+		"contactDescription": "Contact us to learn more about our products and engineering solutions.",
+		"contactSection": "Contact Information",
+		"contactSectionDescription": "Provide your personal information so we can follow up on your inquiry.",
+		"companySection": "Company Information",
+		"companySectionDescription": "Your organization details help us better understand and evaluate your inquiry.",
+		"optional": "Optional",
+		"fields": {
+			"firstName": "First Name",
+			"lastName": "Last Name",
+			"email": "Email Address",
+			"phone": "Phone Number",
+			"companyName": "Company Name",
+			"country": "Country",
+			"jobTitle": "Job Title",
+			"firstNamePlaceholder": "Enter your first name",
+			"lastNamePlaceholder": "Enter your last name",
+			"emailPlaceholder": "example@company.com",
+			"phonePlaceholder": "Phone number with country code",
+			"companyNamePlaceholder": "Your company or organization",
+			"countryPlaceholder": "Country of operation",
+			"jobTitlePlaceholder": "e.g. Procurement Manager",
+			"product": "Product of Interest",
+			"productPlaceholder": "Select a product",
+			"quantity": "Required Quantity",
+			"quantityPlaceholder": "Enter estimated quantity",
+			"requestType": "Request Type",
+			"requestTypePlaceholder": "Select request type"
+		},
+		"productSection": "Product Requirements",
+		"productSectionDescription": "Select the product and provide some initial information about your requirements.",
+		"requestTypes": {
+			"quotation": "Request for Quotation",
+			"technicalConsultation": "Technical Consultation",
+			"productAvailability": "Product Availability",
+			"other": "Other Inquiry"
+		},
+		"technicalSection": "Technical Requirements",
+		"technicalSectionDescription": "Describe your technical specifications, standards, and operating conditions.",
+		"technicalRequirements": "Technical Details and Project Requirements",
+		"technicalRequirementsPlaceholder": "For example, specify required pressure and temperature ranges, capacity, process conditions, or applicable technical standards.",
+		"technicalRequirementsHint": "Maximum 3,000 characters",
+		"attachmentTitle": "File Attachments",
+		"attachmentDescription": "You can attach a datasheet, technical drawing, or other documents related to your inquiry.",
+		"attachFile": "Choose File",
+		"removeAttachment": "Remove File",
+		"attachmentSizeLimit": "Maximum file size: 5 MB. Accepted format: PDF.",
+		"invalidFileType": "Only PDF files are allowed.",
+		"fileTooLarge": "File size must not exceed 5 MB.",
+		"continueWithoutAttachment": "Continue without attachment",
+		"validationErrorToast": "The form is incomplete. Please review and correct the highlighted errors.",
+		"dismissNotification": "Dismiss notification",
+		"validationErrorToastTitle": "Please Review Your Inquiry",
+		"validationSuccessTitle": "Validation Completed Successfully",
+		"submitButton": "Submit request",
+		"validationErrorTitle": "Please correct the following issues:",
+		"validationSuccess": "Your information passed the required-field and format checks. This form is not connected to a submission service yet, so your inquiry has not been sent.",
+		"validation": {
+			"firstNameRequired": "First name is required.",
+			"lastNameRequired": "Last name is required.",
+			"emailRequired": "Email address is required.",
+			"emailInvalid": "Please enter a valid email address.",
+			"productRequired": "Please select a product.",
+			"requestTypeRequired": "Please select a request type.",
+			"quantityInvalid": "Quantity must be a positive whole number."
+		},
+		"submittingButton": "Submitting request...",
+		"submissionSuccessTitle": "Request submitted",
+		"submissionSuccess": "Your request has been submitted successfully. Reference code: {{referenceCode}}",
+		"demoSubmissionSuccess": "Your request has been saved in this browser. This is a demo submission and has not been sent to the company. Demo reference code: {{referenceCode}}",
+		"submissionErrorTitle": "Submission failed",
+		"submissionError": "We couldn't submit your request. Please try again.",
+		"confirmation": {
+			"title": "Your request has been received",
+			"description": "Your inquiry has been successfully submitted. Please keep your reference code for future follow-ups.",
+			"demoTitle": "Your demo request has been saved",
+			"demoDescription": "This request is saved only in this browser. It has not been sent to the company.",
+			"referenceCodeLabel": "Your Reference Code",
+			"copyButton": "Copy reference code",
+			"copiedMessage": "Reference code copied successfully.",
+			"copyErrorMessage": "Unable to copy the reference code. Please copy it manually.",
+			"newRequestButton": "Submit another request"
+		}
+	},
+	about: {
+		"title": "About Us",
+		"hero": {
+			"eyebrow": "ABOUT ARTA ENGINEERING",
+			"title": "Practical Engineering Support for Industrial Needs",
+			"description": "We bring together industrial equipment supply, instrumentation, procurement, and project support to address technical and operational requirements.",
+			"exploreServices": "Explore Our Services",
+			"requestQuote": "Request a Quote"
+		},
+		"profile": {
+			"eyebrow": "WHO WE ARE",
+			"title": "Connecting Industrial Requirements with Practical Solutions",
+			"description": "Arta Engineering focuses on industrial equipment supply, engineering support, and procurement coordination.",
+			"supportingText": "Our areas of focus include industrial equipment, instrumentation and control, engineering solutions, procurement services, and industrial project support.",
+			"imageAlt": "Engineer reviewing technical documents in an industrial facility"
+		},
+		"missionVision": {
+			"eyebrow": "OUR PURPOSE",
+			"title": "Our Mission & Vision",
+			"missionTitle": "Our Mission",
+			"missionDescription": "To make the process of identifying, evaluating, and sourcing industrial equipment more structured, transparent, and aligned with project requirements.",
+			"visionTitle": "Our Vision",
+			"visionDescription": "To provide a dependable connection between industrial requirements and suitable equipment, procurement, and engineering support."
+		},
+		"values": {
+			"eyebrow": "WHAT GUIDES US",
+			"title": "The Principles Behind Our Work",
+			"description": "Our approach is guided by principles that support clear communication, informed decisions, and practical industrial solutions.",
+			"items": {
+				"technicalClarity": {
+					"title": "Technical Clarity",
+					"description": "Understanding technical requirements and communicating relevant information clearly."
+				},
+				"qualityFocus": {
+					"title": "Quality Focus",
+					"description": "Giving careful attention to product specifications, standards, and project requirements."
+				},
+				"reliability": {
+					"title": "Reliability",
+					"description": "Building trust through consistent communication and responsible coordination."
+				},
+				"collaboration": {
+					"title": "Collaboration",
+					"description": "Working closely with clients to understand their needs and identify suitable solutions."
+				}
+			}
+		}
+	},
+	contactPage: {
+		"hero": {
+			"eyebrow": "GET IN TOUCH",
+			"title": "Let's Discuss Your Industrial Requirements",
+			"description": "Whether you need equipment supply, technical guidance, or engineering support, explore how Arta Engineering can support your industrial requirements.",
+			"primaryCta": "Request a Quote",
+			"secondaryCta": "Explore Our Services"
+		},
+		"inquiryOptions": {
+			"eyebrow": "HOW CAN WE HELP?",
+			"title": "Choose the Best Way to Get Started",
+			"description": "Explore our services and products or submit a request to discuss your specific industrial requirements.",
+			"items": {
+				"quote": {
+					"title": "Request a Quote",
+					"description": "Submit your equipment requirements and request technical or commercial information.",
+					"action": "Start Your Request"
+				},
+				"products": {
+					"title": "Explore Products",
+					"description": "Browse our industrial equipment categories and explore available product information.",
+					"action": "View Products"
+				},
+				"services": {
+					"title": "Explore Our Services",
+					"description": "Learn more about our engineering, procurement, instrumentation, and project support capabilities.",
+					"action": "View Services"
+				}
+			}
+		},
+		"tracking": {
+			"eyebrow": "ALREADY SUBMITTED AN INQUIRY?",
+			"title": "Check Your Inquiry Status",
+			"description": "Use your tracking code and email address to view the latest status of your request.",
+			"action": "Track Your Inquiry"
+		},
+		"form": {
+			"eyebrow": "SEND US A MESSAGE",
+			"title": "How Can We Help You?",
+			"description": "Have a question or need technical consultation? Send us a message and our team will review your inquiry.",
+			"fields": {
+				"fullName": "Full Name",
+				"email": "Email Address",
+				"companyName": "Company Name",
+				"subject": "Subject",
+				"message": "Your Message"
+			},
+			"placeholders": {
+				"fullName": "Enter your full name",
+				"email": "name@company.com",
+				"companyName": "Enter your company name",
+				"subject": "What is your inquiry about?",
+				"message": "Describe your inquiry..."
+			},
+			"submit": "Send Message",
+			"submitting": "Sending...",
+			"toast": {
+				"demoTitle": "Demo Version",
+				"demoMessage": "Request submission is unavailable in the Demo version.",
+				"successTitle": "Message Received",
+				"successMessage": "Your inquiry was received successfully. Your tracking code is {{trackingCode}}.",
+				"errorTitle": "Submission Failed",
+				"errorMessage": "We couldn't submit your message. Please try again.",
+				"rateLimited": "Too many requests. Please try again later.",
+				"close": "Dismiss notification"
+			},
+			"confirmation": {
+				"title": "Your Inquiry Has Been Received",
+				"description": "Keep your tracking code safe. You will need it and your email address to check your inquiry status.",
+				"trackingCode": "Your Tracking Code",
+				"copy": "Copy Tracking Code",
+				"copied": "Copied",
+				"copyError": "Unable to copy the tracking code.",
+				"trackInquiry": "Track Your Inquiry"
+			}
+		}
+	},
+	trackingPage: {
+		"hero": {
+			"eyebrow": "INQUIRY TRACKING",
+			"title": "Track Your Inquiry",
+			"description": "Enter your tracking code and email address to view the latest status of your inquiry."
+		},
+		"form": {
+			"title": "Find Your Inquiry",
+			"description": "Please provide the tracking code and the email address used when submitting your inquiry.",
+			"trackingCode": "Tracking Code",
+			"trackingCodePlaceholder": "ART-CI-2026-...",
+			"email": "Email Address",
+			"emailPlaceholder": "name@example.com",
+			"submit": "Track Inquiry",
+			"submitting": "Checking..."
+		},
+		"errors": {
+			"notFound": "We couldn't find an inquiry matching the provided tracking code and email address. Please check your information and try again.",
+			"rateLimited": "Too many attempts. Please try again later.",
+			"generic": "Something went wrong while retrieving your inquiry. Please try again."
+		},
+		"result": {
+			"title": "Inquiry Details",
+			"trackingCode": "Tracking Reference",
+			"currentStatus": "Current Status",
+			"createdAt": "Submitted On",
+			"updatedAt": "Last Updated",
+			"history": "Status History"
+		},
+		"statuses": {
+			"RECEIVED": "Request Received",
+			"UNDER_REVIEW": "Under Review",
+			"REPLIED": "Response Sent",
+			"CLOSED": "Inquiry Closed"
+		},
+		"demo": {
+			"title": "Demo Version",
+			"message": "Inquiry tracking is unavailable in the Demo version.",
+			"close": "Dismiss notification"
+		}
+	},
+	adminActionPage: {
+		"title": "Manage Contact Inquiry",
+		"description": "Review the inquiry details and choose an appropriate status.",
+		"loading": "Verifying the secure action link...",
+		"inquiry": {
+			"title": "Inquiry Details",
+			"trackingCode": "Tracking Reference",
+			"customer": "Customer",
+			"subject": "Subject",
+			"currentStatus": "Current Status"
+		},
+		"status": {
+			"label": "Select New Status",
+			"RECEIVED": "Request Received",
+			"UNDER_REVIEW": "Under Review",
+			"REPLIED": "Response Sent",
+			"CLOSED": "Inquiry Closed"
+		},
+		"confirmation": {
+			"title": "Confirm Status Update",
+			"description": "Are you sure you want to change the inquiry status?",
+			"confirm": "Confirm Update",
+			"cancel": "Cancel",
+			"updating": "Updating Status..."
+		},
+		"success": {
+			"title": "Status Updated",
+			"message": "The inquiry status has been successfully updated.",
+			"nextEmail": "A new management email with an updated action link will be sent for the next step.",
+			"closed": "This inquiry has been closed. No further actions are available."
+		},
+		"errors": {
+			"invalidLink": "This management link is invalid or has expired.",
+			"alreadyUsed": "This management link has already been used. Please use the latest link from your email.",
+			"invalidTransition": "The requested status change is not allowed.",
+			"rateLimited": "Too many attempts. Please try again later.",
+			"generic": "Something went wrong. Please try again."
+		},
+		"demo": {
+			"title": "Demo Version",
+			"message": "Inquiry management is unavailable in the Demo version. No changes have been made.",
+			"close": "Dismiss notification"
+		},
+		"actions": {
+			"submit": "Continue",
+			"retry": "Try Again",
+			"backToHome": "Back to Home"
+		}
+	},
+	adminDashboard: {
+		"brand": "ARTA ENGINEERING",
+		"brandSubtitle": "Administration Portal",
+		"login": {
+			"title": "Admin Sign In",
+			"description": "Sign in to access the Arta Engineering administration dashboard.",
+			"email": "Email Address",
+			"emailPlaceholder": "admin@example.com",
+			"password": "Password",
+			"passwordPlaceholder": "Enter your password",
+			"showPassword": "Show password",
+			"hidePassword": "Hide password",
+			"submit": "Sign In",
+			"submitting": "Signing in...",
+			"backToWebsite": "Back to Website",
+			"invalidCredentials": "The email address or password is incorrect.",
+			"rateLimited": "Too many login attempts. Please try again later.",
+			"genericError": "Something went wrong. Please try again."
+		},
+		"common": {
+			"loading": "Loading...",
+			"retry": "Try Again",
+			"cancel": "Cancel",
+			"close": "Close",
+			"save": "Save Changes",
+			"saving": "Saving...",
+			"search": "Search",
+			"logout": "Sign Out",
+			"loggingOut": "Signing out...",
+			"language": "Language",
+			"english": "English",
+			"persian": "Persian"
+		},
+		"navigation": {
+			"overview": "Overview",
+			"quoteRequests": "Quote Requests",
+			"contactInquiries": "Contact Inquiries",
+			"settings": "Settings"
+		},
+		"overview": {
+			"title": "Overview",
+			"welcome": "Welcome back",
+			"description": "Here is an overview of your website activity.",
+			"totalRequests": "Total Quote Requests",
+			"newRequests": "New Requests",
+			"underReview": "Under Review",
+			"quoted": "Quoted",
+			"closed": "Closed",
+			"recentRequests": "Recent Quote Requests",
+			"viewAll": "View All",
+			"noRecentRequests": "There are no recent requests.",
+			"loadError": "Unable to load dashboard information.",
+			"contactInquiryStatistics": "Contact Inquiry Statistics",
+			"totalContactInquiries": "Total Messages",
+			"receivedInquiries": "Received",
+			"underReviewInquiries": "Under Review",
+			"repliedInquiries": "Replied",
+			"closedInquiries": "Closed",
+			"recentContactInquiries": "Recent Contact Inquiries",
+			"noRecentContactInquiries": "No recent contact inquiries."
+		},
+		"quoteRequests": {
+			"title": "Quote Requests",
+			"description": "Review and manage customer quotation requests.",
+			"searchPlaceholder": "Search by reference, customer, email or company...",
+			"searchLabel": "Search quote requests",
+			"statusFilter": "Filter by Status",
+			"allStatuses": "All Statuses",
+			"columns": {
+				"reference": "Reference",
+				"customer": "Customer",
+				"email": "Email",
+				"product": "Product",
+				"requestType": "Request Type",
+				"quantity": "Quantity",
+				"status": "Status",
+				"date": "Submitted",
+				"actions": "Actions"
+			},
+			"emptyTitle": "No Quote Requests Found",
+			"emptyDescription": "There are no requests matching your search or selected filters.",
+			"clearFilters": "Clear Filters",
+			"showing": "Showing {{from}}–{{to}} of {{total}} requests",
+			"previousPage": "Previous Page",
+			"nextPage": "Next Page",
+			"page": "Page {{page}} of {{totalPages}}",
+			"loadError": "Unable to load quote requests."
+		},
+		"contactInquiries": {
+			"title": "Contact Inquiries",
+			"description": "Review and manage messages submitted through the contact form.",
+			"searchPlaceholder": "Search by tracking code, name, email, company or subject...",
+			"searchLabel": "Search contact inquiries",
+			"statusFilter": "Filter by Status",
+			"allStatuses": "All Statuses",
+			"columns": {
+				"trackingCode": "Tracking Code",
+				"sender": "Sender",
+				"email": "Email",
+				"company": "Company",
+				"subject": "Subject",
+				"status": "Status",
+				"date": "Received"
+			},
+			"emptyTitle": "No Contact Inquiries Found",
+			"emptyDescription": "There are no messages matching your search or selected filters.",
+			"clearFilters": "Clear Filters",
+			"showing": "Showing {{from}}–{{to}} of {{total}} messages",
+			"previousPage": "Previous Page",
+			"nextPage": "Next Page",
+			"loadError": "Unable to load contact inquiries."
+		},
+		"requestDetails": {
+			"title": "Quote Request Details",
+			"customerInformation": "Customer Information",
+			"productInformation": "Product Information",
+			"technicalRequirements": "Technical Requirements",
+			"attachments": "File Attachments",
+			"statusHistory": "Status History",
+			"referenceCode": "Reference Code",
+			"firstName": "First Name",
+			"lastName": "Last Name",
+			"email": "Email Address",
+			"phone": "Phone Number",
+			"companyName": "Company Name",
+			"country": "Country",
+			"jobTitle": "Job Title",
+			"product": "Product",
+			"category": "Category",
+			"quantity": "Quantity",
+			"requestType": "Request Type",
+			"locale": "Submission Language",
+			"submittedAt": "Submitted At",
+			"updatedAt": "Last Updated",
+			"noValue": "Not provided",
+			"noAttachments": "No files attached.",
+			"download": "Download PDF",
+			"downloading": "Downloading...",
+			"fromStatus": "Previous Status",
+			"toStatus": "New Status",
+			"changedBy": "Changed By",
+			"changeSource": "Source",
+			"changeDate": "Date",
+			"system": "System",
+			"admin": "Administrator",
+			"notFound": "The requested quote request could not be found.",
+			"loadError": "Unable to load request details.",
+			"downloadError": "Unable to download the attachment."
+		},
+		"status": {
+			"NEW": "New",
+			"UNDER_REVIEW": "Under Review",
+			"QUOTED": "Quoted",
+			"CLOSED": "Closed",
+			"RECEIVED": "Received",
+			"REPLIED": "Replied"
+		},
+		"requestTypes": {
+			"QUOTATION": "Quotation",
+			"TECHNICAL_CONSULTATION": "Technical Consultation",
+			"PRODUCT_AVAILABILITY": "Product Availability",
+			"OTHER": "Other"
+		},
+		"actions": {
+			"viewDetails": "View Details",
+			"updateStatus": "Update Status",
+			"confirmUpdate": "Confirm Update",
+			"statusUpdated": "Request status updated successfully.",
+			"invalidTransition": "This status transition is not allowed.",
+			"statusConflict": "The request was updated by another operation. Please refresh and try again.",
+			"updateError": "Unable to update request status."
+		},
+		"errors": {
+			"unauthorized": "Your session has expired. Please sign in again.",
+			"forbidden": "You do not have permission to access this resource.",
+			"notFound": "The requested resource could not be found.",
+			"rateLimited": "Too many requests. Please try again later.",
+			"generic": "An unexpected error occurred. Please try again."
+		},
+		"contactInquiryDetails": {
+			"title": "Contact Inquiry Details",
+			"notFound": "The requested contact inquiry was not found.",
+			"loadError": "Unable to load contact inquiry details.",
+			"trackingCode": "Tracking Code",
+			"senderInformation": "Sender Information",
+			"fullName": "Full Name",
+			"email": "Email",
+			"companyName": "Company",
+			"locale": "Language",
+			"messageInformation": "Message Information",
+			"subject": "Subject",
+			"messageContent": "Message Content",
+			"statusHistory": "Status History",
+			"noValue": "Not provided",
+			"historyActors": {
+				"SYSTEM": "System",
+				"ADMIN_EMAIL_LINK": "Secure email action link",
+				"ADMIN_DASHBOARD": "Admin Dashboard"
+			},
+			"submittedAt": "Received At",
+			"updatedAt": "Last Updated"
+		}
+	},
+	language: {
+		"label": "Change language",
+		"english": "English",
+		"persian": "فارسی",
+		"switchToEnglish": "Switch language to English",
+		"switchToPersian": "Switch language to Persian"
+	},
+	navigation: {
+		"primary": "Main Navigation",
+		"about": "About",
+		"services": "Services",
+		"industries": "Industries",
+		"products": "Products",
+		"projects": "Projects",
+		"contact": "Contact",
+		"requestQuote": "Request a Quote",
+		"openMenu": "Open navigation menu",
+		"closeMenu": "Close navigation menu"
+	},
+	servicesList: {
+		"equipmentSupply": "Industrial Equipment Supply",
+		"instrumentation": "Instrumentation & Control",
+		"engineering": "Engineering Solutions",
+		"procurement": "Procurement Services",
+		"projectSupport": "Industrial Project Support"
+	},
+	footer: {
+		"description": "Industrial equipment supply, engineering support, and procurement solutions for critical industries.",
+		"quickLinks": "Quick Links",
+		"services": "Our Services",
+		"contact": "Contact Information",
+		"email": "Email",
+		"phone": "Phone",
+		"social": "Social Media",
+		"demoNotice": "Illustrative contact details for this concept project.",
+		"copyright": "© {{year}} Arta Engineering. All rights reserved."
+	},
+	placeholder: { "description": "This section is currently under development. Please check back later." },
+	notFound: {
+		"title": "Page Not Found",
+		"description": "The page you are looking for does not exist.",
+		"home": "Back to Home"
+	}
+};
+var common_default = {
+	brand: {
+		"name": "ARTA ENGINEERING",
+		"tagline": "مهندسی برای تداوم و اطمینان در عملیات صنعتی"
+	},
+	home: {
+		"eyebrow": "مهندسی صنعتی و تأمین تجهیزات تخصصی",
+		"title": "تأمین تجهیزات و راهکارهای مهندسی برای صنایع زیرساختی",
+		"description": "ارائه تجهیزات صنعتی، پشتیبانی مهندسی و راهکارهای تأمین تخصصی برای نیازهای پیچیده صنایع.",
+		"exploreCapabilities": "آشنایی با توانمندی‌های ما",
+		"capabilitiesLabel": "توانمندی‌های مهندسی",
+		"highlights": {
+			"engineeringSupport": "پشتیبانی مهندسی",
+			"technicalEvaluation": "ارزیابی فنی",
+			"equipmentSourcing": "تأمین تجهیزات"
+		}
+	},
+	companyIntroduction: {
+		"eyebrow": "درباره آرتا انجینیرینگ",
+		"title": "فراتر از تأمین تجهیزات، با رویکرد مهندسی",
+		"description": "عملیات صنعتی تنها به دسترسی به تجهیزات نیاز ندارد؛ انتخاب آگاهانه، ارزیابی فنی و هماهنگی قابل اتکا در فرآیند تأمین نیز اهمیت دارد.",
+		"supportingText": "آرتا انجینیرینگ با پیوند دادن تأمین تجهیزات و پشتیبانی مهندسی، به سازمان‌ها کمک می‌کند راهکارهایی متناسب با نیازهای عملیاتی خود انتخاب کنند.",
+		"cta": "آشنایی بیشتر با ما",
+		"imageAlt": "مهندس صنعتی در حال بررسی تجهیزات مکانیکی در یک محیط صنعتی"
+	},
+	coreServices: {
+		"eyebrow": "خدمات اصلی ما",
+		"title": "توانمندی‌های مهندسی برای عملیات صنعتی",
+		"description": "از تأمین تجهیزات تخصصی تا ارائه پشتیبانی مهندسی، راهکارهایی متناسب با نیازهای صنایع و پروژه‌های زیرساختی ارائه می‌کنیم.",
+		"learnMore": "مشاهده خدمات",
+		"items": {
+			"equipmentSupply": { "description": "تأمین پمپ‌ها، شیرآلات، تجهیزات کنترل جریان و تجهیزات مکانیکی و الکتریکی متناسب با نیازهای صنعتی." },
+			"instrumentation": { "description": "تجهیزات اندازه‌گیری فشار، دما، جریان و سطح، همراه با حسگرها و راهکارهای کنترل صنعتی." },
+			"engineering": { "description": "مشاوره فنی، انتخاب تجهیزات، پشتیبانی مهندسی و آماده‌سازی مستندات فنی برای نیازهای پروژه." },
+			"procurement": { "description": "شناسایی منابع تأمین، ارزیابی فنی، هماهنگی با تأمین‌کنندگان و پشتیبانی فرآیند تدارکات." },
+			"projectSupport": { "description": "هماهنگی فنی، مستندسازی تجهیزات، پشتیبانی تأمین پروژه و کمک به خدمات پس از فروش." }
+		}
+	},
+	industries: {
+		"eyebrow": "صنایع تحت پوشش",
+		"title": "راهکارهای مهندسی برای صنایع مختلف",
+		"description": "از صنایع نفت و گاز تا تولید انرژی و صنایع تولیدی، راهکارهایی متناسب با نیازهای عملیاتی و زیرساختی ارائه می‌کنیم.",
+		"explore": "مشاهده حوزه فعالیت",
+		"items": {
+			"oilGas": {
+				"title": "نفت و گاز",
+				"description": "پشتیبانی از نیازهای عملیاتی بالادستی، میان‌دستی و پایین‌دستی با تأمین تجهیزات و راهکارهای مهندسی.",
+				"imageAlt": "تأسیسات صنعتی نفت و گاز و تجهیزات فرایندی"
+			},
+			"petrochemical": {
+				"title": "پتروشیمی",
+				"description": "تأمین تجهیزات فرایندی، ابزار دقیق و پشتیبانی مهندسی برای واحدهای پتروشیمی.",
+				"imageAlt": "برج‌ها و تجهیزات فرایندی یک مجتمع پتروشیمی"
+			},
+			"powerGeneration": {
+				"title": "تولید انرژی",
+				"description": "تجهیزات مکانیکی، الکتریکی و ابزار دقیق برای نیروگاه‌ها و تأسیسات تولید انرژی.",
+				"imageAlt": "توربین و تجهیزات یک نیروگاه صنعتی"
+			},
+			"waterWastewater": {
+				"title": "آب و فاضلاب",
+				"description": "تجهیزات کنترل جریان، پمپاژ و ابزار دقیق برای تأسیسات آب، تصفیه و فاضلاب.",
+				"imageAlt": "تأسیسات صنعتی تصفیه آب و فاضلاب"
+			},
+			"manufacturing": {
+				"title": "صنایع تولیدی",
+				"description": "تأمین تجهیزات و پشتیبانی فنی برای خطوط تولید و واحدهای صنعتی.",
+				"imageAlt": "خط تولید و ماشین‌آلات یک کارخانه صنعتی"
+			}
+		}
+	},
+	featuredProducts: {
+		"eyebrow": "محصولات منتخب",
+		"title": "تجهیزات صنعتی منتخب برای عملیات حیاتی",
+		"description": "مجموعه‌ای از تجهیزات صنعتی و ابزار دقیق برای پاسخ‌گویی به نیازهای تخصصی صنایع و زیرساخت‌ها.",
+		"viewAll": "مشاهده همه محصولات",
+		"viewDetails": "مشاهده مشخصات محصول",
+		"categories": {
+			"pumps": "پمپ‌ها",
+			"valves": "شیرآلات",
+			"instrumentation": "ابزار دقیق",
+			"electricalEquipment": "تجهیزات الکتریکی"
+		},
+		"items": {
+			"centrifugalPump": {
+				"title": "پمپ سانتریفیوژ صنعتی",
+				"description": "پمپ‌های سانتریفیوژ برای انتقال سیالات در فرایندها و تأسیسات صنعتی."
+			},
+			"gateValve": {
+				"title": "شیر کشویی صنعتی",
+				"description": "شیرآلات صنعتی برای قطع و وصل جریان در سامانه‌های انتقال سیال."
+			},
+			"pressureTransmitter": {
+				"title": "ترانسمیتر فشار",
+				"description": "تجهیز اندازه‌گیری و انتقال اطلاعات فشار در سامانه‌های فرایندی."
+			},
+			"flowMeter": {
+				"title": "فلومتر الکترومغناطیسی",
+				"description": "تجهیز اندازه‌گیری جریان سیالات رسانا در خطوط و تأسیسات صنعتی."
+			},
+			"electricMotor": {
+				"title": "الکتروموتور صنعتی",
+				"description": "موتورهای الکتریکی برای راه‌اندازی تجهیزات و ماشین‌آلات صنعتی."
+			},
+			"temperatureSensor": {
+				"title": "حسگر دمای صنعتی",
+				"description": "تجهیزات سنجش دما برای پایش شرایط حرارتی در فرایندهای صنعتی."
+			}
+		},
+		"detail": {
+			"eyebrow": "جزئیات محصول",
+			"overview": "معرفی محصول",
+			"requestQuote": "درخواست استعلام این محصول",
+			"backToProducts": "بازگشت به محصولات",
+			"notFound": "محصول موردنظر پیدا نشد."
+		}
+	},
+	featuredProjects: {
+		"eyebrow": "پروژه‌های منتخب",
+		"title": "مطالعات موردی در حوزه مهندسی صنعتی",
+		"description": "نمونه‌هایی مفهومی از رویکرد مهندسی، انتخاب تجهیزات و راهکارهای تأمین برای نیازهای مختلف صنایع.",
+		"caseStudyLabel": "مطالعه موردی مفهومی",
+		"exploreCaseStudy": "مشاهده مطالعه موردی",
+		"viewAll": "مشاهده همه پروژه‌ها",
+		"items": {
+			"waterPumping": {
+				"title": "سامانه پمپاژ آب صنعتی",
+				"cardDescription": "مطالعه‌ای مفهومی درباره انتخاب و تأمین تجهیزات یک سامانه پمپاژ آب برای تأسیسات صنعتی.",
+				"overview": "این سناریوی مفهومی، طراحی بسته تأمین تجهیزات برای یک سامانه پمپاژ آب صنعتی را بررسی می‌کند. تمرکز اصلی بر انتخاب تجهیزات مکانیکی، هماهنگی اجزا و تطبیق تجهیزات با نیازهای عملیاتی است.",
+				"scope": "بررسی نیازهای سامانه، انتخاب پمپ‌های مناسب، تعیین تجهیزات محرک، شناسایی شیرآلات موردنیاز و هماهنگی ابزار دقیق مرتبط.",
+				"challenges": "هماهنگی عملکرد پمپ‌ها با شرایط عملیاتی، انتخاب تجهیزات سازگار با یکدیگر و فراهم کردن امکان پایش و کنترل جریان در سامانه.",
+				"solution": "پیشنهاد یک بسته یکپارچه شامل پمپ، الکتروموتور، شیرآلات و تجهیزات اندازه‌گیری. انتخاب تجهیزات بر اساس نیازهای عملیاتی تعریف‌شده و بررسی سازگاری فنی اجزا انجام می‌شود.",
+				"coverAlt": "تأسیسات پمپاژ آب صنعتی و تجهیزات انتقال سیال",
+				"gallery": {
+					"main": "مجموعه پمپ‌های سانتریفیوژ در یک تأسیسات صنعتی",
+					"detail": "جزئیات تجهیزات انتقال و کنترل جریان آب"
+				},
+				"equipment": {
+					"centrifugalPumps": "پمپ‌های سانتریفیوژ صنعتی",
+					"electricMotors": "الکتروموتورهای صنعتی",
+					"isolationValves": "شیرآلات قطع و وصل",
+					"flowMeters": "فلومترهای صنعتی",
+					"pressureTransmitters": "ترانسمیترهای فشار"
+				}
+			},
+			"flowControl": {
+				"title": "تأمین تجهیزات کنترل جریان",
+				"cardDescription": "سناریویی مفهومی برای انتخاب و تأمین شیرآلات و تجهیزات کنترل جریان در خطوط فرایندی.",
+				"overview": "این مطالعه موردی به یک سناریوی فرضی تأمین تجهیزات کنترل جریان برای خطوط لوله صنعتی می‌پردازد. هدف، نمایش فرآیند بررسی نیازها، انتخاب تجهیزات و هماهنگی فنی اجزای بسته تأمین است.",
+				"scope": "بررسی مشخصات خطوط فرایندی، شناسایی نوع شیرآلات، انتخاب تجهیزات کنترلی و آماده‌سازی اطلاعات فنی موردنیاز برای تأمین.",
+				"challenges": "تطبیق نوع شیر با شرایط فرایند، بررسی سازگاری تجهیزات کنترلی و اطمینان از هماهنگی مشخصات فنی در مجموعه تجهیزات.",
+				"solution": "تهیه یک بسته پیشنهادی شامل شیرآلات صنعتی، تجهیزات محرک و ابزارهای پایش فشار، همراه با بررسی فنی مشخصات و مستندات تأمین.",
+				"coverAlt": "مجموعه شیرآلات صنعتی و خطوط لوله فرایندی",
+				"gallery": {
+					"main": "شیرآلات کنترل جریان در خطوط صنعتی",
+					"detail": "جزئیات شیرآلات و اتصالات خطوط فرایندی"
+				},
+				"equipment": {
+					"controlValves": "شیرهای کنترل صنعتی",
+					"gateValves": "شیرهای کشویی",
+					"actuators": "عملگرهای صنعتی",
+					"pressureInstruments": "تجهیزات اندازه‌گیری فشار"
+				}
+			},
+			"instrumentation": {
+				"title": "بسته تجهیزات ابزار دقیق صنعتی",
+				"cardDescription": "مطالعه‌ای مفهومی درباره انتخاب و هماهنگی تجهیزات اندازه‌گیری برای یک سامانه فرایندی.",
+				"overview": "این سناریو بر طراحی یک بسته مفهومی تجهیزات ابزار دقیق برای پایش شرایط عملیاتی در یک واحد فرایندی تمرکز دارد. انتخاب تجهیزات متناسب با نیازهای اندازه‌گیری و هماهنگی اطلاعات فنی اجزا، محور اصلی این مطالعه است.",
+				"scope": "شناسایی نقاط موردنیاز برای اندازه‌گیری، انتخاب تجهیزات فشار و دما، بررسی راهکارهای اندازه‌گیری جریان و تهیه مستندات فنی.",
+				"challenges": "انتخاب ابزار دقیق متناسب با هر پارامتر، سازگاری تجهیزات با شرایط فرایندی و یکپارچگی اطلاعات موردنیاز برای نصب و بهره‌برداری.",
+				"solution": "پیشنهاد یک بسته متناسب از ترانسمیترهای فشار، حسگرهای دما و تجهیزات اندازه‌گیری جریان، همراه با فهرست تجهیزات و مستندات فنی موردنیاز.",
+				"coverAlt": "مجموعه تجهیزات ابزار دقیق و ترانسمیترهای صنعتی",
+				"gallery": {
+					"main": "تجهیزات اندازه‌گیری فشار در واحد فرایندی",
+					"detail": "نمونه تجهیزات سنجش دما و جریان صنعتی"
+				},
+				"equipment": {
+					"pressureTransmitters": "ترانسمیترهای فشار",
+					"temperatureSensors": "حسگرهای دمای صنعتی",
+					"flowMeters": "فلومترهای صنعتی",
+					"signalAccessories": "تجهیزات جانبی و اتصالات ابزار دقیق"
+				}
+			}
+		}
+	},
+	projectsPage: {
+		"eyebrow": "مجموعه مطالعات مهندسی",
+		"title": "مروری بر مطالعات موردی مهندسی صنعتی",
+		"description": "در این بخش، سناریوهای مفهومی در زمینه تأمین تجهیزات صنعتی، راهکارهای کنترل جریان و بسته‌های ابزار دقیق را بررسی می‌کنیم."
+	},
+	projectDetail: {
+		"eyebrow": "مطالعه موردی مفهومی",
+		"conceptNotice": "این محتوا یک سناریوی مفهومی برای نمایش در پورتفولیو است و به معنای اجرای واقعی پروژه یا سابقه کاری یک شرکت نیست.",
+		"industry": "صنعت مرتبط",
+		"overview": "معرفی پروژه",
+		"scope": "محدوده پروژه",
+		"challenges": "چالش‌ها",
+		"proposedSolution": "راهکار پیشنهادی",
+		"equipmentInvolved": "تجهیزات مورد استفاده",
+		"gallery": "گالری پروژه",
+		"relatedServices": "خدمات مرتبط",
+		"backToProjects": "بازگشت به پروژه‌ها",
+		"notFound": "مطالعه موردی موردنظر پیدا نشد."
+	},
+	ourApproach: {
+		"eyebrow": "رویکرد همکاری ما",
+		"title": "فرآیندی ساختاریافته برای راهکارهای صنعتی",
+		"description": "از شناخت نیازهای عملیاتی تا تأمین تجهیزات و پشتیبانی، هر مرحله با تمرکز بر الزامات فنی و نیازهای پروژه دنبال می‌شود.",
+		"stepsLabel": "مراحل فرآیند همکاری",
+		"steps": {
+			"requirements": {
+				"title": "شناخت نیازها",
+				"description": "بررسی نیازهای عملیاتی، شرایط فرایند و محدوده مورد انتظار پروژه برای تعریف الزامات تأمین."
+			},
+			"evaluation": {
+				"title": "ارزیابی فنی",
+				"description": "بررسی مشخصات و تطبیق گزینه‌های تجهیزات با الزامات فنی و شرایط بهره‌برداری."
+			},
+			"sourcing": {
+				"title": "تأمین تجهیزات",
+				"description": "شناسایی گزینه‌های تأمین، هماهنگی با تأمین‌کنندگان و بررسی مستندات فنی موردنیاز."
+			},
+			"delivery": {
+				"title": "تحویل و پشتیبانی",
+				"description": "هماهنگی مراحل تحویل و ارائه پیگیری و پشتیبانی فنی متناسب با محدوده همکاری."
+			}
+		}
+	},
+	finalCta: {
+		"eyebrow": "برای شروع همکاری آماده‌اید؟",
+		"title": "به دنبال راهکار مناسب برای نیازهای صنعتی خود هستید؟",
+		"description": "نیازهای فنی پروژه خود را با ما در میان بگذارید تا مسیر مناسب برای انتخاب و تأمین تجهیزات بررسی شود.",
+		"button": "درخواست استعلام"
+	},
+	productsPage: {
+		"eyebrow": "کاتالوگ محصولات",
+		"title": "تجهیزات و محصولات صنعتی",
+		"description": "مجموعه‌ای از تجهیزات صنعتی و ابزار دقیق برای پاسخ‌گویی به نیازهای تخصصی صنایع و تأسیسات زیرساختی.",
+		"searchPlaceholder": "جست‌وجوی نام محصول یا دسته‌بندی...",
+		"searchLabel": "جست‌وجوی محصولات",
+		"filters": {
+			"label": "دسته‌بندی محصولات",
+			"all": "همه محصولات"
+		},
+		"sort": {
+			"label": "مرتب‌سازی",
+			"featured": "محصولات منتخب",
+			"nameAsc": "نام محصول: الف تا ی",
+			"nameDesc": "نام محصول: ی تا الف"
+		},
+		"resultsCount": "تعداد محصولات: {{count}}",
+		"emptyTitle": "محصولی پیدا نشد",
+		"emptyDescription": "محصولی مطابق جست‌وجو یا فیلتر انتخاب‌شده پیدا نکردیم.",
+		"resetFilters": "حذف فیلترها"
+	},
+	productDetail: {
+		"eyebrow": "جزئیات محصول",
+		"overview": "معرفی محصول",
+		"technicalDescription": "توضیحات فنی",
+		"keyFeatures": "ویژگی‌های محصول",
+		"specifications": "مشخصات فنی",
+		"downloadCatalog": "دریافت کاتالوگ محصول",
+		"catalogFile": "فایل کاتالوگ PDF",
+		"requestQuote": "درخواست استعلام این محصول",
+		"backToProducts": "بازگشت به محصولات",
+		"notFound": "محصول موردنظر پیدا نشد.",
+		"specificationParameter": "پارامتر",
+		"specificationValue": "مقدار",
+		"items": {
+			"centrifugalPump": {
+				"technicalDescription": "پمپ سانتریفیوژ از جمله پمپ‌های دینامیکی است که با استفاده از پروانه دوار، انرژی را به سیال منتقل می‌کند. این سازوکار برای انتقال سیالات در بسیاری از فرایندها و تأسیسات صنعتی مورد استفاده قرار می‌گیرد.",
+				"features": {
+					"fluidTransfer": "قابل استفاده در کاربردهای انتقال سیالات در سامانه‌های فرایندی و تأسیسات صنعتی.",
+					"operatingPrinciple": "عملکرد مبتنی بر انتقال انرژی از پروانه دوار به سیال.",
+					"selectionFactors": "انتخاب پمپ مناسب مستلزم بررسی دبی، هد، ویژگی‌های سیال و شرایط عملیاتی است."
+				},
+				"specifications": {
+					"flowRate": "دبی",
+					"head": "ارتفاع پمپاژ",
+					"operatingTemperature": "دمای کاری",
+					"pressure": "فشار کاری",
+					"connection": "سایز اتصال",
+					"material": "جنس بدنه"
+				}
+			},
+			"gateValve": {
+				"technicalDescription": "شیر دروازه‌ای صنعتی نوعی شیر قطع و وصل است که با حرکت عمودی یک عضو مسدودکننده (Gate) مسیر جریان سیال را باز یا بسته می‌کند. این شیرها عمدتاً برای قطع کامل یا برقراری جریان در خطوط انتقال طراحی شده‌اند و معمولاً برای تنظیم پیوسته دبی مناسب نیستند.",
+				"features": {
+					"flowIsolation": "مناسب برای قطع و وصل کامل جریان در خطوط صنعتی",
+					"lowFlowResistance": "افت فشار نسبتاً پایین در حالت کاملاً باز",
+					"industrialApplications": "قابل استفاده در سیستم‌های انتقال آب، نفت، گاز و فرایندهای صنعتی، متناسب با طراحی و جنس شیر"
+				},
+				"specifications": {
+					"sizeRange": "محدوده سایز",
+					"pressureClass": "کلاس فشاری",
+					"operatingTemperature": "دمای کاری",
+					"bodyMaterial": "جنس بدنه",
+					"endConnection": "نوع اتصال",
+					"operation": "نوع عملکرد"
+				}
+			},
+			"pressureTransmitter": {
+				"technicalDescription": "ترانسمیتر فشار صنعتی ابزاری برای اندازه‌گیری فشار سیالات و تبدیل مقدار اندازه‌گیری‌شده به یک سیگنال الکتریکی استاندارد است. این سیگنال می‌تواند برای نمایش، پایش و کنترل فرایند در سیستم‌های اتوماسیون صنعتی مورد استفاده قرار گیرد. فناوری اندازه‌گیری، نوع خروجی و محدوده عملکرد دستگاه به مدل و پیکربندی انتخاب‌شده بستگی دارد.",
+				"features": {
+					"pressureMeasurement": "اندازه‌گیری پیوسته فشار سیالات در محدوده کاری تعریف‌شده برای دستگاه",
+					"signalTransmission": "تبدیل فشار اندازه‌گیری‌شده به سیگنال الکتریکی برای انتقال اطلاعات به سیستم‌های کنترلی",
+					"processIntegration": "قابلیت یکپارچه‌سازی با تجهیزات پایش، کنترل و اتوماسیون صنعتی، متناسب با نوع خروجی"
+				},
+				"specifications": {
+					"measurementRange": "محدوده اندازه‌گیری فشار",
+					"outputSignal": "سیگنال خروجی",
+					"accuracy": "دقت اندازه‌گیری",
+					"supplyVoltage": "ولتاژ تغذیه",
+					"processConnection": "اتصال فرایندی",
+					"wettedMaterial": "جنس قطعات در تماس با سیال"
+				}
+			},
+			"flowMeter": {
+				"technicalDescription": "فلومتر الکترومغناطیسی ابزاری برای اندازه‌گیری دبی حجمی مایعات رسانای الکتریکی است. این دستگاه با استفاده از میدان مغناطیسی و الکترودهای اندازه‌گیری، جریان عبوری از لوله را بر اساس اصل القای الکترومغناطیسی فارادی محاسبه می‌کند. از آنجا که در مسیر عبور سیال قطعات متحرک وجود ندارد، این فناوری برای بسیاری از کاربردهای صنعتی مناسب است؛ البته رسانایی سیال و سازگاری مواد سازنده با فرایند باید در انتخاب دستگاه در نظر گرفته شوند.",
+				"features": {
+					"conductiveLiquidMeasurement": "اندازه‌گیری دبی حجمی مایعات دارای رسانایی الکتریکی مناسب",
+					"noMovingParts": "نبود قطعات متحرک در مسیر جریان و ایجاد افت فشار ناچیز در شرایط طراحی مناسب",
+					"automationIntegration": "قابلیت اتصال به سامانه‌های پایش و کنترل صنعتی، متناسب با خروجی و پیکربندی دستگاه"
+				},
+				"specifications": {
+					"flowVelocityRange": "محدوده سرعت جریان",
+					"nominalSize": "قطر اسمی",
+					"accuracy": "دقت اندازه‌گیری",
+					"outputSignal": "سیگنال خروجی",
+					"powerSupply": "ولتاژ تغذیه",
+					"linerElectrodeMaterial": "جنس لاینر و الکترود"
+				}
+			},
+			"electricMotor": {
+				"technicalDescription": "الکتروموتور صنعتی دستگاهی الکترومکانیکی است که انرژی الکتریکی را به انرژی مکانیکی، معمولاً به شکل حرکت دورانی محور، تبدیل می‌کند. این تجهیزات برای راه‌اندازی ماشین‌آلات و سیستم‌های صنعتی مانند پمپ‌ها، فن‌ها، کمپرسورها و نوارهای نقاله به کار می‌روند. نوع موتور، توان، سرعت، ولتاژ تغذیه، روش خنک‌کاری و شرایط نصب باید بر اساس نیازهای عملیاتی و مشخصات سیستم انتخاب شوند.",
+				"features": {
+					"energyConversion": "تبدیل انرژی الکتریکی به حرکت مکانیکی برای به‌کارگیری در تجهیزات صنعتی",
+					"industrialApplications": "قابل استفاده در کاربردهایی مانند پمپ‌ها، فن‌ها، کمپرسورها و سیستم‌های انتقال مواد",
+					"systemIntegration": "قابلیت یکپارچه‌سازی با تجهیزات مکانیکی و سامانه‌های کنترل و راه‌اندازی صنعتی، متناسب با نوع موتور"
+				},
+				"specifications": {
+					"ratedPower": "توان نامی",
+					"ratedVoltage": "ولتاژ نامی",
+					"frequency": "فرکانس",
+					"ratedSpeed": "سرعت نامی",
+					"protectionClass": "درجه حفاظت",
+					"insulationClass": "کلاس عایق‌بندی"
+				}
+			},
+			"temperatureSensor": {
+				"technicalDescription": "سنسور دمای صنعتی یکی از تجهیزات اصلی اندازه‌گیری و پایش دما در فرایندهای صنعتی است. این حسگرها با استفاده از فناوری‌هایی مانند حسگر مقاومتی RTD یا ترموکوپل، تغییرات دما را به یک کمیت الکتریکی قابل اندازه‌گیری تبدیل می‌کنند. در فناوری RTD، مقاومت الکتریکی عنصر حسگر با تغییر دما تغییر می‌کند؛ درحالی‌که ترموکوپل با استفاده از اثر سیبک، ولتاژی متناسب با اختلاف دما ایجاد می‌کند. انتخاب نوع حسگر، جنس غلاف محافظ و اتصال فرایندی باید متناسب با شرایط عملیاتی انجام شود.",
+				"features": {
+					"measurementPrinciples": "پشتیبانی از فناوری‌های اندازه‌گیری RTD و Thermocouple متناسب با نیاز فرایند",
+					"processMonitoring": "قابلیت پایش دمای تجهیزات و سیالات در کاربردهای مختلف صنعتی",
+					"systemIntegration": "قابلیت اتصال به تجهیزات اندازه‌گیری، کنترل و اتوماسیون از طریق ورودی سازگار یا ترانسمیتر دما"
+				},
+				"specifications": {
+					"sensorType": "نوع حسگر",
+					"measurementRange": "محدوده اندازه‌گیری دما",
+					"accuracyClass": "کلاس دقت",
+					"wiringConfiguration": "آرایش سیم‌بندی",
+					"sheathMaterial": "جنس غلاف محافظ",
+					"processConnection": "اتصال فرایندی"
+				}
+			}
+		}
+	},
+	servicesPage: {
+		"hero": {
+			"eyebrow": "خدمات مهندسی ما",
+			"title": "خدمات و راهکارهای مهندسی برای صنایع",
+			"description": "با خدمات مهندسی، تأمین تجهیزات، ابزار دقیق و کنترل، تدارکات صنعتی و پشتیبانی پروژه‌های صنعتی آشنا شوید.",
+			"primaryCta": "درخواست استعلام قیمت",
+			"secondaryCta": "مشاهده خدمات"
+		},
+		"catalog": {
+			"eyebrow": "حوزه‌های خدماتی ما",
+			"title": "خدمات تخصصی برای پشتیبانی از عملیات صنعتی",
+			"description": "با پنج حوزه خدماتی ما، از تأمین تجهیزات صنعتی و ابزار دقیق تا راهکارهای مهندسی، تدارکات و پشتیبانی پروژه آشنا شوید."
+		}
+	},
+	quotePage: {
+		"eyebrow": "درخواست استعلام قیمت",
+		"title": "بیایید درباره نیاز صنعتی شما صحبت کنیم",
+		"description": "نیازهای فنی و عملیاتی خود را با ما در میان بگذارید. تیم ما درخواست شما را بررسی کرده و برای ارائه راهکار مناسب با شما ارتباط برقرار خواهد کرد.",
+		"formTitle": "اطلاعات درخواست",
+		"formDescription": "لطفاً اطلاعات زیر را تکمیل کنید تا بتوانیم درخواست شما را بهتر بررسی کنیم.",
+		"requiredNote": "فیلدهای دارای علامت ستاره الزامی هستند.",
+		"contactTitle": "در ارتباط باشیم",
+		"contactDescription": "برای دریافت اطلاعات بیشتر درباره محصولات و راهکارهای مهندسی با ما در ارتباط باشید.",
+		"contactSection": "اطلاعات تماس",
+		"contactSectionDescription": "اطلاعات فردی خود را برای پیگیری درخواست وارد کنید.",
+		"companySection": "اطلاعات شرکت",
+		"companySectionDescription": "اطلاعات سازمانی به ما کمک می‌کند درخواست شما را بهتر ارزیابی کنیم.",
+		"optional": "اختیاری",
+		"fields": {
+			"firstName": "نام",
+			"lastName": "نام خانوادگی",
+			"email": "آدرس ایمیل",
+			"phone": "شماره تماس",
+			"companyName": "نام شرکت",
+			"country": "کشور",
+			"jobTitle": "سمت شغلی",
+			"firstNamePlaceholder": "نام خود را وارد کنید",
+			"lastNamePlaceholder": "نام خانوادگی خود را وارد کنید",
+			"emailPlaceholder": "example@company.com",
+			"phonePlaceholder": "شماره تماس با کد کشور",
+			"companyNamePlaceholder": "نام شرکت یا سازمان",
+			"countryPlaceholder": "کشور محل فعالیت",
+			"jobTitlePlaceholder": "مثلاً مدیر خرید یا مدیر فنی",
+			"product": "محصول موردنظر",
+			"productPlaceholder": "یک محصول را انتخاب کنید",
+			"quantity": "تعداد موردنیاز",
+			"quantityPlaceholder": "تعداد تقریبی را وارد کنید",
+			"requestType": "نوع درخواست",
+			"requestTypePlaceholder": "نوع درخواست خود را انتخاب کنید"
+		},
+		"productSection": "نیازمندی‌های محصول",
+		"productSectionDescription": "محصول موردنظر و اطلاعات اولیه درخواست خود را مشخص کنید.",
+		"requestTypes": {
+			"quotation": "درخواست پیش‌فاکتور و قیمت",
+			"technicalConsultation": "مشاوره فنی",
+			"productAvailability": "بررسی موجودی محصول",
+			"other": "سایر درخواست‌ها"
+		},
+		"technicalSection": "نیازهای فنی",
+		"technicalSectionDescription": "مشخصات فنی، استانداردها و شرایط عملیاتی موردنیاز خود را توضیح دهید.",
+		"technicalRequirements": "توضیحات فنی و نیازهای پروژه",
+		"technicalRequirementsPlaceholder": "برای مثال، محدوده فشار و دما، ظرفیت موردنیاز، شرایط فرایندی یا استانداردهای فنی را شرح دهید.",
+		"technicalRequirementsHint": "حداکثر ۳۰۰۰ کاراکتر",
+		"attachmentTitle": "فایل‌های پیوست",
+		"attachmentDescription": "در صورت نیاز می‌توانید دیتاشیت، نقشه فنی یا اسناد مرتبط با درخواست خود را ضمیمه کنید.",
+		"attachFile": "انتخاب فایل",
+		"removeAttachment": "حذف فایل",
+		"attachmentSizeLimit": "حداکثر حجم فایل: ۵ مگابایت. فرمت مجاز: PDF.",
+		"invalidFileType": "فقط فایل‌های PDF مجاز هستند.",
+		"fileTooLarge": "حجم فایل نباید بیشتر از ۵ مگابایت باشد.",
+		"continueWithoutAttachment": "ادامه بدون فایل پیوست",
+		"validationErrorToast": "فرم کامل نیست. لطفاً خطاهای نمایش‌داده‌شده را اصلاح کنید.",
+		"dismissNotification": "بستن اعلان",
+		"validationErrorToastTitle": "فرم نیاز به اصلاح دارد",
+		"validationSuccessTitle": "اعتبارسنجی با موفقیت انجام شد",
+		"submitButton": "ثبت درخواست",
+		"validationErrorTitle": "لطفاً موارد زیر را اصلاح کنید:",
+		"validationSuccess": "اطلاعات واردشده از نظر فیلدهای الزامی و قالب داده‌ها بررسی شد. این فرم هنوز به سرویس ارسال متصل نیست؛ بنابراین هیچ درخواستی ارسال نشده است.",
+		"validation": {
+			"firstNameRequired": "وارد کردن نام الزامی است.",
+			"lastNameRequired": "وارد کردن نام خانوادگی الزامی است.",
+			"emailRequired": "وارد کردن آدرس ایمیل الزامی است.",
+			"emailInvalid": "آدرس ایمیل واردشده معتبر نیست.",
+			"productRequired": "انتخاب محصول الزامی است.",
+			"requestTypeRequired": "انتخاب نوع درخواست الزامی است.",
+			"quantityInvalid": "تعداد باید یک عدد صحیح و بزرگ‌تر از صفر باشد."
+		},
+		"submittingButton": "در حال ثبت درخواست...",
+		"submissionSuccessTitle": "درخواست ثبت شد",
+		"submissionSuccess": "درخواست شما با موفقیت ارسال شد. کد پیگیری: {{referenceCode}}",
+		"demoSubmissionSuccess": "درخواست شما در این مرورگر ذخیره شد. این یک ثبت آزمایشی است و برای شرکت ارسال نشده است. کد پیگیری نمایشی: {{referenceCode}}",
+		"submissionErrorTitle": "خطا در ثبت درخواست",
+		"submissionError": "ثبت درخواست با مشکل مواجه شد. لطفاً دوباره تلاش کنید.",
+		"confirmation": {
+			"title": "درخواست شما دریافت شد",
+			"description": "درخواست شما با موفقیت ارسال شد. لطفاً کد پیگیری را برای مراجعات بعدی نگهداری کنید.",
+			"demoTitle": "درخواست آزمایشی شما ذخیره شد",
+			"demoDescription": "این درخواست فقط در همین مرورگر ذخیره شده و برای شرکت ارسال نشده است.",
+			"referenceCodeLabel": "کد پیگیری شما",
+			"copyButton": "کپی کد پیگیری",
+			"copiedMessage": "کد پیگیری با موفقیت کپی شد.",
+			"copyErrorMessage": "کپی کد پیگیری انجام نشد. لطفاً آن را دستی کپی کنید.",
+			"newRequestButton": "ثبت درخواست جدید"
+		}
+	},
+	about: {
+		"title": "درباره ما",
+		"hero": {
+			"eyebrow": "درباره آرتا مهندسی",
+			"title": "پشتیبانی مهندسی کاربردی برای نیازهای صنعتی",
+			"description": "ما تأمین تجهیزات صنعتی، ابزار دقیق، خدمات تدارکات و پشتیبانی پروژه را در کنار یکدیگر ارائه می‌کنیم تا به نیازهای فنی و عملیاتی پاسخ دهیم.",
+			"exploreServices": "مشاهده خدمات ما",
+			"requestQuote": "درخواست استعلام"
+		},
+		"profile": {
+			"eyebrow": "ما چه کسانی هستیم؟",
+			"title": "پیوند نیازهای صنعتی با راهکارهای کاربردی",
+			"description": "تمرکز آرتا مهندسی بر تأمین تجهیزات صنعتی، پشتیبانی مهندسی و هماهنگی خدمات تدارکاتی است.",
+			"supportingText": "حوزه‌های تمرکز ما شامل تجهیزات صنعتی، ابزار دقیق و کنترل، راهکارهای مهندسی، خدمات تدارکات و پشتیبانی پروژه‌های صنعتی است.",
+			"imageAlt": "مهندس در حال بررسی اسناد فنی در یک محیط صنعتی"
+		},
+		"missionVision": {
+			"eyebrow": "هدف و مسیر ما",
+			"title": "مأموریت و چشم‌انداز ما",
+			"missionTitle": "مأموریت ما",
+			"missionDescription": "ایجاد فرایندی ساختارمند، شفاف و متناسب با نیازهای پروژه برای شناسایی، ارزیابی و تأمین تجهیزات صنعتی.",
+			"visionTitle": "چشم‌انداز ما",
+			"visionDescription": "ایجاد ارتباطی قابل اتکا میان نیازهای صنعتی و راهکارهای مناسب در حوزه تجهیزات، تدارکات و پشتیبانی مهندسی."
+		},
+		"values": {
+			"eyebrow": "اصول راهنمای ما",
+			"title": "اصولی که مسیر فعالیت ما را شکل می‌دهند",
+			"description": "رویکرد ما بر پایه اصولی است که به ارتباط شفاف، تصمیم‌گیری آگاهانه و ارائه راهکارهای کاربردی صنعتی کمک می‌کنند.",
+			"items": {
+				"technicalClarity": {
+					"title": "شفافیت فنی",
+					"description": "درک دقیق نیازهای فنی و انتقال روشن و مؤثر اطلاعات مرتبط."
+				},
+				"qualityFocus": {
+					"title": "تمرکز بر کیفیت",
+					"description": "توجه دقیق به مشخصات محصولات، استانداردها و الزامات پروژه."
+				},
+				"reliability": {
+					"title": "قابل اتکا بودن",
+					"description": "ایجاد اعتماد از طریق ارتباط مستمر و هماهنگی مسئولانه."
+				},
+				"collaboration": {
+					"title": "همکاری مؤثر",
+					"description": "تعامل نزدیک با مشتریان برای شناخت نیازها و شناسایی راهکارهای مناسب."
+				}
+			}
+		}
+	},
+	contactPage: {
+		"hero": {
+			"eyebrow": "ارتباط با آرتا مهندسی",
+			"title": "بیایید درباره نیازهای صنعتی شما گفتگو کنیم",
+			"description": "اگر به تأمین تجهیزات، راهنمایی فنی یا پشتیبانی مهندسی نیاز دارید، راهکارهای آرتا مهندسی را برای پاسخ‌گویی به نیازهای صنعتی خود بررسی کنید.",
+			"primaryCta": "درخواست استعلام قیمت",
+			"secondaryCta": "مشاهده خدمات مهندسی"
+		},
+		"inquiryOptions": {
+			"eyebrow": "چگونه می‌توانیم کمک کنیم؟",
+			"title": "مسیر مناسب برای شروع ارتباط را انتخاب کنید",
+			"description": "خدمات و محصولات ما را بررسی کنید یا برای طرح نیازهای مشخص صنعتی خود درخواست ارسال کنید.",
+			"items": {
+				"quote": {
+					"title": "درخواست استعلام قیمت",
+					"description": "نیازهای تجهیزاتی خود را ثبت کنید و اطلاعات فنی یا تجاری موردنیاز را درخواست دهید.",
+					"action": "ثبت درخواست"
+				},
+				"products": {
+					"title": "بررسی محصولات",
+					"description": "دسته‌بندی تجهیزات صنعتی و اطلاعات محصولات موجود در وب‌سایت را بررسی کنید.",
+					"action": "مشاهده محصولات"
+				},
+				"services": {
+					"title": "آشنایی با خدمات",
+					"description": "با توانمندی‌های مهندسی، تدارکات، ابزار دقیق و پشتیبانی پروژه آشنا شوید.",
+					"action": "مشاهده خدمات"
+				}
+			}
+		},
+		"tracking": {
+			"eyebrow": "پیگیری درخواست ثبت‌شده",
+			"title": "از آخرین وضعیت درخواست خود مطلع شوید",
+			"description": "با استفاده از کد پیگیری و آدرس ایمیل خود، آخرین وضعیت درخواستتان را مشاهده کنید.",
+			"action": "پیگیری درخواست"
+		},
+		"form": {
+			"eyebrow": "ارسال پیام به ما",
+			"title": "چگونه می‌توانیم به شما کمک کنیم؟",
+			"description": "پرسشی دارید یا به مشاوره فنی نیازمندید؟ پیام خود را ارسال کنید تا تیم ما آن را بررسی کند.",
+			"fields": {
+				"fullName": "نام و نام خانوادگی",
+				"email": "آدرس ایمیل",
+				"companyName": "نام شرکت",
+				"subject": "موضوع پیام",
+				"message": "متن پیام"
+			},
+			"placeholders": {
+				"fullName": "نام و نام خانوادگی خود را وارد کنید",
+				"email": "name@company.com",
+				"companyName": "نام شرکت خود را وارد کنید",
+				"subject": "موضوع درخواست خود را مشخص کنید",
+				"message": "پیام خود را اینجا بنویسید..."
+			},
+			"submit": "ارسال پیام",
+			"submitting": "در حال ارسال...",
+			"toast": {
+				"demoTitle": "نسخه نمایشی",
+				"demoMessage": "در نسخه Demo امکان ارسال درخواست وجود ندارد.",
+				"successTitle": "پیام دریافت شد",
+				"successMessage": "پیام شما با موفقیت دریافت شد. کد پیگیری شما {{trackingCode}} است.",
+				"errorTitle": "ارسال ناموفق",
+				"errorMessage": "در ارسال پیام مشکلی رخ داد. لطفاً دوباره تلاش کنید.",
+				"rateLimited": "تعداد درخواست‌ها بیش از حد مجاز است. لطفاً کمی بعد دوباره تلاش کنید.",
+				"close": "بستن اعلان"
+			},
+			"confirmation": {
+				"title": "درخواست شما دریافت شد",
+				"description": "کد پیگیری خود را نزد خود نگه دارید. برای مشاهده وضعیت درخواست، به این کد و آدرس ایمیل خود نیاز خواهید داشت.",
+				"trackingCode": "کد پیگیری شما",
+				"copy": "کپی کد پیگیری",
+				"copied": "کپی شد",
+				"copyError": "کپی کردن کد پیگیری امکان‌پذیر نبود.",
+				"trackInquiry": "پیگیری درخواست"
+			}
+		}
+	},
+	trackingPage: {
+		"hero": {
+			"eyebrow": "پیگیری درخواست",
+			"title": "وضعیت درخواست خود را پیگیری کنید",
+			"description": "برای مشاهده آخرین وضعیت درخواست خود، کد پیگیری و آدرس ایمیل ثبت‌شده را وارد کنید."
+		},
+		"form": {
+			"title": "جستجوی درخواست",
+			"description": "لطفاً کد پیگیری و آدرس ایمیلی را که هنگام ثبت درخواست استفاده کرده‌اید وارد کنید.",
+			"trackingCode": "کد پیگیری",
+			"trackingCodePlaceholder": "ART-CI-2026-...",
+			"email": "آدرس ایمیل",
+			"emailPlaceholder": "name@example.com",
+			"submit": "پیگیری درخواست",
+			"submitting": "در حال بررسی..."
+		},
+		"errors": {
+			"notFound": "درخواستی با کد پیگیری و آدرس ایمیل واردشده پیدا نشد. لطفاً اطلاعات خود را بررسی کنید.",
+			"rateLimited": "تعداد تلاش‌ها بیش از حد مجاز است. لطفاً کمی بعد دوباره تلاش کنید.",
+			"generic": "در دریافت اطلاعات درخواست مشکلی رخ داد. لطفاً دوباره تلاش کنید."
+		},
+		"result": {
+			"title": "جزئیات درخواست",
+			"trackingCode": "کد پیگیری",
+			"currentStatus": "وضعیت فعلی",
+			"createdAt": "تاریخ ثبت درخواست",
+			"updatedAt": "آخرین به‌روزرسانی",
+			"history": "تاریخچه وضعیت درخواست"
+		},
+		"statuses": {
+			"RECEIVED": "درخواست دریافت شد",
+			"UNDER_REVIEW": "در حال بررسی",
+			"REPLIED": "پاسخ ارسال شد",
+			"CLOSED": "درخواست بسته شد"
+		},
+		"demo": {
+			"title": "نسخه نمایشی",
+			"message": "امکان پیگیری درخواست‌ها در نسخه Demo وجود ندارد.",
+			"close": "بستن اعلان"
+		}
+	},
+	adminActionPage: {
+		"title": "مدیریت درخواست تماس",
+		"description": "جزئیات درخواست را بررسی کنید و وضعیت مناسب را انتخاب کنید.",
+		"loading": "در حال بررسی اعتبار لینک مدیریتی...",
+		"inquiry": {
+			"title": "جزئیات درخواست",
+			"trackingCode": "کد پیگیری",
+			"customer": "نام مشتری",
+			"subject": "موضوع",
+			"currentStatus": "وضعیت فعلی"
+		},
+		"status": {
+			"label": "وضعیت جدید را انتخاب کنید",
+			"RECEIVED": "درخواست دریافت شد",
+			"UNDER_REVIEW": "در حال بررسی",
+			"REPLIED": "پاسخ ارسال شد",
+			"CLOSED": "درخواست بسته شد"
+		},
+		"confirmation": {
+			"title": "تأیید تغییر وضعیت",
+			"description": "آیا از تغییر وضعیت این درخواست اطمینان دارید؟",
+			"confirm": "تأیید و ثبت تغییر",
+			"cancel": "انصراف",
+			"updating": "در حال تغییر وضعیت..."
+		},
+		"success": {
+			"title": "وضعیت با موفقیت تغییر کرد",
+			"message": "وضعیت درخواست با موفقیت به‌روزرسانی شد.",
+			"nextEmail": "برای مرحله بعد، یک ایمیل مدیریتی جدید حاوی لینک معتبر ارسال خواهد شد.",
+			"closed": "این درخواست بسته شده است و امکان انجام عملیات دیگری وجود ندارد."
+		},
+		"errors": {
+			"invalidLink": "این لینک مدیریتی نامعتبر است یا اعتبار آن به پایان رسیده است.",
+			"alreadyUsed": "این لینک مدیریتی قبلاً استفاده شده است. لطفاً از آخرین لینک ارسال‌شده در ایمیل خود استفاده کنید.",
+			"invalidTransition": "تغییر وضعیت درخواستی مجاز نیست.",
+			"rateLimited": "تعداد تلاش‌ها بیش از حد مجاز است. لطفاً کمی بعد دوباره تلاش کنید.",
+			"generic": "مشکلی رخ داده است. لطفاً دوباره تلاش کنید."
+		},
+		"demo": {
+			"title": "نسخه نمایشی",
+			"message": "مدیریت درخواست‌ها در نسخه Demo در دسترس نیست. هیچ تغییری در اطلاعات ایجاد نشده است.",
+			"close": "بستن اعلان"
+		},
+		"actions": {
+			"submit": "ادامه",
+			"retry": "تلاش مجدد",
+			"backToHome": "بازگشت به صفحه اصلی"
+		}
+	},
+	adminDashboard: {
+		"brand": "ARTA ENGINEERING",
+		"brandSubtitle": "پنل مدیریت",
+		"login": {
+			"title": "ورود مدیر",
+			"description": "برای دسترسی به داشبورد مدیریت آرتا انجینیرینگ وارد حساب خود شوید.",
+			"email": "آدرس ایمیل",
+			"emailPlaceholder": "admin@example.com",
+			"password": "رمز عبور",
+			"passwordPlaceholder": "رمز عبور خود را وارد کنید",
+			"showPassword": "نمایش رمز عبور",
+			"hidePassword": "مخفی کردن رمز عبور",
+			"submit": "ورود به پنل مدیریت",
+			"submitting": "در حال ورود...",
+			"backToWebsite": "بازگشت به وب‌سایت",
+			"invalidCredentials": "آدرس ایمیل یا رمز عبور صحیح نیست.",
+			"rateLimited": "تعداد تلاش‌های ورود بیش از حد مجاز است. لطفاً کمی بعد دوباره تلاش کنید.",
+			"genericError": "مشکلی رخ داده است. لطفاً دوباره تلاش کنید."
+		},
+		"common": {
+			"loading": "در حال بارگذاری...",
+			"retry": "تلاش مجدد",
+			"cancel": "انصراف",
+			"close": "بستن",
+			"save": "ذخیره تغییرات",
+			"saving": "در حال ذخیره...",
+			"search": "جستجو",
+			"logout": "خروج از حساب",
+			"loggingOut": "در حال خروج...",
+			"language": "زبان",
+			"english": "انگلیسی",
+			"persian": "فارسی"
+		},
+		"navigation": {
+			"overview": "نمای کلی",
+			"quoteRequests": "درخواست‌های پیش‌فاکتور",
+			"contactInquiries": "درخواست‌های تماس",
+			"settings": "تنظیمات"
+		},
+		"overview": {
+			"title": "نمای کلی",
+			"welcome": "خوش آمدید",
+			"description": "در این بخش می‌توانید خلاصه‌ای از فعالیت‌های وب‌سایت را مشاهده کنید.",
+			"totalRequests": "کل درخواست‌های پیش‌فاکتور",
+			"newRequests": "درخواست‌های جدید",
+			"underReview": "در حال بررسی",
+			"quoted": "پیش‌فاکتور صادرشده",
+			"closed": "درخواست‌های بسته‌شده",
+			"recentRequests": "آخرین درخواست‌های پیش‌فاکتور",
+			"viewAll": "مشاهده همه",
+			"noRecentRequests": "درخواست جدیدی برای نمایش وجود ندارد.",
+			"loadError": "دریافت اطلاعات داشبورد با مشکل مواجه شد.",
+			"contactInquiryStatistics": "آمار پیام‌های تماس",
+			"totalContactInquiries": "مجموع پیام‌ها",
+			"receivedInquiries": "دریافت‌شده",
+			"underReviewInquiries": "در حال بررسی",
+			"repliedInquiries": "پاسخ داده‌شده",
+			"closedInquiries": "بسته‌شده",
+			"recentContactInquiries": "آخرین پیام‌های تماس",
+			"noRecentContactInquiries": "پیام تماسی برای نمایش وجود ندارد."
+		},
+		"quoteRequests": {
+			"title": "درخواست‌های پیش‌فاکتور",
+			"description": "درخواست‌های مشتریان را بررسی و مدیریت کنید.",
+			"searchPlaceholder": "جستجو بر اساس کد پیگیری، نام، ایمیل یا شرکت...",
+			"searchLabel": "جستجوی درخواست‌ها",
+			"statusFilter": "فیلتر بر اساس وضعیت",
+			"allStatuses": "همه وضعیت‌ها",
+			"columns": {
+				"reference": "کد مرجع",
+				"customer": "مشتری",
+				"email": "ایمیل",
+				"product": "محصول",
+				"requestType": "نوع درخواست",
+				"quantity": "تعداد",
+				"status": "وضعیت",
+				"date": "تاریخ ثبت",
+				"actions": "عملیات"
+			},
+			"emptyTitle": "درخواستی پیدا نشد",
+			"emptyDescription": "درخواستی مطابق عبارت جستجو یا فیلتر انتخاب‌شده وجود ندارد.",
+			"clearFilters": "حذف فیلترها",
+			"showing": "نمایش {{from}} تا {{to}} از {{total}} درخواست",
+			"previousPage": "صفحه قبل",
+			"nextPage": "صفحه بعد",
+			"page": "صفحه {{page}} از {{totalPages}}",
+			"loadError": "دریافت درخواست‌های پیش‌فاکتور با مشکل مواجه شد."
+		},
+		"contactInquiries": {
+			"title": "پیام‌های تماس",
+			"description": "مشاهده و مدیریت پیام‌های ارسال‌شده از طریق فرم تماس وب‌سایت.",
+			"searchPlaceholder": "جست‌وجو بر اساس کد رهگیری، نام، ایمیل، شرکت یا موضوع...",
+			"searchLabel": "جست‌وجوی پیام‌ها",
+			"statusFilter": "فیلتر بر اساس وضعیت",
+			"allStatuses": "همه وضعیت‌ها",
+			"columns": {
+				"trackingCode": "کد رهگیری",
+				"sender": "فرستنده",
+				"email": "ایمیل",
+				"company": "شرکت",
+				"subject": "موضوع",
+				"status": "وضعیت",
+				"date": "تاریخ دریافت"
+			},
+			"emptyTitle": "پیامی یافت نشد",
+			"emptyDescription": "پیامی مطابق جست‌وجو یا فیلترهای انتخاب‌شده وجود ندارد.",
+			"clearFilters": "پاک کردن فیلترها",
+			"showing": "نمایش {{from}} تا {{to}} از {{total}} پیام",
+			"previousPage": "صفحه قبلی",
+			"nextPage": "صفحه بعدی",
+			"loadError": "بارگذاری پیام‌های تماس امکان‌پذیر نیست."
+		},
+		"requestDetails": {
+			"title": "جزئیات درخواست پیش‌فاکتور",
+			"customerInformation": "اطلاعات مشتری",
+			"productInformation": "اطلاعات محصول",
+			"technicalRequirements": "نیازمندی‌های فنی",
+			"attachments": "فایل‌های پیوست",
+			"statusHistory": "تاریخچه تغییر وضعیت",
+			"referenceCode": "کد مرجع درخواست",
+			"firstName": "نام",
+			"lastName": "نام خانوادگی",
+			"email": "آدرس ایمیل",
+			"phone": "شماره تماس",
+			"companyName": "نام شرکت",
+			"country": "کشور",
+			"jobTitle": "سمت شغلی",
+			"product": "محصول",
+			"category": "دسته‌بندی",
+			"quantity": "تعداد",
+			"requestType": "نوع درخواست",
+			"locale": "زبان ثبت درخواست",
+			"submittedAt": "تاریخ ثبت",
+			"updatedAt": "آخرین به‌روزرسانی",
+			"noValue": "ثبت نشده",
+			"noAttachments": "فایلی پیوست نشده است.",
+			"download": "دریافت فایل PDF",
+			"downloading": "در حال دریافت...",
+			"fromStatus": "وضعیت قبلی",
+			"toStatus": "وضعیت جدید",
+			"changedBy": "تغییردهنده",
+			"changeSource": "منبع تغییر",
+			"changeDate": "تاریخ تغییر",
+			"system": "سیستم",
+			"admin": "مدیر",
+			"notFound": "درخواست پیش‌فاکتور موردنظر پیدا نشد.",
+			"loadError": "دریافت جزئیات درخواست با مشکل مواجه شد.",
+			"downloadError": "دریافت فایل پیوست با مشکل مواجه شد."
+		},
+		"status": {
+			"NEW": "جدید",
+			"UNDER_REVIEW": "در حال بررسی",
+			"QUOTED": "پیش‌فاکتور صادر شده",
+			"CLOSED": "بسته شده",
+			"RECEIVED": "دریافت‌شده",
+			"REPLIED": "پاسخ داده‌شده"
+		},
+		"requestTypes": {
+			"QUOTATION": "درخواست پیش‌فاکتور",
+			"TECHNICAL_CONSULTATION": "مشاوره فنی",
+			"PRODUCT_AVAILABILITY": "بررسی موجودی محصول",
+			"OTHER": "سایر درخواست‌ها"
+		},
+		"actions": {
+			"viewDetails": "مشاهده جزئیات",
+			"updateStatus": "تغییر وضعیت",
+			"confirmUpdate": "تأیید تغییر",
+			"statusUpdated": "وضعیت درخواست با موفقیت تغییر کرد.",
+			"invalidTransition": "تغییر وضعیت انتخاب‌شده مجاز نیست.",
+			"statusConflict": "وضعیت این درخواست هم‌زمان توسط عملیات دیگری تغییر کرده است. صفحه را تازه‌سازی و دوباره تلاش کنید.",
+			"updateError": "تغییر وضعیت درخواست با مشکل مواجه شد."
+		},
+		"errors": {
+			"unauthorized": "نشست شما منقضی شده است. لطفاً دوباره وارد شوید.",
+			"forbidden": "شما مجوز دسترسی به این بخش را ندارید.",
+			"notFound": "اطلاعات موردنظر پیدا نشد.",
+			"rateLimited": "تعداد درخواست‌ها بیش از حد مجاز است. لطفاً کمی بعد دوباره تلاش کنید.",
+			"generic": "خطای غیرمنتظره‌ای رخ داده است. لطفاً دوباره تلاش کنید."
+		},
+		"contactInquiryDetails": {
+			"title": "جزئیات پیام تماس",
+			"notFound": "پیام تماس موردنظر پیدا نشد.",
+			"loadError": "دریافت جزئیات پیام با مشکل مواجه شد.",
+			"trackingCode": "کد رهگیری",
+			"senderInformation": "اطلاعات فرستنده",
+			"fullName": "نام و نام خانوادگی",
+			"email": "ایمیل",
+			"companyName": "نام شرکت",
+			"locale": "زبان پیام",
+			"messageInformation": "اطلاعات پیام",
+			"subject": "موضوع",
+			"messageContent": "متن پیام",
+			"statusHistory": "تاریخچه تغییر وضعیت",
+			"noValue": "ثبت نشده",
+			"historyActors": {
+				"SYSTEM": "سیستم",
+				"ADMIN_EMAIL_LINK": "لینک مدیریتی ایمیل",
+				"ADMIN_DASHBOARD": "پنل مدیریت"
+			},
+			"submittedAt": "تاریخ دریافت",
+			"updatedAt": "آخرین به‌روزرسانی"
+		}
+	},
+	language: {
+		"label": "تغییر زبان",
+		"english": "English",
+		"persian": "فارسی",
+		"switchToEnglish": "تغییر زبان به انگلیسی",
+		"switchToPersian": "تغییر زبان به فارسی"
+	},
+	navigation: {
+		"primary": "منوی اصلی",
+		"about": "درباره ما",
+		"services": "خدمات",
+		"industries": "صنایع",
+		"products": "محصولات",
+		"projects": "پروژه‌ها",
+		"contact": "تماس با ما",
+		"requestQuote": "درخواست استعلام",
+		"openMenu": "باز کردن منوی اصلی",
+		"closeMenu": "بستن منوی اصلی"
+	},
+	servicesList: {
+		"equipmentSupply": "تأمین تجهیزات صنعتی",
+		"instrumentation": "ابزار دقیق و کنترل",
+		"engineering": "راهکارهای مهندسی",
+		"procurement": "خدمات تأمین و تدارکات",
+		"projectSupport": "پشتیبانی پروژه‌های صنعتی"
+	},
+	footer: {
+		"description": "تأمین تجهیزات صنعتی، پشتیبانی مهندسی و راهکارهای تدارکاتی برای صنایع زیرساختی.",
+		"quickLinks": "دسترسی سریع",
+		"services": "خدمات ما",
+		"contact": "اطلاعات تماس",
+		"email": "ایمیل",
+		"phone": "تلفن",
+		"social": "شبکه‌های اجتماعی",
+		"demoNotice": "اطلاعات تماس نمایشی برای این پروژه مفهومی است.",
+		"copyright": "© {{year}} Arta Engineering. تمامی حقوق محفوظ است."
+	},
+	placeholder: { "description": "این بخش در حال توسعه است. لطفاً در آینده دوباره مراجعه کنید." },
+	notFound: {
+		"title": "صفحه موردنظر پیدا نشد",
+		"description": "صفحه‌ای که به دنبال آن هستید وجود ندارد.",
+		"home": "بازگشت به صفحه اصلی"
+	}
+};
 // src/i18n/config.ts
+var LANGUAGE_STORAGE_KEY = "arta-admin-language";
+var currentPath = typeof window !== "undefined" ? window.location.pathname : "/";
+var routeLocale = currentPath.match(/^\/(fa|en)(?=\/|$)/)?.[1];
+var savedLanguage = (currentPath === "/admin" || currentPath.startsWith("/admin/")) && typeof window !== "undefined" ? window.localStorage.getItem(LANGUAGE_STORAGE_KEY) : null;
+var initialLanguage = routeLocale === "en" || routeLocale === "fa" ? routeLocale : savedLanguage === "en" || savedLanguage === "fa" ? savedLanguage : "fa";
+i18n.on("languageChanged", (language) => {
+	if (typeof window !== "undefined" && (window.location.pathname === "/admin" || window.location.pathname.startsWith("/admin/")) && (language === "en" || language === "fa")) window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+});
 i18n.use(initReactI18next).init({
 	resources: {
-		en: { common: {
-			brand: {
-				"name": "ARTA ENGINEERING",
-				"tagline": "Engineering Reliable Operations"
-			},
-			home: {
-				"eyebrow": "INDUSTRIAL ENGINEERING & EQUIPMENT SUPPLY",
-				"title": "Engineering Supply & Solutions for Critical Industries",
-				"description": "Providing industrial equipment, engineering support, and reliable procurement solutions for complex industrial operations.",
-				"exploreCapabilities": "Explore Our Capabilities",
-				"capabilitiesLabel": "Engineering Capabilities",
-				"highlights": {
-					"engineeringSupport": "Engineering Support",
-					"technicalEvaluation": "Technical Evaluation",
-					"equipmentSourcing": "Equipment Sourcing"
-				}
-			},
-			companyIntroduction: {
-				"eyebrow": "ABOUT ARTA ENGINEERING",
-				"title": "Engineering Beyond Equipment Supply",
-				"description": "Industrial operations require more than access to equipment. They need informed selection, technical evaluation, and dependable coordination throughout the procurement process.",
-				"supportingText": "Arta Engineering brings equipment supply and engineering support together to help organizations identify solutions aligned with their operational requirements.",
-				"cta": "Learn More About Us",
-				"imageAlt": "Industrial engineer reviewing mechanical equipment at an industrial facility"
-			},
-			coreServices: {
-				"eyebrow": "OUR CORE SERVICES",
-				"title": "Engineering Capabilities for Industrial Operations",
-				"description": "From specialized equipment supply to engineering support, we provide solutions tailored to the needs of industrial operations and infrastructure projects.",
-				"learnMore": "Explore Service",
-				"items": {
-					"equipmentSupply": { "description": "Supply of industrial pumps, valves, flow control, mechanical, and electrical equipment tailored to operational requirements." },
-					"instrumentation": { "description": "Pressure, temperature, flow, and level measurement instruments, along with industrial sensors and control solutions." },
-					"engineering": { "description": "Technical consultation, equipment selection, engineering support, and technical documentation for project requirements." },
-					"procurement": { "description": "Equipment sourcing, technical evaluation, supplier coordination, and procurement support." },
-					"projectSupport": { "description": "Technical coordination, equipment documentation, project supply support, and after-sales assistance." }
-				}
-			},
-			industries: {
-				"eyebrow": "INDUSTRIES WE SERVE",
-				"title": "Engineering Solutions Across Critical Industries",
-				"description": "From oil and gas to power generation and manufacturing, we provide solutions tailored to industrial and infrastructure requirements.",
-				"explore": "Explore Industry",
-				"items": {
-					"oilGas": {
-						"title": "Oil & Gas",
-						"description": "Supporting upstream, midstream, and downstream operations through equipment supply and engineering solutions.",
-						"imageAlt": "Oil and gas industrial facility with processing equipment"
-					},
-					"petrochemical": {
-						"title": "Petrochemical",
-						"description": "Process equipment supply, instrumentation, and engineering support for petrochemical facilities.",
-						"imageAlt": "Process towers and equipment at a petrochemical facility"
-					},
-					"powerGeneration": {
-						"title": "Power Generation",
-						"description": "Mechanical, electrical, and instrumentation equipment for power plants and energy generation facilities.",
-						"imageAlt": "Industrial turbine and power generation equipment"
-					},
-					"waterWastewater": {
-						"title": "Water & Wastewater",
-						"description": "Flow control, pumping, and instrumentation equipment for water treatment and wastewater facilities.",
-						"imageAlt": "Industrial water and wastewater treatment facility"
-					},
-					"manufacturing": {
-						"title": "Industrial Manufacturing",
-						"description": "Equipment supply and technical support for manufacturing lines and industrial production facilities.",
-						"imageAlt": "Industrial manufacturing factory and production machinery"
-					}
-				}
-			},
-			featuredProducts: {
-				"eyebrow": "FEATURED PRODUCTS",
-				"title": "Selected Industrial Equipment for Critical Operations",
-				"description": "Explore a selection of industrial equipment and instrumentation for specialized industrial and infrastructure requirements.",
-				"viewAll": "View All Products",
-				"viewDetails": "View Product Details",
-				"categories": {
-					"pumps": "Pumps",
-					"valves": "Valves",
-					"instrumentation": "Instrumentation",
-					"electricalEquipment": "Electrical Equipment"
-				},
-				"items": {
-					"centrifugalPump": {
-						"title": "Industrial Centrifugal Pump",
-						"description": "Centrifugal pumps designed for fluid transfer across industrial processes and facilities."
-					},
-					"gateValve": {
-						"title": "Industrial Gate Valve",
-						"description": "Industrial valves designed to isolate flow in fluid transportation systems."
-					},
-					"pressureTransmitter": {
-						"title": "Pressure Transmitter",
-						"description": "Instrumentation for measuring and transmitting pressure data in process systems."
-					},
-					"flowMeter": {
-						"title": "Electromagnetic Flow Meter",
-						"description": "Flow measurement equipment for conductive fluids in industrial pipelines and facilities."
-					},
-					"electricMotor": {
-						"title": "Industrial Electric Motor",
-						"description": "Electric motors for driving industrial equipment and machinery."
-					},
-					"temperatureSensor": {
-						"title": "Industrial Temperature Sensor",
-						"description": "Temperature measurement instruments for monitoring thermal conditions in industrial processes."
-					}
-				},
-				"detail": {
-					"eyebrow": "PRODUCT DETAILS",
-					"overview": "Product Overview",
-					"requestQuote": "Request a Quote for This Product",
-					"backToProducts": "Back to Products",
-					"notFound": "The requested product could not be found."
-				}
-			},
-			featuredProjects: {
-				"eyebrow": "FEATURED PROJECTS",
-				"title": "Industrial Engineering Case Studies",
-				"description": "Illustrative studies demonstrating engineering approaches, equipment selection, and procurement solutions for industrial requirements.",
-				"caseStudyLabel": "Concept Case Study",
-				"exploreCaseStudy": "Explore Case Study",
-				"viewAll": "View All Projects",
-				"items": {
-					"waterPumping": {
-						"title": "Industrial Water Pumping System",
-						"cardDescription": "A conceptual study of equipment selection and supply for an industrial water pumping system.",
-						"overview": "This conceptual scenario explores an equipment supply package for an industrial water pumping system. The main focus is on mechanical equipment selection, component coordination, and matching the proposed package to operational requirements.",
-						"scope": "Reviewing system requirements, selecting suitable pumps, identifying drive equipment, specifying required valves, and coordinating related instrumentation.",
-						"challenges": "Coordinating pump performance with operating conditions, selecting compatible equipment, and providing suitable flow monitoring and control within the system.",
-						"solution": "Proposing an integrated package consisting of pumps, electric motors, valves, and measurement instruments. Equipment selection is based on defined operational requirements and technical compatibility reviews.",
-						"coverAlt": "Industrial water pumping facility and fluid transfer equipment",
-						"gallery": {
-							"main": "Industrial centrifugal pump assembly",
-							"detail": "Water transfer and flow control equipment details"
-						},
-						"equipment": {
-							"centrifugalPumps": "Industrial centrifugal pumps",
-							"electricMotors": "Industrial electric motors",
-							"isolationValves": "Isolation valves",
-							"flowMeters": "Industrial flow meters",
-							"pressureTransmitters": "Pressure transmitters"
-						}
-					},
-					"flowControl": {
-						"title": "Flow Control Equipment Supply",
-						"cardDescription": "An illustrative scenario for selecting and supplying valves and flow control equipment for process pipelines.",
-						"overview": "This case study presents a hypothetical equipment supply scenario for flow control across industrial pipelines. Its purpose is to demonstrate requirement review, equipment selection, and technical coordination within a supply package.",
-						"scope": "Reviewing process line specifications, identifying valve types, selecting control equipment, and preparing technical information required for procurement.",
-						"challenges": "Matching valve types to process conditions, reviewing control equipment compatibility, and ensuring technical consistency across the proposed equipment package.",
-						"solution": "Developing a proposed package of industrial valves, actuators, and pressure monitoring instruments, supported by technical specification and procurement documentation reviews.",
-						"coverAlt": "Industrial valves and process pipeline equipment",
-						"gallery": {
-							"main": "Flow control valves installed in industrial pipelines",
-							"detail": "Industrial valve and process piping details"
-						},
-						"equipment": {
-							"controlValves": "Industrial control valves",
-							"gateValves": "Gate valves",
-							"actuators": "Industrial actuators",
-							"pressureInstruments": "Pressure measurement instruments"
-						}
-					},
-					"instrumentation": {
-						"title": "Industrial Instrumentation Package",
-						"cardDescription": "A conceptual study of measurement equipment selection and coordination for a process system.",
-						"overview": "This illustrative scenario focuses on a conceptual instrumentation package for monitoring operating conditions in a process facility. Selecting suitable measurement instruments and coordinating their technical information are the main themes of this study.",
-						"scope": "Identifying measurement points, selecting pressure and temperature instruments, reviewing flow measurement options, and preparing technical documentation.",
-						"challenges": "Selecting instruments appropriate for each measurement parameter, reviewing compatibility with process conditions, and coordinating the information required for installation and operation.",
-						"solution": "Proposing a coordinated package of pressure transmitters, temperature sensors, and flow measurement instruments, supported by an equipment schedule and relevant technical documentation.",
-						"coverAlt": "Industrial instrumentation equipment and process transmitters",
-						"gallery": {
-							"main": "Pressure measurement instruments in a process facility",
-							"detail": "Industrial temperature and flow measurement equipment"
-						},
-						"equipment": {
-							"pressureTransmitters": "Pressure transmitters",
-							"temperatureSensors": "Industrial temperature sensors",
-							"flowMeters": "Industrial flow meters",
-							"signalAccessories": "Instrumentation accessories and connections"
-						}
-					}
-				}
-			},
-			projectsPage: {
-				"eyebrow": "PROJECT PORTFOLIO",
-				"title": "Explore Our Industrial Engineering Case Studies",
-				"description": "Review illustrative case studies covering industrial equipment supply, flow control solutions, and instrumentation packages."
-			},
-			projectDetail: {
-				"eyebrow": "CONCEPT CASE STUDY",
-				"conceptNotice": "This is an illustrative concept prepared for portfolio demonstration. It does not represent an executed project or an actual company's project history.",
-				"industry": "Related Industry",
-				"overview": "Project Overview",
-				"scope": "Project Scope",
-				"challenges": "Challenges",
-				"proposedSolution": "Proposed Solution",
-				"equipmentInvolved": "Equipment Involved",
-				"gallery": "Project Gallery",
-				"relatedServices": "Related Services",
-				"backToProjects": "Back to Projects",
-				"notFound": "The requested case study could not be found."
-			},
-			ourApproach: {
-				"eyebrow": "OUR APPROACH",
-				"title": "A Structured Process for Industrial Solutions",
-				"description": "From understanding operational requirements to equipment sourcing and support, each step focuses on technical requirements and project needs.",
-				"stepsLabel": "Collaboration Process",
-				"steps": {
-					"requirements": {
-						"title": "Understanding Requirements",
-						"description": "Reviewing operational needs, process conditions, and project scope to define supply requirements."
-					},
-					"evaluation": {
-						"title": "Technical Evaluation",
-						"description": "Reviewing specifications and assessing equipment options against technical and operational requirements."
-					},
-					"sourcing": {
-						"title": "Equipment Sourcing",
-						"description": "Identifying supply options, coordinating with suppliers, and reviewing the required technical documentation."
-					},
-					"delivery": {
-						"title": "Delivery & Support",
-						"description": "Coordinating delivery activities and providing technical follow-up and support within the agreed scope."
-					}
-				}
-			},
-			finalCta: {
-				"eyebrow": "LET'S DISCUSS YOUR REQUIREMENTS",
-				"title": "Looking for the Right Industrial Solution?",
-				"description": "Share your project requirements and explore a suitable path for equipment selection and procurement.",
-				"button": "Request a Quote"
-			},
-			productsPage: {
-				"eyebrow": "PRODUCT CATALOG",
-				"title": "Industrial Equipment & Products",
-				"description": "Explore a selection of industrial equipment and instrumentation for specialized industrial and infrastructure requirements.",
-				"searchPlaceholder": "Search by product name or category...",
-				"searchLabel": "Search products",
-				"filters": {
-					"label": "Product Categories",
-					"all": "All Products"
-				},
-				"sort": {
-					"label": "Sort By",
-					"featured": "Featured Products",
-					"nameAsc": "Name: A to Z",
-					"nameDesc": "Name: Z to A"
-				},
-				"resultsCount": "{{count}} products found",
-				"emptyTitle": "No Products Found",
-				"emptyDescription": "We couldn't find any products matching your search or selected filters.",
-				"resetFilters": "Clear Filters"
-			},
-			productDetail: {
-				"eyebrow": "PRODUCT DETAILS",
-				"overview": "Product Overview",
-				"technicalDescription": "Technical Description",
-				"keyFeatures": "Key Features",
-				"specifications": "Technical Specifications",
-				"downloadCatalog": "Download Product Catalog",
-				"catalogFile": "Product Catalog PDF",
-				"requestQuote": "Request a Quote for This Product",
-				"backToProducts": "Back to Products",
-				"notFound": "The requested product could not be found.",
-				"specificationParameter": "Parameter",
-				"specificationValue": "Value",
-				"items": {
-					"centrifugalPump": {
-						"technicalDescription": "A centrifugal pump is a type of dynamic pump that transfers energy to a fluid through a rotating impeller. This operating principle is used for fluid transfer across many industrial processes and facilities.",
-						"features": {
-							"fluidTransfer": "Suitable for fluid transfer applications across industrial processes and facilities.",
-							"operatingPrinciple": "Operates through energy transfer from a rotating impeller to the fluid.",
-							"selectionFactors": "Pump selection requires consideration of flow rate, head, fluid properties, and operating conditions."
-						},
-						"specifications": {
-							"flowRate": "Flow Rate",
-							"head": "Head",
-							"operatingTemperature": "Operating Temperature",
-							"pressure": "Operating Pressure",
-							"connection": "Connection Size",
-							"material": "Casing Material"
-						}
-					},
-					"gateValve": {
-						"technicalDescription": "An industrial gate valve is an isolation valve that uses a vertically moving gate to open or close the flow passage. It is primarily designed for fully open or fully closed operation and is generally not intended for continuous flow regulation.",
-						"features": {
-							"flowIsolation": "Designed for full flow isolation in industrial pipelines",
-							"lowFlowResistance": "Relatively low pressure loss when fully open",
-							"industrialApplications": "Suitable for water, oil, gas, and industrial process systems, depending on valve design and materials"
-						},
-						"specifications": {
-							"sizeRange": "Size Range",
-							"pressureClass": "Pressure Class",
-							"operatingTemperature": "Operating Temperature",
-							"bodyMaterial": "Body Material",
-							"endConnection": "End Connection",
-							"operation": "Operation"
-						}
-					},
-					"pressureTransmitter": {
-						"technicalDescription": "An industrial pressure transmitter is an instrument designed to measure the pressure of fluids and convert the measured value into a standardized electrical signal. This signal can be used for process indication, monitoring, and control within industrial automation systems. The measurement technology, output type, and operating range depend on the selected model and configuration.",
-						"features": {
-							"pressureMeasurement": "Continuous measurement of fluid pressure within the instrument's specified operating range",
-							"signalTransmission": "Conversion of measured pressure into an electrical signal for transmission to control systems",
-							"processIntegration": "Integration with industrial monitoring, control, and automation equipment, depending on the output configuration"
-						},
-						"specifications": {
-							"measurementRange": "Pressure Measurement Range",
-							"outputSignal": "Output Signal",
-							"accuracy": "Measurement Accuracy",
-							"supplyVoltage": "Power Supply",
-							"processConnection": "Process Connection",
-							"wettedMaterial": "Wetted Parts Material"
-						}
-					},
-					"flowMeter": {
-						"technicalDescription": "An electromagnetic flow meter is an instrument designed to measure the volumetric flow rate of electrically conductive liquids. It uses a magnetic field and measuring electrodes to determine flow through the measuring tube based on Faraday's law of electromagnetic induction. Since there are no moving parts in the flow path, this technology is suitable for many industrial applications. Fluid conductivity and material compatibility must be considered when selecting the instrument.",
-						"features": {
-							"conductiveLiquidMeasurement": "Measurement of volumetric flow rates in liquids with sufficient electrical conductivity",
-							"noMovingParts": "No moving parts in the flow path, resulting in negligible pressure loss under suitable design conditions",
-							"automationIntegration": "Integration with industrial monitoring and control systems, depending on the instrument's output and configuration"
-						},
-						"specifications": {
-							"flowVelocityRange": "Flow Velocity Range",
-							"nominalSize": "Nominal Size",
-							"accuracy": "Measurement Accuracy",
-							"outputSignal": "Output Signal",
-							"powerSupply": "Power Supply",
-							"linerElectrodeMaterial": "Liner / Electrode Material"
-						}
-					},
-					"electricMotor": {
-						"technicalDescription": "An industrial electric motor is an electromechanical device that converts electrical energy into mechanical energy, typically as rotational motion at the output shaft. These motors are used to drive industrial machinery and systems such as pumps, fans, compressors, and conveyors. Motor type, power rating, speed, supply voltage, cooling method, and mounting arrangement must be selected according to the operating requirements and system specifications.",
-						"features": {
-							"energyConversion": "Conversion of electrical energy into mechanical motion for industrial equipment",
-							"industrialApplications": "Suitable for applications such as pumps, fans, compressors, and material handling systems",
-							"systemIntegration": "Integration with mechanical equipment and industrial control and drive systems, depending on motor type"
-						},
-						"specifications": {
-							"ratedPower": "Rated Power",
-							"ratedVoltage": "Rated Voltage",
-							"frequency": "Frequency",
-							"ratedSpeed": "Rated Speed",
-							"protectionClass": "Protection Rating",
-							"insulationClass": "Insulation Class"
-						}
-					},
-					"temperatureSensor": {
-						"technicalDescription": "An industrial temperature sensor is a primary instrument used for temperature measurement and monitoring in industrial processes. These sensors use technologies such as Resistance Temperature Detectors (RTDs) or thermocouples to convert temperature changes into measurable electrical quantities. In RTD technology, the electrical resistance of the sensing element changes with temperature, while thermocouples generate a voltage through the Seebeck effect in response to a temperature difference. The sensor type, protective sheath material, and process connection should be selected according to operating conditions.",
-						"features": {
-							"measurementPrinciples": "RTD and thermocouple measurement technologies to suit different process requirements",
-							"processMonitoring": "Temperature monitoring of industrial equipment and process fluids across various applications",
-							"systemIntegration": "Connection to measurement, control, and automation systems through compatible inputs or a temperature transmitter"
-						},
-						"specifications": {
-							"sensorType": "Sensor Type",
-							"measurementRange": "Measurement Range",
-							"accuracyClass": "Accuracy Class",
-							"wiringConfiguration": "Wiring Configuration",
-							"sheathMaterial": "Sheath Material",
-							"processConnection": "Process Connection"
-						}
-					}
-				}
-			},
-			servicesPage: {
-				"hero": {
-					"eyebrow": "OUR SERVICES",
-					"title": "Industrial Engineering Services & Solutions",
-					"description": "Explore our engineering, equipment supply, instrumentation, procurement, and industrial project support capabilities.",
-					"primaryCta": "Request a Quote",
-					"secondaryCta": "Explore Our Services"
-				},
-				"catalog": {
-					"eyebrow": "OUR CAPABILITIES",
-					"title": "Services Supporting Industrial Operations",
-					"description": "Explore our five service areas, from industrial equipment supply and instrumentation to engineering solutions, procurement, and project support."
-				}
-			},
-			quotePage: {
-				"eyebrow": "REQUEST A QUOTE",
-				"title": "Let's Discuss Your Industrial Requirements",
-				"description": "Share your technical and operational requirements with us. Our team will review your inquiry and get in touch to discuss a suitable solution.",
-				"formTitle": "Inquiry Information",
-				"formDescription": "Please complete the following information so we can better understand your requirements.",
-				"requiredNote": "Fields marked with an asterisk are required.",
-				"contactTitle": "Let's Stay in Touch",
-				"contactDescription": "Contact us to learn more about our products and engineering solutions.",
-				"contactSection": "Contact Information",
-				"contactSectionDescription": "Provide your personal information so we can follow up on your inquiry.",
-				"companySection": "Company Information",
-				"companySectionDescription": "Your organization details help us better understand and evaluate your inquiry.",
-				"optional": "Optional",
-				"fields": {
-					"firstName": "First Name",
-					"lastName": "Last Name",
-					"email": "Email Address",
-					"phone": "Phone Number",
-					"companyName": "Company Name",
-					"country": "Country",
-					"jobTitle": "Job Title",
-					"firstNamePlaceholder": "Enter your first name",
-					"lastNamePlaceholder": "Enter your last name",
-					"emailPlaceholder": "example@company.com",
-					"phonePlaceholder": "Phone number with country code",
-					"companyNamePlaceholder": "Your company or organization",
-					"countryPlaceholder": "Country of operation",
-					"jobTitlePlaceholder": "e.g. Procurement Manager",
-					"product": "Product of Interest",
-					"productPlaceholder": "Select a product",
-					"quantity": "Required Quantity",
-					"quantityPlaceholder": "Enter estimated quantity",
-					"requestType": "Request Type",
-					"requestTypePlaceholder": "Select request type"
-				},
-				"productSection": "Product Requirements",
-				"productSectionDescription": "Select the product and provide some initial information about your requirements.",
-				"requestTypes": {
-					"quotation": "Request for Quotation",
-					"technicalConsultation": "Technical Consultation",
-					"productAvailability": "Product Availability",
-					"other": "Other Inquiry"
-				},
-				"technicalSection": "Technical Requirements",
-				"technicalSectionDescription": "Describe your technical specifications, standards, and operating conditions.",
-				"technicalRequirements": "Technical Details and Project Requirements",
-				"technicalRequirementsPlaceholder": "For example, specify required pressure and temperature ranges, capacity, process conditions, or applicable technical standards.",
-				"technicalRequirementsHint": "Maximum 3,000 characters",
-				"attachmentTitle": "File Attachments",
-				"attachmentDescription": "You can attach a datasheet, technical drawing, or other documents related to your inquiry.",
-				"attachFile": "Choose File",
-				"removeAttachment": "Remove File",
-				"attachmentSizeLimit": "Maximum file size: 5 MB. Accepted format: PDF.",
-				"invalidFileType": "Only PDF files are allowed.",
-				"fileTooLarge": "File size must not exceed 5 MB.",
-				"continueWithoutAttachment": "Continue without attachment",
-				"validationErrorToast": "The form is incomplete. Please review and correct the highlighted errors.",
-				"dismissNotification": "Dismiss notification",
-				"validationErrorToastTitle": "Please Review Your Inquiry",
-				"validationSuccessTitle": "Validation Completed Successfully",
-				"submitButton": "Submit request",
-				"validationErrorTitle": "Please correct the following issues:",
-				"validationSuccess": "Your information passed the required-field and format checks. This form is not connected to a submission service yet, so your inquiry has not been sent.",
-				"validation": {
-					"firstNameRequired": "First name is required.",
-					"lastNameRequired": "Last name is required.",
-					"emailRequired": "Email address is required.",
-					"emailInvalid": "Please enter a valid email address.",
-					"productRequired": "Please select a product.",
-					"requestTypeRequired": "Please select a request type.",
-					"quantityInvalid": "Quantity must be a positive whole number."
-				},
-				"submittingButton": "Submitting request...",
-				"submissionSuccessTitle": "Request submitted",
-				"submissionSuccess": "Your request has been submitted successfully. Reference code: {{referenceCode}}",
-				"demoSubmissionSuccess": "Your request has been saved in this browser. This is a demo submission and has not been sent to the company. Demo reference code: {{referenceCode}}",
-				"submissionErrorTitle": "Submission failed",
-				"submissionError": "We couldn't submit your request. Please try again.",
-				"confirmation": {
-					"title": "Your request has been received",
-					"description": "Your inquiry has been successfully submitted. Please keep your reference code for future follow-ups.",
-					"demoTitle": "Your demo request has been saved",
-					"demoDescription": "This request is saved only in this browser. It has not been sent to the company.",
-					"referenceCodeLabel": "Your Reference Code",
-					"copyButton": "Copy reference code",
-					"copiedMessage": "Reference code copied successfully.",
-					"copyErrorMessage": "Unable to copy the reference code. Please copy it manually.",
-					"newRequestButton": "Submit another request"
-				}
-			},
-			about: {
-				"title": "About Us",
-				"hero": {
-					"eyebrow": "ABOUT ARTA ENGINEERING",
-					"title": "Practical Engineering Support for Industrial Needs",
-					"description": "We bring together industrial equipment supply, instrumentation, procurement, and project support to address technical and operational requirements.",
-					"exploreServices": "Explore Our Services",
-					"requestQuote": "Request a Quote"
-				},
-				"profile": {
-					"eyebrow": "WHO WE ARE",
-					"title": "Connecting Industrial Requirements with Practical Solutions",
-					"description": "Arta Engineering focuses on industrial equipment supply, engineering support, and procurement coordination.",
-					"supportingText": "Our areas of focus include industrial equipment, instrumentation and control, engineering solutions, procurement services, and industrial project support.",
-					"imageAlt": "Engineer reviewing technical documents in an industrial facility"
-				},
-				"missionVision": {
-					"eyebrow": "OUR PURPOSE",
-					"title": "Our Mission & Vision",
-					"missionTitle": "Our Mission",
-					"missionDescription": "To make the process of identifying, evaluating, and sourcing industrial equipment more structured, transparent, and aligned with project requirements.",
-					"visionTitle": "Our Vision",
-					"visionDescription": "To provide a dependable connection between industrial requirements and suitable equipment, procurement, and engineering support."
-				},
-				"values": {
-					"eyebrow": "WHAT GUIDES US",
-					"title": "The Principles Behind Our Work",
-					"description": "Our approach is guided by principles that support clear communication, informed decisions, and practical industrial solutions.",
-					"items": {
-						"technicalClarity": {
-							"title": "Technical Clarity",
-							"description": "Understanding technical requirements and communicating relevant information clearly."
-						},
-						"qualityFocus": {
-							"title": "Quality Focus",
-							"description": "Giving careful attention to product specifications, standards, and project requirements."
-						},
-						"reliability": {
-							"title": "Reliability",
-							"description": "Building trust through consistent communication and responsible coordination."
-						},
-						"collaboration": {
-							"title": "Collaboration",
-							"description": "Working closely with clients to understand their needs and identify suitable solutions."
-						}
-					}
-				}
-			},
-			contactPage: {
-				"hero": {
-					"eyebrow": "GET IN TOUCH",
-					"title": "Let's Discuss Your Industrial Requirements",
-					"description": "Whether you need equipment supply, technical guidance, or engineering support, explore how Arta Engineering can support your industrial requirements.",
-					"primaryCta": "Request a Quote",
-					"secondaryCta": "Explore Our Services"
-				},
-				"inquiryOptions": {
-					"eyebrow": "HOW CAN WE HELP?",
-					"title": "Choose the Best Way to Get Started",
-					"description": "Explore our services and products or submit a request to discuss your specific industrial requirements.",
-					"items": {
-						"quote": {
-							"title": "Request a Quote",
-							"description": "Submit your equipment requirements and request technical or commercial information.",
-							"action": "Start Your Request"
-						},
-						"products": {
-							"title": "Explore Products",
-							"description": "Browse our industrial equipment categories and explore available product information.",
-							"action": "View Products"
-						},
-						"services": {
-							"title": "Explore Our Services",
-							"description": "Learn more about our engineering, procurement, instrumentation, and project support capabilities.",
-							"action": "View Services"
-						}
-					}
-				},
-				"tracking": {
-					"eyebrow": "ALREADY SUBMITTED AN INQUIRY?",
-					"title": "Check Your Inquiry Status",
-					"description": "Use your tracking code and email address to view the latest status of your request.",
-					"action": "Track Your Inquiry"
-				},
-				"form": {
-					"eyebrow": "SEND US A MESSAGE",
-					"title": "How Can We Help You?",
-					"description": "Have a question or need technical consultation? Send us a message and our team will review your inquiry.",
-					"fields": {
-						"fullName": "Full Name",
-						"email": "Email Address",
-						"companyName": "Company Name",
-						"subject": "Subject",
-						"message": "Your Message"
-					},
-					"placeholders": {
-						"fullName": "Enter your full name",
-						"email": "name@company.com",
-						"companyName": "Enter your company name",
-						"subject": "What is your inquiry about?",
-						"message": "Describe your inquiry..."
-					},
-					"submit": "Send Message",
-					"submitting": "Sending...",
-					"toast": {
-						"demoTitle": "Demo Version",
-						"demoMessage": "Request submission is unavailable in the Demo version.",
-						"successTitle": "Message Received",
-						"successMessage": "Your inquiry was received successfully. Your tracking code is {{trackingCode}}.",
-						"errorTitle": "Submission Failed",
-						"errorMessage": "We couldn't submit your message. Please try again.",
-						"rateLimited": "Too many requests. Please try again later.",
-						"close": "Dismiss notification"
-					},
-					"confirmation": {
-						"title": "Your Inquiry Has Been Received",
-						"description": "Keep your tracking code safe. You will need it and your email address to check your inquiry status.",
-						"trackingCode": "Your Tracking Code",
-						"copy": "Copy Tracking Code",
-						"copied": "Copied",
-						"copyError": "Unable to copy the tracking code.",
-						"trackInquiry": "Track Your Inquiry"
-					}
-				}
-			},
-			trackingPage: {
-				"hero": {
-					"eyebrow": "INQUIRY TRACKING",
-					"title": "Track Your Inquiry",
-					"description": "Enter your tracking code and email address to view the latest status of your inquiry."
-				},
-				"form": {
-					"title": "Find Your Inquiry",
-					"description": "Please provide the tracking code and the email address used when submitting your inquiry.",
-					"trackingCode": "Tracking Code",
-					"trackingCodePlaceholder": "ART-CI-2026-...",
-					"email": "Email Address",
-					"emailPlaceholder": "name@example.com",
-					"submit": "Track Inquiry",
-					"submitting": "Checking..."
-				},
-				"errors": {
-					"notFound": "We couldn't find an inquiry matching the provided tracking code and email address. Please check your information and try again.",
-					"rateLimited": "Too many attempts. Please try again later.",
-					"generic": "Something went wrong while retrieving your inquiry. Please try again."
-				},
-				"result": {
-					"title": "Inquiry Details",
-					"trackingCode": "Tracking Reference",
-					"currentStatus": "Current Status",
-					"createdAt": "Submitted On",
-					"updatedAt": "Last Updated",
-					"history": "Status History"
-				},
-				"statuses": {
-					"RECEIVED": "Request Received",
-					"UNDER_REVIEW": "Under Review",
-					"REPLIED": "Response Sent",
-					"CLOSED": "Inquiry Closed"
-				},
-				"demo": {
-					"title": "Demo Version",
-					"message": "Inquiry tracking is unavailable in the Demo version.",
-					"close": "Dismiss notification"
-				}
-			},
-			adminActionPage: {
-				"title": "Manage Contact Inquiry",
-				"description": "Review the inquiry details and choose an appropriate status.",
-				"loading": "Verifying the secure action link...",
-				"inquiry": {
-					"title": "Inquiry Details",
-					"trackingCode": "Tracking Reference",
-					"customer": "Customer",
-					"subject": "Subject",
-					"currentStatus": "Current Status"
-				},
-				"status": {
-					"label": "Select New Status",
-					"RECEIVED": "Request Received",
-					"UNDER_REVIEW": "Under Review",
-					"REPLIED": "Response Sent",
-					"CLOSED": "Inquiry Closed"
-				},
-				"confirmation": {
-					"title": "Confirm Status Update",
-					"description": "Are you sure you want to change the inquiry status?",
-					"confirm": "Confirm Update",
-					"cancel": "Cancel",
-					"updating": "Updating Status..."
-				},
-				"success": {
-					"title": "Status Updated",
-					"message": "The inquiry status has been successfully updated.",
-					"nextEmail": "A new management email with an updated action link will be sent for the next step.",
-					"closed": "This inquiry has been closed. No further actions are available."
-				},
-				"errors": {
-					"invalidLink": "This management link is invalid or has expired.",
-					"alreadyUsed": "This management link has already been used. Please use the latest link from your email.",
-					"invalidTransition": "The requested status change is not allowed.",
-					"rateLimited": "Too many attempts. Please try again later.",
-					"generic": "Something went wrong. Please try again."
-				},
-				"demo": {
-					"title": "Demo Version",
-					"message": "Inquiry management is unavailable in the Demo version. No changes have been made.",
-					"close": "Dismiss notification"
-				},
-				"actions": {
-					"submit": "Continue",
-					"retry": "Try Again",
-					"backToHome": "Back to Home"
-				}
-			},
-			language: {
-				"label": "Change language",
-				"english": "English",
-				"persian": "فارسی",
-				"switchToEnglish": "Switch language to English",
-				"switchToPersian": "Switch language to Persian"
-			},
-			navigation: {
-				"primary": "Main Navigation",
-				"about": "About",
-				"services": "Services",
-				"industries": "Industries",
-				"products": "Products",
-				"projects": "Projects",
-				"contact": "Contact",
-				"requestQuote": "Request a Quote",
-				"openMenu": "Open navigation menu",
-				"closeMenu": "Close navigation menu"
-			},
-			servicesList: {
-				"equipmentSupply": "Industrial Equipment Supply",
-				"instrumentation": "Instrumentation & Control",
-				"engineering": "Engineering Solutions",
-				"procurement": "Procurement Services",
-				"projectSupport": "Industrial Project Support"
-			},
-			footer: {
-				"description": "Industrial equipment supply, engineering support, and procurement solutions for critical industries.",
-				"quickLinks": "Quick Links",
-				"services": "Our Services",
-				"contact": "Contact Information",
-				"email": "Email",
-				"phone": "Phone",
-				"social": "Social Media",
-				"demoNotice": "Illustrative contact details for this concept project.",
-				"copyright": "© {{year}} Arta Engineering. All rights reserved."
-			},
-			placeholder: { "description": "This section is currently under development. Please check back later." },
-			notFound: {
-				"title": "Page Not Found",
-				"description": "The page you are looking for does not exist.",
-				"home": "Back to Home"
-			}
-		} },
-		fa: { common: {
-			brand: {
-				"name": "ARTA ENGINEERING",
-				"tagline": "مهندسی برای تداوم و اطمینان در عملیات صنعتی"
-			},
-			home: {
-				"eyebrow": "مهندسی صنعتی و تأمین تجهیزات تخصصی",
-				"title": "تأمین تجهیزات و راهکارهای مهندسی برای صنایع زیرساختی",
-				"description": "ارائه تجهیزات صنعتی، پشتیبانی مهندسی و راهکارهای تأمین تخصصی برای نیازهای پیچیده صنایع.",
-				"exploreCapabilities": "آشنایی با توانمندی‌های ما",
-				"capabilitiesLabel": "توانمندی‌های مهندسی",
-				"highlights": {
-					"engineeringSupport": "پشتیبانی مهندسی",
-					"technicalEvaluation": "ارزیابی فنی",
-					"equipmentSourcing": "تأمین تجهیزات"
-				}
-			},
-			companyIntroduction: {
-				"eyebrow": "درباره آرتا انجینیرینگ",
-				"title": "فراتر از تأمین تجهیزات، با رویکرد مهندسی",
-				"description": "عملیات صنعتی تنها به دسترسی به تجهیزات نیاز ندارد؛ انتخاب آگاهانه، ارزیابی فنی و هماهنگی قابل اتکا در فرآیند تأمین نیز اهمیت دارد.",
-				"supportingText": "آرتا انجینیرینگ با پیوند دادن تأمین تجهیزات و پشتیبانی مهندسی، به سازمان‌ها کمک می‌کند راهکارهایی متناسب با نیازهای عملیاتی خود انتخاب کنند.",
-				"cta": "آشنایی بیشتر با ما",
-				"imageAlt": "مهندس صنعتی در حال بررسی تجهیزات مکانیکی در یک محیط صنعتی"
-			},
-			coreServices: {
-				"eyebrow": "خدمات اصلی ما",
-				"title": "توانمندی‌های مهندسی برای عملیات صنعتی",
-				"description": "از تأمین تجهیزات تخصصی تا ارائه پشتیبانی مهندسی، راهکارهایی متناسب با نیازهای صنایع و پروژه‌های زیرساختی ارائه می‌کنیم.",
-				"learnMore": "مشاهده خدمات",
-				"items": {
-					"equipmentSupply": { "description": "تأمین پمپ‌ها، شیرآلات، تجهیزات کنترل جریان و تجهیزات مکانیکی و الکتریکی متناسب با نیازهای صنعتی." },
-					"instrumentation": { "description": "تجهیزات اندازه‌گیری فشار، دما، جریان و سطح، همراه با حسگرها و راهکارهای کنترل صنعتی." },
-					"engineering": { "description": "مشاوره فنی، انتخاب تجهیزات، پشتیبانی مهندسی و آماده‌سازی مستندات فنی برای نیازهای پروژه." },
-					"procurement": { "description": "شناسایی منابع تأمین، ارزیابی فنی، هماهنگی با تأمین‌کنندگان و پشتیبانی فرآیند تدارکات." },
-					"projectSupport": { "description": "هماهنگی فنی، مستندسازی تجهیزات، پشتیبانی تأمین پروژه و کمک به خدمات پس از فروش." }
-				}
-			},
-			industries: {
-				"eyebrow": "صنایع تحت پوشش",
-				"title": "راهکارهای مهندسی برای صنایع مختلف",
-				"description": "از صنایع نفت و گاز تا تولید انرژی و صنایع تولیدی، راهکارهایی متناسب با نیازهای عملیاتی و زیرساختی ارائه می‌کنیم.",
-				"explore": "مشاهده حوزه فعالیت",
-				"items": {
-					"oilGas": {
-						"title": "نفت و گاز",
-						"description": "پشتیبانی از نیازهای عملیاتی بالادستی، میان‌دستی و پایین‌دستی با تأمین تجهیزات و راهکارهای مهندسی.",
-						"imageAlt": "تأسیسات صنعتی نفت و گاز و تجهیزات فرایندی"
-					},
-					"petrochemical": {
-						"title": "پتروشیمی",
-						"description": "تأمین تجهیزات فرایندی، ابزار دقیق و پشتیبانی مهندسی برای واحدهای پتروشیمی.",
-						"imageAlt": "برج‌ها و تجهیزات فرایندی یک مجتمع پتروشیمی"
-					},
-					"powerGeneration": {
-						"title": "تولید انرژی",
-						"description": "تجهیزات مکانیکی، الکتریکی و ابزار دقیق برای نیروگاه‌ها و تأسیسات تولید انرژی.",
-						"imageAlt": "توربین و تجهیزات یک نیروگاه صنعتی"
-					},
-					"waterWastewater": {
-						"title": "آب و فاضلاب",
-						"description": "تجهیزات کنترل جریان، پمپاژ و ابزار دقیق برای تأسیسات آب، تصفیه و فاضلاب.",
-						"imageAlt": "تأسیسات صنعتی تصفیه آب و فاضلاب"
-					},
-					"manufacturing": {
-						"title": "صنایع تولیدی",
-						"description": "تأمین تجهیزات و پشتیبانی فنی برای خطوط تولید و واحدهای صنعتی.",
-						"imageAlt": "خط تولید و ماشین‌آلات یک کارخانه صنعتی"
-					}
-				}
-			},
-			featuredProducts: {
-				"eyebrow": "محصولات منتخب",
-				"title": "تجهیزات صنعتی منتخب برای عملیات حیاتی",
-				"description": "مجموعه‌ای از تجهیزات صنعتی و ابزار دقیق برای پاسخ‌گویی به نیازهای تخصصی صنایع و زیرساخت‌ها.",
-				"viewAll": "مشاهده همه محصولات",
-				"viewDetails": "مشاهده مشخصات محصول",
-				"categories": {
-					"pumps": "پمپ‌ها",
-					"valves": "شیرآلات",
-					"instrumentation": "ابزار دقیق",
-					"electricalEquipment": "تجهیزات الکتریکی"
-				},
-				"items": {
-					"centrifugalPump": {
-						"title": "پمپ سانتریفیوژ صنعتی",
-						"description": "پمپ‌های سانتریفیوژ برای انتقال سیالات در فرایندها و تأسیسات صنعتی."
-					},
-					"gateValve": {
-						"title": "شیر کشویی صنعتی",
-						"description": "شیرآلات صنعتی برای قطع و وصل جریان در سامانه‌های انتقال سیال."
-					},
-					"pressureTransmitter": {
-						"title": "ترانسمیتر فشار",
-						"description": "تجهیز اندازه‌گیری و انتقال اطلاعات فشار در سامانه‌های فرایندی."
-					},
-					"flowMeter": {
-						"title": "فلومتر الکترومغناطیسی",
-						"description": "تجهیز اندازه‌گیری جریان سیالات رسانا در خطوط و تأسیسات صنعتی."
-					},
-					"electricMotor": {
-						"title": "الکتروموتور صنعتی",
-						"description": "موتورهای الکتریکی برای راه‌اندازی تجهیزات و ماشین‌آلات صنعتی."
-					},
-					"temperatureSensor": {
-						"title": "حسگر دمای صنعتی",
-						"description": "تجهیزات سنجش دما برای پایش شرایط حرارتی در فرایندهای صنعتی."
-					}
-				},
-				"detail": {
-					"eyebrow": "جزئیات محصول",
-					"overview": "معرفی محصول",
-					"requestQuote": "درخواست استعلام این محصول",
-					"backToProducts": "بازگشت به محصولات",
-					"notFound": "محصول موردنظر پیدا نشد."
-				}
-			},
-			featuredProjects: {
-				"eyebrow": "پروژه‌های منتخب",
-				"title": "مطالعات موردی در حوزه مهندسی صنعتی",
-				"description": "نمونه‌هایی مفهومی از رویکرد مهندسی، انتخاب تجهیزات و راهکارهای تأمین برای نیازهای مختلف صنایع.",
-				"caseStudyLabel": "مطالعه موردی مفهومی",
-				"exploreCaseStudy": "مشاهده مطالعه موردی",
-				"viewAll": "مشاهده همه پروژه‌ها",
-				"items": {
-					"waterPumping": {
-						"title": "سامانه پمپاژ آب صنعتی",
-						"cardDescription": "مطالعه‌ای مفهومی درباره انتخاب و تأمین تجهیزات یک سامانه پمپاژ آب برای تأسیسات صنعتی.",
-						"overview": "این سناریوی مفهومی، طراحی بسته تأمین تجهیزات برای یک سامانه پمپاژ آب صنعتی را بررسی می‌کند. تمرکز اصلی بر انتخاب تجهیزات مکانیکی، هماهنگی اجزا و تطبیق تجهیزات با نیازهای عملیاتی است.",
-						"scope": "بررسی نیازهای سامانه، انتخاب پمپ‌های مناسب، تعیین تجهیزات محرک، شناسایی شیرآلات موردنیاز و هماهنگی ابزار دقیق مرتبط.",
-						"challenges": "هماهنگی عملکرد پمپ‌ها با شرایط عملیاتی، انتخاب تجهیزات سازگار با یکدیگر و فراهم کردن امکان پایش و کنترل جریان در سامانه.",
-						"solution": "پیشنهاد یک بسته یکپارچه شامل پمپ، الکتروموتور، شیرآلات و تجهیزات اندازه‌گیری. انتخاب تجهیزات بر اساس نیازهای عملیاتی تعریف‌شده و بررسی سازگاری فنی اجزا انجام می‌شود.",
-						"coverAlt": "تأسیسات پمپاژ آب صنعتی و تجهیزات انتقال سیال",
-						"gallery": {
-							"main": "مجموعه پمپ‌های سانتریفیوژ در یک تأسیسات صنعتی",
-							"detail": "جزئیات تجهیزات انتقال و کنترل جریان آب"
-						},
-						"equipment": {
-							"centrifugalPumps": "پمپ‌های سانتریفیوژ صنعتی",
-							"electricMotors": "الکتروموتورهای صنعتی",
-							"isolationValves": "شیرآلات قطع و وصل",
-							"flowMeters": "فلومترهای صنعتی",
-							"pressureTransmitters": "ترانسمیترهای فشار"
-						}
-					},
-					"flowControl": {
-						"title": "تأمین تجهیزات کنترل جریان",
-						"cardDescription": "سناریویی مفهومی برای انتخاب و تأمین شیرآلات و تجهیزات کنترل جریان در خطوط فرایندی.",
-						"overview": "این مطالعه موردی به یک سناریوی فرضی تأمین تجهیزات کنترل جریان برای خطوط لوله صنعتی می‌پردازد. هدف، نمایش فرآیند بررسی نیازها، انتخاب تجهیزات و هماهنگی فنی اجزای بسته تأمین است.",
-						"scope": "بررسی مشخصات خطوط فرایندی، شناسایی نوع شیرآلات، انتخاب تجهیزات کنترلی و آماده‌سازی اطلاعات فنی موردنیاز برای تأمین.",
-						"challenges": "تطبیق نوع شیر با شرایط فرایند، بررسی سازگاری تجهیزات کنترلی و اطمینان از هماهنگی مشخصات فنی در مجموعه تجهیزات.",
-						"solution": "تهیه یک بسته پیشنهادی شامل شیرآلات صنعتی، تجهیزات محرک و ابزارهای پایش فشار، همراه با بررسی فنی مشخصات و مستندات تأمین.",
-						"coverAlt": "مجموعه شیرآلات صنعتی و خطوط لوله فرایندی",
-						"gallery": {
-							"main": "شیرآلات کنترل جریان در خطوط صنعتی",
-							"detail": "جزئیات شیرآلات و اتصالات خطوط فرایندی"
-						},
-						"equipment": {
-							"controlValves": "شیرهای کنترل صنعتی",
-							"gateValves": "شیرهای کشویی",
-							"actuators": "عملگرهای صنعتی",
-							"pressureInstruments": "تجهیزات اندازه‌گیری فشار"
-						}
-					},
-					"instrumentation": {
-						"title": "بسته تجهیزات ابزار دقیق صنعتی",
-						"cardDescription": "مطالعه‌ای مفهومی درباره انتخاب و هماهنگی تجهیزات اندازه‌گیری برای یک سامانه فرایندی.",
-						"overview": "این سناریو بر طراحی یک بسته مفهومی تجهیزات ابزار دقیق برای پایش شرایط عملیاتی در یک واحد فرایندی تمرکز دارد. انتخاب تجهیزات متناسب با نیازهای اندازه‌گیری و هماهنگی اطلاعات فنی اجزا، محور اصلی این مطالعه است.",
-						"scope": "شناسایی نقاط موردنیاز برای اندازه‌گیری، انتخاب تجهیزات فشار و دما، بررسی راهکارهای اندازه‌گیری جریان و تهیه مستندات فنی.",
-						"challenges": "انتخاب ابزار دقیق متناسب با هر پارامتر، سازگاری تجهیزات با شرایط فرایندی و یکپارچگی اطلاعات موردنیاز برای نصب و بهره‌برداری.",
-						"solution": "پیشنهاد یک بسته متناسب از ترانسمیترهای فشار، حسگرهای دما و تجهیزات اندازه‌گیری جریان، همراه با فهرست تجهیزات و مستندات فنی موردنیاز.",
-						"coverAlt": "مجموعه تجهیزات ابزار دقیق و ترانسمیترهای صنعتی",
-						"gallery": {
-							"main": "تجهیزات اندازه‌گیری فشار در واحد فرایندی",
-							"detail": "نمونه تجهیزات سنجش دما و جریان صنعتی"
-						},
-						"equipment": {
-							"pressureTransmitters": "ترانسمیترهای فشار",
-							"temperatureSensors": "حسگرهای دمای صنعتی",
-							"flowMeters": "فلومترهای صنعتی",
-							"signalAccessories": "تجهیزات جانبی و اتصالات ابزار دقیق"
-						}
-					}
-				}
-			},
-			projectsPage: {
-				"eyebrow": "مجموعه مطالعات مهندسی",
-				"title": "مروری بر مطالعات موردی مهندسی صنعتی",
-				"description": "در این بخش، سناریوهای مفهومی در زمینه تأمین تجهیزات صنعتی، راهکارهای کنترل جریان و بسته‌های ابزار دقیق را بررسی می‌کنیم."
-			},
-			projectDetail: {
-				"eyebrow": "مطالعه موردی مفهومی",
-				"conceptNotice": "این محتوا یک سناریوی مفهومی برای نمایش در پورتفولیو است و به معنای اجرای واقعی پروژه یا سابقه کاری یک شرکت نیست.",
-				"industry": "صنعت مرتبط",
-				"overview": "معرفی پروژه",
-				"scope": "محدوده پروژه",
-				"challenges": "چالش‌ها",
-				"proposedSolution": "راهکار پیشنهادی",
-				"equipmentInvolved": "تجهیزات مورد استفاده",
-				"gallery": "گالری پروژه",
-				"relatedServices": "خدمات مرتبط",
-				"backToProjects": "بازگشت به پروژه‌ها",
-				"notFound": "مطالعه موردی موردنظر پیدا نشد."
-			},
-			ourApproach: {
-				"eyebrow": "رویکرد همکاری ما",
-				"title": "فرآیندی ساختاریافته برای راهکارهای صنعتی",
-				"description": "از شناخت نیازهای عملیاتی تا تأمین تجهیزات و پشتیبانی، هر مرحله با تمرکز بر الزامات فنی و نیازهای پروژه دنبال می‌شود.",
-				"stepsLabel": "مراحل فرآیند همکاری",
-				"steps": {
-					"requirements": {
-						"title": "شناخت نیازها",
-						"description": "بررسی نیازهای عملیاتی، شرایط فرایند و محدوده مورد انتظار پروژه برای تعریف الزامات تأمین."
-					},
-					"evaluation": {
-						"title": "ارزیابی فنی",
-						"description": "بررسی مشخصات و تطبیق گزینه‌های تجهیزات با الزامات فنی و شرایط بهره‌برداری."
-					},
-					"sourcing": {
-						"title": "تأمین تجهیزات",
-						"description": "شناسایی گزینه‌های تأمین، هماهنگی با تأمین‌کنندگان و بررسی مستندات فنی موردنیاز."
-					},
-					"delivery": {
-						"title": "تحویل و پشتیبانی",
-						"description": "هماهنگی مراحل تحویل و ارائه پیگیری و پشتیبانی فنی متناسب با محدوده همکاری."
-					}
-				}
-			},
-			finalCta: {
-				"eyebrow": "برای شروع همکاری آماده‌اید؟",
-				"title": "به دنبال راهکار مناسب برای نیازهای صنعتی خود هستید؟",
-				"description": "نیازهای فنی پروژه خود را با ما در میان بگذارید تا مسیر مناسب برای انتخاب و تأمین تجهیزات بررسی شود.",
-				"button": "درخواست استعلام"
-			},
-			productsPage: {
-				"eyebrow": "کاتالوگ محصولات",
-				"title": "تجهیزات و محصولات صنعتی",
-				"description": "مجموعه‌ای از تجهیزات صنعتی و ابزار دقیق برای پاسخ‌گویی به نیازهای تخصصی صنایع و تأسیسات زیرساختی.",
-				"searchPlaceholder": "جست‌وجوی نام محصول یا دسته‌بندی...",
-				"searchLabel": "جست‌وجوی محصولات",
-				"filters": {
-					"label": "دسته‌بندی محصولات",
-					"all": "همه محصولات"
-				},
-				"sort": {
-					"label": "مرتب‌سازی",
-					"featured": "محصولات منتخب",
-					"nameAsc": "نام محصول: الف تا ی",
-					"nameDesc": "نام محصول: ی تا الف"
-				},
-				"resultsCount": "تعداد محصولات: {{count}}",
-				"emptyTitle": "محصولی پیدا نشد",
-				"emptyDescription": "محصولی مطابق جست‌وجو یا فیلتر انتخاب‌شده پیدا نکردیم.",
-				"resetFilters": "حذف فیلترها"
-			},
-			productDetail: {
-				"eyebrow": "جزئیات محصول",
-				"overview": "معرفی محصول",
-				"technicalDescription": "توضیحات فنی",
-				"keyFeatures": "ویژگی‌های محصول",
-				"specifications": "مشخصات فنی",
-				"downloadCatalog": "دریافت کاتالوگ محصول",
-				"catalogFile": "فایل کاتالوگ PDF",
-				"requestQuote": "درخواست استعلام این محصول",
-				"backToProducts": "بازگشت به محصولات",
-				"notFound": "محصول موردنظر پیدا نشد.",
-				"specificationParameter": "پارامتر",
-				"specificationValue": "مقدار",
-				"items": {
-					"centrifugalPump": {
-						"technicalDescription": "پمپ سانتریفیوژ از جمله پمپ‌های دینامیکی است که با استفاده از پروانه دوار، انرژی را به سیال منتقل می‌کند. این سازوکار برای انتقال سیالات در بسیاری از فرایندها و تأسیسات صنعتی مورد استفاده قرار می‌گیرد.",
-						"features": {
-							"fluidTransfer": "قابل استفاده در کاربردهای انتقال سیالات در سامانه‌های فرایندی و تأسیسات صنعتی.",
-							"operatingPrinciple": "عملکرد مبتنی بر انتقال انرژی از پروانه دوار به سیال.",
-							"selectionFactors": "انتخاب پمپ مناسب مستلزم بررسی دبی، هد، ویژگی‌های سیال و شرایط عملیاتی است."
-						},
-						"specifications": {
-							"flowRate": "دبی",
-							"head": "ارتفاع پمپاژ",
-							"operatingTemperature": "دمای کاری",
-							"pressure": "فشار کاری",
-							"connection": "سایز اتصال",
-							"material": "جنس بدنه"
-						}
-					},
-					"gateValve": {
-						"technicalDescription": "شیر دروازه‌ای صنعتی نوعی شیر قطع و وصل است که با حرکت عمودی یک عضو مسدودکننده (Gate) مسیر جریان سیال را باز یا بسته می‌کند. این شیرها عمدتاً برای قطع کامل یا برقراری جریان در خطوط انتقال طراحی شده‌اند و معمولاً برای تنظیم پیوسته دبی مناسب نیستند.",
-						"features": {
-							"flowIsolation": "مناسب برای قطع و وصل کامل جریان در خطوط صنعتی",
-							"lowFlowResistance": "افت فشار نسبتاً پایین در حالت کاملاً باز",
-							"industrialApplications": "قابل استفاده در سیستم‌های انتقال آب، نفت، گاز و فرایندهای صنعتی، متناسب با طراحی و جنس شیر"
-						},
-						"specifications": {
-							"sizeRange": "محدوده سایز",
-							"pressureClass": "کلاس فشاری",
-							"operatingTemperature": "دمای کاری",
-							"bodyMaterial": "جنس بدنه",
-							"endConnection": "نوع اتصال",
-							"operation": "نوع عملکرد"
-						}
-					},
-					"pressureTransmitter": {
-						"technicalDescription": "ترانسمیتر فشار صنعتی ابزاری برای اندازه‌گیری فشار سیالات و تبدیل مقدار اندازه‌گیری‌شده به یک سیگنال الکتریکی استاندارد است. این سیگنال می‌تواند برای نمایش، پایش و کنترل فرایند در سیستم‌های اتوماسیون صنعتی مورد استفاده قرار گیرد. فناوری اندازه‌گیری، نوع خروجی و محدوده عملکرد دستگاه به مدل و پیکربندی انتخاب‌شده بستگی دارد.",
-						"features": {
-							"pressureMeasurement": "اندازه‌گیری پیوسته فشار سیالات در محدوده کاری تعریف‌شده برای دستگاه",
-							"signalTransmission": "تبدیل فشار اندازه‌گیری‌شده به سیگنال الکتریکی برای انتقال اطلاعات به سیستم‌های کنترلی",
-							"processIntegration": "قابلیت یکپارچه‌سازی با تجهیزات پایش، کنترل و اتوماسیون صنعتی، متناسب با نوع خروجی"
-						},
-						"specifications": {
-							"measurementRange": "محدوده اندازه‌گیری فشار",
-							"outputSignal": "سیگنال خروجی",
-							"accuracy": "دقت اندازه‌گیری",
-							"supplyVoltage": "ولتاژ تغذیه",
-							"processConnection": "اتصال فرایندی",
-							"wettedMaterial": "جنس قطعات در تماس با سیال"
-						}
-					},
-					"flowMeter": {
-						"technicalDescription": "فلومتر الکترومغناطیسی ابزاری برای اندازه‌گیری دبی حجمی مایعات رسانای الکتریکی است. این دستگاه با استفاده از میدان مغناطیسی و الکترودهای اندازه‌گیری، جریان عبوری از لوله را بر اساس اصل القای الکترومغناطیسی فارادی محاسبه می‌کند. از آنجا که در مسیر عبور سیال قطعات متحرک وجود ندارد، این فناوری برای بسیاری از کاربردهای صنعتی مناسب است؛ البته رسانایی سیال و سازگاری مواد سازنده با فرایند باید در انتخاب دستگاه در نظر گرفته شوند.",
-						"features": {
-							"conductiveLiquidMeasurement": "اندازه‌گیری دبی حجمی مایعات دارای رسانایی الکتریکی مناسب",
-							"noMovingParts": "نبود قطعات متحرک در مسیر جریان و ایجاد افت فشار ناچیز در شرایط طراحی مناسب",
-							"automationIntegration": "قابلیت اتصال به سامانه‌های پایش و کنترل صنعتی، متناسب با خروجی و پیکربندی دستگاه"
-						},
-						"specifications": {
-							"flowVelocityRange": "محدوده سرعت جریان",
-							"nominalSize": "قطر اسمی",
-							"accuracy": "دقت اندازه‌گیری",
-							"outputSignal": "سیگنال خروجی",
-							"powerSupply": "ولتاژ تغذیه",
-							"linerElectrodeMaterial": "جنس لاینر و الکترود"
-						}
-					},
-					"electricMotor": {
-						"technicalDescription": "الکتروموتور صنعتی دستگاهی الکترومکانیکی است که انرژی الکتریکی را به انرژی مکانیکی، معمولاً به شکل حرکت دورانی محور، تبدیل می‌کند. این تجهیزات برای راه‌اندازی ماشین‌آلات و سیستم‌های صنعتی مانند پمپ‌ها، فن‌ها، کمپرسورها و نوارهای نقاله به کار می‌روند. نوع موتور، توان، سرعت، ولتاژ تغذیه، روش خنک‌کاری و شرایط نصب باید بر اساس نیازهای عملیاتی و مشخصات سیستم انتخاب شوند.",
-						"features": {
-							"energyConversion": "تبدیل انرژی الکتریکی به حرکت مکانیکی برای به‌کارگیری در تجهیزات صنعتی",
-							"industrialApplications": "قابل استفاده در کاربردهایی مانند پمپ‌ها، فن‌ها، کمپرسورها و سیستم‌های انتقال مواد",
-							"systemIntegration": "قابلیت یکپارچه‌سازی با تجهیزات مکانیکی و سامانه‌های کنترل و راه‌اندازی صنعتی، متناسب با نوع موتور"
-						},
-						"specifications": {
-							"ratedPower": "توان نامی",
-							"ratedVoltage": "ولتاژ نامی",
-							"frequency": "فرکانس",
-							"ratedSpeed": "سرعت نامی",
-							"protectionClass": "درجه حفاظت",
-							"insulationClass": "کلاس عایق‌بندی"
-						}
-					},
-					"temperatureSensor": {
-						"technicalDescription": "سنسور دمای صنعتی یکی از تجهیزات اصلی اندازه‌گیری و پایش دما در فرایندهای صنعتی است. این حسگرها با استفاده از فناوری‌هایی مانند حسگر مقاومتی RTD یا ترموکوپل، تغییرات دما را به یک کمیت الکتریکی قابل اندازه‌گیری تبدیل می‌کنند. در فناوری RTD، مقاومت الکتریکی عنصر حسگر با تغییر دما تغییر می‌کند؛ درحالی‌که ترموکوپل با استفاده از اثر سیبک، ولتاژی متناسب با اختلاف دما ایجاد می‌کند. انتخاب نوع حسگر، جنس غلاف محافظ و اتصال فرایندی باید متناسب با شرایط عملیاتی انجام شود.",
-						"features": {
-							"measurementPrinciples": "پشتیبانی از فناوری‌های اندازه‌گیری RTD و Thermocouple متناسب با نیاز فرایند",
-							"processMonitoring": "قابلیت پایش دمای تجهیزات و سیالات در کاربردهای مختلف صنعتی",
-							"systemIntegration": "قابلیت اتصال به تجهیزات اندازه‌گیری، کنترل و اتوماسیون از طریق ورودی سازگار یا ترانسمیتر دما"
-						},
-						"specifications": {
-							"sensorType": "نوع حسگر",
-							"measurementRange": "محدوده اندازه‌گیری دما",
-							"accuracyClass": "کلاس دقت",
-							"wiringConfiguration": "آرایش سیم‌بندی",
-							"sheathMaterial": "جنس غلاف محافظ",
-							"processConnection": "اتصال فرایندی"
-						}
-					}
-				}
-			},
-			servicesPage: {
-				"hero": {
-					"eyebrow": "خدمات مهندسی ما",
-					"title": "خدمات و راهکارهای مهندسی برای صنایع",
-					"description": "با خدمات مهندسی، تأمین تجهیزات، ابزار دقیق و کنترل، تدارکات صنعتی و پشتیبانی پروژه‌های صنعتی آشنا شوید.",
-					"primaryCta": "درخواست استعلام قیمت",
-					"secondaryCta": "مشاهده خدمات"
-				},
-				"catalog": {
-					"eyebrow": "حوزه‌های خدماتی ما",
-					"title": "خدمات تخصصی برای پشتیبانی از عملیات صنعتی",
-					"description": "با پنج حوزه خدماتی ما، از تأمین تجهیزات صنعتی و ابزار دقیق تا راهکارهای مهندسی، تدارکات و پشتیبانی پروژه آشنا شوید."
-				}
-			},
-			quotePage: {
-				"eyebrow": "درخواست استعلام قیمت",
-				"title": "بیایید درباره نیاز صنعتی شما صحبت کنیم",
-				"description": "نیازهای فنی و عملیاتی خود را با ما در میان بگذارید. تیم ما درخواست شما را بررسی کرده و برای ارائه راهکار مناسب با شما ارتباط برقرار خواهد کرد.",
-				"formTitle": "اطلاعات درخواست",
-				"formDescription": "لطفاً اطلاعات زیر را تکمیل کنید تا بتوانیم درخواست شما را بهتر بررسی کنیم.",
-				"requiredNote": "فیلدهای دارای علامت ستاره الزامی هستند.",
-				"contactTitle": "در ارتباط باشیم",
-				"contactDescription": "برای دریافت اطلاعات بیشتر درباره محصولات و راهکارهای مهندسی با ما در ارتباط باشید.",
-				"contactSection": "اطلاعات تماس",
-				"contactSectionDescription": "اطلاعات فردی خود را برای پیگیری درخواست وارد کنید.",
-				"companySection": "اطلاعات شرکت",
-				"companySectionDescription": "اطلاعات سازمانی به ما کمک می‌کند درخواست شما را بهتر ارزیابی کنیم.",
-				"optional": "اختیاری",
-				"fields": {
-					"firstName": "نام",
-					"lastName": "نام خانوادگی",
-					"email": "آدرس ایمیل",
-					"phone": "شماره تماس",
-					"companyName": "نام شرکت",
-					"country": "کشور",
-					"jobTitle": "سمت شغلی",
-					"firstNamePlaceholder": "نام خود را وارد کنید",
-					"lastNamePlaceholder": "نام خانوادگی خود را وارد کنید",
-					"emailPlaceholder": "example@company.com",
-					"phonePlaceholder": "شماره تماس با کد کشور",
-					"companyNamePlaceholder": "نام شرکت یا سازمان",
-					"countryPlaceholder": "کشور محل فعالیت",
-					"jobTitlePlaceholder": "مثلاً مدیر خرید یا مدیر فنی",
-					"product": "محصول موردنظر",
-					"productPlaceholder": "یک محصول را انتخاب کنید",
-					"quantity": "تعداد موردنیاز",
-					"quantityPlaceholder": "تعداد تقریبی را وارد کنید",
-					"requestType": "نوع درخواست",
-					"requestTypePlaceholder": "نوع درخواست خود را انتخاب کنید"
-				},
-				"productSection": "نیازمندی‌های محصول",
-				"productSectionDescription": "محصول موردنظر و اطلاعات اولیه درخواست خود را مشخص کنید.",
-				"requestTypes": {
-					"quotation": "درخواست پیش‌فاکتور و قیمت",
-					"technicalConsultation": "مشاوره فنی",
-					"productAvailability": "بررسی موجودی محصول",
-					"other": "سایر درخواست‌ها"
-				},
-				"technicalSection": "نیازهای فنی",
-				"technicalSectionDescription": "مشخصات فنی، استانداردها و شرایط عملیاتی موردنیاز خود را توضیح دهید.",
-				"technicalRequirements": "توضیحات فنی و نیازهای پروژه",
-				"technicalRequirementsPlaceholder": "برای مثال، محدوده فشار و دما، ظرفیت موردنیاز، شرایط فرایندی یا استانداردهای فنی را شرح دهید.",
-				"technicalRequirementsHint": "حداکثر ۳۰۰۰ کاراکتر",
-				"attachmentTitle": "فایل‌های پیوست",
-				"attachmentDescription": "در صورت نیاز می‌توانید دیتاشیت، نقشه فنی یا اسناد مرتبط با درخواست خود را ضمیمه کنید.",
-				"attachFile": "انتخاب فایل",
-				"removeAttachment": "حذف فایل",
-				"attachmentSizeLimit": "حداکثر حجم فایل: ۵ مگابایت. فرمت مجاز: PDF.",
-				"invalidFileType": "فقط فایل‌های PDF مجاز هستند.",
-				"fileTooLarge": "حجم فایل نباید بیشتر از ۵ مگابایت باشد.",
-				"continueWithoutAttachment": "ادامه بدون فایل پیوست",
-				"validationErrorToast": "فرم کامل نیست. لطفاً خطاهای نمایش‌داده‌شده را اصلاح کنید.",
-				"dismissNotification": "بستن اعلان",
-				"validationErrorToastTitle": "فرم نیاز به اصلاح دارد",
-				"validationSuccessTitle": "اعتبارسنجی با موفقیت انجام شد",
-				"submitButton": "ثبت درخواست",
-				"validationErrorTitle": "لطفاً موارد زیر را اصلاح کنید:",
-				"validationSuccess": "اطلاعات واردشده از نظر فیلدهای الزامی و قالب داده‌ها بررسی شد. این فرم هنوز به سرویس ارسال متصل نیست؛ بنابراین هیچ درخواستی ارسال نشده است.",
-				"validation": {
-					"firstNameRequired": "وارد کردن نام الزامی است.",
-					"lastNameRequired": "وارد کردن نام خانوادگی الزامی است.",
-					"emailRequired": "وارد کردن آدرس ایمیل الزامی است.",
-					"emailInvalid": "آدرس ایمیل واردشده معتبر نیست.",
-					"productRequired": "انتخاب محصول الزامی است.",
-					"requestTypeRequired": "انتخاب نوع درخواست الزامی است.",
-					"quantityInvalid": "تعداد باید یک عدد صحیح و بزرگ‌تر از صفر باشد."
-				},
-				"submittingButton": "در حال ثبت درخواست...",
-				"submissionSuccessTitle": "درخواست ثبت شد",
-				"submissionSuccess": "درخواست شما با موفقیت ارسال شد. کد پیگیری: {{referenceCode}}",
-				"demoSubmissionSuccess": "درخواست شما در این مرورگر ذخیره شد. این یک ثبت آزمایشی است و برای شرکت ارسال نشده است. کد پیگیری نمایشی: {{referenceCode}}",
-				"submissionErrorTitle": "خطا در ثبت درخواست",
-				"submissionError": "ثبت درخواست با مشکل مواجه شد. لطفاً دوباره تلاش کنید.",
-				"confirmation": {
-					"title": "درخواست شما دریافت شد",
-					"description": "درخواست شما با موفقیت ارسال شد. لطفاً کد پیگیری را برای مراجعات بعدی نگهداری کنید.",
-					"demoTitle": "درخواست آزمایشی شما ذخیره شد",
-					"demoDescription": "این درخواست فقط در همین مرورگر ذخیره شده و برای شرکت ارسال نشده است.",
-					"referenceCodeLabel": "کد پیگیری شما",
-					"copyButton": "کپی کد پیگیری",
-					"copiedMessage": "کد پیگیری با موفقیت کپی شد.",
-					"copyErrorMessage": "کپی کد پیگیری انجام نشد. لطفاً آن را دستی کپی کنید.",
-					"newRequestButton": "ثبت درخواست جدید"
-				}
-			},
-			about: {
-				"title": "درباره ما",
-				"hero": {
-					"eyebrow": "درباره آرتا مهندسی",
-					"title": "پشتیبانی مهندسی کاربردی برای نیازهای صنعتی",
-					"description": "ما تأمین تجهیزات صنعتی، ابزار دقیق، خدمات تدارکات و پشتیبانی پروژه را در کنار یکدیگر ارائه می‌کنیم تا به نیازهای فنی و عملیاتی پاسخ دهیم.",
-					"exploreServices": "مشاهده خدمات ما",
-					"requestQuote": "درخواست استعلام"
-				},
-				"profile": {
-					"eyebrow": "ما چه کسانی هستیم؟",
-					"title": "پیوند نیازهای صنعتی با راهکارهای کاربردی",
-					"description": "تمرکز آرتا مهندسی بر تأمین تجهیزات صنعتی، پشتیبانی مهندسی و هماهنگی خدمات تدارکاتی است.",
-					"supportingText": "حوزه‌های تمرکز ما شامل تجهیزات صنعتی، ابزار دقیق و کنترل، راهکارهای مهندسی، خدمات تدارکات و پشتیبانی پروژه‌های صنعتی است.",
-					"imageAlt": "مهندس در حال بررسی اسناد فنی در یک محیط صنعتی"
-				},
-				"missionVision": {
-					"eyebrow": "هدف و مسیر ما",
-					"title": "مأموریت و چشم‌انداز ما",
-					"missionTitle": "مأموریت ما",
-					"missionDescription": "ایجاد فرایندی ساختارمند، شفاف و متناسب با نیازهای پروژه برای شناسایی، ارزیابی و تأمین تجهیزات صنعتی.",
-					"visionTitle": "چشم‌انداز ما",
-					"visionDescription": "ایجاد ارتباطی قابل اتکا میان نیازهای صنعتی و راهکارهای مناسب در حوزه تجهیزات، تدارکات و پشتیبانی مهندسی."
-				},
-				"values": {
-					"eyebrow": "اصول راهنمای ما",
-					"title": "اصولی که مسیر فعالیت ما را شکل می‌دهند",
-					"description": "رویکرد ما بر پایه اصولی است که به ارتباط شفاف، تصمیم‌گیری آگاهانه و ارائه راهکارهای کاربردی صنعتی کمک می‌کنند.",
-					"items": {
-						"technicalClarity": {
-							"title": "شفافیت فنی",
-							"description": "درک دقیق نیازهای فنی و انتقال روشن و مؤثر اطلاعات مرتبط."
-						},
-						"qualityFocus": {
-							"title": "تمرکز بر کیفیت",
-							"description": "توجه دقیق به مشخصات محصولات، استانداردها و الزامات پروژه."
-						},
-						"reliability": {
-							"title": "قابل اتکا بودن",
-							"description": "ایجاد اعتماد از طریق ارتباط مستمر و هماهنگی مسئولانه."
-						},
-						"collaboration": {
-							"title": "همکاری مؤثر",
-							"description": "تعامل نزدیک با مشتریان برای شناخت نیازها و شناسایی راهکارهای مناسب."
-						}
-					}
-				}
-			},
-			contactPage: {
-				"hero": {
-					"eyebrow": "ارتباط با آرتا مهندسی",
-					"title": "بیایید درباره نیازهای صنعتی شما گفتگو کنیم",
-					"description": "اگر به تأمین تجهیزات، راهنمایی فنی یا پشتیبانی مهندسی نیاز دارید، راهکارهای آرتا مهندسی را برای پاسخ‌گویی به نیازهای صنعتی خود بررسی کنید.",
-					"primaryCta": "درخواست استعلام قیمت",
-					"secondaryCta": "مشاهده خدمات مهندسی"
-				},
-				"inquiryOptions": {
-					"eyebrow": "چگونه می‌توانیم کمک کنیم؟",
-					"title": "مسیر مناسب برای شروع ارتباط را انتخاب کنید",
-					"description": "خدمات و محصولات ما را بررسی کنید یا برای طرح نیازهای مشخص صنعتی خود درخواست ارسال کنید.",
-					"items": {
-						"quote": {
-							"title": "درخواست استعلام قیمت",
-							"description": "نیازهای تجهیزاتی خود را ثبت کنید و اطلاعات فنی یا تجاری موردنیاز را درخواست دهید.",
-							"action": "ثبت درخواست"
-						},
-						"products": {
-							"title": "بررسی محصولات",
-							"description": "دسته‌بندی تجهیزات صنعتی و اطلاعات محصولات موجود در وب‌سایت را بررسی کنید.",
-							"action": "مشاهده محصولات"
-						},
-						"services": {
-							"title": "آشنایی با خدمات",
-							"description": "با توانمندی‌های مهندسی، تدارکات، ابزار دقیق و پشتیبانی پروژه آشنا شوید.",
-							"action": "مشاهده خدمات"
-						}
-					}
-				},
-				"tracking": {
-					"eyebrow": "پیگیری درخواست ثبت‌شده",
-					"title": "از آخرین وضعیت درخواست خود مطلع شوید",
-					"description": "با استفاده از کد پیگیری و آدرس ایمیل خود، آخرین وضعیت درخواستتان را مشاهده کنید.",
-					"action": "پیگیری درخواست"
-				},
-				"form": {
-					"eyebrow": "ارسال پیام به ما",
-					"title": "چگونه می‌توانیم به شما کمک کنیم؟",
-					"description": "پرسشی دارید یا به مشاوره فنی نیازمندید؟ پیام خود را ارسال کنید تا تیم ما آن را بررسی کند.",
-					"fields": {
-						"fullName": "نام و نام خانوادگی",
-						"email": "آدرس ایمیل",
-						"companyName": "نام شرکت",
-						"subject": "موضوع پیام",
-						"message": "متن پیام"
-					},
-					"placeholders": {
-						"fullName": "نام و نام خانوادگی خود را وارد کنید",
-						"email": "name@company.com",
-						"companyName": "نام شرکت خود را وارد کنید",
-						"subject": "موضوع درخواست خود را مشخص کنید",
-						"message": "پیام خود را اینجا بنویسید..."
-					},
-					"submit": "ارسال پیام",
-					"submitting": "در حال ارسال...",
-					"toast": {
-						"demoTitle": "نسخه نمایشی",
-						"demoMessage": "در نسخه Demo امکان ارسال درخواست وجود ندارد.",
-						"successTitle": "پیام دریافت شد",
-						"successMessage": "پیام شما با موفقیت دریافت شد. کد پیگیری شما {{trackingCode}} است.",
-						"errorTitle": "ارسال ناموفق",
-						"errorMessage": "در ارسال پیام مشکلی رخ داد. لطفاً دوباره تلاش کنید.",
-						"rateLimited": "تعداد درخواست‌ها بیش از حد مجاز است. لطفاً کمی بعد دوباره تلاش کنید.",
-						"close": "بستن اعلان"
-					},
-					"confirmation": {
-						"title": "درخواست شما دریافت شد",
-						"description": "کد پیگیری خود را نزد خود نگه دارید. برای مشاهده وضعیت درخواست، به این کد و آدرس ایمیل خود نیاز خواهید داشت.",
-						"trackingCode": "کد پیگیری شما",
-						"copy": "کپی کد پیگیری",
-						"copied": "کپی شد",
-						"copyError": "کپی کردن کد پیگیری امکان‌پذیر نبود.",
-						"trackInquiry": "پیگیری درخواست"
-					}
-				}
-			},
-			trackingPage: {
-				"hero": {
-					"eyebrow": "پیگیری درخواست",
-					"title": "وضعیت درخواست خود را پیگیری کنید",
-					"description": "برای مشاهده آخرین وضعیت درخواست خود، کد پیگیری و آدرس ایمیل ثبت‌شده را وارد کنید."
-				},
-				"form": {
-					"title": "جستجوی درخواست",
-					"description": "لطفاً کد پیگیری و آدرس ایمیلی را که هنگام ثبت درخواست استفاده کرده‌اید وارد کنید.",
-					"trackingCode": "کد پیگیری",
-					"trackingCodePlaceholder": "ART-CI-2026-...",
-					"email": "آدرس ایمیل",
-					"emailPlaceholder": "name@example.com",
-					"submit": "پیگیری درخواست",
-					"submitting": "در حال بررسی..."
-				},
-				"errors": {
-					"notFound": "درخواستی با کد پیگیری و آدرس ایمیل واردشده پیدا نشد. لطفاً اطلاعات خود را بررسی کنید.",
-					"rateLimited": "تعداد تلاش‌ها بیش از حد مجاز است. لطفاً کمی بعد دوباره تلاش کنید.",
-					"generic": "در دریافت اطلاعات درخواست مشکلی رخ داد. لطفاً دوباره تلاش کنید."
-				},
-				"result": {
-					"title": "جزئیات درخواست",
-					"trackingCode": "کد پیگیری",
-					"currentStatus": "وضعیت فعلی",
-					"createdAt": "تاریخ ثبت درخواست",
-					"updatedAt": "آخرین به‌روزرسانی",
-					"history": "تاریخچه وضعیت درخواست"
-				},
-				"statuses": {
-					"RECEIVED": "درخواست دریافت شد",
-					"UNDER_REVIEW": "در حال بررسی",
-					"REPLIED": "پاسخ ارسال شد",
-					"CLOSED": "درخواست بسته شد"
-				},
-				"demo": {
-					"title": "نسخه نمایشی",
-					"message": "امکان پیگیری درخواست‌ها در نسخه Demo وجود ندارد.",
-					"close": "بستن اعلان"
-				}
-			},
-			adminActionPage: {
-				"title": "مدیریت درخواست تماس",
-				"description": "جزئیات درخواست را بررسی کنید و وضعیت مناسب را انتخاب کنید.",
-				"loading": "در حال بررسی اعتبار لینک مدیریتی...",
-				"inquiry": {
-					"title": "جزئیات درخواست",
-					"trackingCode": "کد پیگیری",
-					"customer": "نام مشتری",
-					"subject": "موضوع",
-					"currentStatus": "وضعیت فعلی"
-				},
-				"status": {
-					"label": "وضعیت جدید را انتخاب کنید",
-					"RECEIVED": "درخواست دریافت شد",
-					"UNDER_REVIEW": "در حال بررسی",
-					"REPLIED": "پاسخ ارسال شد",
-					"CLOSED": "درخواست بسته شد"
-				},
-				"confirmation": {
-					"title": "تأیید تغییر وضعیت",
-					"description": "آیا از تغییر وضعیت این درخواست اطمینان دارید؟",
-					"confirm": "تأیید و ثبت تغییر",
-					"cancel": "انصراف",
-					"updating": "در حال تغییر وضعیت..."
-				},
-				"success": {
-					"title": "وضعیت با موفقیت تغییر کرد",
-					"message": "وضعیت درخواست با موفقیت به‌روزرسانی شد.",
-					"nextEmail": "برای مرحله بعد، یک ایمیل مدیریتی جدید حاوی لینک معتبر ارسال خواهد شد.",
-					"closed": "این درخواست بسته شده است و امکان انجام عملیات دیگری وجود ندارد."
-				},
-				"errors": {
-					"invalidLink": "این لینک مدیریتی نامعتبر است یا اعتبار آن به پایان رسیده است.",
-					"alreadyUsed": "این لینک مدیریتی قبلاً استفاده شده است. لطفاً از آخرین لینک ارسال‌شده در ایمیل خود استفاده کنید.",
-					"invalidTransition": "تغییر وضعیت درخواستی مجاز نیست.",
-					"rateLimited": "تعداد تلاش‌ها بیش از حد مجاز است. لطفاً کمی بعد دوباره تلاش کنید.",
-					"generic": "مشکلی رخ داده است. لطفاً دوباره تلاش کنید."
-				},
-				"demo": {
-					"title": "نسخه نمایشی",
-					"message": "مدیریت درخواست‌ها در نسخه Demo در دسترس نیست. هیچ تغییری در اطلاعات ایجاد نشده است.",
-					"close": "بستن اعلان"
-				},
-				"actions": {
-					"submit": "ادامه",
-					"retry": "تلاش مجدد",
-					"backToHome": "بازگشت به صفحه اصلی"
-				}
-			},
-			language: {
-				"label": "تغییر زبان",
-				"english": "English",
-				"persian": "فارسی",
-				"switchToEnglish": "تغییر زبان به انگلیسی",
-				"switchToPersian": "تغییر زبان به فارسی"
-			},
-			navigation: {
-				"primary": "منوی اصلی",
-				"about": "درباره ما",
-				"services": "خدمات",
-				"industries": "صنایع",
-				"products": "محصولات",
-				"projects": "پروژه‌ها",
-				"contact": "تماس با ما",
-				"requestQuote": "درخواست استعلام",
-				"openMenu": "باز کردن منوی اصلی",
-				"closeMenu": "بستن منوی اصلی"
-			},
-			servicesList: {
-				"equipmentSupply": "تأمین تجهیزات صنعتی",
-				"instrumentation": "ابزار دقیق و کنترل",
-				"engineering": "راهکارهای مهندسی",
-				"procurement": "خدمات تأمین و تدارکات",
-				"projectSupport": "پشتیبانی پروژه‌های صنعتی"
-			},
-			footer: {
-				"description": "تأمین تجهیزات صنعتی، پشتیبانی مهندسی و راهکارهای تدارکاتی برای صنایع زیرساختی.",
-				"quickLinks": "دسترسی سریع",
-				"services": "خدمات ما",
-				"contact": "اطلاعات تماس",
-				"email": "ایمیل",
-				"phone": "تلفن",
-				"social": "شبکه‌های اجتماعی",
-				"demoNotice": "اطلاعات تماس نمایشی برای این پروژه مفهومی است.",
-				"copyright": "© {{year}} Arta Engineering. تمامی حقوق محفوظ است."
-			},
-			placeholder: { "description": "این بخش در حال توسعه است. لطفاً در آینده دوباره مراجعه کنید." },
-			notFound: {
-				"title": "صفحه موردنظر پیدا نشد",
-				"description": "صفحه‌ای که به دنبال آن هستید وجود ندارد.",
-				"home": "بازگشت به صفحه اصلی"
-			}
-		} }
+		en: { common: common_default$1 },
+		fa: { common: common_default }
 	},
-	lng: "fa",
+	lng: initialLanguage,
 	fallbackLng: "en",
 	supportedLngs: ["en", "fa"],
 	defaultNS: "common",
 	ns: ["common"],
 	interpolation: { escapeValue: false }
 });
+var config_default = i18n;
 // src/root.tsx
 var root_exports = /* @__PURE__ */ __exportAll({
 	HydrateFallback: () => HydrateFallback,
 	Layout: () => Layout,
-	default: () => root_default
+	default: () => root_default,
+	loader: () => loader
 });
+function loader({ params }) {
+	return { locale: params.locale === "en" ? "en" : "fa" };
+}
 function Layout({ children }) {
+	const locale = useRouteLoaderData("root")?.locale ?? "fa";
 	return /* @__PURE__ */ jsxs("html", {
-		lang: "fa",
+		lang: locale,
+		dir: locale === "fa" ? "rtl" : "ltr",
 		children: [/* @__PURE__ */ jsxs("head", { children: [
 			/* @__PURE__ */ jsx("meta", { charSet: "UTF-8" }),
 			/* @__PURE__ */ jsx("meta", {
@@ -1568,8 +1991,6 @@ function Layout({ children }) {
 }
 var HydrateFallback = UNSAFE_withHydrateFallbackProps(function HydrateFallback() {
 	return /* @__PURE__ */ jsx("main", {
-		lang: "fa",
-		dir: "rtl",
 		className: "flex min-h-screen items-center justify-center bg-brand-off-white",
 		children: /* @__PURE__ */ jsx("p", {
 			className: "text-brand-graphite",
@@ -1917,6 +2338,12 @@ function Footer() {
 var locale_layout_exports = /* @__PURE__ */ __exportAll({ default: () => locale_layout_default });
 var locale_layout_default = UNSAFE_withComponentProps(function LocaleLayout() {
 	const { locale } = useParams();
+	useEffect(() => {
+		if (locale !== "fa" && locale !== "en") return;
+		document.documentElement.lang = locale;
+		document.documentElement.dir = locale === "fa" ? "rtl" : "ltr";
+		if (config_default.resolvedLanguage !== locale) config_default.changeLanguage(locale);
+	}, [locale]);
 	if (locale !== "fa" && locale !== "en") return /* @__PURE__ */ jsx(Navigate, {
 		to: "/fa",
 		replace: true
@@ -3414,10 +3841,85 @@ function FinalCTA() {
 		]
 	});
 }
+// src/components/seo/PageMetadata.tsx
+var OG_IMAGE_PATH = "/images/brand/arta-engineering-og.webp";
+function PageMetadata({ title, description, locale }) {
+	const openGraphLocale = locale === "fa" ? "fa_IR" : "en_US";
+	const imageAlt = locale === "fa" ? "آرتا انجینیرینگ؛ تأمین تجهیزات صنعتی و ارائه راهکارهای مهندسی" : "Arta Engineering - Industrial Equipment and Engineering Solutions";
+	return /* @__PURE__ */ jsxs(Fragment, { children: [
+		/* @__PURE__ */ jsx("title", { children: title }),
+		/* @__PURE__ */ jsx("meta", {
+			name: "description",
+			content: description
+		}),
+		/* @__PURE__ */ jsx("meta", {
+			property: "og:type",
+			content: "website"
+		}),
+		/* @__PURE__ */ jsx("meta", {
+			property: "og:site_name",
+			content: "ARTA ENGINEERING"
+		}),
+		/* @__PURE__ */ jsx("meta", {
+			property: "og:locale",
+			content: openGraphLocale
+		}),
+		/* @__PURE__ */ jsx("meta", {
+			property: "og:title",
+			content: title
+		}),
+		/* @__PURE__ */ jsx("meta", {
+			property: "og:description",
+			content: description
+		}),
+		/* @__PURE__ */ jsx("meta", {
+			property: "og:image",
+			content: OG_IMAGE_PATH
+		}),
+		/* @__PURE__ */ jsx("meta", {
+			property: "og:image:width",
+			content: "1200"
+		}),
+		/* @__PURE__ */ jsx("meta", {
+			property: "og:image:height",
+			content: "630"
+		}),
+		/* @__PURE__ */ jsx("meta", {
+			property: "og:image:alt",
+			content: imageAlt
+		}),
+		/* @__PURE__ */ jsx("meta", {
+			name: "twitter:card",
+			content: "summary_large_image"
+		}),
+		/* @__PURE__ */ jsx("meta", {
+			name: "twitter:title",
+			content: title
+		}),
+		/* @__PURE__ */ jsx("meta", {
+			name: "twitter:description",
+			content: description
+		}),
+		/* @__PURE__ */ jsx("meta", {
+			name: "twitter:image",
+			content: OG_IMAGE_PATH
+		}),
+		/* @__PURE__ */ jsx("meta", {
+			name: "twitter:image:alt",
+			content: imageAlt
+		})
+	] });
+}
 // src/pages/home.tsx
 var home_exports = /* @__PURE__ */ __exportAll({ default: () => home_default });
 var home_default = UNSAFE_withComponentProps(function HomePage() {
-	return /* @__PURE__ */ jsxs("main", { children: [
+	const { locale } = useParams();
+	const isEnglish = locale === "en";
+	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(PageMetadata, {
+		title: isEnglish ? "Arta Engineering | Industrial Equipment & Engineering Solutions" : "آرتا انجینیرینگ | تأمین تجهیزات صنعتی و راهکارهای مهندسی",
+		description: isEnglish ? "Explore industrial pumps, valves, instrumentation and electrical equipment, alongside engineering services and project solutions from Arta Engineering." : "آرتا انجینیرینگ؛ ارائه‌دهنده تجهیزات صنعتی شامل پمپ‌ها، شیرآلات، ابزار دقیق و تجهیزات الکتریکی، همراه با خدمات مهندسی و راهکارهای پروژه‌های صنعتی.",
+		locale: isEnglish ? "en" : "fa"
+	}), /* @__PURE__ */ jsxs("main", { children: [
 		/* @__PURE__ */ jsx(HeroSection, {}),
 		/* @__PURE__ */ jsx(CompanyIntroduction, {}),
 		/* @__PURE__ */ jsx(CoreServices, {}),
@@ -3426,7 +3928,7 @@ var home_default = UNSAFE_withComponentProps(function HomePage() {
 		/* @__PURE__ */ jsx(FeaturedProjects, {}),
 		/* @__PURE__ */ jsx(OurApproach, {}),
 		/* @__PURE__ */ jsx(FinalCTA, {})
-	] });
+	] })] });
 });
 // src/components/about/AboutHero.tsx
 function AboutHero() {
@@ -3723,26 +4225,44 @@ function AboutCoreValues() {
 // src/pages/about.tsx
 var about_exports = /* @__PURE__ */ __exportAll({ default: () => about_default });
 var about_default = UNSAFE_withComponentProps(function AboutPage() {
-	return /* @__PURE__ */ jsxs("main", { children: [
+	const { locale } = useParams();
+	const isEnglish = locale === "en";
+	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(PageMetadata, {
+		title: isEnglish ? "About Arta Engineering | Industrial Equipment & Engineering Services" : "درباره آرتا انجینیرینگ | تجهیزات صنعتی و خدمات مهندسی",
+		description: isEnglish ? "Discover Arta Engineering, our company profile, mission, vision and core values. Learn about our approach to industrial equipment supply and engineering solutions." : "با آرتا انجینیرینگ، معرفی شرکت، مأموریت، چشم‌انداز و ارزش‌های اصلی ما آشنا شوید. درباره رویکرد ما در تأمین تجهیزات صنعتی و ارائه راهکارهای مهندسی بیشتر بدانید.",
+		locale: isEnglish ? "en" : "fa"
+	}), /* @__PURE__ */ jsxs("main", { children: [
 		/* @__PURE__ */ jsx(AboutHero, {}),
 		/* @__PURE__ */ jsx(AboutProfile, {}),
 		/* @__PURE__ */ jsx(AboutMissionVision, {}),
 		/* @__PURE__ */ jsx(AboutCoreValues, {}),
 		/* @__PURE__ */ jsx(FinalCTA, {})
-	] });
+	] })] });
 });
 // src/pages/industries.tsx
 var industries_exports = /* @__PURE__ */ __exportAll({ default: () => industries_default });
 var industries_default = UNSAFE_withComponentProps(function IndustriesPage() {
-	return /* @__PURE__ */ jsxs("main", { children: [/* @__PURE__ */ jsx(IndustriesWeServe, { showExploreLinks: false }), /* @__PURE__ */ jsx(FinalCTA, {})] });
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(PageMetadata, {
+		title: currentLocale === "en" ? "Industries We Serve | Arta Engineering" : "صنایع تحت پوشش آرتا انجینیرینگ | راهکارهای تجهیزات صنعتی",
+		description: currentLocale === "en" ? "Explore the industrial sectors served by Arta Engineering and discover equipment supply solutions tailored to different industrial applications." : "با صنایع تحت پوشش آرتا انجینیرینگ و راهکارهای تأمین تجهیزات صنعتی متناسب با نیازها و کاربردهای تخصصی هر صنعت آشنا شوید.",
+		locale: currentLocale
+	}), /* @__PURE__ */ jsxs("main", { children: [/* @__PURE__ */ jsx(IndustriesWeServe, { showExploreLinks: false }), /* @__PURE__ */ jsx(FinalCTA, {})] })] });
 });
 // src/pages/projects.tsx
 var projects_exports = /* @__PURE__ */ __exportAll({ default: () => projects_default });
 var projects_default = UNSAFE_withComponentProps(function ProjectsPage() {
-	return /* @__PURE__ */ jsx("main", { children: /* @__PURE__ */ jsx(FeaturedProjects, {
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(PageMetadata, {
+		title: currentLocale === "en" ? "Industrial Projects & Solutions | Arta Engineering" : "پروژه‌های صنعتی و راهکارهای مهندسی | آرتا انجینیرینگ",
+		description: currentLocale === "en" ? "Explore Arta Engineering's industrial projects, including equipment supply, flow control solutions and industrial instrumentation packages." : "با نمونه پروژه‌های صنعتی آرتا انجینیرینگ در زمینه تأمین تجهیزات، راهکارهای کنترل جریان و بسته‌های ابزار دقیق صنعتی آشنا شوید.",
+		locale: currentLocale
+	}), /* @__PURE__ */ jsx("main", { children: /* @__PURE__ */ jsx(FeaturedProjects, {
 		showViewAll: false,
 		isProjectsPage: true
-	}) });
+	}) })] });
 });
 // src/components/services/ServicesHero.tsx
 function ServicesHero() {
@@ -3919,12 +4439,18 @@ function ServicesCatalog() {
 // src/pages/services.tsx
 var services_exports = /* @__PURE__ */ __exportAll({ default: () => services_default });
 var services_default = UNSAFE_withComponentProps(function ServicesPage() {
-	return /* @__PURE__ */ jsxs("main", { children: [
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(PageMetadata, {
+		title: currentLocale === "en" ? "Industrial Engineering Services | Arta Engineering" : "خدمات مهندسی صنعتی و تأمین تجهیزات | آرتا انجینیرینگ",
+		description: currentLocale === "en" ? "Discover Arta Engineering's industrial engineering services, equipment supply solutions and project-oriented approach for industrial applications." : "با خدمات مهندسی صنعتی آرتا انجینیرینگ، راهکارهای تأمین تجهیزات و رویکرد ما در ارائه راهکارهای متناسب با پروژه‌های صنعتی آشنا شوید.",
+		locale: currentLocale
+	}), /* @__PURE__ */ jsxs("main", { children: [
 		/* @__PURE__ */ jsx(ServicesHero, {}),
 		/* @__PURE__ */ jsx(ServicesCatalog, {}),
 		/* @__PURE__ */ jsx(OurApproach, { variant: "cards" }),
 		/* @__PURE__ */ jsx(FinalCTA, {})
-	] });
+	] })] });
 });
 // src/pages/project-detail.tsx
 var project_detail_exports = /* @__PURE__ */ __exportAll({ default: () => project_detail_default });
@@ -3952,7 +4478,16 @@ var project_detail_default = UNSAFE_withComponentProps(function ProjectDetailPag
 			})
 		]
 	});
-	return /* @__PURE__ */ jsx("main", {
+	const projectTitle = t(project.titleKey);
+	const industryLabel = t(project.industryKey);
+	const projectOverview = t(project.overviewKey);
+	const seoTitle = currentLocale === "en" ? `${projectTitle} | ${industryLabel} | Arta Engineering` : `${projectTitle} | ${industryLabel} | آرتا انجینیرینگ`;
+	const seoDescription = currentLocale === "en" ? `${projectOverview} Explore the project scope, engineering challenges, proposed solutions and equipment involved in this illustrative industrial case study.` : `${projectOverview} با دامنه پروژه، چالش‌های مهندسی، راهکارهای پیشنهادی و تجهیزات به‌کاررفته در این نمونه پروژه مفهومی آشنا شوید.`;
+	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(PageMetadata, {
+		title: seoTitle,
+		description: seoDescription,
+		locale: currentLocale
+	}), /* @__PURE__ */ jsx("main", {
 		className: "\r\n      bg-brand-off-white\r\n      py-12 sm:py-16 lg:py-20\r\n    ",
 		children: /* @__PURE__ */ jsxs("div", {
 			className: "mx-auto max-w-7xl px-6 sm:px-8",
@@ -3986,12 +4521,12 @@ var project_detail_default = UNSAFE_withComponentProps(function ProjectDetailPag
 								children: t("projectDetail.industry")
 							}), /* @__PURE__ */ jsx("p", {
 								className: "\r\n                mt-2 text-sm font-semibold\r\n                text-brand-blue\r\n              ",
-								children: t(project.industryKey)
+								children: industryLabel
 							})]
 						}),
 						/* @__PURE__ */ jsx("h1", {
 							className: "\r\n              mt-6\r\n              text-3xl font-bold leading-[1.5]\r\n              text-brand-navy\r\n              sm:text-4xl sm:leading-[1.4]\r\n              lg:text-5xl lg:leading-[1.3]\r\n            ",
-							children: t(project.titleKey)
+							children: projectTitle
 						}),
 						/* @__PURE__ */ jsx("h2", {
 							className: "\r\n              mt-9 text-xl font-bold\r\n              text-brand-navy\r\n            ",
@@ -3999,7 +4534,7 @@ var project_detail_default = UNSAFE_withComponentProps(function ProjectDetailPag
 						}),
 						/* @__PURE__ */ jsx("p", {
 							className: "\r\n              mt-4 max-w-2xl\r\n              text-base leading-8\r\n              text-brand-graphite\r\n            ",
-							children: t(project.overviewKey)
+							children: projectOverview
 						})
 					] }), /* @__PURE__ */ jsx("div", {
 						className: "\r\n            relative overflow-hidden\r\n            rounded-2xl\r\n            border border-brand-light-gray\r\n            bg-white\r\n            shadow-sm\r\n          ",
@@ -4100,7 +4635,7 @@ var project_detail_default = UNSAFE_withComponentProps(function ProjectDetailPag
 				})
 			]
 		})
-	});
+	})] });
 });
 // src/components/contact/ContactHero.tsx
 function ContactHero() {
@@ -4846,12 +5381,18 @@ function ContactInquiryForm() {
 // src/pages/contact.tsx
 var contact_exports = /* @__PURE__ */ __exportAll({ default: () => contact_default });
 var contact_default = UNSAFE_withComponentProps(function ContactPage() {
-	return /* @__PURE__ */ jsxs("main", { children: [
+	const { locale } = useParams();
+	const currentLocale = locale === "en" ? "en" : "fa";
+	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(PageMetadata, {
+		title: currentLocale === "en" ? "Contact Arta Engineering | Industrial Equipment Inquiries" : "تماس با آرتا انجینیرینگ | ارتباط و درخواست تجهیزات صنعتی",
+		description: currentLocale === "en" ? "Get in touch with Arta Engineering for industrial equipment inquiries, engineering solutions and project-related requests. Send us your inquiry through our contact form." : "برای دریافت اطلاعات درباره تجهیزات صنعتی، راهکارهای مهندسی و خدمات پروژه‌ای با آرتا انجینیرینگ در ارتباط باشید و درخواست خود را از طریق فرم تماس ارسال کنید.",
+		locale: currentLocale
+	}), /* @__PURE__ */ jsxs("main", { children: [
 		/* @__PURE__ */ jsx(ContactHero, {}),
 		/* @__PURE__ */ jsx(InquiryOptions, {}),
 		/* @__PURE__ */ jsx(ContactInquiryForm, {}),
 		/* @__PURE__ */ jsx(FinalCTA, {})
-	] });
+	] })] });
 });
 // src/components/products/ProductCatalog.tsx
 var categoryFilters = [
@@ -5115,7 +5656,13 @@ function ProductCatalog() {
 // src/pages/products.tsx
 var products_exports = /* @__PURE__ */ __exportAll({ default: () => products_default });
 var products_default = UNSAFE_withComponentProps(function ProductsPage() {
-	return /* @__PURE__ */ jsx("main", { children: /* @__PURE__ */ jsx(ProductCatalog, {}) });
+	const { locale } = useParams();
+	const isEnglish = locale === "en";
+	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(PageMetadata, {
+		title: isEnglish ? "Industrial Equipment Catalog | Arta Engineering" : "کاتالوگ تجهیزات صنعتی آرتا انجینیرینگ | پمپ، شیرآلات و ابزار دقیق",
+		description: isEnglish ? "Explore industrial pumps, gate valves, flow meters, pressure transmitters, electric motors and temperature sensors in the Arta Engineering product catalog." : "در کاتالوگ آرتا انجینیرینگ انواع پمپ‌های صنعتی، شیرآلات، فلومتر، ترانسمیتر فشار، موتورهای الکتریکی و سنسورهای دما را مشاهده کنید.",
+		locale: isEnglish ? "en" : "fa"
+	}), /* @__PURE__ */ jsx("main", { children: /* @__PURE__ */ jsx(ProductCatalog, {}) })] });
 });
 // src/components/products/ProductOverview.tsx
 function ProductOverview({ eyebrow, title, category, description, image, imageAlt }) {
@@ -5329,7 +5876,11 @@ var product_detail_default = UNSAFE_withComponentProps(function ProductDetailPag
 			})
 		]
 	});
+	const productTitle = t(product.titleKey);
+	const productDescription = t(product.descriptionKey);
 	const categoryLabel = t(`featuredProducts.categories.${product.category}`);
+	const seoTitle = currentLocale === "en" ? `${productTitle} | ${categoryLabel} | Arta Engineering` : `${productTitle} | ${categoryLabel} | آرتا انجینیرینگ`;
+	const seoDescription = currentLocale === "en" ? `${productDescription} Learn more about ${productTitle}, its product details and available technical information from Arta Engineering.` : `${productDescription} اطلاعات بیشتر درباره ${productTitle}، جزئیات محصول و مشخصات فنی موجود را در آرتا انجینیرینگ مشاهده کنید.`;
 	const features = (product.featureKeys ?? []).map((key) => t(key));
 	const specifications = (product.specifications ?? []).map((specification) => ({
 		label: t(specification.labelKey),
@@ -5337,7 +5888,11 @@ var product_detail_default = UNSAFE_withComponentProps(function ProductDetailPag
 	}));
 	const catalog = product.catalog?.[currentLocale];
 	const quoteHref = `/${currentLocale}/request-quote?product=${encodeURIComponent(product.slug)}`;
-	return /* @__PURE__ */ jsx("main", {
+	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(PageMetadata, {
+		title: seoTitle,
+		description: seoDescription,
+		locale: currentLocale
+	}), /* @__PURE__ */ jsx("main", {
 		dir: currentLocale === "fa" ? "rtl" : "ltr",
 		className: "\r\n        bg-brand-off-white\r\n        py-12\r\n        sm:py-16\r\n        lg:py-20\r\n      ",
 		children: /* @__PURE__ */ jsxs("div", {
@@ -5357,9 +5912,9 @@ var product_detail_default = UNSAFE_withComponentProps(function ProductDetailPag
 				}),
 				/* @__PURE__ */ jsx(ProductOverview, {
 					eyebrow: t("productDetail.eyebrow"),
-					title: t(product.titleKey),
+					title: productTitle,
 					category: categoryLabel,
-					description: t(product.descriptionKey),
+					description: productDescription,
 					image: product.image,
 					imageAlt: t(product.titleKey)
 				}),
@@ -5398,7 +5953,7 @@ var product_detail_default = UNSAFE_withComponentProps(function ProductDetailPag
 				})
 			]
 		})
-	});
+	})] });
 });
 // src/components/request-quote/QuoteHero.tsx
 function QuoteHero({ eyebrow, title, description }) {
@@ -6298,14 +6853,21 @@ var request_quote_default = UNSAFE_withComponentProps(function RequestQuotePage(
 	const { locale } = useParams();
 	const currentLocale = locale === "en" ? "en" : "fa";
 	const { t } = useTranslation("common", { lng: currentLocale });
-	return /* @__PURE__ */ jsxs("main", {
+	const quoteTitle = t("quotePage.title");
+	const quoteDescription = t("quotePage.description");
+	const seoTitle = currentLocale === "en" ? `${quoteTitle} | Arta Engineering` : `${quoteTitle} | آرتا انجینیرینگ`;
+	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(PageMetadata, {
+		title: seoTitle,
+		description: quoteDescription,
+		locale: currentLocale
+	}), /* @__PURE__ */ jsxs("main", {
 		dir: currentLocale === "fa" ? "rtl" : "ltr",
 		children: [/* @__PURE__ */ jsx(QuoteHero, {
 			eyebrow: t("quotePage.eyebrow"),
-			title: t("quotePage.title"),
-			description: t("quotePage.description")
+			title: quoteTitle,
+			description: quoteDescription
 		}), /* @__PURE__ */ jsx(QuoteForm, { locale: currentLocale })]
-	});
+	})] });
 });
 // src/components/contact-inquiries/TrackInquiryHero.tsx
 function TrackInquiryHero() {
@@ -6673,9 +7235,24 @@ function AdminContactInquiryAction() {
 	const { locale } = useParams();
 	const currentLocale = locale === "en" ? "en" : "fa";
 	const { t } = useTranslation("common", { lng: currentLocale });
-	const [searchParams] = useSearchParams();
-	const trackingCode = searchParams.get("trackingCode") ?? "";
-	const token = searchParams.get("token") ?? "";
+	const [adminActionParams] = useState(() => {
+		const currentUrl = new URL(window.location.href);
+		const fragmentParams = new URLSearchParams(currentUrl.hash.slice(1));
+		return {
+			trackingCode: fragmentParams.get("trackingCode") ?? currentUrl.searchParams.get("trackingCode") ?? "",
+			token: fragmentParams.get("token") ?? currentUrl.searchParams.get("token") ?? ""
+		};
+	});
+	const { trackingCode, token } = adminActionParams;
+	useEffect(() => {
+		const currentUrl = new URL(window.location.href);
+		const fragmentParams = new URLSearchParams(currentUrl.hash.slice(1));
+		if (!(fragmentParams.has("trackingCode") || fragmentParams.has("token") || currentUrl.searchParams.has("trackingCode") || currentUrl.searchParams.has("token"))) return;
+		currentUrl.hash = "";
+		currentUrl.searchParams.delete("trackingCode");
+		currentUrl.searchParams.delete("token");
+		window.history.replaceState(window.history.state, "", `${currentUrl.pathname}${currentUrl.search}`);
+	}, []);
 	const [preview, setPreview] = useState(null);
 	const [selectedStatus, setSelectedStatus] = useState("");
 	const [updatedStatus, setUpdatedStatus] = useState(null);
@@ -6769,6 +7346,11 @@ function AdminContactInquiryAction() {
 				});
 				return;
 			}
+			setPreview((current) => current ? {
+				...current,
+				currentStatus: operation.data.status,
+				allowedStatuses: []
+			} : current);
 			setUpdatedStatus(operation.data.status);
 			setIsConfirming(false);
 		} catch (error) {
@@ -7062,6 +7644,2580 @@ var SectionPlaceholder_default = UNSAFE_withComponentProps(function SectionPlace
 		]
 	});
 });
+// src/features/admin-auth/api/admin-auth.api.ts
+async function loginAdmin(input) {
+	return (await (void 0)("/api/admin-auth/login", {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify(input)
+	})).data.admin;
+}
+async function getCurrentAdmin() {
+	return (await (void 0)("/api/admin-auth/me", { method: "GET" })).data.admin;
+}
+async function logoutAdmin() {
+	await (void 0)("/api/admin-auth/logout", { method: "POST" });
+}
+// src/pages/admin-login.tsx
+var admin_login_exports = /* @__PURE__ */ __exportAll({ default: () => admin_login_default });
+var admin_login_default = UNSAFE_withComponentProps(function AdminLoginPage() {
+	const navigate = useNavigate();
+	const { t, i18n } = useTranslation();
+	const isPersian = (i18n.resolvedLanguage ?? i18n.language).startsWith("fa");
+	const [email, setEmail] = useState("");
+	const [password, setPassword] = useState("");
+	const [showPassword, setShowPassword] = useState(false);
+	const [isCheckingSession, setIsCheckingSession] = useState(true);
+	const [isSubmitting, setIsSubmitting] = useState(false);
+	const [errorMessage, setErrorMessage] = useState("");
+	useEffect(() => {
+		let isActive = true;
+		async function checkSession() {
+			try {
+				await getCurrentAdmin();
+				if (isActive) navigate("/admin/overview", { replace: true });
+			} catch (error) {
+				if (!isActive) return;
+				if (!(error instanceof void 0) || error.status !== 401) setErrorMessage(t("adminDashboard.login.genericError"));
+			} finally {
+				if (isActive) setIsCheckingSession(false);
+			}
+		}
+		checkSession();
+		return () => {
+			isActive = false;
+		};
+	}, [navigate, t]);
+	async function handleSubmit(event) {
+		event.preventDefault();
+		if (isSubmitting) return;
+		setErrorMessage("");
+		setIsSubmitting(true);
+		try {
+			await loginAdmin({
+				email: email.trim(),
+				password
+			});
+			navigate("/admin/overview", { replace: true });
+		} catch (error) {
+			if (error instanceof void 0) {
+				if (error.status === 401) setErrorMessage(t("adminDashboard.login.invalidCredentials"));
+				else if (error.status === 429) setErrorMessage(t("adminDashboard.login.rateLimited"));
+				else setErrorMessage(t("adminDashboard.login.genericError"));
+			} else setErrorMessage(t("adminDashboard.login.genericError"));
+		} finally {
+			setIsSubmitting(false);
+		}
+	}
+	async function toggleLanguage() {
+		await i18n.changeLanguage(isPersian ? "en" : "fa");
+	}
+	return /* @__PURE__ */ jsxs("main", {
+		dir: isPersian ? "rtl" : "ltr",
+		className: "relative flex min-h-screen items-center justify-center overflow-hidden bg-brand-navy px-4 py-10 sm:px-6",
+		children: [
+			/* @__PURE__ */ jsx("div", {
+				"aria-hidden": "true",
+				className: "pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full border border-white/10"
+			}),
+			/* @__PURE__ */ jsx("div", {
+				"aria-hidden": "true",
+				className: "pointer-events-none absolute -bottom-48 -right-32 h-[500px] w-[500px] rounded-full border border-white/10"
+			}),
+			/* @__PURE__ */ jsxs("section", {
+				className: "relative grid w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-2xl lg:grid-cols-2",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "relative hidden min-h-[600px] flex-col justify-between overflow-hidden bg-brand-navy p-10 text-white lg:flex xl:p-14",
+					children: [
+						/* @__PURE__ */ jsx("div", {
+							"aria-hidden": "true",
+							className: "absolute -bottom-28 -left-28 h-80 w-80 rounded-full border border-white/10"
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "relative",
+							children: [
+								/* @__PURE__ */ jsx("div", {
+									className: "mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-copper",
+									children: /* @__PURE__ */ jsx(ShieldCheck, {
+										size: 30,
+										strokeWidth: 1.7
+									})
+								}),
+								/* @__PURE__ */ jsx("p", {
+									className: "text-sm font-semibold tracking-[0.2em] text-brand-copper",
+									children: "ARTA ENGINEERING"
+								}),
+								/* @__PURE__ */ jsx("h1", {
+									className: "mt-5 max-w-sm text-3xl leading-relaxed font-semibold",
+									children: t("adminDashboard.brandSubtitle")
+								})
+							]
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "relative",
+							children: [/* @__PURE__ */ jsx("div", { className: "mb-5 h-px w-16 bg-brand-copper" }), /* @__PURE__ */ jsx("p", {
+								className: "text-sm leading-7 text-white/60",
+								children: "ARTA ENGINEERING"
+							})]
+						})
+					]
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "flex min-h-[600px] flex-col justify-center px-6 py-10 sm:px-12 lg:px-14",
+					children: [
+						/* @__PURE__ */ jsxs("div", {
+							className: "mb-12 flex items-center justify-between",
+							children: [/* @__PURE__ */ jsxs("div", {
+								className: "flex items-center gap-3 lg:hidden",
+								children: [/* @__PURE__ */ jsx("div", {
+									className: "flex h-10 w-10 items-center justify-center rounded-xl bg-brand-navy text-white",
+									children: /* @__PURE__ */ jsx(ShieldCheck, { size: 23 })
+								}), /* @__PURE__ */ jsx("span", {
+									className: "text-sm font-bold tracking-wider text-brand-navy",
+									children: "ARTA ENGINEERING"
+								})]
+							}), /* @__PURE__ */ jsxs("button", {
+								type: "button",
+								onClick: () => void toggleLanguage(),
+								className: "ms-auto flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-brand-graphite transition hover:bg-brand-light-gray",
+								"aria-label": t("adminDashboard.common.language"),
+								children: [/* @__PURE__ */ jsx(Languages, { size: 17 }), /* @__PURE__ */ jsx("span", { children: isPersian ? t("adminDashboard.common.english") : t("adminDashboard.common.persian") })]
+							})]
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "mb-8",
+							children: [
+								/* @__PURE__ */ jsx("p", {
+									className: "mb-3 text-sm font-semibold tracking-widest text-brand-copper",
+									children: "ARTA ENGINEERING"
+								}),
+								/* @__PURE__ */ jsx("h2", {
+									className: "text-2xl font-bold text-brand-navy sm:text-3xl",
+									children: t("adminDashboard.login.title")
+								}),
+								/* @__PURE__ */ jsx("p", {
+									className: "mt-3 text-sm leading-7 text-brand-graphite/70",
+									children: t("adminDashboard.login.description")
+								})
+							]
+						}),
+						/* @__PURE__ */ jsxs("form", {
+							onSubmit: handleSubmit,
+							className: "space-y-6",
+							children: [
+								/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+									htmlFor: "admin-email",
+									className: "mb-2 block text-sm font-semibold text-brand-graphite",
+									children: t("adminDashboard.login.email")
+								}), /* @__PURE__ */ jsx("input", {
+									id: "admin-email",
+									type: "email",
+									name: "email",
+									value: email,
+									onChange: (event) => setEmail(event.target.value),
+									placeholder: t("adminDashboard.login.emailPlaceholder"),
+									autoComplete: "username",
+									required: true,
+									disabled: isCheckingSession || isSubmitting,
+									dir: "ltr",
+									className: "w-full rounded-xl border border-brand-light-gray bg-white px-4 py-3.5 text-left text-sm text-brand-graphite outline-none transition placeholder:text-brand-graphite/40 focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/10 disabled:cursor-not-allowed disabled:opacity-60"
+								})] }),
+								/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+									htmlFor: "admin-password",
+									className: "mb-2 block text-sm font-semibold text-brand-graphite",
+									children: t("adminDashboard.login.password")
+								}), /* @__PURE__ */ jsxs("div", {
+									className: "relative",
+									children: [/* @__PURE__ */ jsx("input", {
+										id: "admin-password",
+										type: showPassword ? "text" : "password",
+										name: "password",
+										value: password,
+										onChange: (event) => setPassword(event.target.value),
+										placeholder: t("adminDashboard.login.passwordPlaceholder"),
+										autoComplete: "current-password",
+										required: true,
+										disabled: isCheckingSession || isSubmitting,
+										dir: "ltr",
+										className: "w-full rounded-lg border border-brand-light-gray bg-white py-3 pl-4 pr-12 text-sm text-brand-graphite outline-none transition placeholder:text-brand-graphite/35 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/10"
+									}), /* @__PURE__ */ jsx("button", {
+										type: "button",
+										onClick: () => setShowPassword((current) => !current),
+										disabled: isCheckingSession || isSubmitting,
+										className: "absolute inset-y-0 right-3 flex items-center text-brand-graphite/50 transition hover:text-brand-navy disabled:cursor-not-allowed",
+										"aria-label": showPassword ? t("adminDashboard.login.hidePassword") : t("adminDashboard.login.showPassword"),
+										children: showPassword ? /* @__PURE__ */ jsx(EyeOff, { size: 19 }) : /* @__PURE__ */ jsx(Eye, { size: 19 })
+									})]
+								})] }),
+								errorMessage && /* @__PURE__ */ jsx("div", {
+									role: "alert",
+									className: "rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-700",
+									children: errorMessage
+								}),
+								/* @__PURE__ */ jsx("button", {
+									type: "submit",
+									disabled: isCheckingSession || isSubmitting || !email.trim() || !password,
+									className: "flex w-full items-center justify-center gap-3 rounded-xl bg-brand-copper px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-copper/90 focus:outline-none focus:ring-4 focus:ring-brand-copper/20 disabled:cursor-not-allowed disabled:opacity-60",
+									children: isCheckingSession || isSubmitting ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(LoaderCircle, {
+										size: 19,
+										className: "animate-spin"
+									}), /* @__PURE__ */ jsx("span", { children: isCheckingSession ? t("adminDashboard.common.loading") : t("adminDashboard.login.submitting") })] }) : t("adminDashboard.login.submit")
+								})
+							]
+						}),
+						/* @__PURE__ */ jsx("a", {
+							href: isPersian ? "/fa" : "/en",
+							className: "mt-8 inline-flex items-center justify-center gap-2 text-sm font-medium text-brand-graphite/60 transition hover:text-brand-blue",
+							children: isPersian ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(ArrowLeft, { size: 17 }), t("adminDashboard.login.backToWebsite")] }) : /* @__PURE__ */ jsxs(Fragment, { children: [t("adminDashboard.login.backToWebsite"), /* @__PURE__ */ jsx(ArrowLeft, { size: 17 })] })
+						})
+					]
+				})]
+			})
+		]
+	});
+});
+// src/layouts/admin-layout.tsx
+var admin_layout_exports = /* @__PURE__ */ __exportAll({ default: () => admin_layout_default });
+var admin_layout_default = UNSAFE_withComponentProps(function AdminLayout() {
+	const navigate = useNavigate();
+	const { t, i18n } = useTranslation();
+	const isPersian = (i18n.resolvedLanguage ?? i18n.language).startsWith("fa");
+	const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+	const [admin, setAdmin] = useState(null);
+	const [isCheckingSession, setIsCheckingSession] = useState(true);
+	const [isLoggingOut, setIsLoggingOut] = useState(false);
+	const [errorMessage, setErrorMessage] = useState("");
+	const [retryCount, setRetryCount] = useState(0);
+	useEffect(() => {
+		let isActive = true;
+		async function verifySession() {
+			try {
+				const currentAdmin = await getCurrentAdmin();
+				if (isActive) {
+					setAdmin(currentAdmin);
+					setErrorMessage("");
+				}
+			} catch (error) {
+				if (!isActive) return;
+				if (error instanceof void 0 && error.status === 401) navigate("/admin/login", { replace: true });
+				else setErrorMessage(t("adminDashboard.errors.generic"));
+			} finally {
+				if (isActive) setIsCheckingSession(false);
+			}
+		}
+		verifySession();
+		return () => {
+			isActive = false;
+		};
+	}, [
+		navigate,
+		t,
+		retryCount
+	]);
+	async function handleLogout() {
+		if (isLoggingOut) return;
+		setIsLoggingOut(true);
+		setErrorMessage("");
+		try {
+			await logoutAdmin();
+			navigate("/admin/login", { replace: true });
+		} catch {
+			setErrorMessage(t("adminDashboard.errors.generic"));
+		} finally {
+			setIsLoggingOut(false);
+		}
+	}
+	if (isCheckingSession) return /* @__PURE__ */ jsx("main", {
+		dir: isPersian ? "rtl" : "ltr",
+		className: "flex min-h-screen items-center justify-center bg-brand-off-white",
+		children: /* @__PURE__ */ jsx(LoaderCircle, {
+			size: 32,
+			className: "animate-spin text-brand-copper"
+		})
+	});
+	if (!admin) return /* @__PURE__ */ jsx("main", {
+		dir: isPersian ? "rtl" : "ltr",
+		className: "flex min-h-screen items-center justify-center bg-brand-off-white px-4",
+		children: /* @__PURE__ */ jsxs("div", {
+			className: "w-full max-w-md rounded-2xl border border-brand-light-gray bg-white p-8 text-center shadow-sm",
+			children: [/* @__PURE__ */ jsx("p", {
+				className: "text-sm leading-7 text-red-600",
+				children: errorMessage || t("adminDashboard.errors.generic")
+			}), /* @__PURE__ */ jsx("button", {
+				type: "button",
+				onClick: () => {
+					setIsCheckingSession(true);
+					setRetryCount((current) => current + 1);
+				},
+				className: "mt-5 rounded-xl bg-brand-navy px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-blue",
+				children: t("adminDashboard.common.retry")
+			})]
+		})
+	});
+	return /* @__PURE__ */ jsxs("div", {
+		dir: isPersian ? "rtl" : "ltr",
+		className: "min-h-screen bg-brand-off-white",
+		children: [
+			isMobileSidebarOpen && /* @__PURE__ */ jsx("button", {
+				type: "button",
+				"aria-label": isPersian ? "بستن منو" : "Close navigation",
+				onClick: () => setIsMobileSidebarOpen(false),
+				className: "fixed inset-0 z-30 bg-brand-navy/40 lg:hidden"
+			}),
+			/* @__PURE__ */ jsxs("aside", {
+				className: `fixed inset-y-0 start-0 z-40 flex w-64 flex-col border-e border-brand-light-gray bg-white px-5 py-6 shadow-xl transition-transform duration-300 lg:translate-x-0 lg:shadow-none ${isMobileSidebarOpen ? "translate-x-0" : isPersian ? "translate-x-full" : "-translate-x-full"}`,
+				children: [
+					/* @__PURE__ */ jsxs("div", {
+						className: "mb-12 flex items-center justify-between gap-2",
+						children: [/* @__PURE__ */ jsxs(Link, {
+							to: "/admin/overview",
+							onClick: () => setIsMobileSidebarOpen(false),
+							className: "flex min-w-0 items-center gap-3",
+							children: [/* @__PURE__ */ jsx("div", {
+								className: "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-navy text-brand-copper",
+								children: /* @__PURE__ */ jsx(ShieldCheck, { size: 24 })
+							}), /* @__PURE__ */ jsxs("div", {
+								className: "min-w-0",
+								children: [/* @__PURE__ */ jsx("p", {
+									className: "truncate text-sm font-bold tracking-wider text-brand-navy",
+									children: "ARTA ENGINEERING"
+								}), /* @__PURE__ */ jsx("p", {
+									className: "mt-1 text-xs text-brand-graphite/50",
+									children: t("adminDashboard.brandSubtitle")
+								})]
+							})]
+						}), /* @__PURE__ */ jsx("button", {
+							type: "button",
+							onClick: () => setIsMobileSidebarOpen(false),
+							"aria-label": isPersian ? "بستن منو" : "Close navigation",
+							className: "rounded-lg p-2 text-brand-graphite transition hover:bg-brand-light-gray lg:hidden",
+							children: /* @__PURE__ */ jsx(X, { size: 20 })
+						})]
+					}),
+					/* @__PURE__ */ jsxs("nav", {
+						className: "flex-1 space-y-2",
+						children: [
+							/* @__PURE__ */ jsx("p", {
+								className: "mb-4 px-3 text-xs font-semibold tracking-wider text-brand-graphite/40",
+								children: t("adminDashboard.navigation.overview")
+							}),
+							/* @__PURE__ */ jsxs(NavLink, {
+								onClick: () => setIsMobileSidebarOpen(false),
+								to: "/admin/overview",
+								className: ({ isActive }) => `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${isActive ? "bg-brand-navy text-white" : "text-brand-graphite/70 hover:bg-brand-light-gray/60 hover:text-brand-navy"}`,
+								children: [/* @__PURE__ */ jsx(LayoutDashboard, { size: 19 }), /* @__PURE__ */ jsx("span", { children: t("adminDashboard.navigation.overview") })]
+							}),
+							/* @__PURE__ */ jsxs(NavLink, {
+								onClick: () => setIsMobileSidebarOpen(false),
+								to: "/admin/quote-requests",
+								className: ({ isActive }) => `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${isActive ? "bg-brand-navy text-white" : "text-brand-graphite/70 hover:bg-brand-light-gray/60 hover:text-brand-navy"}`,
+								children: [/* @__PURE__ */ jsx(ClipboardList, { size: 19 }), /* @__PURE__ */ jsx("span", { children: t("adminDashboard.navigation.quoteRequests") })]
+							}),
+							/* @__PURE__ */ jsxs(NavLink, {
+								onClick: () => setIsMobileSidebarOpen(false),
+								to: "/admin/contact-inquiries",
+								className: ({ isActive }) => `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${isActive ? "bg-brand-navy text-white" : "text-brand-graphite/70 hover:bg-brand-light-gray/60 hover:text-brand-navy"}`,
+								children: [/* @__PURE__ */ jsx(MessageSquareText, { size: 19 }), /* @__PURE__ */ jsx("span", { children: t("adminDashboard.navigation.contactInquiries") })]
+							})
+						]
+					}),
+					/* @__PURE__ */ jsxs("div", {
+						className: "border-t border-brand-light-gray pt-5",
+						children: [/* @__PURE__ */ jsx("p", {
+							className: "truncate text-sm font-semibold text-brand-navy",
+							dir: "ltr",
+							children: admin.email
+						}), /* @__PURE__ */ jsx("p", {
+							className: "mt-1 text-xs text-brand-graphite/50",
+							children: t("adminDashboard.brandSubtitle")
+						})]
+					})
+				]
+			}),
+			/* @__PURE__ */ jsxs("div", {
+				className: "min-h-screen lg:ps-64",
+				children: [/* @__PURE__ */ jsxs("header", {
+					className: "sticky top-0 z-20 flex h-20 items-center justify-between border-b border-brand-light-gray bg-white/95 px-5 backdrop-blur sm:px-8",
+					children: [
+						/* @__PURE__ */ jsxs("div", {
+							className: "flex items-center gap-3 lg:hidden",
+							children: [
+								/* @__PURE__ */ jsx("button", {
+									type: "button",
+									onClick: () => setIsMobileSidebarOpen(true),
+									"aria-label": isPersian ? "باز کردن منو" : "Open navigation",
+									"aria-expanded": isMobileSidebarOpen,
+									className: "rounded-lg p-2 text-brand-navy transition hover:bg-brand-light-gray",
+									children: /* @__PURE__ */ jsx(Menu, { size: 22 })
+								}),
+								/* @__PURE__ */ jsx(ShieldCheck, {
+									size: 24,
+									className: "text-brand-copper"
+								}),
+								/* @__PURE__ */ jsx("span", {
+									className: "text-sm font-bold tracking-wider text-brand-navy",
+									children: "ARTA ENGINEERING"
+								})
+							]
+						}),
+						/* @__PURE__ */ jsx("div", {
+							className: "hidden lg:block",
+							children: /* @__PURE__ */ jsx("p", {
+								className: "text-sm font-semibold text-brand-navy",
+								children: t("adminDashboard.brandSubtitle")
+							})
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "flex items-center gap-4",
+							children: [/* @__PURE__ */ jsx("span", {
+								dir: "ltr",
+								className: "hidden text-sm text-brand-graphite/60 sm:block",
+								children: admin.email
+							}), /* @__PURE__ */ jsxs("button", {
+								type: "button",
+								onClick: () => void handleLogout(),
+								disabled: isLoggingOut,
+								className: "inline-flex items-center gap-2 rounded-xl border border-brand-light-gray px-3 py-2.5 text-sm font-medium text-brand-graphite transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-60 sm:px-4",
+								children: [isLoggingOut ? /* @__PURE__ */ jsx(LoaderCircle, {
+									size: 17,
+									className: "animate-spin"
+								}) : /* @__PURE__ */ jsx(LogOut, { size: 17 }), /* @__PURE__ */ jsx("span", { children: isLoggingOut ? t("adminDashboard.common.loggingOut") : t("adminDashboard.common.logout") })]
+							})]
+						})
+					]
+				}), /* @__PURE__ */ jsxs("main", {
+					className: "mx-auto max-w-7xl px-5 py-8 sm:px-8",
+					children: [errorMessage && /* @__PURE__ */ jsx("div", {
+						role: "alert",
+						className: "mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700",
+						children: errorMessage
+					}), /* @__PURE__ */ jsx(Outlet, {})]
+				})]
+			})
+		]
+	});
+});
+// src/features/admin/quote-requests/admin-quote-requests.api.ts
+async function getAdminQuoteRequests(input = {}) {
+	const params = new URLSearchParams();
+	if (input.page !== void 0) params.set("page", String(input.page));
+	if (input.pageSize !== void 0) params.set("pageSize", String(input.pageSize));
+	if (input.status) params.set("status", input.status);
+	if (input.search?.trim()) params.set("search", input.search.trim());
+	const queryString = params.toString();
+	return (await (void 0)(queryString ? `/api/admin/quote-requests?${queryString}` : "/api/admin/quote-requests", { method: "GET" })).data;
+}
+async function getAdminQuoteRequestById(id) {
+	return (await (void 0)(`/api/admin/quote-requests/${encodeURIComponent(id)}`, { method: "GET" })).data;
+}
+async function downloadAdminQuoteRequestAttachment(requestId, attachmentId) {
+	return (void 0)(`/api/admin/quote-requests/${encodeURIComponent(requestId)}/attachments/${encodeURIComponent(attachmentId)}/download`, { method: "GET" });
+}
+async function updateAdminQuoteRequestStatus(requestId, toStatus) {
+	await (void 0)(`/api/admin/quote-requests/${encodeURIComponent(requestId)}/status`, {
+		method: "PATCH",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({ toStatus })
+	});
+}
+async function getAdminQuoteRequestStats() {
+	return (await (void 0)("/api/admin/quote-requests/stats", { method: "GET" })).data;
+}
+// src/features/admin/contact-inquiries/admin-contact-inquiry.api.ts
+async function getAdminContactInquiries(input = {}) {
+	const params = new URLSearchParams();
+	if (input.page !== void 0) params.set("page", String(input.page));
+	if (input.pageSize !== void 0) params.set("pageSize", String(input.pageSize));
+	if (input.status) params.set("status", input.status);
+	if (input.search?.trim()) params.set("search", input.search.trim());
+	const queryString = params.toString();
+	return (await (void 0)(queryString ? `/api/admin/contact-inquiries?${queryString}` : "/api/admin/contact-inquiries", { method: "GET" })).data;
+}
+async function getAdminContactInquiryById(id) {
+	return (await (void 0)(`/api/admin/contact-inquiries/${encodeURIComponent(id)}`, { method: "GET" })).data;
+}
+async function updateAdminContactInquiryStatus(inquiryId, toStatus) {
+	return (await (void 0)(`/api/admin/contact-inquiries/${encodeURIComponent(inquiryId)}/status`, {
+		method: "PATCH",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({ toStatus })
+	})).data;
+}
+async function getAdminContactInquiryStats() {
+	return (await (void 0)("/api/admin/contact-inquiries/stats", { method: "GET" })).data;
+}
+// src/pages/admin-overview.tsx
+var admin_overview_exports = /* @__PURE__ */ __exportAll({ default: () => admin_overview_default });
+var STATUS_STYLES = {
+	NEW: "bg-blue-50 text-blue-700",
+	UNDER_REVIEW: "bg-amber-50 text-amber-700",
+	QUOTED: "bg-emerald-50 text-emerald-700",
+	CLOSED: "bg-brand-graphite/10 text-brand-graphite"
+};
+var CONTACT_INQUIRY_STATUS_STYLES = {
+	RECEIVED: "bg-blue-50 text-blue-700",
+	UNDER_REVIEW: "bg-amber-50 text-amber-700",
+	REPLIED: "bg-emerald-50 text-emerald-700",
+	CLOSED: "bg-brand-graphite/10 text-brand-graphite"
+};
+var admin_overview_default = UNSAFE_withComponentProps(function AdminOverviewPage() {
+	const { t, i18n } = useTranslation();
+	const navigate = useNavigate();
+	const [stats, setStats] = useState(null);
+	const [recentRequests, setRecentRequests] = useState([]);
+	const [recentInquiries, setRecentInquiries] = useState([]);
+	const [contactInquiryStats, setContactInquiryStats] = useState(null);
+	const [isLoading, setIsLoading] = useState(true);
+	const [hasError, setHasError] = useState(false);
+	useEffect(() => {
+		let isMounted = true;
+		async function loadDashboardData() {
+			try {
+				setIsLoading(true);
+				setHasError(false);
+				const [statsResult, requestsResult, contactInquiryStatsResult, inquiriesResult] = await Promise.all([
+					getAdminQuoteRequestStats(),
+					getAdminQuoteRequests({
+						page: 1,
+						pageSize: 5
+					}),
+					getAdminContactInquiryStats(),
+					getAdminContactInquiries({
+						page: 1,
+						pageSize: 5
+					})
+				]);
+				if (isMounted) {
+					setStats(statsResult);
+					setRecentRequests(requestsResult.items);
+					setContactInquiryStats(contactInquiryStatsResult);
+					setRecentInquiries(inquiriesResult.items);
+				}
+			} catch (error) {
+				if (!isMounted) return;
+				if (error instanceof void 0 && error.status === 401) {
+					navigate("/admin/login", { replace: true });
+					return;
+				}
+				setHasError(true);
+			} finally {
+				if (isMounted) setIsLoading(false);
+			}
+		}
+		loadDashboardData();
+		return () => {
+			isMounted = false;
+		};
+	}, [navigate]);
+	const statCards = [
+		{
+			key: "totalRequests",
+			value: stats?.total,
+			icon: ClipboardList,
+			iconStyle: "bg-brand-navy/10 text-brand-navy"
+		},
+		{
+			key: "newRequests",
+			value: stats?.new,
+			icon: FilePlus2,
+			iconStyle: "bg-blue-50 text-blue-700"
+		},
+		{
+			key: "underReview",
+			value: stats?.underReview,
+			icon: Clock3,
+			iconStyle: "bg-amber-50 text-amber-700"
+		},
+		{
+			key: "quoted",
+			value: stats?.quoted,
+			icon: FileCheck2,
+			iconStyle: "bg-emerald-50 text-emerald-700"
+		},
+		{
+			key: "closed",
+			value: stats?.closed,
+			icon: Archive,
+			iconStyle: "bg-brand-graphite/10 text-brand-graphite"
+		}
+	];
+	const contactInquiryStatCards = [
+		{
+			key: "totalContactInquiries",
+			value: contactInquiryStats?.total,
+			icon: MessageSquareText,
+			iconStyle: "bg-brand-navy/10 text-brand-navy"
+		},
+		{
+			key: "receivedInquiries",
+			value: contactInquiryStats?.received,
+			icon: Mail,
+			iconStyle: "bg-blue-50 text-blue-700"
+		},
+		{
+			key: "underReviewInquiries",
+			value: contactInquiryStats?.underReview,
+			icon: Clock3,
+			iconStyle: "bg-amber-50 text-amber-700"
+		},
+		{
+			key: "repliedInquiries",
+			value: contactInquiryStats?.replied,
+			icon: CheckCircle2,
+			iconStyle: "bg-emerald-50 text-emerald-700"
+		},
+		{
+			key: "closedInquiries",
+			value: contactInquiryStats?.closed,
+			icon: Archive,
+			iconStyle: "bg-brand-graphite/10 text-brand-graphite"
+		}
+	];
+	function formatDate(dateString) {
+		return new Intl.DateTimeFormat(i18n.language, { dateStyle: "medium" }).format(new Date(dateString));
+	}
+	return /* @__PURE__ */ jsxs("section", {
+		className: "space-y-8",
+		children: [
+			/* @__PURE__ */ jsxs("div", { children: [
+				/* @__PURE__ */ jsxs("div", {
+					className: "mb-3 flex items-center gap-2 text-sm font-medium text-brand-copper",
+					children: [/* @__PURE__ */ jsx(LayoutDashboard, { size: 17 }), /* @__PURE__ */ jsx("span", { children: "ARTA ENGINEERING / ADMIN" })]
+				}),
+				/* @__PURE__ */ jsx("h1", {
+					className: "text-2xl font-bold text-brand-navy sm:text-3xl",
+					children: t("adminDashboard.overview.title")
+				}),
+				/* @__PURE__ */ jsx("p", {
+					className: "mt-3 max-w-2xl text-sm leading-7 text-brand-graphite/60",
+					children: t("adminDashboard.overview.description")
+				})
+			] }),
+			/* @__PURE__ */ jsx("div", {
+				className: "grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5",
+				children: statCards.map((card) => {
+					const Icon = card.icon;
+					return /* @__PURE__ */ jsxs("div", {
+						className: "rounded-2xl border border-brand-light-gray bg-white p-5 shadow-sm",
+						children: [/* @__PURE__ */ jsxs("div", {
+							className: "flex items-center justify-between gap-3",
+							children: [/* @__PURE__ */ jsx("p", {
+								className: "text-sm font-medium text-brand-graphite/60",
+								children: t(`adminDashboard.overview.${card.key}`)
+							}), /* @__PURE__ */ jsx("div", {
+								className: `flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${card.iconStyle}`,
+								children: /* @__PURE__ */ jsx(Icon, { size: 20 })
+							})]
+						}), /* @__PURE__ */ jsx("div", {
+							className: "mt-5",
+							children: isLoading ? /* @__PURE__ */ jsx("div", { className: "h-9 w-16 animate-pulse rounded-lg bg-brand-light-gray" }) : /* @__PURE__ */ jsx("p", {
+								className: "text-3xl font-bold tabular-nums text-brand-navy",
+								children: card.value ?? "—"
+							})
+						})]
+					}, card.key);
+				})
+			}),
+			/* @__PURE__ */ jsxs("div", {
+				className: "space-y-4",
+				children: [/* @__PURE__ */ jsx("h2", {
+					className: "text-lg font-bold text-brand-navy",
+					children: t("adminDashboard.overview.contactInquiryStatistics")
+				}), /* @__PURE__ */ jsx("div", {
+					className: "grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5",
+					children: contactInquiryStatCards.map((card) => {
+						const Icon = card.icon;
+						return /* @__PURE__ */ jsxs("div", {
+							className: "rounded-2xl border border-brand-light-gray bg-white p-5 shadow-sm",
+							children: [/* @__PURE__ */ jsxs("div", {
+								className: "flex items-center justify-between gap-3",
+								children: [/* @__PURE__ */ jsx("p", {
+									className: "text-sm font-medium text-brand-graphite/60",
+									children: t(`adminDashboard.overview.${card.key}`)
+								}), /* @__PURE__ */ jsx("div", {
+									className: `flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${card.iconStyle}`,
+									children: /* @__PURE__ */ jsx(Icon, { size: 20 })
+								})]
+							}), /* @__PURE__ */ jsx("div", {
+								className: "mt-5",
+								children: isLoading ? /* @__PURE__ */ jsx("div", { className: "h-9 w-16 animate-pulse rounded-lg bg-brand-light-gray" }) : /* @__PURE__ */ jsx("p", {
+									className: "text-3xl font-bold tabular-nums text-brand-navy",
+									children: card.value ?? "—"
+								})
+							})]
+						}, card.key);
+					})
+				})]
+			}),
+			hasError && /* @__PURE__ */ jsxs("div", {
+				role: "alert",
+				className: "flex flex-col gap-3 rounded-xl border border-red-200 bg-red-50 p-5 sm:flex-row sm:items-center sm:justify-between",
+				children: [/* @__PURE__ */ jsx("p", {
+					className: "text-sm text-red-700",
+					children: t("adminDashboard.overview.loadError")
+				}), /* @__PURE__ */ jsx("button", {
+					type: "button",
+					onClick: () => navigate(0),
+					className: "text-sm font-semibold text-red-700 underline underline-offset-4",
+					children: t("adminDashboard.common.retry")
+				})]
+			}),
+			/* @__PURE__ */ jsxs("div", {
+				className: "overflow-hidden rounded-2xl border border-brand-light-gray bg-white shadow-sm",
+				children: [
+					/* @__PURE__ */ jsxs("div", {
+						className: "flex items-center justify-between gap-4 border-b border-brand-light-gray p-5 sm:px-6",
+						children: [/* @__PURE__ */ jsx("h2", {
+							className: "text-lg font-bold text-brand-navy",
+							children: t("adminDashboard.overview.recentRequests")
+						}), /* @__PURE__ */ jsx("button", {
+							type: "button",
+							onClick: () => navigate("/admin/quote-requests"),
+							className: "shrink-0 text-sm font-semibold text-brand-copper transition-colors hover:text-brand-navy",
+							children: t("adminDashboard.overview.viewAll")
+						})]
+					}),
+					isLoading && /* @__PURE__ */ jsx("div", {
+						className: "divide-y divide-brand-light-gray",
+						children: Array.from({ length: 5 }).map((_, index) => /* @__PURE__ */ jsxs("div", {
+							className: "flex animate-pulse items-center gap-4 px-5 py-5 sm:px-6",
+							children: [
+								/* @__PURE__ */ jsx("div", { className: "h-4 w-28 rounded bg-brand-light-gray" }),
+								/* @__PURE__ */ jsx("div", { className: "h-4 flex-1 rounded bg-brand-light-gray" }),
+								/* @__PURE__ */ jsx("div", { className: "h-4 w-24 rounded bg-brand-light-gray" })
+							]
+						}, index))
+					}),
+					!isLoading && !hasError && recentRequests.length === 0 && /* @__PURE__ */ jsx("div", {
+						className: "px-6 py-12 text-center",
+						children: /* @__PURE__ */ jsx("p", {
+							className: "text-sm text-brand-graphite/60",
+							children: t("adminDashboard.overview.noRecentRequests")
+						})
+					}),
+					!isLoading && !hasError && recentRequests.length > 0 && /* @__PURE__ */ jsx("div", {
+						className: "overflow-x-auto",
+						children: /* @__PURE__ */ jsxs("table", {
+							className: "w-full min-w-[760px] text-sm",
+							children: [/* @__PURE__ */ jsx("thead", {
+								className: "bg-brand-light-gray/40 text-brand-graphite/60",
+								children: /* @__PURE__ */ jsxs("tr", { children: [
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start font-semibold sm:px-6",
+										children: t("adminDashboard.quoteRequests.columns.reference")
+									}),
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start font-semibold",
+										children: t("adminDashboard.quoteRequests.columns.customer")
+									}),
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start font-semibold",
+										children: t("adminDashboard.quoteRequests.columns.product")
+									}),
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start font-semibold",
+										children: t("adminDashboard.quoteRequests.columns.status")
+									}),
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start font-semibold sm:px-6",
+										children: t("adminDashboard.quoteRequests.columns.date")
+									})
+								] })
+							}), /* @__PURE__ */ jsx("tbody", {
+								className: "divide-y divide-brand-light-gray",
+								children: recentRequests.map((request) => /* @__PURE__ */ jsxs("tr", {
+									className: "transition-colors hover:bg-brand-light-gray/20",
+									children: [
+										/* @__PURE__ */ jsx("td", {
+											className: "px-5 py-4 sm:px-6",
+											children: /* @__PURE__ */ jsx("button", {
+												type: "button",
+												onClick: () => navigate(`/admin/quote-requests/${request.id}`),
+												className: "font-semibold text-brand-copper transition-colors hover:text-brand-navy",
+												children: request.referenceCode
+											})
+										}),
+										/* @__PURE__ */ jsxs("td", {
+											className: "px-5 py-4",
+											children: [/* @__PURE__ */ jsxs("div", {
+												className: "font-medium text-brand-navy",
+												children: [
+													request.firstName,
+													" ",
+													request.lastName
+												]
+											}), /* @__PURE__ */ jsx("div", {
+												className: "mt-1 text-xs text-brand-graphite/50",
+												children: request.email
+											})]
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "px-5 py-4",
+											children: /* @__PURE__ */ jsx("span", {
+												className: "text-brand-graphite",
+												children: request.productSlug
+											})
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "px-5 py-4",
+											children: /* @__PURE__ */ jsx("span", {
+												className: `inline-flex whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium ${STATUS_STYLES[request.status]}`,
+												children: t(`adminDashboard.status.${request.status}`)
+											})
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "px-5 py-4 text-brand-graphite/60 sm:px-6",
+											children: formatDate(request.createdAt)
+										})
+									]
+								}, request.id))
+							})]
+						})
+					})
+				]
+			}),
+			/* @__PURE__ */ jsxs("div", {
+				className: "overflow-hidden rounded-2xl border border-brand-light-gray bg-white shadow-sm",
+				children: [
+					/* @__PURE__ */ jsxs("div", {
+						className: "flex items-center justify-between gap-4 border-b border-brand-light-gray p-5 sm:px-6",
+						children: [/* @__PURE__ */ jsx("h2", {
+							className: "text-lg font-bold text-brand-navy",
+							children: t("adminDashboard.overview.recentContactInquiries")
+						}), /* @__PURE__ */ jsx("button", {
+							type: "button",
+							onClick: () => navigate("/admin/contact-inquiries"),
+							className: "shrink-0 text-sm font-semibold text-brand-copper transition-colors hover:text-brand-navy",
+							children: t("adminDashboard.overview.viewAll")
+						})]
+					}),
+					isLoading && /* @__PURE__ */ jsx("div", {
+						className: "divide-y divide-brand-light-gray",
+						children: Array.from({ length: 5 }).map((_, index) => /* @__PURE__ */ jsxs("div", {
+							className: "flex animate-pulse items-center gap-4 px-5 py-5 sm:px-6",
+							children: [
+								/* @__PURE__ */ jsx("div", { className: "h-4 w-32 rounded bg-brand-light-gray" }),
+								/* @__PURE__ */ jsx("div", { className: "h-4 flex-1 rounded bg-brand-light-gray" }),
+								/* @__PURE__ */ jsx("div", { className: "h-4 w-24 rounded bg-brand-light-gray" })
+							]
+						}, index))
+					}),
+					!isLoading && !hasError && recentInquiries.length === 0 && /* @__PURE__ */ jsx("div", {
+						className: "px-6 py-12 text-center",
+						children: /* @__PURE__ */ jsx("p", {
+							className: "text-sm text-brand-graphite/60",
+							children: t("adminDashboard.overview.noRecentContactInquiries")
+						})
+					}),
+					!isLoading && !hasError && recentInquiries.length > 0 && /* @__PURE__ */ jsx("div", {
+						className: "overflow-x-auto",
+						children: /* @__PURE__ */ jsxs("table", {
+							className: "w-full min-w-[760px] text-sm",
+							children: [/* @__PURE__ */ jsx("thead", {
+								className: "bg-brand-light-gray/40 text-brand-graphite/60",
+								children: /* @__PURE__ */ jsxs("tr", { children: [
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start font-semibold sm:px-6",
+										children: t("adminDashboard.contactInquiries.columns.trackingCode")
+									}),
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start font-semibold",
+										children: t("adminDashboard.contactInquiries.columns.sender")
+									}),
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start font-semibold",
+										children: t("adminDashboard.contactInquiries.columns.subject")
+									}),
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start font-semibold",
+										children: t("adminDashboard.contactInquiries.columns.status")
+									}),
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start font-semibold sm:px-6",
+										children: t("adminDashboard.contactInquiries.columns.date")
+									})
+								] })
+							}), /* @__PURE__ */ jsx("tbody", {
+								className: "divide-y divide-brand-light-gray",
+								children: recentInquiries.map((inquiry) => /* @__PURE__ */ jsxs("tr", {
+									className: "transition-colors hover:bg-brand-light-gray/20",
+									children: [
+										/* @__PURE__ */ jsx("td", {
+											className: "px-5 py-4 sm:px-6",
+											children: /* @__PURE__ */ jsx("button", {
+												type: "button",
+												dir: "ltr",
+												onClick: () => navigate(`/admin/contact-inquiries/${inquiry.id}`),
+												className: "font-semibold text-brand-copper transition-colors hover:text-brand-navy",
+												children: inquiry.trackingCode
+											})
+										}),
+										/* @__PURE__ */ jsxs("td", {
+											className: "px-5 py-4",
+											children: [/* @__PURE__ */ jsx("div", {
+												className: "font-medium text-brand-navy",
+												children: inquiry.fullName
+											}), /* @__PURE__ */ jsx("div", {
+												dir: "ltr",
+												className: "mt-1 text-xs text-brand-graphite/50",
+												children: inquiry.email
+											})]
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "max-w-64 px-5 py-4",
+											children: /* @__PURE__ */ jsx("span", {
+												className: "block truncate text-brand-graphite",
+												title: inquiry.subject,
+												children: inquiry.subject
+											})
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "px-5 py-4",
+											children: /* @__PURE__ */ jsx("span", {
+												className: `inline-flex whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium ${CONTACT_INQUIRY_STATUS_STYLES[inquiry.status]}`,
+												children: t(`adminDashboard.status.${inquiry.status}`)
+											})
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "whitespace-nowrap px-5 py-4 text-brand-graphite/60 sm:px-6",
+											children: formatDate(inquiry.createdAt)
+										})
+									]
+								}, inquiry.id))
+							})]
+						})
+					})
+				]
+			}),
+			/* @__PURE__ */ jsx("div", {
+				className: "rounded-2xl border border-brand-light-gray bg-white p-6 shadow-sm sm:p-8",
+				children: /* @__PURE__ */ jsxs("div", {
+					className: "flex items-start gap-4",
+					children: [/* @__PURE__ */ jsx("div", {
+						className: "flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-navy text-brand-copper",
+						children: /* @__PURE__ */ jsx(ShieldCheck, { size: 25 })
+					}), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("h2", {
+						className: "text-lg font-bold text-brand-navy",
+						children: t("adminDashboard.overview.welcome")
+					}), /* @__PURE__ */ jsx("p", {
+						className: "mt-2 text-sm leading-7 text-brand-graphite/60",
+						children: t("adminDashboard.overview.description")
+					})] })]
+				})
+			})
+		]
+	});
+});
+// src/pages/admin-quote-requests.tsx
+var admin_quote_requests_exports = /* @__PURE__ */ __exportAll({ default: () => admin_quote_requests_default });
+var PAGE_SIZE$1 = 10;
+var STATUS_OPTIONS$1 = [
+	"ALL",
+	"NEW",
+	"UNDER_REVIEW",
+	"QUOTED",
+	"CLOSED"
+];
+var INITIAL_PAGINATION$1 = {
+	page: 1,
+	pageSize: PAGE_SIZE$1,
+	total: 0,
+	totalPages: 0
+};
+var admin_quote_requests_default = UNSAFE_withComponentProps(function AdminQuoteRequestsPage() {
+	const navigate = useNavigate();
+	const { t, i18n } = useTranslation();
+	const isPersian = (i18n.resolvedLanguage ?? i18n.language).startsWith("fa");
+	const [requests, setRequests] = useState([]);
+	const [retryCount, setRetryCount] = useState(0);
+	const [pagination, setPagination] = useState(INITIAL_PAGINATION$1);
+	const [searchInput, setSearchInput] = useState("");
+	const [appliedSearch, setAppliedSearch] = useState("");
+	const [statusFilter, setStatusFilter] = useState("ALL");
+	const [isLoading, setIsLoading] = useState(true);
+	const [errorMessage, setErrorMessage] = useState("");
+	const [page, setPage] = useState(1);
+	useEffect(() => {
+		let isActive = true;
+		async function fetchRequests() {
+			setIsLoading(true);
+			setErrorMessage("");
+			try {
+				const result = await getAdminQuoteRequests({
+					page,
+					pageSize: PAGE_SIZE$1,
+					status: statusFilter === "ALL" ? void 0 : statusFilter,
+					search: appliedSearch || void 0
+				});
+				if (!isActive) return;
+				setRequests(result.items);
+				setPagination(result.pagination);
+			} catch (error) {
+				if (!isActive) return;
+				if (error instanceof void 0 && error.status === 401) {
+					navigate("/admin/login", { replace: true });
+					return;
+				}
+				setErrorMessage(t("adminDashboard.quoteRequests.loadError"));
+			} finally {
+				if (isActive) setIsLoading(false);
+			}
+		}
+		fetchRequests();
+		return () => {
+			isActive = false;
+		};
+	}, [
+		page,
+		statusFilter,
+		appliedSearch,
+		navigate,
+		t,
+		retryCount
+	]);
+	function handleSearch(event) {
+		event.preventDefault();
+		setPage(1);
+		setAppliedSearch(searchInput.trim());
+	}
+	function handleClearFilters() {
+		setSearchInput("");
+		setAppliedSearch("");
+		setStatusFilter("ALL");
+		setPage(1);
+	}
+	function handleStatusChange(value) {
+		setStatusFilter(value);
+		setPage(1);
+	}
+	function formatDate(value) {
+		return new Intl.DateTimeFormat(isPersian ? "fa-IR" : "en-US", {
+			year: "numeric",
+			month: "short",
+			day: "numeric"
+		}).format(new Date(value));
+	}
+	function getStatusStyle(status) {
+		return {
+			NEW: "bg-blue-50 text-blue-700",
+			UNDER_REVIEW: "bg-amber-50 text-amber-700",
+			QUOTED: "bg-emerald-50 text-emerald-700",
+			CLOSED: "bg-gray-100 text-gray-600"
+		}[status];
+	}
+	const hasFilters = appliedSearch !== "" || statusFilter !== "ALL";
+	const startItem = pagination.total === 0 ? 0 : (pagination.page - 1) * pagination.pageSize + 1;
+	const endItem = Math.min(pagination.page * pagination.pageSize, pagination.total);
+	return /* @__PURE__ */ jsxs("section", {
+		className: "space-y-8",
+		children: [
+			/* @__PURE__ */ jsxs("div", { children: [
+				/* @__PURE__ */ jsxs("div", {
+					className: "mb-3 flex items-center gap-2 text-sm font-medium text-brand-copper",
+					children: [/* @__PURE__ */ jsx(ClipboardList, { size: 17 }), /* @__PURE__ */ jsx("span", { children: "ARTA ENGINEERING / ADMIN" })]
+				}),
+				/* @__PURE__ */ jsx("h1", {
+					className: "text-2xl font-bold text-brand-navy sm:text-3xl",
+					children: t("adminDashboard.quoteRequests.title")
+				}),
+				/* @__PURE__ */ jsx("p", {
+					className: "mt-3 max-w-2xl text-sm leading-7 text-brand-graphite/60",
+					children: t("adminDashboard.quoteRequests.description")
+				})
+			] }),
+			/* @__PURE__ */ jsx("div", {
+				className: "rounded-2xl border border-brand-light-gray bg-white p-5 shadow-sm sm:p-6",
+				children: /* @__PURE__ */ jsxs("div", {
+					className: "flex flex-col gap-5 lg:flex-row lg:items-end",
+					children: [
+						/* @__PURE__ */ jsxs("form", {
+							onSubmit: handleSearch,
+							className: "flex-1",
+							children: [/* @__PURE__ */ jsx("label", {
+								htmlFor: "quote-request-search",
+								className: "mb-2 block text-sm font-semibold text-brand-graphite",
+								children: t("adminDashboard.quoteRequests.searchLabel")
+							}), /* @__PURE__ */ jsxs("div", {
+								className: "flex gap-2",
+								children: [/* @__PURE__ */ jsxs("div", {
+									className: "relative min-w-0 flex-1",
+									children: [/* @__PURE__ */ jsx(Search, {
+										size: 18,
+										className: `absolute top-1/2 -translate-y-1/2 text-brand-graphite/40 ${isPersian ? "right-4" : "left-4"}`
+									}), /* @__PURE__ */ jsx("input", {
+										id: "quote-request-search",
+										type: "search",
+										value: searchInput,
+										onChange: (event) => setSearchInput(event.target.value),
+										placeholder: t("adminDashboard.quoteRequests.searchPlaceholder"),
+										className: `w-full rounded-xl border border-brand-light-gray bg-white py-3 text-sm text-brand-graphite outline-none transition placeholder:text-brand-graphite/40 focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/10 ${isPersian ? "pl-4 pr-11" : "pl-11 pr-4"}`
+									})]
+								}), /* @__PURE__ */ jsxs("button", {
+									type: "submit",
+									className: "flex shrink-0 items-center gap-2 rounded-xl bg-brand-navy px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-blue",
+									children: [/* @__PURE__ */ jsx(Search, { size: 17 }), /* @__PURE__ */ jsx("span", { children: t("adminDashboard.common.search") })]
+								})]
+							})]
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "w-full lg:w-60",
+							children: [/* @__PURE__ */ jsx("label", {
+								htmlFor: "quote-request-status",
+								className: "mb-2 block text-sm font-semibold text-brand-graphite",
+								children: t("adminDashboard.quoteRequests.statusFilter")
+							}), /* @__PURE__ */ jsx("select", {
+								id: "quote-request-status",
+								value: statusFilter,
+								onChange: (event) => handleStatusChange(event.target.value),
+								className: "w-full rounded-xl border border-brand-light-gray bg-white px-4 py-3 text-sm text-brand-graphite outline-none transition focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/10",
+								children: STATUS_OPTIONS$1.map((status) => /* @__PURE__ */ jsx("option", {
+									value: status,
+									children: status === "ALL" ? t("adminDashboard.quoteRequests.allStatuses") : t(`adminDashboard.status.${status}`)
+								}, status))
+							})]
+						}),
+						hasFilters && /* @__PURE__ */ jsxs("button", {
+							type: "button",
+							onClick: handleClearFilters,
+							className: "flex shrink-0 items-center justify-center gap-2 rounded-xl border border-brand-light-gray px-4 py-3 text-sm font-medium text-brand-graphite transition hover:bg-brand-light-gray/50",
+							children: [/* @__PURE__ */ jsx(X, { size: 17 }), /* @__PURE__ */ jsx("span", { children: t("adminDashboard.quoteRequests.clearFilters") })]
+						})
+					]
+				})
+			}),
+			errorMessage && /* @__PURE__ */ jsxs("div", {
+				role: "alert",
+				className: "flex flex-col gap-4 rounded-xl border border-red-200 bg-red-50 p-5 sm:flex-row sm:items-center sm:justify-between",
+				children: [/* @__PURE__ */ jsx("p", {
+					className: "text-sm leading-6 text-red-700",
+					children: errorMessage
+				}), /* @__PURE__ */ jsxs("button", {
+					type: "button",
+					onClick: () => setRetryCount((current) => current + 1),
+					className: "inline-flex items-center gap-2 self-start rounded-lg border border-red-200 px-4 py-2 text-sm font-medium text-red-700 transition hover:bg-red-100 sm:self-auto",
+					children: [/* @__PURE__ */ jsx(RotateCcw, { size: 16 }), t("adminDashboard.common.retry")]
+				})]
+			}),
+			/* @__PURE__ */ jsxs("div", {
+				className: "overflow-hidden rounded-2xl border border-brand-light-gray bg-white shadow-sm",
+				children: [
+					/* @__PURE__ */ jsxs("div", {
+						className: "flex flex-col gap-2 border-b border-brand-light-gray px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6",
+						children: [/* @__PURE__ */ jsx("h2", {
+							className: "font-bold text-brand-navy",
+							children: t("adminDashboard.overview.recentRequests")
+						}), /* @__PURE__ */ jsx("span", {
+							className: "text-xs text-brand-graphite/50",
+							children: t("adminDashboard.quoteRequests.showing", {
+								from: startItem,
+								to: endItem,
+								total: pagination.total
+							})
+						})]
+					}),
+					/* @__PURE__ */ jsx("div", {
+						className: "overflow-x-auto",
+						children: /* @__PURE__ */ jsxs("table", {
+							className: "w-full min-w-[1050px] border-collapse text-start",
+							children: [/* @__PURE__ */ jsx("thead", { children: /* @__PURE__ */ jsxs("tr", {
+								className: "bg-brand-off-white/70 text-xs font-semibold text-brand-graphite/65",
+								children: [
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start",
+										children: t("adminDashboard.quoteRequests.columns.reference")
+									}),
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start",
+										children: t("adminDashboard.quoteRequests.columns.customer")
+									}),
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start",
+										children: t("adminDashboard.quoteRequests.columns.email")
+									}),
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start",
+										children: t("adminDashboard.quoteRequests.columns.product")
+									}),
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start",
+										children: t("adminDashboard.quoteRequests.columns.requestType")
+									}),
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start",
+										children: t("adminDashboard.quoteRequests.columns.quantity")
+									}),
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start",
+										children: t("adminDashboard.quoteRequests.columns.status")
+									}),
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start",
+										children: t("adminDashboard.quoteRequests.columns.date")
+									})
+								]
+							}) }), /* @__PURE__ */ jsx("tbody", {
+								className: "divide-y divide-brand-light-gray",
+								children: isLoading ? /* @__PURE__ */ jsx("tr", { children: /* @__PURE__ */ jsxs("td", {
+									colSpan: 8,
+									className: "px-5 py-16 text-center",
+									children: [/* @__PURE__ */ jsx(LoaderCircle, {
+										size: 28,
+										className: "mx-auto animate-spin text-brand-copper"
+									}), /* @__PURE__ */ jsx("p", {
+										className: "mt-4 text-sm text-brand-graphite/60",
+										children: t("adminDashboard.common.loading")
+									})]
+								}) }) : errorMessage ? /* @__PURE__ */ jsx("tr", { children: /* @__PURE__ */ jsx("td", {
+									colSpan: 8,
+									className: "px-5 py-16 text-center text-sm text-brand-graphite/50",
+									children: t("adminDashboard.quoteRequests.loadError")
+								}) }) : requests.length === 0 ? /* @__PURE__ */ jsx("tr", { children: /* @__PURE__ */ jsxs("td", {
+									colSpan: 8,
+									className: "px-5 py-16 text-center",
+									children: [
+										/* @__PURE__ */ jsx(ClipboardList, {
+											size: 30,
+											className: "mx-auto text-brand-graphite/30"
+										}),
+										/* @__PURE__ */ jsx("p", {
+											className: "mt-4 font-semibold text-brand-navy",
+											children: t("adminDashboard.quoteRequests.emptyTitle")
+										}),
+										/* @__PURE__ */ jsx("p", {
+											className: "mt-2 text-sm text-brand-graphite/50",
+											children: t("adminDashboard.quoteRequests.emptyDescription")
+										})
+									]
+								}) }) : requests.map((request) => /* @__PURE__ */ jsxs("tr", {
+									className: "text-sm transition hover:bg-brand-off-white/50",
+									children: [
+										/* @__PURE__ */ jsx("td", {
+											className: "whitespace-nowrap px-5 py-4 font-semibold text-brand-navy",
+											dir: "ltr",
+											children: /* @__PURE__ */ jsx(Link, {
+												to: `/admin/quote-requests/${request.id}`,
+												className: "transition hover:text-brand-copper hover:underline",
+												children: request.referenceCode
+											})
+										}),
+										/* @__PURE__ */ jsxs("td", {
+											className: "whitespace-nowrap px-5 py-4 font-medium text-brand-graphite",
+											children: [
+												request.firstName,
+												" ",
+												request.lastName
+											]
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "whitespace-nowrap px-5 py-4 text-brand-graphite/65",
+											dir: "ltr",
+											children: request.email
+										}),
+										/* @__PURE__ */ jsxs("td", {
+											className: "whitespace-nowrap px-5 py-4 text-brand-graphite",
+											children: [/* @__PURE__ */ jsx("span", {
+												dir: "ltr",
+												children: request.productSlug
+											}), /* @__PURE__ */ jsx("span", {
+												className: "mt-1 block text-xs text-brand-graphite/45",
+												children: request.productCategory
+											})]
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "whitespace-nowrap px-5 py-4 text-brand-graphite",
+											children: t(`adminDashboard.requestTypes.${request.requestType}`)
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "px-5 py-4 tabular-nums text-brand-graphite",
+											children: request.quantity === null ? "—" : request.quantity.toLocaleString(isPersian ? "fa-IR" : "en-US")
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "whitespace-nowrap px-5 py-4",
+											children: /* @__PURE__ */ jsx("span", {
+												className: `inline-flex rounded-full px-3 py-1.5 text-xs font-semibold ${getStatusStyle(request.status)}`,
+												children: t(`adminDashboard.status.${request.status}`)
+											})
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "whitespace-nowrap px-5 py-4 text-xs text-brand-graphite/60",
+											dir: "ltr",
+											children: formatDate(request.createdAt)
+										})
+									]
+								}, request.id))
+							})]
+						})
+					}),
+					!isLoading && !errorMessage && pagination.totalPages > 0 && /* @__PURE__ */ jsxs("div", {
+						className: "flex flex-col gap-4 border-t border-brand-light-gray px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6",
+						children: [/* @__PURE__ */ jsx("p", {
+							className: "text-sm text-brand-graphite/60",
+							children: t("adminDashboard.quoteRequests.showing", {
+								from: startItem,
+								to: endItem,
+								total: pagination.total
+							})
+						}), /* @__PURE__ */ jsxs("div", {
+							className: "flex items-center justify-between gap-3 sm:justify-end",
+							children: [
+								/* @__PURE__ */ jsxs("button", {
+									type: "button",
+									disabled: page <= 1,
+									onClick: () => setPage((current) => Math.max(1, current - 1)),
+									className: "inline-flex items-center gap-2 rounded-lg border border-brand-light-gray px-3 py-2 text-sm font-medium text-brand-graphite transition hover:bg-brand-off-white disabled:cursor-not-allowed disabled:opacity-40",
+									children: [isPersian ? /* @__PURE__ */ jsx(ChevronRight, { size: 17 }) : /* @__PURE__ */ jsx(ChevronLeft, { size: 17 }), t("adminDashboard.quoteRequests.previousPage")]
+								}),
+								/* @__PURE__ */ jsxs("span", {
+									className: "whitespace-nowrap text-sm tabular-nums text-brand-graphite/70",
+									children: [
+										pagination.page.toLocaleString(isPersian ? "fa-IR" : "en-US"),
+										" / ",
+										pagination.totalPages.toLocaleString(isPersian ? "fa-IR" : "en-US")
+									]
+								}),
+								/* @__PURE__ */ jsxs("button", {
+									type: "button",
+									disabled: page >= pagination.totalPages,
+									onClick: () => setPage((current) => Math.min(pagination.totalPages, current + 1)),
+									className: "inline-flex items-center gap-2 rounded-lg border border-brand-light-gray px-3 py-2 text-sm font-medium text-brand-graphite transition hover:bg-brand-off-white disabled:cursor-not-allowed disabled:opacity-40",
+									children: [t("adminDashboard.quoteRequests.nextPage"), isPersian ? /* @__PURE__ */ jsx(ChevronLeft, { size: 17 }) : /* @__PURE__ */ jsx(ChevronRight, { size: 17 })]
+								})
+							]
+						})]
+					})
+				]
+			})
+		]
+	});
+});
+// src/pages/admin-quote-request-detail.tsx
+var admin_quote_request_detail_exports = /* @__PURE__ */ __exportAll({ default: () => admin_quote_request_detail_default });
+var ALLOWED_NEXT_STATUSES$1 = {
+	NEW: ["UNDER_REVIEW", "CLOSED"],
+	UNDER_REVIEW: ["QUOTED", "CLOSED"],
+	QUOTED: ["CLOSED"],
+	CLOSED: []
+};
+var admin_quote_request_detail_default = UNSAFE_withComponentProps(function AdminQuoteRequestDetailPage() {
+	const { id } = useParams();
+	const navigate = useNavigate();
+	const { t, i18n } = useTranslation();
+	const isPersian = (i18n.resolvedLanguage ?? i18n.language).startsWith("fa");
+	const [request, setRequest] = useState(null);
+	const [downloadingAttachmentId, setDownloadingAttachmentId] = useState(null);
+	const [selectedStatus, setSelectedStatus] = useState("");
+	const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
+	const [statusUpdateMessage, setStatusUpdateMessage] = useState("");
+	const [statusUpdateError, setStatusUpdateError] = useState("");
+	const [downloadError, setDownloadError] = useState("");
+	const [isLoading, setIsLoading] = useState(true);
+	const [errorType, setErrorType] = useState(null);
+	useEffect(() => {
+		let isActive = true;
+		async function fetchRequest() {
+			if (!id) {
+				setErrorType("notFound");
+				setIsLoading(false);
+				return;
+			}
+			setIsLoading(true);
+			setErrorType(null);
+			try {
+				const result = await getAdminQuoteRequestById(id);
+				if (isActive) setRequest(result);
+			} catch (error) {
+				if (!isActive) return;
+				if (error instanceof void 0 && error.status === 401) {
+					navigate("/admin/login", { replace: true });
+					return;
+				}
+				if (error instanceof void 0 && error.status === 404) setErrorType("notFound");
+				else setErrorType("loadError");
+			} finally {
+				if (isActive) setIsLoading(false);
+			}
+		}
+		fetchRequest();
+		return () => {
+			isActive = false;
+		};
+	}, [id, navigate]);
+	async function handleStatusUpdate() {
+		if (!id || !request || !selectedStatus || isUpdatingStatus) return;
+		if (!window.confirm(t("adminDashboard.actions.confirmUpdate"))) return;
+		setIsUpdatingStatus(true);
+		setStatusUpdateError("");
+		setStatusUpdateMessage("");
+		try {
+			await updateAdminQuoteRequestStatus(request.id, selectedStatus);
+			const updatedRequest = await getAdminQuoteRequestById(id);
+			setRequest(updatedRequest);
+			setSelectedStatus("");
+			setStatusUpdateMessage(t("adminDashboard.actions.statusUpdated"));
+		} catch (error) {
+			if (error instanceof void 0 && error.status === 401) {
+				navigate("/admin/login", { replace: true });
+				return;
+			}
+			if (error instanceof void 0 && error.code === "INVALID_STATUS_TRANSITION") setStatusUpdateError(t("adminDashboard.actions.invalidTransition"));
+			else if (error instanceof void 0 && error.status === 409) setStatusUpdateError(t("adminDashboard.actions.statusConflict"));
+			else setStatusUpdateError(t("adminDashboard.actions.updateError"));
+		} finally {
+			setIsUpdatingStatus(false);
+		}
+	}
+	async function handleDownloadAttachment(attachmentId) {
+		if (!request || downloadingAttachmentId) return;
+		const attachment = request.attachments.find((item) => item.id === attachmentId);
+		if (!attachment) return;
+		setDownloadingAttachmentId(attachmentId);
+		setDownloadError("");
+		try {
+			const result = await downloadAdminQuoteRequestAttachment(request.id, attachmentId);
+			const objectUrl = window.URL.createObjectURL(result.blob);
+			const link = document.createElement("a");
+			link.href = objectUrl;
+			link.download = result.filename || attachment.originalFilename;
+			document.body.appendChild(link);
+			link.click();
+			link.remove();
+			window.setTimeout(() => {
+				window.URL.revokeObjectURL(objectUrl);
+			}, 1e3);
+		} catch (error) {
+			if (error instanceof void 0 && error.status === 401) {
+				navigate("/admin/login", { replace: true });
+				return;
+			}
+			setDownloadError(t("adminDashboard.requestDetails.downloadError"));
+		} finally {
+			setDownloadingAttachmentId(null);
+		}
+	}
+	function formatDate(value) {
+		return new Intl.DateTimeFormat(isPersian ? "fa-IR" : "en-US", {
+			year: "numeric",
+			month: "long",
+			day: "numeric",
+			hour: "2-digit",
+			minute: "2-digit"
+		}).format(new Date(value));
+	}
+	function formatFileSize(value) {
+		const bytes = Number(value);
+		if (!Number.isFinite(bytes) || bytes < 0) return "—";
+		if (bytes < 1024) return `${bytes} B`;
+		if (bytes < 1048576) return `${(bytes / 1024).toFixed(1)} KB`;
+		return `${(bytes / 1048576).toFixed(2)} MB`;
+	}
+	function getStatusStyle(status) {
+		return {
+			NEW: "bg-blue-50 text-blue-700",
+			UNDER_REVIEW: "bg-amber-50 text-amber-700",
+			QUOTED: "bg-emerald-50 text-emerald-700",
+			CLOSED: "bg-gray-100 text-gray-600"
+		}[status];
+	}
+	const backLink = /* @__PURE__ */ jsxs(Link, {
+		to: "/admin/quote-requests",
+		className: "inline-flex items-center gap-2 text-sm font-medium text-brand-graphite/60 transition hover:text-brand-blue",
+		children: [isPersian ? /* @__PURE__ */ jsx(ArrowRight, { size: 17 }) : /* @__PURE__ */ jsx(ArrowLeft, { size: 17 }), t("adminDashboard.quoteRequests.title")]
+	});
+	if (isLoading) return /* @__PURE__ */ jsxs("div", {
+		className: "flex min-h-80 flex-col items-center justify-center",
+		children: [/* @__PURE__ */ jsx(LoaderCircle, {
+			size: 30,
+			className: "animate-spin text-brand-copper"
+		}), /* @__PURE__ */ jsx("p", {
+			className: "mt-4 text-sm text-brand-graphite/60",
+			children: t("adminDashboard.common.loading")
+		})]
+	});
+	if (errorType || !request) return /* @__PURE__ */ jsxs("section", {
+		className: "space-y-6",
+		children: [backLink, /* @__PURE__ */ jsxs("div", {
+			className: "rounded-2xl border border-brand-light-gray bg-white p-8 text-center shadow-sm",
+			children: [/* @__PURE__ */ jsx(FileText, {
+				size: 32,
+				className: "mx-auto text-brand-graphite/30"
+			}), /* @__PURE__ */ jsx("p", {
+				className: "mt-4 text-sm leading-7 text-brand-graphite/70",
+				children: errorType === "notFound" ? t("adminDashboard.requestDetails.notFound") : t("adminDashboard.requestDetails.loadError")
+			})]
+		})]
+	});
+	return /* @__PURE__ */ jsxs("section", {
+		className: "space-y-8",
+		children: [
+			/* @__PURE__ */ jsxs("div", {
+				className: "space-y-5",
+				children: [backLink, /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("div", {
+					className: "mb-3 flex items-center gap-2 text-sm font-medium text-brand-copper",
+					children: [/* @__PURE__ */ jsx(FileText, { size: 17 }), /* @__PURE__ */ jsx("span", { children: "ARTA ENGINEERING / ADMIN" })]
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between",
+					children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("h1", {
+						className: "text-2xl font-bold text-brand-navy sm:text-3xl",
+						children: t("adminDashboard.requestDetails.title")
+					}), /* @__PURE__ */ jsx("p", {
+						dir: "ltr",
+						className: "mt-2 text-sm font-semibold text-brand-graphite/60",
+						children: request.referenceCode
+					})] }), /* @__PURE__ */ jsx("span", {
+						className: `inline-flex w-fit rounded-full px-4 py-2 text-sm font-semibold ${getStatusStyle(request.status)}`,
+						children: t(`adminDashboard.status.${request.status}`)
+					})]
+				})] })]
+			}),
+			/* @__PURE__ */ jsxs("section", {
+				className: "rounded-2xl border border-brand-light-gray bg-white p-5 shadow-sm sm:p-6",
+				children: [
+					/* @__PURE__ */ jsxs("div", {
+						className: "mb-5",
+						children: [/* @__PURE__ */ jsx("h2", {
+							className: "font-bold text-brand-navy",
+							children: t("adminDashboard.actions.updateStatus")
+						}), /* @__PURE__ */ jsx("p", {
+							className: "mt-2 text-sm text-brand-graphite/55",
+							children: t("adminDashboard.requestDetails.statusHistory")
+						})]
+					}),
+					/* @__PURE__ */ jsxs("div", {
+						className: "flex flex-col gap-3 sm:flex-row sm:items-end",
+						children: [/* @__PURE__ */ jsxs("div", {
+							className: "w-full sm:max-w-sm",
+							children: [/* @__PURE__ */ jsx("label", {
+								htmlFor: "next-request-status",
+								className: "mb-2 block text-sm font-medium text-brand-graphite",
+								children: t("adminDashboard.quoteRequests.statusFilter")
+							}), /* @__PURE__ */ jsxs("select", {
+								id: "next-request-status",
+								value: selectedStatus,
+								onChange: (event) => {
+									setSelectedStatus(event.target.value);
+									setStatusUpdateError("");
+									setStatusUpdateMessage("");
+								},
+								disabled: isUpdatingStatus || ALLOWED_NEXT_STATUSES$1[request.status].length === 0,
+								className: "w-full rounded-xl border border-brand-light-gray bg-white px-4 py-3 text-sm text-brand-graphite outline-none transition focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/10 disabled:cursor-not-allowed disabled:bg-brand-off-white disabled:opacity-60",
+								children: [/* @__PURE__ */ jsx("option", {
+									value: "",
+									disabled: true,
+									children: "—"
+								}), ALLOWED_NEXT_STATUSES$1[request.status].map((status) => /* @__PURE__ */ jsx("option", {
+									value: status,
+									children: t(`adminDashboard.status.${status}`)
+								}, status))]
+							})]
+						}), /* @__PURE__ */ jsxs("button", {
+							type: "button",
+							onClick: () => void handleStatusUpdate(),
+							disabled: !selectedStatus || isUpdatingStatus,
+							className: "inline-flex items-center justify-center gap-2 rounded-xl bg-brand-navy px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-blue disabled:cursor-not-allowed disabled:opacity-50",
+							children: [isUpdatingStatus ? /* @__PURE__ */ jsx(RefreshCw, {
+								size: 17,
+								className: "animate-spin"
+							}) : /* @__PURE__ */ jsx(Save, { size: 17 }), isUpdatingStatus ? t("adminDashboard.common.saving") : t("adminDashboard.actions.updateStatus")]
+						})]
+					}),
+					statusUpdateError && /* @__PURE__ */ jsx("p", {
+						role: "alert",
+						className: "mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700",
+						children: statusUpdateError
+					}),
+					statusUpdateMessage && /* @__PURE__ */ jsx("p", {
+						role: "status",
+						className: "mt-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700",
+						children: statusUpdateMessage
+					})
+				]
+			}),
+			/* @__PURE__ */ jsxs("section", {
+				className: "overflow-hidden rounded-2xl border border-brand-light-gray bg-white shadow-sm",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "flex items-center gap-3 border-b border-brand-light-gray px-5 py-5 sm:px-6",
+					children: [/* @__PURE__ */ jsx(UserRound, {
+						size: 20,
+						className: "text-brand-copper"
+					}), /* @__PURE__ */ jsx("h2", {
+						className: "font-bold text-brand-navy",
+						children: t("adminDashboard.requestDetails.customerInformation")
+					})]
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "grid gap-6 p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-3",
+					children: [
+						/* @__PURE__ */ jsx(DetailField$1, {
+							label: t("adminDashboard.requestDetails.firstName"),
+							value: request.firstName
+						}),
+						/* @__PURE__ */ jsx(DetailField$1, {
+							label: t("adminDashboard.requestDetails.lastName"),
+							value: request.lastName
+						}),
+						/* @__PURE__ */ jsx(DetailField$1, {
+							label: t("adminDashboard.requestDetails.email"),
+							value: request.email,
+							direction: "ltr"
+						}),
+						/* @__PURE__ */ jsx(DetailField$1, {
+							label: t("adminDashboard.requestDetails.phone"),
+							value: request.phone,
+							direction: "ltr"
+						}),
+						/* @__PURE__ */ jsx(DetailField$1, {
+							label: t("adminDashboard.requestDetails.companyName"),
+							value: request.companyName
+						}),
+						/* @__PURE__ */ jsx(DetailField$1, {
+							label: t("adminDashboard.requestDetails.country"),
+							value: request.country
+						}),
+						/* @__PURE__ */ jsx(DetailField$1, {
+							label: t("adminDashboard.requestDetails.jobTitle"),
+							value: request.jobTitle
+						})
+					]
+				})]
+			}),
+			/* @__PURE__ */ jsxs("section", {
+				className: "overflow-hidden rounded-2xl border border-brand-light-gray bg-white shadow-sm",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "flex items-center gap-3 border-b border-brand-light-gray px-5 py-5 sm:px-6",
+					children: [/* @__PURE__ */ jsx(Package, {
+						size: 20,
+						className: "text-brand-copper"
+					}), /* @__PURE__ */ jsx("h2", {
+						className: "font-bold text-brand-navy",
+						children: t("adminDashboard.requestDetails.productInformation")
+					})]
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "grid gap-6 p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-3",
+					children: [
+						/* @__PURE__ */ jsx(DetailField$1, {
+							label: t("adminDashboard.requestDetails.product"),
+							value: request.productSlug,
+							direction: "ltr"
+						}),
+						/* @__PURE__ */ jsx(DetailField$1, {
+							label: t("adminDashboard.requestDetails.category"),
+							value: request.productCategory,
+							direction: "ltr"
+						}),
+						/* @__PURE__ */ jsx(DetailField$1, {
+							label: t("adminDashboard.requestDetails.quantity"),
+							value: request.quantity === null ? null : request.quantity.toLocaleString(isPersian ? "fa-IR" : "en-US")
+						}),
+						/* @__PURE__ */ jsx(DetailField$1, {
+							label: t("adminDashboard.requestDetails.requestType"),
+							value: t(`adminDashboard.requestTypes.${request.requestType}`)
+						}),
+						/* @__PURE__ */ jsx(DetailField$1, {
+							label: t("adminDashboard.requestDetails.locale"),
+							value: request.locale.toUpperCase(),
+							direction: "ltr"
+						})
+					]
+				})]
+			}),
+			/* @__PURE__ */ jsxs("section", {
+				className: "overflow-hidden rounded-2xl border border-brand-light-gray bg-white shadow-sm",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "flex items-center gap-3 border-b border-brand-light-gray px-5 py-5 sm:px-6",
+					children: [/* @__PURE__ */ jsx(FileText, {
+						size: 20,
+						className: "text-brand-copper"
+					}), /* @__PURE__ */ jsx("h2", {
+						className: "font-bold text-brand-navy",
+						children: t("adminDashboard.requestDetails.technicalRequirements")
+					})]
+				}), /* @__PURE__ */ jsx("div", {
+					className: "p-5 sm:p-6",
+					children: /* @__PURE__ */ jsx("p", {
+						className: "whitespace-pre-wrap text-sm leading-8 text-brand-graphite/75",
+						dir: "auto",
+						children: request.technicalRequirements || t("adminDashboard.requestDetails.noValue")
+					})
+				})]
+			}),
+			/* @__PURE__ */ jsxs("section", {
+				className: "overflow-hidden rounded-2xl border border-brand-light-gray bg-white shadow-sm",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "flex items-center gap-3 border-b border-brand-light-gray px-5 py-5 sm:px-6",
+					children: [/* @__PURE__ */ jsx(FileText, {
+						size: 20,
+						className: "text-brand-copper"
+					}), /* @__PURE__ */ jsx("h2", {
+						className: "font-bold text-brand-navy",
+						children: t("adminDashboard.requestDetails.attachments")
+					})]
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "p-5 sm:p-6",
+					children: [downloadError && /* @__PURE__ */ jsx("p", {
+						role: "alert",
+						className: "mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700",
+						children: downloadError
+					}), request.attachments.length === 0 ? /* @__PURE__ */ jsx("p", {
+						className: "text-sm text-brand-graphite/50",
+						children: t("adminDashboard.requestDetails.noAttachments")
+					}) : /* @__PURE__ */ jsx("div", {
+						className: "space-y-3",
+						children: request.attachments.map((attachment) => /* @__PURE__ */ jsxs("div", {
+							className: "flex flex-col gap-3 rounded-xl border border-brand-light-gray p-4 sm:flex-row sm:items-center sm:justify-between",
+							children: [/* @__PURE__ */ jsxs("div", {
+								className: "flex min-w-0 items-center gap-3",
+								children: [/* @__PURE__ */ jsx("div", {
+									className: "flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-navy/5 text-brand-copper",
+									children: /* @__PURE__ */ jsx(FileText, { size: 21 })
+								}), /* @__PURE__ */ jsxs("div", {
+									className: "min-w-0",
+									children: [/* @__PURE__ */ jsx("p", {
+										dir: "auto",
+										className: "truncate text-sm font-semibold text-brand-navy",
+										children: attachment.originalFilename
+									}), /* @__PURE__ */ jsxs("p", {
+										className: "mt-1 text-xs text-brand-graphite/50",
+										children: [
+											formatFileSize(attachment.fileSize),
+											" · ",
+											attachment.mimeType
+										]
+									})]
+								})]
+							}), /* @__PURE__ */ jsxs("div", {
+								className: "flex shrink-0 flex-wrap items-center gap-3",
+								children: [/* @__PURE__ */ jsx("span", {
+									className: "text-xs text-brand-graphite/50",
+									children: formatDate(attachment.createdAt)
+								}), /* @__PURE__ */ jsxs("button", {
+									type: "button",
+									onClick: () => void handleDownloadAttachment(attachment.id),
+									disabled: downloadingAttachmentId !== null,
+									className: "inline-flex items-center gap-2 rounded-lg bg-brand-navy px-3 py-2 text-xs font-semibold text-white transition hover:bg-brand-blue disabled:cursor-not-allowed disabled:opacity-50",
+									children: [downloadingAttachmentId === attachment.id ? /* @__PURE__ */ jsx(LoaderCircle, {
+										size: 15,
+										className: "animate-spin"
+									}) : /* @__PURE__ */ jsx(Download, { size: 15 }), downloadingAttachmentId === attachment.id ? t("adminDashboard.requestDetails.downloading") : t("adminDashboard.requestDetails.download")]
+								})]
+							})]
+						}, attachment.id))
+					})]
+				})]
+			}),
+			/* @__PURE__ */ jsxs("section", {
+				className: "overflow-hidden rounded-2xl border border-brand-light-gray bg-white shadow-sm",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "flex items-center gap-3 border-b border-brand-light-gray px-5 py-5 sm:px-6",
+					children: [/* @__PURE__ */ jsx(Clock3, {
+						size: 20,
+						className: "text-brand-copper"
+					}), /* @__PURE__ */ jsx("h2", {
+						className: "font-bold text-brand-navy",
+						children: t("adminDashboard.requestDetails.statusHistory")
+					})]
+				}), /* @__PURE__ */ jsx("div", {
+					className: "p-5 sm:p-6",
+					children: request.statusHistory.length === 0 ? /* @__PURE__ */ jsx("p", {
+						className: "text-sm text-brand-graphite/50",
+						children: t("adminDashboard.requestDetails.noValue")
+					}) : /* @__PURE__ */ jsx("div", {
+						className: "space-y-5",
+						children: request.statusHistory.map((event) => /* @__PURE__ */ jsxs("div", {
+							className: "flex gap-4",
+							children: [/* @__PURE__ */ jsx("div", {
+								className: "mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-navy/5 text-brand-copper",
+								children: /* @__PURE__ */ jsx(Clock3, { size: 17 })
+							}), /* @__PURE__ */ jsxs("div", {
+								className: "min-w-0 flex-1 border-b border-brand-light-gray pb-5 last:border-0 last:pb-0",
+								children: [/* @__PURE__ */ jsxs("div", {
+									className: "flex flex-wrap items-center gap-2 text-sm",
+									children: [
+										/* @__PURE__ */ jsx("span", {
+											className: "text-brand-graphite/60",
+											children: event.fromStatus ? t(`adminDashboard.status.${event.fromStatus}`) : t("adminDashboard.requestDetails.noValue")
+										}),
+										/* @__PURE__ */ jsx("span", {
+											className: "text-brand-graphite/40",
+											children: "→"
+										}),
+										/* @__PURE__ */ jsx("span", {
+											className: "font-semibold text-brand-navy",
+											children: t(`adminDashboard.status.${event.toStatus}`)
+										})
+									]
+								}), /* @__PURE__ */ jsxs("div", {
+									className: "mt-2 flex flex-wrap gap-x-5 gap-y-2 text-xs text-brand-graphite/50",
+									children: [
+										/* @__PURE__ */ jsx("span", { children: event.adminEmail || t("adminDashboard.requestDetails.system") }),
+										/* @__PURE__ */ jsx("span", { children: event.source === "SYSTEM" ? t("adminDashboard.requestDetails.system") : t("adminDashboard.requestDetails.admin") }),
+										/* @__PURE__ */ jsx("span", { children: formatDate(event.createdAt) })
+									]
+								})]
+							})]
+						}, event.id))
+					})
+				})]
+			}),
+			/* @__PURE__ */ jsxs("div", {
+				className: "grid gap-4 sm:grid-cols-2",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "rounded-xl border border-brand-light-gray bg-white p-5",
+					children: [/* @__PURE__ */ jsx("p", {
+						className: "text-xs text-brand-graphite/50",
+						children: t("adminDashboard.requestDetails.submittedAt")
+					}), /* @__PURE__ */ jsx("p", {
+						className: "mt-2 text-sm font-medium text-brand-navy",
+						children: formatDate(request.createdAt)
+					})]
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "rounded-xl border border-brand-light-gray bg-white p-5",
+					children: [/* @__PURE__ */ jsx("p", {
+						className: "text-xs text-brand-graphite/50",
+						children: t("adminDashboard.requestDetails.updatedAt")
+					}), /* @__PURE__ */ jsx("p", {
+						className: "mt-2 text-sm font-medium text-brand-navy",
+						children: formatDate(request.updatedAt)
+					})]
+				})]
+			})
+		]
+	});
+});
+function DetailField$1({ label, value, direction }) {
+	const { t } = useTranslation();
+	return /* @__PURE__ */ jsxs("div", {
+		className: "min-w-0",
+		children: [/* @__PURE__ */ jsx("p", {
+			className: "mb-2 text-xs font-medium text-brand-graphite/50",
+			children: label
+		}), /* @__PURE__ */ jsx("p", {
+			dir: direction ?? "auto",
+			className: "break-words text-sm font-medium text-brand-graphite",
+			children: value || t("adminDashboard.requestDetails.noValue")
+		})]
+	});
+}
+// src/pages/admin-contact-inquiries.tsx
+var admin_contact_inquiries_exports = /* @__PURE__ */ __exportAll({ default: () => admin_contact_inquiries_default });
+var PAGE_SIZE = 10;
+var STATUS_OPTIONS = [
+	"ALL",
+	"RECEIVED",
+	"UNDER_REVIEW",
+	"REPLIED",
+	"CLOSED"
+];
+var INITIAL_PAGINATION = {
+	page: 1,
+	pageSize: PAGE_SIZE,
+	total: 0,
+	totalPages: 0
+};
+var admin_contact_inquiries_default = UNSAFE_withComponentProps(function AdminContactInquiriesPage() {
+	const navigate = useNavigate();
+	const { t, i18n } = useTranslation();
+	const isPersian = (i18n.resolvedLanguage ?? i18n.language).startsWith("fa");
+	const [inquiries, setInquiries] = useState([]);
+	const [retryCount, setRetryCount] = useState(0);
+	const [pagination, setPagination] = useState(INITIAL_PAGINATION);
+	const [searchInput, setSearchInput] = useState("");
+	const [appliedSearch, setAppliedSearch] = useState("");
+	const [statusFilter, setStatusFilter] = useState("ALL");
+	const [isLoading, setIsLoading] = useState(true);
+	const [errorMessage, setErrorMessage] = useState("");
+	const [page, setPage] = useState(1);
+	useEffect(() => {
+		let isActive = true;
+		async function fetchInquiries() {
+			setIsLoading(true);
+			setErrorMessage("");
+			try {
+				const result = await getAdminContactInquiries({
+					page,
+					pageSize: PAGE_SIZE,
+					status: statusFilter === "ALL" ? void 0 : statusFilter,
+					search: appliedSearch || void 0
+				});
+				if (!isActive) return;
+				setInquiries(result.items);
+				setPagination(result.pagination);
+			} catch (error) {
+				if (!isActive) return;
+				if (error instanceof void 0 && error.status === 401) {
+					navigate("/admin/login", { replace: true });
+					return;
+				}
+				setErrorMessage(t("adminDashboard.contactInquiries.loadError"));
+			} finally {
+				if (isActive) setIsLoading(false);
+			}
+		}
+		fetchInquiries();
+		return () => {
+			isActive = false;
+		};
+	}, [
+		page,
+		statusFilter,
+		appliedSearch,
+		navigate,
+		t,
+		retryCount
+	]);
+	function handleSearch(event) {
+		event.preventDefault();
+		setPage(1);
+		setAppliedSearch(searchInput.trim());
+	}
+	function handleClearFilters() {
+		setSearchInput("");
+		setAppliedSearch("");
+		setStatusFilter("ALL");
+		setPage(1);
+	}
+	function handleStatusChange(value) {
+		setStatusFilter(value);
+		setPage(1);
+	}
+	function formatDate(value) {
+		return new Intl.DateTimeFormat(isPersian ? "fa-IR" : "en-US", {
+			year: "numeric",
+			month: "short",
+			day: "numeric"
+		}).format(new Date(value));
+	}
+	function getStatusStyle(status) {
+		return {
+			RECEIVED: "bg-blue-50 text-blue-700",
+			UNDER_REVIEW: "bg-amber-50 text-amber-700",
+			REPLIED: "bg-emerald-50 text-emerald-700",
+			CLOSED: "bg-gray-100 text-gray-600"
+		}[status];
+	}
+	const hasFilters = appliedSearch !== "" || statusFilter !== "ALL";
+	const startItem = pagination.total === 0 ? 0 : (pagination.page - 1) * pagination.pageSize + 1;
+	const endItem = Math.min(pagination.page * pagination.pageSize, pagination.total);
+	return /* @__PURE__ */ jsxs("section", {
+		className: "space-y-8",
+		children: [
+			/* @__PURE__ */ jsxs("div", { children: [
+				/* @__PURE__ */ jsxs("div", {
+					className: "mb-3 flex items-center gap-2 text-sm font-medium text-brand-copper",
+					children: [/* @__PURE__ */ jsx(ClipboardList, { size: 17 }), /* @__PURE__ */ jsx("span", { children: "ARTA ENGINEERING / ADMIN" })]
+				}),
+				/* @__PURE__ */ jsx("h1", {
+					className: "text-2xl font-bold text-brand-navy sm:text-3xl",
+					children: t("adminDashboard.contactInquiries.title")
+				}),
+				/* @__PURE__ */ jsx("p", {
+					className: "mt-3 max-w-2xl text-sm leading-7 text-brand-graphite/60",
+					children: t("adminDashboard.contactInquiries.description")
+				})
+			] }),
+			/* @__PURE__ */ jsx("div", {
+				className: "rounded-2xl border border-brand-light-gray bg-white p-5 shadow-sm sm:p-6",
+				children: /* @__PURE__ */ jsxs("div", {
+					className: "flex flex-col gap-5 lg:flex-row lg:items-end",
+					children: [
+						/* @__PURE__ */ jsxs("form", {
+							onSubmit: handleSearch,
+							className: "flex-1",
+							children: [/* @__PURE__ */ jsx("label", {
+								htmlFor: "contact-inquiry-search",
+								className: "mb-2 block text-sm font-semibold text-brand-graphite",
+								children: t("adminDashboard.contactInquiries.searchLabel")
+							}), /* @__PURE__ */ jsxs("div", {
+								className: "flex gap-2",
+								children: [/* @__PURE__ */ jsxs("div", {
+									className: "relative min-w-0 flex-1",
+									children: [/* @__PURE__ */ jsx(Search, {
+										size: 18,
+										className: `absolute top-1/2 -translate-y-1/2 text-brand-graphite/40 ${isPersian ? "right-4" : "left-4"}`
+									}), /* @__PURE__ */ jsx("input", {
+										id: "contact-inquiry-search",
+										type: "search",
+										value: searchInput,
+										onChange: (event) => setSearchInput(event.target.value),
+										placeholder: t("adminDashboard.contactInquiries.searchPlaceholder"),
+										className: `w-full rounded-xl border border-brand-light-gray bg-white py-3 text-sm text-brand-graphite outline-none transition placeholder:text-brand-graphite/40 focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/10 ${isPersian ? "pl-4 pr-11" : "pl-11 pr-4"}`
+									})]
+								}), /* @__PURE__ */ jsxs("button", {
+									type: "submit",
+									className: "flex shrink-0 items-center gap-2 rounded-xl bg-brand-navy px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-blue",
+									children: [/* @__PURE__ */ jsx(Search, { size: 17 }), /* @__PURE__ */ jsx("span", { children: t("adminDashboard.common.search") })]
+								})]
+							})]
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							className: "w-full lg:w-60",
+							children: [/* @__PURE__ */ jsx("label", {
+								htmlFor: "contact-inquiry-status",
+								className: "mb-2 block text-sm font-semibold text-brand-graphite",
+								children: t("adminDashboard.contactInquiries.statusFilter")
+							}), /* @__PURE__ */ jsx("select", {
+								id: "contact-inquiry-status",
+								value: statusFilter,
+								onChange: (event) => handleStatusChange(event.target.value),
+								className: "w-full rounded-xl border border-brand-light-gray bg-white px-4 py-3 text-sm text-brand-graphite outline-none transition focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/10",
+								children: STATUS_OPTIONS.map((status) => /* @__PURE__ */ jsx("option", {
+									value: status,
+									children: status === "ALL" ? t("adminDashboard.contactInquiries.allStatuses") : t(`adminDashboard.status.${status}`)
+								}, status))
+							})]
+						}),
+						hasFilters && /* @__PURE__ */ jsxs("button", {
+							type: "button",
+							onClick: handleClearFilters,
+							className: "flex shrink-0 items-center justify-center gap-2 rounded-xl border border-brand-light-gray px-4 py-3 text-sm font-medium text-brand-graphite transition hover:bg-brand-light-gray/50",
+							children: [/* @__PURE__ */ jsx(X, { size: 17 }), /* @__PURE__ */ jsx("span", { children: t("adminDashboard.contactInquiries.clearFilters") })]
+						})
+					]
+				})
+			}),
+			errorMessage && /* @__PURE__ */ jsxs("div", {
+				role: "alert",
+				className: "flex flex-col gap-4 rounded-xl border border-red-200 bg-red-50 p-5 sm:flex-row sm:items-center sm:justify-between",
+				children: [/* @__PURE__ */ jsx("p", {
+					className: "text-sm leading-6 text-red-700",
+					children: errorMessage
+				}), /* @__PURE__ */ jsxs("button", {
+					type: "button",
+					onClick: () => setRetryCount((current) => current + 1),
+					className: "inline-flex items-center gap-2 self-start rounded-lg border border-red-200 px-4 py-2 text-sm font-medium text-red-700 transition hover:bg-red-100 sm:self-auto",
+					children: [/* @__PURE__ */ jsx(RotateCcw, { size: 16 }), t("adminDashboard.common.retry")]
+				})]
+			}),
+			/* @__PURE__ */ jsxs("div", {
+				className: "overflow-hidden rounded-2xl border border-brand-light-gray bg-white shadow-sm",
+				children: [
+					/* @__PURE__ */ jsxs("div", {
+						className: "flex flex-col gap-2 border-b border-brand-light-gray px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6",
+						children: [/* @__PURE__ */ jsx("h2", {
+							className: "font-bold text-brand-navy",
+							children: t("adminDashboard.contactInquiries.title")
+						}), /* @__PURE__ */ jsx("span", {
+							className: "text-xs text-brand-graphite/50",
+							children: t("adminDashboard.contactInquiries.showing", {
+								from: startItem,
+								to: endItem,
+								total: pagination.total
+							})
+						})]
+					}),
+					/* @__PURE__ */ jsx("div", {
+						className: "overflow-x-auto",
+						children: /* @__PURE__ */ jsxs("table", {
+							className: "w-full min-w-[1050px] border-collapse text-start",
+							children: [/* @__PURE__ */ jsx("thead", { children: /* @__PURE__ */ jsxs("tr", {
+								className: "bg-brand-off-white/70 text-xs font-semibold text-brand-graphite/65",
+								children: [
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start",
+										children: t("adminDashboard.contactInquiries.columns.trackingCode")
+									}),
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start",
+										children: t("adminDashboard.contactInquiries.columns.sender")
+									}),
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start",
+										children: t("adminDashboard.contactInquiries.columns.email")
+									}),
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start",
+										children: t("adminDashboard.contactInquiries.columns.company")
+									}),
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start",
+										children: t("adminDashboard.contactInquiries.columns.subject")
+									}),
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start",
+										children: t("adminDashboard.contactInquiries.columns.status")
+									}),
+									/* @__PURE__ */ jsx("th", {
+										className: "px-5 py-4 text-start",
+										children: t("adminDashboard.contactInquiries.columns.date")
+									})
+								]
+							}) }), /* @__PURE__ */ jsx("tbody", {
+								className: "divide-y divide-brand-light-gray",
+								children: isLoading ? /* @__PURE__ */ jsx("tr", { children: /* @__PURE__ */ jsxs("td", {
+									colSpan: 7,
+									className: "px-5 py-16 text-center",
+									children: [/* @__PURE__ */ jsx(LoaderCircle, {
+										size: 28,
+										className: "mx-auto animate-spin text-brand-copper"
+									}), /* @__PURE__ */ jsx("p", {
+										className: "mt-4 text-sm text-brand-graphite/60",
+										children: t("adminDashboard.common.loading")
+									})]
+								}) }) : errorMessage ? /* @__PURE__ */ jsx("tr", { children: /* @__PURE__ */ jsx("td", {
+									colSpan: 7,
+									className: "px-5 py-16 text-center text-sm text-brand-graphite/50",
+									children: t("adminDashboard.contactInquiries.loadError")
+								}) }) : inquiries.length === 0 ? /* @__PURE__ */ jsx("tr", { children: /* @__PURE__ */ jsxs("td", {
+									colSpan: 7,
+									className: "px-5 py-16 text-center",
+									children: [
+										/* @__PURE__ */ jsx(ClipboardList, {
+											size: 30,
+											className: "mx-auto text-brand-graphite/30"
+										}),
+										/* @__PURE__ */ jsx("p", {
+											className: "mt-4 font-semibold text-brand-navy",
+											children: t("adminDashboard.contactInquiries.emptyTitle")
+										}),
+										/* @__PURE__ */ jsx("p", {
+											className: "mt-2 text-sm text-brand-graphite/50",
+											children: t("adminDashboard.contactInquiries.emptyDescription")
+										})
+									]
+								}) }) : inquiries.map((inquiry) => /* @__PURE__ */ jsxs("tr", {
+									className: "text-sm transition hover:bg-brand-off-white/50",
+									children: [
+										/* @__PURE__ */ jsx("td", {
+											className: "whitespace-nowrap px-5 py-4 font-semibold text-brand-navy",
+											dir: "ltr",
+											children: /* @__PURE__ */ jsx(Link, {
+												to: `/admin/contact-inquiries/${inquiry.id}`,
+												className: "transition hover:text-brand-copper hover:underline",
+												children: inquiry.trackingCode
+											})
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "whitespace-nowrap px-5 py-4 font-medium text-brand-graphite",
+											children: inquiry.fullName
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "whitespace-nowrap px-5 py-4 text-brand-graphite/65",
+											dir: "ltr",
+											children: inquiry.email
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "whitespace-nowrap px-5 py-4 text-brand-graphite",
+											children: inquiry.companyName || "—"
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "max-w-64 px-5 py-4 text-brand-graphite",
+											children: /* @__PURE__ */ jsx("span", {
+												className: "block truncate",
+												title: inquiry.subject,
+												children: inquiry.subject
+											})
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "whitespace-nowrap px-5 py-4",
+											children: /* @__PURE__ */ jsx("span", {
+												className: `inline-flex rounded-full px-3 py-1.5 text-xs font-semibold ${getStatusStyle(inquiry.status)}`,
+												children: t(`adminDashboard.status.${inquiry.status}`)
+											})
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "whitespace-nowrap px-5 py-4 text-xs text-brand-graphite/60",
+											dir: "ltr",
+											children: formatDate(inquiry.createdAt)
+										})
+									]
+								}, inquiry.id))
+							})]
+						})
+					}),
+					!isLoading && !errorMessage && pagination.totalPages > 0 && /* @__PURE__ */ jsxs("div", {
+						className: "flex flex-col gap-4 border-t border-brand-light-gray px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6",
+						children: [/* @__PURE__ */ jsx("p", {
+							className: "text-sm text-brand-graphite/60",
+							children: t("adminDashboard.contactInquiries.showing", {
+								from: startItem,
+								to: endItem,
+								total: pagination.total
+							})
+						}), /* @__PURE__ */ jsxs("div", {
+							className: "flex items-center justify-between gap-3 sm:justify-end",
+							children: [
+								/* @__PURE__ */ jsxs("button", {
+									type: "button",
+									disabled: page <= 1,
+									onClick: () => setPage((current) => Math.max(1, current - 1)),
+									className: "inline-flex items-center gap-2 rounded-lg border border-brand-light-gray px-3 py-2 text-sm font-medium text-brand-graphite transition hover:bg-brand-off-white disabled:cursor-not-allowed disabled:opacity-40",
+									children: [isPersian ? /* @__PURE__ */ jsx(ChevronRight, { size: 17 }) : /* @__PURE__ */ jsx(ChevronLeft, { size: 17 }), t("adminDashboard.contactInquiries.previousPage")]
+								}),
+								/* @__PURE__ */ jsxs("span", {
+									className: "whitespace-nowrap text-sm tabular-nums text-brand-graphite/70",
+									children: [
+										pagination.page.toLocaleString(isPersian ? "fa-IR" : "en-US"),
+										" / ",
+										pagination.totalPages.toLocaleString(isPersian ? "fa-IR" : "en-US")
+									]
+								}),
+								/* @__PURE__ */ jsxs("button", {
+									type: "button",
+									disabled: page >= pagination.totalPages,
+									onClick: () => setPage((current) => Math.min(pagination.totalPages, current + 1)),
+									className: "inline-flex items-center gap-2 rounded-lg border border-brand-light-gray px-3 py-2 text-sm font-medium text-brand-graphite transition hover:bg-brand-off-white disabled:cursor-not-allowed disabled:opacity-40",
+									children: [t("adminDashboard.contactInquiries.nextPage"), isPersian ? /* @__PURE__ */ jsx(ChevronLeft, { size: 17 }) : /* @__PURE__ */ jsx(ChevronRight, { size: 17 })]
+								})
+							]
+						})]
+					})
+				]
+			})
+		]
+	});
+});
+// src/pages/admin-contact-inquiry-detail.tsx
+var admin_contact_inquiry_detail_exports = /* @__PURE__ */ __exportAll({ default: () => admin_contact_inquiry_detail_default });
+var ALLOWED_NEXT_STATUSES = {
+	RECEIVED: ["UNDER_REVIEW", "CLOSED"],
+	UNDER_REVIEW: ["REPLIED", "CLOSED"],
+	REPLIED: ["CLOSED"],
+	CLOSED: []
+};
+var admin_contact_inquiry_detail_default = UNSAFE_withComponentProps(function AdminContactInquiryDetailPage() {
+	const { id } = useParams();
+	const navigate = useNavigate();
+	const { t, i18n } = useTranslation();
+	const isPersian = (i18n.resolvedLanguage ?? i18n.language).startsWith("fa");
+	const [inquiry, setInquiry] = useState(null);
+	const [selectedStatus, setSelectedStatus] = useState("");
+	const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
+	const [statusUpdateMessage, setStatusUpdateMessage] = useState("");
+	const [statusUpdateError, setStatusUpdateError] = useState("");
+	const [isLoading, setIsLoading] = useState(true);
+	const [errorType, setErrorType] = useState(null);
+	useEffect(() => {
+		let isActive = true;
+		async function fetchInquiry() {
+			if (!id) {
+				setErrorType("notFound");
+				setIsLoading(false);
+				return;
+			}
+			setIsLoading(true);
+			setErrorType(null);
+			try {
+				const result = await getAdminContactInquiryById(id);
+				if (isActive) setInquiry(result);
+			} catch (error) {
+				if (!isActive) return;
+				if (error instanceof void 0 && error.status === 401) {
+					navigate("/admin/login", { replace: true });
+					return;
+				}
+				if (error instanceof void 0 && error.status === 404) setErrorType("notFound");
+				else setErrorType("loadError");
+			} finally {
+				if (isActive) setIsLoading(false);
+			}
+		}
+		fetchInquiry();
+		return () => {
+			isActive = false;
+		};
+	}, [id, navigate]);
+	async function handleStatusUpdate() {
+		if (!id || !inquiry || !selectedStatus || isUpdatingStatus) return;
+		if (!window.confirm(t("adminDashboard.actions.confirmUpdate"))) return;
+		setIsUpdatingStatus(true);
+		setStatusUpdateError("");
+		setStatusUpdateMessage("");
+		try {
+			await updateAdminContactInquiryStatus(inquiry.id, selectedStatus);
+			const updatedInquiry = await getAdminContactInquiryById(id);
+			setInquiry(updatedInquiry);
+			setSelectedStatus("");
+			setStatusUpdateMessage(t("adminDashboard.actions.statusUpdated"));
+		} catch (error) {
+			if (error instanceof void 0 && error.status === 401) {
+				navigate("/admin/login", { replace: true });
+				return;
+			}
+			if (error instanceof void 0 && error.code === "INVALID_STATUS_TRANSITION") setStatusUpdateError(t("adminDashboard.actions.invalidTransition"));
+			else if (error instanceof void 0 && error.status === 409) setStatusUpdateError(t("adminDashboard.actions.statusConflict"));
+			else setStatusUpdateError(t("adminDashboard.actions.updateError"));
+		} finally {
+			setIsUpdatingStatus(false);
+		}
+	}
+	function formatDate(value) {
+		return new Intl.DateTimeFormat(isPersian ? "fa-IR" : "en-US", {
+			year: "numeric",
+			month: "long",
+			day: "numeric",
+			hour: "2-digit",
+			minute: "2-digit"
+		}).format(new Date(value));
+	}
+	function getStatusStyle(status) {
+		return {
+			RECEIVED: "bg-blue-50 text-blue-700",
+			UNDER_REVIEW: "bg-amber-50 text-amber-700",
+			REPLIED: "bg-emerald-50 text-emerald-700",
+			CLOSED: "bg-gray-100 text-gray-600"
+		}[status];
+	}
+	const backLink = /* @__PURE__ */ jsxs(Link, {
+		to: "/admin/contact-inquiries",
+		className: "inline-flex items-center gap-2 text-sm font-medium text-brand-graphite/60 transition hover:text-brand-blue",
+		children: [isPersian ? /* @__PURE__ */ jsx(ArrowRight, { size: 17 }) : /* @__PURE__ */ jsx(ArrowLeft, { size: 17 }), t("adminDashboard.contactInquiries.title")]
+	});
+	if (isLoading) return /* @__PURE__ */ jsxs("div", {
+		className: "flex min-h-80 flex-col items-center justify-center",
+		children: [/* @__PURE__ */ jsx(LoaderCircle, {
+			size: 30,
+			className: "animate-spin text-brand-copper"
+		}), /* @__PURE__ */ jsx("p", {
+			className: "mt-4 text-sm text-brand-graphite/60",
+			children: t("adminDashboard.common.loading")
+		})]
+	});
+	if (errorType || !inquiry) return /* @__PURE__ */ jsxs("section", {
+		className: "space-y-6",
+		children: [backLink, /* @__PURE__ */ jsxs("div", {
+			className: "rounded-2xl border border-brand-light-gray bg-white p-8 text-center shadow-sm",
+			children: [/* @__PURE__ */ jsx(FileText, {
+				size: 32,
+				className: "mx-auto text-brand-graphite/30"
+			}), /* @__PURE__ */ jsx("p", {
+				className: "mt-4 text-sm leading-7 text-brand-graphite/70",
+				children: errorType === "notFound" ? t("adminDashboard.contactInquiryDetails.notFound") : t("adminDashboard.contactInquiryDetails.loadError")
+			})]
+		})]
+	});
+	return /* @__PURE__ */ jsxs("section", {
+		className: "space-y-8",
+		children: [
+			/* @__PURE__ */ jsxs("div", {
+				className: "space-y-5",
+				children: [backLink, /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("div", {
+					className: "mb-3 flex items-center gap-2 text-sm font-medium text-brand-copper",
+					children: [/* @__PURE__ */ jsx(FileText, { size: 17 }), /* @__PURE__ */ jsx("span", { children: "ARTA ENGINEERING / ADMIN" })]
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between",
+					children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("h1", {
+						className: "text-2xl font-bold text-brand-navy sm:text-3xl",
+						children: t("adminDashboard.contactInquiryDetails.title")
+					}), /* @__PURE__ */ jsx("p", {
+						dir: "ltr",
+						className: "mt-2 text-sm font-semibold text-brand-graphite/60",
+						children: inquiry.trackingCode
+					})] }), /* @__PURE__ */ jsx("span", {
+						className: `inline-flex w-fit rounded-full px-4 py-2 text-sm font-semibold ${getStatusStyle(inquiry.status)}`,
+						children: t(`adminDashboard.status.${inquiry.status}`)
+					})]
+				})] })]
+			}),
+			/* @__PURE__ */ jsxs("section", {
+				className: "rounded-2xl border border-brand-light-gray bg-white p-5 shadow-sm sm:p-6",
+				children: [
+					/* @__PURE__ */ jsxs("div", {
+						className: "mb-5",
+						children: [/* @__PURE__ */ jsx("h2", {
+							className: "font-bold text-brand-navy",
+							children: t("adminDashboard.actions.updateStatus")
+						}), /* @__PURE__ */ jsx("p", {
+							className: "mt-2 text-sm text-brand-graphite/55",
+							children: t("adminDashboard.contactInquiryDetails.statusHistory")
+						})]
+					}),
+					/* @__PURE__ */ jsxs("div", {
+						className: "flex flex-col gap-3 sm:flex-row sm:items-end",
+						children: [/* @__PURE__ */ jsxs("div", {
+							className: "w-full sm:max-w-sm",
+							children: [/* @__PURE__ */ jsx("label", {
+								htmlFor: "next-contact-inquiry-status",
+								className: "mb-2 block text-sm font-medium text-brand-graphite",
+								children: t("adminDashboard.contactInquiries.statusFilter")
+							}), /* @__PURE__ */ jsxs("select", {
+								id: "next-contact-inquiry-status",
+								value: selectedStatus,
+								onChange: (event) => {
+									setSelectedStatus(event.target.value);
+									setStatusUpdateError("");
+									setStatusUpdateMessage("");
+								},
+								disabled: isUpdatingStatus || ALLOWED_NEXT_STATUSES[inquiry.status].length === 0,
+								className: "w-full rounded-xl border border-brand-light-gray bg-white px-4 py-3 text-sm text-brand-graphite outline-none transition focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/10 disabled:cursor-not-allowed disabled:bg-brand-off-white disabled:opacity-60",
+								children: [/* @__PURE__ */ jsx("option", {
+									value: "",
+									disabled: true,
+									children: "—"
+								}), ALLOWED_NEXT_STATUSES[inquiry.status].map((status) => /* @__PURE__ */ jsx("option", {
+									value: status,
+									children: t(`adminDashboard.status.${status}`)
+								}, status))]
+							})]
+						}), /* @__PURE__ */ jsxs("button", {
+							type: "button",
+							onClick: () => void handleStatusUpdate(),
+							disabled: !selectedStatus || isUpdatingStatus,
+							className: "inline-flex items-center justify-center gap-2 rounded-xl bg-brand-navy px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-blue disabled:cursor-not-allowed disabled:opacity-50",
+							children: [isUpdatingStatus ? /* @__PURE__ */ jsx(RefreshCw, {
+								size: 17,
+								className: "animate-spin"
+							}) : /* @__PURE__ */ jsx(Save, { size: 17 }), isUpdatingStatus ? t("adminDashboard.common.saving") : t("adminDashboard.actions.updateStatus")]
+						})]
+					}),
+					statusUpdateError && /* @__PURE__ */ jsx("p", {
+						role: "alert",
+						className: "mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700",
+						children: statusUpdateError
+					}),
+					statusUpdateMessage && /* @__PURE__ */ jsx("p", {
+						role: "status",
+						className: "mt-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700",
+						children: statusUpdateMessage
+					})
+				]
+			}),
+			/* @__PURE__ */ jsxs("section", {
+				className: "overflow-hidden rounded-2xl border border-brand-light-gray bg-white shadow-sm",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "flex items-center gap-3 border-b border-brand-light-gray px-5 py-5 sm:px-6",
+					children: [/* @__PURE__ */ jsx(UserRound, {
+						size: 20,
+						className: "text-brand-copper"
+					}), /* @__PURE__ */ jsx("h2", {
+						className: "font-bold text-brand-navy",
+						children: t("adminDashboard.contactInquiryDetails.senderInformation")
+					})]
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "grid gap-6 p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-3",
+					children: [
+						/* @__PURE__ */ jsx(DetailField, {
+							label: t("adminDashboard.contactInquiryDetails.fullName"),
+							value: inquiry.fullName
+						}),
+						/* @__PURE__ */ jsx(DetailField, {
+							label: t("adminDashboard.contactInquiryDetails.email"),
+							value: inquiry.email,
+							direction: "ltr"
+						}),
+						/* @__PURE__ */ jsx(DetailField, {
+							label: t("adminDashboard.contactInquiryDetails.companyName"),
+							value: inquiry.companyName
+						}),
+						/* @__PURE__ */ jsx(DetailField, {
+							label: t("adminDashboard.contactInquiryDetails.locale"),
+							value: inquiry.locale,
+							direction: "ltr"
+						})
+					]
+				})]
+			}),
+			/* @__PURE__ */ jsxs("section", {
+				className: "overflow-hidden rounded-2xl border border-brand-light-gray bg-white shadow-sm",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "flex items-center gap-3 border-b border-brand-light-gray px-5 py-5 sm:px-6",
+					children: [/* @__PURE__ */ jsx(MessageSquareText, {
+						size: 20,
+						className: "text-brand-copper"
+					}), /* @__PURE__ */ jsx("h2", {
+						className: "font-bold text-brand-navy",
+						children: t("adminDashboard.contactInquiryDetails.messageInformation")
+					})]
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "space-y-6 p-5 sm:p-6",
+					children: [/* @__PURE__ */ jsx(DetailField, {
+						label: t("adminDashboard.contactInquiryDetails.subject"),
+						value: inquiry.subject
+					}), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("p", {
+						className: "mb-2 text-xs font-medium text-brand-graphite/50",
+						children: t("adminDashboard.contactInquiryDetails.messageContent")
+					}), /* @__PURE__ */ jsx("p", {
+						dir: "auto",
+						className: "whitespace-pre-wrap break-words rounded-xl bg-brand-off-white/60 p-4 text-sm leading-8 text-brand-graphite/75",
+						children: inquiry.message
+					})] })]
+				})]
+			}),
+			/* @__PURE__ */ jsxs("section", {
+				className: "overflow-hidden rounded-2xl border border-brand-light-gray bg-white shadow-sm",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "flex items-center gap-3 border-b border-brand-light-gray px-5 py-5 sm:px-6",
+					children: [/* @__PURE__ */ jsx(Clock3, {
+						size: 20,
+						className: "text-brand-copper"
+					}), /* @__PURE__ */ jsx("h2", {
+						className: "font-bold text-brand-navy",
+						children: t("adminDashboard.contactInquiryDetails.statusHistory")
+					})]
+				}), /* @__PURE__ */ jsx("div", {
+					className: "p-5 sm:p-6",
+					children: inquiry.statusHistory.length === 0 ? /* @__PURE__ */ jsx("p", {
+						className: "text-sm text-brand-graphite/50",
+						children: t("adminDashboard.contactInquiryDetails.noValue")
+					}) : /* @__PURE__ */ jsx("div", {
+						className: "space-y-5",
+						children: inquiry.statusHistory.map((event) => /* @__PURE__ */ jsxs("div", {
+							className: "flex gap-4",
+							children: [/* @__PURE__ */ jsx("div", {
+								className: "mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-navy/5 text-brand-copper",
+								children: /* @__PURE__ */ jsx(Clock3, { size: 17 })
+							}), /* @__PURE__ */ jsxs("div", {
+								className: "min-w-0 flex-1 border-b border-brand-light-gray pb-5 last:border-0 last:pb-0",
+								children: [/* @__PURE__ */ jsxs("div", {
+									className: "flex flex-wrap items-center gap-2 text-sm",
+									children: [
+										/* @__PURE__ */ jsx("span", {
+											className: "text-brand-graphite/60",
+											children: event.fromStatus ? t(`adminDashboard.status.${event.fromStatus}`) : t("adminDashboard.contactInquiryDetails.noValue")
+										}),
+										/* @__PURE__ */ jsx("span", {
+											className: "text-brand-graphite/40",
+											children: isPersian ? "←" : "→"
+										}),
+										/* @__PURE__ */ jsx("span", {
+											className: "font-semibold text-brand-navy",
+											children: t(`adminDashboard.status.${event.toStatus}`)
+										})
+									]
+								}), /* @__PURE__ */ jsxs("div", {
+									className: "mt-2 flex flex-wrap gap-x-5 gap-y-2 text-xs text-brand-graphite/50",
+									children: [/* @__PURE__ */ jsx("span", { children: event.adminEmail ?? t(`adminDashboard.contactInquiryDetails.historyActors.${event.source}`) }), /* @__PURE__ */ jsx("span", { children: formatDate(event.createdAt) })]
+								})]
+							})]
+						}, event.id))
+					})
+				})]
+			}),
+			/* @__PURE__ */ jsxs("div", {
+				className: "grid gap-4 sm:grid-cols-2",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "rounded-xl border border-brand-light-gray bg-white p-5",
+					children: [/* @__PURE__ */ jsx("p", {
+						className: "text-xs text-brand-graphite/50",
+						children: t("adminDashboard.contactInquiryDetails.submittedAt")
+					}), /* @__PURE__ */ jsx("p", {
+						className: "mt-2 text-sm font-medium text-brand-navy",
+						children: formatDate(inquiry.createdAt)
+					})]
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "rounded-xl border border-brand-light-gray bg-white p-5",
+					children: [/* @__PURE__ */ jsx("p", {
+						className: "text-xs text-brand-graphite/50",
+						children: t("adminDashboard.contactInquiryDetails.updatedAt")
+					}), /* @__PURE__ */ jsx("p", {
+						className: "mt-2 text-sm font-medium text-brand-navy",
+						children: formatDate(inquiry.updatedAt)
+					})]
+				})]
+			})
+		]
+	});
+});
+function DetailField({ label, value, direction }) {
+	const { t } = useTranslation();
+	return /* @__PURE__ */ jsxs("div", {
+		className: "min-w-0",
+		children: [/* @__PURE__ */ jsx("p", {
+			className: "mb-2 text-xs font-medium text-brand-graphite/50",
+			children: label
+		}), /* @__PURE__ */ jsx("p", {
+			dir: direction ?? "auto",
+			className: "break-words text-sm font-medium text-brand-graphite",
+			children: value || t("adminDashboard.contactInquiryDetails.noValue")
+		})]
+	});
+}
 // src/pages/not-found.tsx
 var not_found_exports = /* @__PURE__ */ __exportAll({ default: () => not_found_default });
 var not_found_default = UNSAFE_withComponentProps(function NotFoundPage() {
@@ -7087,8 +10243,8 @@ var not_found_default = UNSAFE_withComponentProps(function NotFoundPage() {
 // \0virtual:react-router/server-manifest
 var server_manifest_default = {
 	"entry": {
-		"module": "/assets/entry.client-CCheRfZH.js",
-		"imports": ["/assets/jsx-runtime-CjZotKrE.js"],
+		"module": "/assets/entry.client-DIHWtXoQ.js",
+		"imports": ["/assets/jsx-runtime-Dvfu4mSR.js"],
 		"css": []
 	},
 	"routes": {
@@ -7099,19 +10255,20 @@ var server_manifest_default = {
 			"index": void 0,
 			"caseSensitive": void 0,
 			"hasAction": false,
-			"hasLoader": false,
+			"hasLoader": true,
 			"hasClientAction": false,
 			"hasClientLoader": false,
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-DTiTmnoG.js",
+			"module": "/assets/root-C_c4tqZa.js",
 			"imports": [
-				"/assets/jsx-runtime-CjZotKrE.js",
-				"/assets/lib-3zkG5ir4.js",
+				"/assets/jsx-runtime-Dvfu4mSR.js",
+				"/assets/lib-DzadjJXb.js",
+				"/assets/config-D8ZS_mRv.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
-			"css": ["/assets/root-BkiiOBo_.css"],
+			"css": ["/assets/root-BiYPSL41.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
 			"clientMiddlewareModule": void 0,
@@ -7130,8 +10287,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/root-redirect-C6nz-oyn.js",
-			"imports": ["/assets/jsx-runtime-CjZotKrE.js"],
+			"module": "/assets/root-redirect-DRon4c85.js",
+			"imports": ["/assets/jsx-runtime-Dvfu4mSR.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -7151,13 +10308,15 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/locale-layout-Da3McsRm.js",
+			"module": "/assets/locale-layout-CF_VljHi.js",
 			"imports": [
-				"/assets/jsx-runtime-CjZotKrE.js",
-				"/assets/lib-3zkG5ir4.js",
-				"/assets/createLucideIcon-DQsYfgtR.js",
-				"/assets/x-fxxKQX66.js",
-				"/assets/useTranslation-BVf4bpDd.js",
+				"/assets/jsx-runtime-Dvfu4mSR.js",
+				"/assets/lib-DzadjJXb.js",
+				"/assets/menu-DkgJXHdE.js",
+				"/assets/x-BseyrG55.js",
+				"/assets/useTranslation-B8SWeUu-.js",
+				"/assets/config-D8ZS_mRv.js",
+				"/assets/createLucideIcon-C3z8PEbu.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -7179,25 +10338,28 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/home-OaYDH8v7.js",
+			"module": "/assets/home-C9wfHI0u.js",
 			"imports": [
-				"/assets/jsx-runtime-CjZotKrE.js",
-				"/assets/lib-3zkG5ir4.js",
-				"/assets/arrow-right-BWacQP4M.js",
-				"/assets/clipboard-check-C6oOHcEc.js",
-				"/assets/package-search-DDjhYu8x.js",
-				"/assets/OurApproach-DIAfJk5p.js",
-				"/assets/useTranslation-BVf4bpDd.js",
-				"/assets/IndustriesWeServe-DaKsO7pQ.js",
-				"/assets/use-products-ByWQCzhi.js",
-				"/assets/FeaturedProjects-2lccvTLh.js",
-				"/assets/FinalCTA-B558TiNL.js",
-				"/assets/createLucideIcon-DQsYfgtR.js",
-				"/assets/drafting-compass-C7L_uvIf.js",
-				"/assets/factory-B4jIs813.js",
-				"/assets/gauge-C0tTvkI5.js",
+				"/assets/jsx-runtime-Dvfu4mSR.js",
+				"/assets/lib-DzadjJXb.js",
+				"/assets/arrow-left-nXSSQMYp.js",
+				"/assets/arrow-right-BXX4SLHN.js",
+				"/assets/clipboard-check-DcFojhVW.js",
+				"/assets/package-search-eDNOJp1z.js",
+				"/assets/OurApproach-DWJqaq71.js",
+				"/assets/useTranslation-B8SWeUu-.js",
+				"/assets/IndustriesWeServe-DDna_dLR.js",
+				"/assets/use-products-DCmk7G1V.js",
+				"/assets/FeaturedProjects-DteWlm5y.js",
+				"/assets/FinalCTA-LMLbKm5y.js",
+				"/assets/PageMetadata-B6LKEHzA.js",
+				"/assets/createLucideIcon-C3z8PEbu.js",
+				"/assets/clipboard-list-CWeDYlyO.js",
+				"/assets/drafting-compass-Dw22E4wV.js",
+				"/assets/factory-ElJVaJNq.js",
+				"/assets/gauge-xfMrfdHr.js",
 				"/assets/i18nInstance-xwDAy2u7.js",
-				"/assets/droplets-izkMuDRL.js",
+				"/assets/droplets-BliqoyfY.js",
 				"/assets/featured-projects-DdQ4oTlS.js"
 			],
 			"css": [],
@@ -7219,16 +10381,19 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/about-DaeLew3z.js",
+			"module": "/assets/about-DGgzyxnA.js",
 			"imports": [
-				"/assets/jsx-runtime-CjZotKrE.js",
-				"/assets/lib-3zkG5ir4.js",
-				"/assets/arrow-right-BWacQP4M.js",
-				"/assets/useTranslation-BVf4bpDd.js",
-				"/assets/createLucideIcon-DQsYfgtR.js",
-				"/assets/clipboard-check-C6oOHcEc.js",
-				"/assets/shield-check-B75vRkbd.js",
-				"/assets/FinalCTA-B558TiNL.js",
+				"/assets/jsx-runtime-Dvfu4mSR.js",
+				"/assets/PageMetadata-B6LKEHzA.js",
+				"/assets/lib-DzadjJXb.js",
+				"/assets/arrow-left-nXSSQMYp.js",
+				"/assets/arrow-right-BXX4SLHN.js",
+				"/assets/useTranslation-B8SWeUu-.js",
+				"/assets/createLucideIcon-C3z8PEbu.js",
+				"/assets/eye-9sGao-Wb.js",
+				"/assets/clipboard-check-DcFojhVW.js",
+				"/assets/shield-check-DYcrxQKl.js",
+				"/assets/FinalCTA-LMLbKm5y.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -7250,17 +10415,19 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/industries-DDWU4_2E.js",
+			"module": "/assets/industries-DcZgtsx2.js",
 			"imports": [
-				"/assets/jsx-runtime-CjZotKrE.js",
-				"/assets/IndustriesWeServe-DaKsO7pQ.js",
-				"/assets/FinalCTA-B558TiNL.js",
-				"/assets/lib-3zkG5ir4.js",
-				"/assets/arrow-right-BWacQP4M.js",
-				"/assets/createLucideIcon-DQsYfgtR.js",
-				"/assets/droplets-izkMuDRL.js",
-				"/assets/factory-B4jIs813.js",
-				"/assets/useTranslation-BVf4bpDd.js",
+				"/assets/jsx-runtime-Dvfu4mSR.js",
+				"/assets/IndustriesWeServe-DDna_dLR.js",
+				"/assets/FinalCTA-LMLbKm5y.js",
+				"/assets/PageMetadata-B6LKEHzA.js",
+				"/assets/lib-DzadjJXb.js",
+				"/assets/arrow-left-nXSSQMYp.js",
+				"/assets/arrow-right-BXX4SLHN.js",
+				"/assets/createLucideIcon-C3z8PEbu.js",
+				"/assets/droplets-BliqoyfY.js",
+				"/assets/factory-ElJVaJNq.js",
+				"/assets/useTranslation-B8SWeUu-.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -7282,16 +10449,18 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/projects-DU7wcJPI.js",
+			"module": "/assets/projects-DOw9ajNM.js",
 			"imports": [
-				"/assets/jsx-runtime-CjZotKrE.js",
-				"/assets/FeaturedProjects-2lccvTLh.js",
-				"/assets/lib-3zkG5ir4.js",
-				"/assets/arrow-right-BWacQP4M.js",
-				"/assets/droplets-izkMuDRL.js",
-				"/assets/gauge-C0tTvkI5.js",
-				"/assets/createLucideIcon-DQsYfgtR.js",
-				"/assets/useTranslation-BVf4bpDd.js",
+				"/assets/jsx-runtime-Dvfu4mSR.js",
+				"/assets/FeaturedProjects-DteWlm5y.js",
+				"/assets/PageMetadata-B6LKEHzA.js",
+				"/assets/lib-DzadjJXb.js",
+				"/assets/arrow-left-nXSSQMYp.js",
+				"/assets/arrow-right-BXX4SLHN.js",
+				"/assets/droplets-BliqoyfY.js",
+				"/assets/gauge-xfMrfdHr.js",
+				"/assets/createLucideIcon-C3z8PEbu.js",
+				"/assets/useTranslation-B8SWeUu-.js",
 				"/assets/featured-projects-DdQ4oTlS.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
@@ -7314,21 +10483,24 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/services-DZApNRme.js",
+			"module": "/assets/services-xOOUvf5W.js",
 			"imports": [
-				"/assets/jsx-runtime-CjZotKrE.js",
-				"/assets/lib-3zkG5ir4.js",
-				"/assets/arrow-right-BWacQP4M.js",
-				"/assets/useTranslation-BVf4bpDd.js",
-				"/assets/OurApproach-DIAfJk5p.js",
-				"/assets/FinalCTA-B558TiNL.js",
-				"/assets/createLucideIcon-DQsYfgtR.js",
+				"/assets/jsx-runtime-Dvfu4mSR.js",
+				"/assets/lib-DzadjJXb.js",
+				"/assets/arrow-left-nXSSQMYp.js",
+				"/assets/arrow-right-BXX4SLHN.js",
+				"/assets/useTranslation-B8SWeUu-.js",
+				"/assets/OurApproach-DWJqaq71.js",
+				"/assets/FinalCTA-LMLbKm5y.js",
+				"/assets/PageMetadata-B6LKEHzA.js",
+				"/assets/createLucideIcon-C3z8PEbu.js",
 				"/assets/i18nInstance-xwDAy2u7.js",
-				"/assets/clipboard-check-C6oOHcEc.js",
-				"/assets/drafting-compass-C7L_uvIf.js",
-				"/assets/factory-B4jIs813.js",
-				"/assets/gauge-C0tTvkI5.js",
-				"/assets/package-search-DDjhYu8x.js"
+				"/assets/clipboard-check-DcFojhVW.js",
+				"/assets/clipboard-list-CWeDYlyO.js",
+				"/assets/drafting-compass-Dw22E4wV.js",
+				"/assets/factory-ElJVaJNq.js",
+				"/assets/gauge-xfMrfdHr.js",
+				"/assets/package-search-eDNOJp1z.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -7349,14 +10521,16 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/project-detail-Bvo2n9Ea.js",
+			"module": "/assets/project-detail-CfJeZflz.js",
 			"imports": [
-				"/assets/jsx-runtime-CjZotKrE.js",
-				"/assets/lib-3zkG5ir4.js",
-				"/assets/arrow-right-BWacQP4M.js",
-				"/assets/useTranslation-BVf4bpDd.js",
+				"/assets/jsx-runtime-Dvfu4mSR.js",
+				"/assets/lib-DzadjJXb.js",
+				"/assets/arrow-left-nXSSQMYp.js",
+				"/assets/arrow-right-BXX4SLHN.js",
+				"/assets/useTranslation-B8SWeUu-.js",
 				"/assets/featured-projects-DdQ4oTlS.js",
-				"/assets/createLucideIcon-DQsYfgtR.js",
+				"/assets/PageMetadata-B6LKEHzA.js",
+				"/assets/createLucideIcon-C3z8PEbu.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -7378,21 +10552,26 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/contact-BIQKnV3k.js",
+			"module": "/assets/contact-CshndD1b.js",
 			"imports": [
-				"/assets/jsx-runtime-CjZotKrE.js",
-				"/assets/lib-3zkG5ir4.js",
-				"/assets/arrow-right-BWacQP4M.js",
-				"/assets/useTranslation-BVf4bpDd.js",
-				"/assets/drafting-compass-C7L_uvIf.js",
-				"/assets/package-search-DDjhYu8x.js",
-				"/assets/FinalCTA-B558TiNL.js",
-				"/assets/check-B20YmsZa.js",
-				"/assets/createLucideIcon-DQsYfgtR.js",
-				"/assets/contact-inquiry-repository.factory-_kweY5Rr.js",
-				"/assets/StatusToast-CSRJjkrA.js",
+				"/assets/jsx-runtime-Dvfu4mSR.js",
+				"/assets/lib-DzadjJXb.js",
+				"/assets/arrow-left-nXSSQMYp.js",
+				"/assets/arrow-right-BXX4SLHN.js",
+				"/assets/useTranslation-B8SWeUu-.js",
+				"/assets/clipboard-list-CWeDYlyO.js",
+				"/assets/package-search-eDNOJp1z.js",
+				"/assets/drafting-compass-Dw22E4wV.js",
+				"/assets/FinalCTA-LMLbKm5y.js",
+				"/assets/check-BIHn2s4T.js",
+				"/assets/createLucideIcon-C3z8PEbu.js",
+				"/assets/loader-circle-BOC4zxaE.js",
+				"/assets/StatusToast-C_PO7A1d.js",
+				"/assets/contact-inquiry-repository.factory-BGCsEvI2.js",
+				"/assets/PageMetadata-B6LKEHzA.js",
 				"/assets/i18nInstance-xwDAy2u7.js",
-				"/assets/x-fxxKQX66.js"
+				"/assets/circle-check-BSLBFjzo.js",
+				"/assets/x-BseyrG55.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -7413,16 +10592,18 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/products-C3v4Tsc1.js",
+			"module": "/assets/products-BpUrOyt1.js",
 			"imports": [
-				"/assets/jsx-runtime-CjZotKrE.js",
-				"/assets/lib-3zkG5ir4.js",
-				"/assets/search-x2ZETovn.js",
-				"/assets/package-search-DDjhYu8x.js",
-				"/assets/arrow-right-BWacQP4M.js",
-				"/assets/useTranslation-BVf4bpDd.js",
-				"/assets/use-products-ByWQCzhi.js",
-				"/assets/createLucideIcon-DQsYfgtR.js",
+				"/assets/jsx-runtime-Dvfu4mSR.js",
+				"/assets/PageMetadata-B6LKEHzA.js",
+				"/assets/lib-DzadjJXb.js",
+				"/assets/search-BLHM-BkF.js",
+				"/assets/package-search-eDNOJp1z.js",
+				"/assets/arrow-left-nXSSQMYp.js",
+				"/assets/arrow-right-BXX4SLHN.js",
+				"/assets/useTranslation-B8SWeUu-.js",
+				"/assets/use-products-DCmk7G1V.js",
+				"/assets/createLucideIcon-C3z8PEbu.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -7444,15 +10625,17 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/product-detail-KoPv2OVF.js",
+			"module": "/assets/product-detail-C7cKavrE.js",
 			"imports": [
-				"/assets/jsx-runtime-CjZotKrE.js",
-				"/assets/lib-3zkG5ir4.js",
-				"/assets/arrow-right-BWacQP4M.js",
-				"/assets/useTranslation-BVf4bpDd.js",
-				"/assets/use-products-ByWQCzhi.js",
-				"/assets/check-B20YmsZa.js",
-				"/assets/createLucideIcon-DQsYfgtR.js",
+				"/assets/jsx-runtime-Dvfu4mSR.js",
+				"/assets/lib-DzadjJXb.js",
+				"/assets/arrow-left-nXSSQMYp.js",
+				"/assets/arrow-right-BXX4SLHN.js",
+				"/assets/useTranslation-B8SWeUu-.js",
+				"/assets/use-products-DCmk7G1V.js",
+				"/assets/check-BIHn2s4T.js",
+				"/assets/createLucideIcon-C3z8PEbu.js",
+				"/assets/PageMetadata-B6LKEHzA.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
 			],
 			"css": [],
@@ -7474,16 +10657,18 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/request-quote-B9QrT4PZ.js",
+			"module": "/assets/request-quote-B4te_cDA.js",
 			"imports": [
-				"/assets/jsx-runtime-CjZotKrE.js",
-				"/assets/useTranslation-BVf4bpDd.js",
-				"/assets/StatusToast-CSRJjkrA.js",
-				"/assets/lib-3zkG5ir4.js",
-				"/assets/use-products-ByWQCzhi.js",
-				"/assets/createLucideIcon-DQsYfgtR.js",
-				"/assets/x-fxxKQX66.js",
-				"/assets/i18nInstance-xwDAy2u7.js"
+				"/assets/jsx-runtime-Dvfu4mSR.js",
+				"/assets/useTranslation-B8SWeUu-.js",
+				"/assets/StatusToast-C_PO7A1d.js",
+				"/assets/lib-DzadjJXb.js",
+				"/assets/use-products-DCmk7G1V.js",
+				"/assets/createLucideIcon-C3z8PEbu.js",
+				"/assets/x-BseyrG55.js",
+				"/assets/PageMetadata-B6LKEHzA.js",
+				"/assets/i18nInstance-xwDAy2u7.js",
+				"/assets/circle-check-BSLBFjzo.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -7504,16 +10689,20 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/track-inquiry-CBQ923dD.js",
+			"module": "/assets/track-inquiry-DzU11K1x.js",
 			"imports": [
-				"/assets/jsx-runtime-CjZotKrE.js",
-				"/assets/useTranslation-BVf4bpDd.js",
-				"/assets/search-x2ZETovn.js",
-				"/assets/contact-inquiry-repository.factory-_kweY5Rr.js",
-				"/assets/StatusToast-CSRJjkrA.js",
-				"/assets/createLucideIcon-DQsYfgtR.js",
+				"/assets/jsx-runtime-Dvfu4mSR.js",
+				"/assets/useTranslation-B8SWeUu-.js",
+				"/assets/search-BLHM-BkF.js",
+				"/assets/loader-circle-BOC4zxaE.js",
+				"/assets/contact-inquiry-repository.factory-BGCsEvI2.js",
+				"/assets/StatusToast-C_PO7A1d.js",
+				"/assets/createLucideIcon-C3z8PEbu.js",
+				"/assets/clock-3-wuT4VOji.js",
+				"/assets/file-check-corner-BRsveQIU.js",
 				"/assets/i18nInstance-xwDAy2u7.js",
-				"/assets/x-fxxKQX66.js"
+				"/assets/circle-check-BSLBFjzo.js",
+				"/assets/x-BseyrG55.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -7534,17 +10723,18 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/admin-contact-inquiry-action-COh4mxUr.js",
+			"module": "/assets/admin-contact-inquiry-action-GpR68MzF.js",
 			"imports": [
-				"/assets/jsx-runtime-CjZotKrE.js",
-				"/assets/lib-3zkG5ir4.js",
-				"/assets/useTranslation-BVf4bpDd.js",
-				"/assets/StatusToast-CSRJjkrA.js",
-				"/assets/contact-inquiry-repository.factory-_kweY5Rr.js",
-				"/assets/shield-check-B75vRkbd.js",
+				"/assets/jsx-runtime-Dvfu4mSR.js",
+				"/assets/useTranslation-B8SWeUu-.js",
+				"/assets/circle-check-BSLBFjzo.js",
+				"/assets/loader-circle-BOC4zxaE.js",
+				"/assets/shield-check-DYcrxQKl.js",
+				"/assets/contact-inquiry-repository.factory-BGCsEvI2.js",
+				"/assets/StatusToast-C_PO7A1d.js",
 				"/assets/i18nInstance-xwDAy2u7.js",
-				"/assets/createLucideIcon-DQsYfgtR.js",
-				"/assets/x-fxxKQX66.js"
+				"/assets/createLucideIcon-C3z8PEbu.js",
+				"/assets/x-BseyrG55.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -7565,12 +10755,253 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/SectionPlaceholder-CHGxGCI2.js",
+			"module": "/assets/SectionPlaceholder-BPFeDBWO.js",
 			"imports": [
-				"/assets/jsx-runtime-CjZotKrE.js",
-				"/assets/lib-3zkG5ir4.js",
-				"/assets/useTranslation-BVf4bpDd.js",
+				"/assets/jsx-runtime-Dvfu4mSR.js",
+				"/assets/lib-DzadjJXb.js",
+				"/assets/useTranslation-B8SWeUu-.js",
 				"/assets/i18nInstance-xwDAy2u7.js"
+			],
+			"css": [],
+			"clientActionModule": void 0,
+			"clientLoaderModule": void 0,
+			"clientMiddlewareModule": void 0,
+			"hydrateFallbackModule": void 0
+		},
+		"pages/admin-login": {
+			"id": "pages/admin-login",
+			"parentId": "root",
+			"path": "admin/login",
+			"index": void 0,
+			"caseSensitive": void 0,
+			"hasAction": false,
+			"hasLoader": false,
+			"hasClientAction": false,
+			"hasClientLoader": false,
+			"hasClientMiddleware": false,
+			"hasDefaultExport": true,
+			"hasErrorBoundary": false,
+			"module": "/assets/admin-login-DHmjTnjo.js",
+			"imports": [
+				"/assets/jsx-runtime-Dvfu4mSR.js",
+				"/assets/useTranslation-B8SWeUu-.js",
+				"/assets/arrow-left-nXSSQMYp.js",
+				"/assets/eye-9sGao-Wb.js",
+				"/assets/createLucideIcon-C3z8PEbu.js",
+				"/assets/loader-circle-BOC4zxaE.js",
+				"/assets/shield-check-DYcrxQKl.js",
+				"/assets/admin-auth.api-C7FxFGyA.js",
+				"/assets/admin-api.client-D--5sSL0.js",
+				"/assets/i18nInstance-xwDAy2u7.js"
+			],
+			"css": [],
+			"clientActionModule": void 0,
+			"clientLoaderModule": void 0,
+			"clientMiddlewareModule": void 0,
+			"hydrateFallbackModule": void 0
+		},
+		"layouts/admin-layout": {
+			"id": "layouts/admin-layout",
+			"parentId": "root",
+			"path": "admin",
+			"index": void 0,
+			"caseSensitive": void 0,
+			"hasAction": false,
+			"hasLoader": false,
+			"hasClientAction": false,
+			"hasClientLoader": false,
+			"hasClientMiddleware": false,
+			"hasDefaultExport": true,
+			"hasErrorBoundary": false,
+			"module": "/assets/admin-layout-BQbYmoLi.js",
+			"imports": [
+				"/assets/jsx-runtime-Dvfu4mSR.js",
+				"/assets/lib-DzadjJXb.js",
+				"/assets/useTranslation-B8SWeUu-.js",
+				"/assets/layout-dashboard-DaNka9Nl.js",
+				"/assets/clipboard-list-CWeDYlyO.js",
+				"/assets/message-square-text-BTDTj0Jc.js",
+				"/assets/loader-circle-BOC4zxaE.js",
+				"/assets/createLucideIcon-C3z8PEbu.js",
+				"/assets/shield-check-DYcrxQKl.js",
+				"/assets/menu-DkgJXHdE.js",
+				"/assets/x-BseyrG55.js",
+				"/assets/admin-auth.api-C7FxFGyA.js",
+				"/assets/admin-api.client-D--5sSL0.js",
+				"/assets/i18nInstance-xwDAy2u7.js"
+			],
+			"css": [],
+			"clientActionModule": void 0,
+			"clientLoaderModule": void 0,
+			"clientMiddlewareModule": void 0,
+			"hydrateFallbackModule": void 0
+		},
+		"pages/admin-overview": {
+			"id": "pages/admin-overview",
+			"parentId": "layouts/admin-layout",
+			"path": "overview",
+			"index": void 0,
+			"caseSensitive": void 0,
+			"hasAction": false,
+			"hasLoader": false,
+			"hasClientAction": false,
+			"hasClientLoader": false,
+			"hasClientMiddleware": false,
+			"hasDefaultExport": true,
+			"hasErrorBoundary": false,
+			"module": "/assets/admin-overview-DOP7i3ZB.js",
+			"imports": [
+				"/assets/jsx-runtime-Dvfu4mSR.js",
+				"/assets/useTranslation-B8SWeUu-.js",
+				"/assets/createLucideIcon-C3z8PEbu.js",
+				"/assets/clock-3-wuT4VOji.js",
+				"/assets/file-check-corner-BRsveQIU.js",
+				"/assets/layout-dashboard-DaNka9Nl.js",
+				"/assets/shield-check-DYcrxQKl.js",
+				"/assets/clipboard-list-CWeDYlyO.js",
+				"/assets/message-square-text-BTDTj0Jc.js",
+				"/assets/circle-check-BSLBFjzo.js",
+				"/assets/admin-api.client-D--5sSL0.js",
+				"/assets/admin-quote-requests.api-BLnH4QhB.js",
+				"/assets/admin-contact-inquiry.api-CUUOwCAs.js",
+				"/assets/i18nInstance-xwDAy2u7.js"
+			],
+			"css": [],
+			"clientActionModule": void 0,
+			"clientLoaderModule": void 0,
+			"clientMiddlewareModule": void 0,
+			"hydrateFallbackModule": void 0
+		},
+		"pages/admin-quote-requests": {
+			"id": "pages/admin-quote-requests",
+			"parentId": "layouts/admin-layout",
+			"path": "quote-requests",
+			"index": void 0,
+			"caseSensitive": void 0,
+			"hasAction": false,
+			"hasLoader": false,
+			"hasClientAction": false,
+			"hasClientLoader": false,
+			"hasClientMiddleware": false,
+			"hasDefaultExport": true,
+			"hasErrorBoundary": false,
+			"module": "/assets/admin-quote-requests-DwwG50Vt.js",
+			"imports": [
+				"/assets/jsx-runtime-Dvfu4mSR.js",
+				"/assets/lib-DzadjJXb.js",
+				"/assets/useTranslation-B8SWeUu-.js",
+				"/assets/search-BLHM-BkF.js",
+				"/assets/rotate-ccw-DoCDuHnT.js",
+				"/assets/clipboard-list-CWeDYlyO.js",
+				"/assets/loader-circle-BOC4zxaE.js",
+				"/assets/x-BseyrG55.js",
+				"/assets/admin-quote-requests.api-BLnH4QhB.js",
+				"/assets/admin-api.client-D--5sSL0.js",
+				"/assets/i18nInstance-xwDAy2u7.js",
+				"/assets/createLucideIcon-C3z8PEbu.js"
+			],
+			"css": [],
+			"clientActionModule": void 0,
+			"clientLoaderModule": void 0,
+			"clientMiddlewareModule": void 0,
+			"hydrateFallbackModule": void 0
+		},
+		"pages/admin-quote-request-detail": {
+			"id": "pages/admin-quote-request-detail",
+			"parentId": "layouts/admin-layout",
+			"path": "quote-requests/:id",
+			"index": void 0,
+			"caseSensitive": void 0,
+			"hasAction": false,
+			"hasLoader": false,
+			"hasClientAction": false,
+			"hasClientLoader": false,
+			"hasClientMiddleware": false,
+			"hasDefaultExport": true,
+			"hasErrorBoundary": false,
+			"module": "/assets/admin-quote-request-detail-Ci-ync5i.js",
+			"imports": [
+				"/assets/jsx-runtime-Dvfu4mSR.js",
+				"/assets/lib-DzadjJXb.js",
+				"/assets/useTranslation-B8SWeUu-.js",
+				"/assets/arrow-left-nXSSQMYp.js",
+				"/assets/arrow-right-BXX4SLHN.js",
+				"/assets/clock-3-wuT4VOji.js",
+				"/assets/user-round-3WeaHrpc.js",
+				"/assets/loader-circle-BOC4zxaE.js",
+				"/assets/createLucideIcon-C3z8PEbu.js",
+				"/assets/admin-quote-requests.api-BLnH4QhB.js",
+				"/assets/admin-api.client-D--5sSL0.js",
+				"/assets/i18nInstance-xwDAy2u7.js"
+			],
+			"css": [],
+			"clientActionModule": void 0,
+			"clientLoaderModule": void 0,
+			"clientMiddlewareModule": void 0,
+			"hydrateFallbackModule": void 0
+		},
+		"pages/admin-contact-inquiries": {
+			"id": "pages/admin-contact-inquiries",
+			"parentId": "layouts/admin-layout",
+			"path": "contact-inquiries",
+			"index": void 0,
+			"caseSensitive": void 0,
+			"hasAction": false,
+			"hasLoader": false,
+			"hasClientAction": false,
+			"hasClientLoader": false,
+			"hasClientMiddleware": false,
+			"hasDefaultExport": true,
+			"hasErrorBoundary": false,
+			"module": "/assets/admin-contact-inquiries-Bo1u9bvd.js",
+			"imports": [
+				"/assets/jsx-runtime-Dvfu4mSR.js",
+				"/assets/lib-DzadjJXb.js",
+				"/assets/useTranslation-B8SWeUu-.js",
+				"/assets/search-BLHM-BkF.js",
+				"/assets/rotate-ccw-DoCDuHnT.js",
+				"/assets/clipboard-list-CWeDYlyO.js",
+				"/assets/loader-circle-BOC4zxaE.js",
+				"/assets/x-BseyrG55.js",
+				"/assets/admin-contact-inquiry.api-CUUOwCAs.js",
+				"/assets/admin-api.client-D--5sSL0.js",
+				"/assets/i18nInstance-xwDAy2u7.js",
+				"/assets/createLucideIcon-C3z8PEbu.js"
+			],
+			"css": [],
+			"clientActionModule": void 0,
+			"clientLoaderModule": void 0,
+			"clientMiddlewareModule": void 0,
+			"hydrateFallbackModule": void 0
+		},
+		"pages/admin-contact-inquiry-detail": {
+			"id": "pages/admin-contact-inquiry-detail",
+			"parentId": "layouts/admin-layout",
+			"path": "contact-inquiries/:id",
+			"index": void 0,
+			"caseSensitive": void 0,
+			"hasAction": false,
+			"hasLoader": false,
+			"hasClientAction": false,
+			"hasClientLoader": false,
+			"hasClientMiddleware": false,
+			"hasDefaultExport": true,
+			"hasErrorBoundary": false,
+			"module": "/assets/admin-contact-inquiry-detail-BAKPSO9_.js",
+			"imports": [
+				"/assets/jsx-runtime-Dvfu4mSR.js",
+				"/assets/lib-DzadjJXb.js",
+				"/assets/useTranslation-B8SWeUu-.js",
+				"/assets/arrow-left-nXSSQMYp.js",
+				"/assets/arrow-right-BXX4SLHN.js",
+				"/assets/clock-3-wuT4VOji.js",
+				"/assets/user-round-3WeaHrpc.js",
+				"/assets/loader-circle-BOC4zxaE.js",
+				"/assets/message-square-text-BTDTj0Jc.js",
+				"/assets/admin-contact-inquiry.api-CUUOwCAs.js",
+				"/assets/admin-api.client-D--5sSL0.js",
+				"/assets/i18nInstance-xwDAy2u7.js",
+				"/assets/createLucideIcon-C3z8PEbu.js"
 			],
 			"css": [],
 			"clientActionModule": void 0,
@@ -7591,8 +11022,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/not-found-Bjppv1P1.js",
-			"imports": ["/assets/jsx-runtime-CjZotKrE.js", "/assets/lib-3zkG5ir4.js"],
+			"module": "/assets/not-found-BCkUXYFw.js",
+			"imports": ["/assets/jsx-runtime-Dvfu4mSR.js", "/assets/lib-DzadjJXb.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -7600,8 +11031,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-91e4f011.js",
-	"version": "91e4f011",
+	"url": "/assets/manifest-a7a96956.js",
+	"version": "a7a96956",
 	"sri": void 0
 };
 // \0virtual:react-router/server-build
@@ -7640,6 +11071,10 @@ var prerender = [
 	"/en/products/industrial-temperature-sensor",
 	"/fa/projects",
 	"/en/projects",
+	"/fa/services",
+	"/en/services",
+	"/fa/contact",
+	"/en/contact",
 	"/fa/projects/industrial-water-system",
 	"/fa/projects/flow-control-equipment-supply",
 	"/fa/projects/industrial-instrumentation-package",
@@ -7780,6 +11215,62 @@ var routes = {
 		index: void 0,
 		caseSensitive: void 0,
 		module: SectionPlaceholder_exports
+	},
+	"pages/admin-login": {
+		id: "pages/admin-login",
+		parentId: "root",
+		path: "admin/login",
+		index: void 0,
+		caseSensitive: void 0,
+		module: admin_login_exports
+	},
+	"layouts/admin-layout": {
+		id: "layouts/admin-layout",
+		parentId: "root",
+		path: "admin",
+		index: void 0,
+		caseSensitive: void 0,
+		module: admin_layout_exports
+	},
+	"pages/admin-overview": {
+		id: "pages/admin-overview",
+		parentId: "layouts/admin-layout",
+		path: "overview",
+		index: void 0,
+		caseSensitive: void 0,
+		module: admin_overview_exports
+	},
+	"pages/admin-quote-requests": {
+		id: "pages/admin-quote-requests",
+		parentId: "layouts/admin-layout",
+		path: "quote-requests",
+		index: void 0,
+		caseSensitive: void 0,
+		module: admin_quote_requests_exports
+	},
+	"pages/admin-quote-request-detail": {
+		id: "pages/admin-quote-request-detail",
+		parentId: "layouts/admin-layout",
+		path: "quote-requests/:id",
+		index: void 0,
+		caseSensitive: void 0,
+		module: admin_quote_request_detail_exports
+	},
+	"pages/admin-contact-inquiries": {
+		id: "pages/admin-contact-inquiries",
+		parentId: "layouts/admin-layout",
+		path: "contact-inquiries",
+		index: void 0,
+		caseSensitive: void 0,
+		module: admin_contact_inquiries_exports
+	},
+	"pages/admin-contact-inquiry-detail": {
+		id: "pages/admin-contact-inquiry-detail",
+		parentId: "layouts/admin-layout",
+		path: "contact-inquiries/:id",
+		index: void 0,
+		caseSensitive: void 0,
+		module: admin_contact_inquiry_detail_exports
 	},
 	"pages/not-found": {
 		id: "pages/not-found",

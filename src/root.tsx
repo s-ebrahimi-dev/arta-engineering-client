@@ -1,16 +1,42 @@
 import type { ReactNode } from "react";
 
-import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import {
+  Links,
+  Meta,
+  Outlet,
+  Scripts,
+  ScrollRestoration,
+  useRouteLoaderData,
+} from "react-router";
 
 import "./i18n/config";
 import "./index.css";
 
+// Determine the locale from the requested URL.
+export function loader({
+  params,
+}: {
+  params: Record<string, string | undefined>;
+}) {
+  const locale = params.locale === "en" ? "en" : "fa";
+
+  return {
+    locale,
+  };
+}
+
 export function Layout({ children }: { children: ReactNode }) {
+  const loaderData = useRouteLoaderData<typeof loader>("root");
+
+  const locale = loaderData?.locale ?? "fa";
+  const direction = locale === "fa" ? "rtl" : "ltr";
+
   return (
-    <html lang="fa">
+    <html lang={locale} dir={direction}>
       <head>
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
         {/* Favicon */}
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -23,6 +49,7 @@ export function Layout({ children }: { children: ReactNode }) {
         />
 
         <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
+
         <Meta />
         <Links />
       </head>
@@ -39,11 +66,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
 export function HydrateFallback() {
   return (
-    <main
-      lang="fa"
-      dir="rtl"
-      className="flex min-h-screen items-center justify-center bg-brand-off-white"
-    >
+    <main className="flex min-h-screen items-center justify-center bg-brand-off-white">
       <p className="text-brand-graphite">در حال بارگذاری Arta Engineering...</p>
     </main>
   );

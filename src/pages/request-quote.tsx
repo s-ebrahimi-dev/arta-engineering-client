@@ -1,9 +1,10 @@
 import { useParams } from "react-router";
-
 import { useTranslation } from "react-i18next";
 
 import QuoteHero from "../components/request-quote/QuoteHero";
 import QuoteForm from "../components/request-quote/QuoteForm";
+import PageMetadata from "../components/seo/PageMetadata";
+
 export default function RequestQuotePage() {
   const { locale } = useParams();
 
@@ -13,14 +14,31 @@ export default function RequestQuotePage() {
     lng: currentLocale,
   });
 
+  const quoteTitle = t("quotePage.title");
+  const quoteDescription = t("quotePage.description");
+
+  const seoTitle =
+    currentLocale === "en"
+      ? `${quoteTitle} | Arta Engineering`
+      : `${quoteTitle} | آرتا انجینیرینگ`;
+
   return (
-    <main dir={currentLocale === "fa" ? "rtl" : "ltr"}>
-      <QuoteHero
-        eyebrow={t("quotePage.eyebrow")}
-        title={t("quotePage.title")}
-        description={t("quotePage.description")}
+    <>
+      <PageMetadata
+        title={seoTitle}
+        description={quoteDescription}
+        locale={currentLocale}
       />
-      <QuoteForm locale={currentLocale} />
-    </main>
+
+      <main dir={currentLocale === "fa" ? "rtl" : "ltr"}>
+        <QuoteHero
+          eyebrow={t("quotePage.eyebrow")}
+          title={quoteTitle}
+          description={quoteDescription}
+        />
+
+        <QuoteForm locale={currentLocale} />
+      </main>
+    </>
   );
 }
