@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
-<title id="title">ARTA Engineering favicon</title>
-<rect x="2" y="2" width="60" height="60" rx="13" fill="#101923"/>
-<path d="M11 49 L27 16 Q28.2 14 30 14 H36 L20 49 Z" fill="#9AA8B3"/>
-<path d="M31 29 L42 49 H53 L37 19 H32 L36 28 Z" fill="#324D61"/>
-<path d="M27 14 H36 L43 26 H34 Z" fill="#D99A6B"/>
-<path d="M17 49 C27 39 39 27 55 26 C43 31 33 40 27 49 Z" fill="#C47D50"/>
-</svg>

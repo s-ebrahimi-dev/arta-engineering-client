@@ -5,7 +5,6 @@ export default {
   ssr: false,
 
   prerender: [
-    "/",
     "/fa",
     "/en",
 
