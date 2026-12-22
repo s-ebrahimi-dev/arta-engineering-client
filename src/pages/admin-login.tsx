@@ -13,8 +13,8 @@ import {
 import {
   loginAdmin,
   getCurrentAdmin,
+  isDemoAdminMode,
 } from "../features/admin-auth/api/admin-auth.api";
-
 import { AdminApiError } from "../features/admin/api/admin-api.client";
 
 export default function AdminLoginPage() {
@@ -23,7 +23,7 @@ export default function AdminLoginPage() {
 
   const language = i18n.resolvedLanguage ?? i18n.language;
   const isPersian = language.startsWith("fa");
-
+  const isDemoLogin = isDemoAdminMode();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -196,16 +196,26 @@ export default function AdminLoginPage() {
                 htmlFor="admin-email"
                 className="mb-2 block text-sm font-semibold text-brand-graphite"
               >
-                {t("adminDashboard.login.email")}
+                {isDemoLogin
+                  ? isPersian
+                    ? "نام کاربری"
+                    : "Username"
+                  : t("adminDashboard.login.email")}
               </label>
 
               <input
                 id="admin-email"
-                type="email"
+                type={isDemoLogin ? "text" : "email"}
                 name="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                placeholder={t("adminDashboard.login.emailPlaceholder")}
+                placeholder={
+                  isDemoLogin
+                    ? isPersian
+                      ? "نام کاربری خود را وارد کنید"
+                      : "Enter your username"
+                    : t("adminDashboard.login.emailPlaceholder")
+                }
                 autoComplete="username"
                 required
                 disabled={isCheckingSession || isSubmitting}

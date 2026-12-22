@@ -12,10 +12,36 @@ import type {
   AdminContactInquiryTargetStatus,
 } from "./admin-contact-inquiry.types";
 
-// Get Contact Inquiries for Admin
+import {
+  getDemoAdminContactInquiries,
+  getDemoAdminContactInquiryById,
+  getDemoAdminContactInquiryStats,
+  updateDemoAdminContactInquiryStatus,
+} from "./demo-admin-contact-inquiries.repository";
+
+const dataMode = import.meta.env.VITE_DATA_MODE ?? "demo";
+
+const isDemoMode = (() => {
+  switch (dataMode) {
+    case "demo":
+      return true;
+
+    case "api":
+      return false;
+
+    default:
+      throw new Error(`Unsupported data mode: ${dataMode}`);
+  }
+})();
+
+// Get Contact Inquiries
 export async function getAdminContactInquiries(
   input: AdminContactInquiryListParams = {},
 ): Promise<AdminContactInquiryListResult> {
+  if (isDemoMode) {
+    return getDemoAdminContactInquiries(input);
+  }
+
   const params = new URLSearchParams();
 
   if (input.page !== undefined) {
@@ -50,10 +76,14 @@ export async function getAdminContactInquiries(
   return response.data;
 }
 
-// Get Contact Inquiry Details for Admin
+// Get Contact Inquiry Details
 export async function getAdminContactInquiryById(
   id: string,
 ): Promise<AdminContactInquiryDetail> {
+  if (isDemoMode) {
+    return getDemoAdminContactInquiryById(id);
+  }
+
   const response = await adminApiRequest<AdminContactInquiryDetailApiResponse>(
     `/api/admin/contact-inquiries/${encodeURIComponent(id)}`,
     {
@@ -69,6 +99,19 @@ export async function updateAdminContactInquiryStatus(
   inquiryId: string,
   toStatus: AdminContactInquiryTargetStatus,
 ): Promise<AdminContactInquiryStatusUpdateResult> {
+  if (isDemoMode) {
+    await updateDemoAdminContactInquiryStatus(inquiryId, toStatus);
+
+    const updatedInquiry = await getDemoAdminContactInquiryById(inquiryId);
+
+    return {
+      id: updatedInquiry.id,
+      trackingCode: updatedInquiry.trackingCode,
+      status: updatedInquiry.status,
+      updatedAt: updatedInquiry.updatedAt,
+    };
+  }
+
   const response =
     await adminApiRequest<AdminContactInquiryStatusUpdateApiResponse>(
       `/api/admin/contact-inquiries/${encodeURIComponent(inquiryId)}/status`,
@@ -88,6 +131,10 @@ export async function updateAdminContactInquiryStatus(
 
 // Get Contact Inquiry Statistics
 export async function getAdminContactInquiryStats(): Promise<AdminContactInquiryStats> {
+  if (isDemoMode) {
+    return getDemoAdminContactInquiryStats();
+  }
+
   const response = await adminApiRequest<{
     data: AdminContactInquiryStats;
   }>("/api/admin/contact-inquiries/stats", {
