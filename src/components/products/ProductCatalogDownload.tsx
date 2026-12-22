@@ -1,5 +1,5 @@
 import { FileDown } from "lucide-react";
-
+import { getAssetUrl } from "../../utils/asset-url";
 interface ProductCatalogDownloadProps {
   title: string;
   fileName: string;
@@ -69,7 +69,7 @@ export default function ProductCatalogDownload({
         </div>
 
         <a
-          href={href}
+          href={getAssetUrl(href)}
           download={fileName}
           className="
             inline-flex min-h-11

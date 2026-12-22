@@ -8,7 +8,7 @@ import {
   ScrollRestoration,
   useRouteLoaderData,
 } from "react-router";
-
+import { getAssetUrl } from "./utils/asset-url";
 import "./i18n/config";
 import "./index.css";
 
@@ -38,18 +38,30 @@ export function Layout({ children }: { children: ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
         {/* Favicon */}
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+        <link
+          rel="icon"
+          type="image/svg+xml"
+          href={getAssetUrl("/favicon.svg")}
+        />
+
+        <link
+          rel="icon"
+          type="image/x-icon"
+          href={getAssetUrl("/favicon.ico")}
+        />
 
         <link
           rel="icon"
           type="image/png"
           sizes="32x32"
-          href="/favicon-32.png"
+          href={getAssetUrl("/favicon-32.png")}
         />
 
-        <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
-
+        <link
+          rel="apple-touch-icon"
+          sizes="180x180"
+          href={getAssetUrl("/favicon-180.png")}
+        />
         <Meta />
         <Links />
       </head>

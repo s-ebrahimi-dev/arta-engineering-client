@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { useTranslation } from "react-i18next";
-
+import { getAssetUrl } from "../../utils/asset-url";
 export default function CompanyIntroduction() {
   const { locale } = useParams();
 
@@ -139,7 +139,7 @@ sm:mt-5 sm:text-base sm:leading-8
 
           {/* Main Image */}
           <img
-            src="/images/company-introduction.webp"
+            src={getAssetUrl("/images/company-introduction.webp")}
             alt={t("companyIntroduction.imageAlt")}
             loading="lazy"
             decoding="async"

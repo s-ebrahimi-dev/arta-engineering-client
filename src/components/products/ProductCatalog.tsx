@@ -5,7 +5,7 @@ import { Link, useParams } from "react-router";
 import { Search, PackageSearch, ArrowLeft, ArrowRight } from "lucide-react";
 
 import { useTranslation } from "react-i18next";
-
+import { getAssetUrl } from "../../utils/asset-url";
 import { featuredProducts } from "../../features/products/data/featured-products";
 import { useProducts } from "../../features/products/hooks/use-products";
 import type { ProductCategory } from "../../features/products/types";
@@ -403,7 +403,7 @@ lg:py-24
   "
                 >
                   <img
-                    src={product.image}
+                    src={getAssetUrl(product.image)}
                     alt=""
                     loading="lazy"
                     decoding="async"

@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { useNavigate } from "react-router";
+import { useNavigate, Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import {
   ArrowLeft,
@@ -299,8 +299,8 @@ export default function AdminLoginPage() {
           </form>
 
           {/* Back to website */}
-          <a
-            href={isPersian ? "/fa" : "/en"}
+          <Link
+            to={isPersian ? "/fa" : "/en"}
             className="mt-8 inline-flex items-center justify-center gap-2 text-sm font-medium text-brand-graphite/60 transition hover:text-brand-blue"
           >
             {isPersian ? (
@@ -314,7 +314,7 @@ export default function AdminLoginPage() {
                 <ArrowLeft size={17} />
               </>
             )}
-          </a>
+          </Link>
         </div>
       </section>
     </main>

@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { useTranslation } from "react-i18next";
-
+import { getAssetUrl } from "../utils/asset-url";
 import { featuredProjects } from "../features/projects/data/featured-projects";
 import PageMetadata from "../components/seo/PageMetadata";
 export default function ProjectDetailPage() {
@@ -362,7 +362,7 @@ export default function ProjectDetailPage() {
                 "
                 >
                   <img
-                    src={image.src}
+                    src={getAssetUrl(image.src)}
                     alt={t(image.altKey)}
                     loading="lazy"
                     decoding="async"

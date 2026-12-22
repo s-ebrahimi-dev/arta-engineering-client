@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 
 import LanguageSwitcher from "./LanguageSwitcher";
 import { mainNavigation } from "./navigation";
-
+import { getAssetUrl } from "../../utils/asset-url";
 export default function Header() {
   const { locale } = useParams();
   const { pathname } = useLocation();
@@ -113,7 +113,7 @@ duration-400 ease-in-out
           >
             {/* Brand Symbol */}
             <img
-              src="/images/brand/arta-symbol-light.svg"
+              src={getAssetUrl("/images/brand/arta-symbol-light.svg")}
               alt=""
               aria-hidden="true"
               className="size-10 shrink-0 object-contain"

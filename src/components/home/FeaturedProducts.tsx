@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { useTranslation } from "react-i18next";
-
+import { getAssetUrl } from "../../utils/asset-url";
 import { featuredProducts } from "../../features/products/data/featured-products";
 import { useProducts } from "../../features/products/hooks/use-products";
 export default function FeaturedProducts() {
@@ -144,7 +144,7 @@ export default function FeaturedProducts() {
   "
               >
                 <img
-                  src={product.image}
+                  src={getAssetUrl(product.image)}
                   alt=""
                   loading="lazy"
                   decoding="async"

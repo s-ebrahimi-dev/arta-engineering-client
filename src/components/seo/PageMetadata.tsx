@@ -1,10 +1,11 @@
+import { getAssetUrl } from "../../utils/asset-url";
 interface PageMetadataProps {
   title: string;
   description: string;
   locale: "fa" | "en";
 }
 
-const OG_IMAGE_PATH = "/images/brand/arta-engineering-og.webp";
+const OG_IMAGE_PATH = getAssetUrl("/images/brand/arta-engineering-og.webp");
 
 export default function PageMetadata({
   title,

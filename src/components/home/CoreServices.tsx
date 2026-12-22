@@ -7,7 +7,7 @@ import {
 import { services } from '../../features/services/data/services'
 
 import { useTranslation } from 'react-i18next'
-
+import { getAssetUrl } from '../../utils/asset-url'
 export default function CoreServices() {
   const { locale } = useParams()
 
@@ -90,7 +90,7 @@ export default function CoreServices() {
           {services.map((item) => {
             const Icon = item.Icon
 
-            const imagePath = item.image
+            const imagePath = getAssetUrl(item.image)
 
             return (
               <article

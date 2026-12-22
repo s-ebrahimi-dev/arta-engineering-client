@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 
 import { useTranslation } from "react-i18next";
-
+import { getAssetUrl } from "../../utils/asset-url";
 const capabilityItems = [
   {
     key: "home.highlights.engineeringSupport",
@@ -50,7 +50,7 @@ export default function HeroSection() {
     >
       {/* Background Image */}
       <img
-        src="/images/hero-industrial.png"
+        src={getAssetUrl("/images/hero-industrial.png")}
         alt=""
         aria-hidden="true"
         fetchPriority="high"

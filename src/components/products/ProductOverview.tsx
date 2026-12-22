@@ -1,3 +1,4 @@
+import { getAssetUrl } from "../../utils/asset-url";
 interface ProductOverviewProps {
   eyebrow: string;
   title: string;
@@ -36,7 +37,7 @@ export default function ProductOverview({
       "
       >
         <img
-          src={image}
+          src={getAssetUrl(image)}
           alt={imageAlt}
           fetchPriority="high"
           className="

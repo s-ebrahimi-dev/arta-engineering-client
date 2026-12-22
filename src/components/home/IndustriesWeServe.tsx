@@ -11,14 +11,14 @@ import {
 } from "lucide-react";
 
 import { useTranslation } from "react-i18next";
-
+import { getAssetUrl } from "../../utils/asset-url";
 const industryItems = [
   {
     number: "01",
     titleKey: "industries.items.oilGas.title",
     descriptionKey: "industries.items.oilGas.description",
     imageAltKey: "industries.items.oilGas.imageAlt",
-    image: "/images/industries/oil-gas.jpeg",
+    image: getAssetUrl("/images/industries/oil-gas.jpeg"),
     Icon: Flame,
     gridClass: "lg:col-span-2",
   },
@@ -27,7 +27,7 @@ const industryItems = [
     titleKey: "industries.items.petrochemical.title",
     descriptionKey: "industries.items.petrochemical.description",
     imageAltKey: "industries.items.petrochemical.imageAlt",
-    image: "/images/industries/petrochemical.jpg",
+    image: getAssetUrl("/images/industries/petrochemical.jpg"),
     Icon: FlaskConical,
     gridClass: "lg:col-span-2",
   },
@@ -36,7 +36,7 @@ const industryItems = [
     titleKey: "industries.items.powerGeneration.title",
     descriptionKey: "industries.items.powerGeneration.description",
     imageAltKey: "industries.items.powerGeneration.imageAlt",
-    image: "/images/industries/power-generation.jpg",
+    image: getAssetUrl("/images/industries/power-generation.jpg"),
     Icon: Zap,
     gridClass: "lg:col-span-2",
   },
@@ -45,7 +45,7 @@ const industryItems = [
     titleKey: "industries.items.waterWastewater.title",
     descriptionKey: "industries.items.waterWastewater.description",
     imageAltKey: "industries.items.waterWastewater.imageAlt",
-    image: "/images/industries/water-wastewater.jpeg",
+    image: getAssetUrl("/images/industries/water-wastewater.jpeg"),
     Icon: Droplets,
     gridClass: "lg:col-span-3",
   },
@@ -54,7 +54,7 @@ const industryItems = [
     titleKey: "industries.items.manufacturing.title",
     descriptionKey: "industries.items.manufacturing.description",
     imageAltKey: "industries.items.manufacturing.imageAlt",
-    image: "/images/industries/industrial-manufacturing.webp",
+    image: getAssetUrl("/images/industries/industrial-manufacturing.webp"),
     Icon: Factory,
     gridClass: "lg:col-span-3",
   },

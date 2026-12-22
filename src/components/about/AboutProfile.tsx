@@ -1,7 +1,7 @@
 import { useParams } from "react-router";
 
 import { useTranslation } from "react-i18next";
-
+import { getAssetUrl } from "../../utils/asset-url";
 export default function AboutProfile() {
   const { locale } = useParams();
 
@@ -107,7 +107,7 @@ export default function AboutProfile() {
 
           {/* Main Image */}
           <img
-            src="/images/company-introduction.webp"
+            src={getAssetUrl("/images/company-introduction.webp")}
             alt={t("about.profile.imageAlt")}
             loading="lazy"
             decoding="async"

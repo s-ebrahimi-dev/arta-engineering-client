@@ -3,7 +3,7 @@ import { useParams } from "react-router";
 import { useTranslation } from "react-i18next";
 
 import { services } from "../../features/services/data/services";
-
+import { getAssetUrl } from "../../utils/asset-url";
 export default function ServicesCatalog() {
   const { locale } = useParams();
 
@@ -125,7 +125,7 @@ export default function ServicesCatalog() {
 
                   {/* Main Image */}
                   <img
-                    src={service.image}
+                    src={getAssetUrl(service.image)}
                     alt=""
                     aria-hidden="true"
                     loading="lazy"

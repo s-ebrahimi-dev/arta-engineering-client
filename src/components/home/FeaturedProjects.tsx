@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 
 import { useTranslation } from "react-i18next";
-
+import { getAssetUrl } from "../../utils/asset-url";
 import { featuredProjects } from "../../features/projects/data/featured-projects";
 
 const projectIcons = [Droplets, GitBranch, Gauge] as const;
@@ -179,7 +179,7 @@ lg:py-24
                   </div>
 
                   <img
-                    src={project.coverImage}
+                    src={getAssetUrl(project.coverImage)}
                     alt=""
                     loading="lazy"
                     decoding="async"
