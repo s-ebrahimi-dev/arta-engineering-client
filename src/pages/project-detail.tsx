@@ -198,7 +198,7 @@ export default function ProjectDetailPage() {
           "
             >
               <img
-                src={project.coverImage}
+                src={getAssetUrl(project.coverImage)}
                 alt={t(project.coverAltKey)}
                 fetchPriority="high"
                 className="
